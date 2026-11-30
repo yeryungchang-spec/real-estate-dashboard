@@ -941,3 +941,87 @@ test('매크로 이벤트 데이터 — 2021~2026 실제 확인 날짜만, 12·3
   const sorted = dates.slice().sort();
   assert.deepEqual(dates, sorted);
 });
+
+// ================================================================ 위험 4축 · 환금성 절대 기준
+test('위험 4축 — 소득·생활비 미입력이면 현금흐름·강제매도를 판정 보류로 남긴다(임의 추정 금지)', () => {
+  const r = I.riskAxes({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYears: 2 });
+  assert.equal(r.axes.cashflow.status, 'missing');
+  assert.match(r.axes.cashflow.statusLabel, /미입력/);
+  assert.equal(r.axes.cashflow.level, 'unknown');
+  assert.equal(r.axes.forcedSale.level, 'unknown');
+  assert.ok(r.missingInputs.includes('월 소득'));
+  assert.ok(r.missingInputs.includes('비상자금'));
+  // 자기자본·장기보유는 입력 없이도 계산된다
+  assert.equal(r.axes.equity.status, 'ok');
+  assert.equal(r.axes.equity.rows.length, 5);
+});
+
+test('위험 4축 — 소득·생활비·비상자금을 넣으면 금리 +1/+2%p와 소득 −20%까지 계산한다', () => {
+  const r = I.riskAxes({
+    buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYears: 2,
+    monthlyIncomeMan: 900, monthlyLivingCostMan: 250,
+    emergencyFundMan: 3000, jeonseDepositObligationMan: 0, cashNeedWithin12mMan: 500
+  });
+  assert.equal(r.axes.cashflow.status, 'ok');
+  assert.equal(r.axes.cashflow.rows.length, 3);
+  const base = r.axes.cashflow.rows[0], up2 = r.axes.cashflow.rows[2];
+  assert.ok(up2.monthlyPaymentMan > base.monthlyPaymentMan);
+  assert.equal(base.surplusMan, Math.round(900 - base.monthlyPaymentMan - 250));
+  assert.equal(up2.surplusIncomeDown20Man, Math.round(900 * 0.8 - up2.monthlyPaymentMan - 250));
+  assert.equal(r.axes.forcedSale.status, 'ok');
+  assert.ok(r.axes.forcedSale.coverageMonths > 3);
+  assert.equal(r.axes.forcedSale.requiredCashMan, 500);
+});
+
+test('자기자본 하락 — 평가액−대출잔액=자기자본, 원금상환은 자기자본 증가로 반영된다', () => {
+  const r = I.riskAxes({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYears: 2 });
+  const row = r.axes.equity.rows.find((x) => x.dropPct === -10);
+  assert.equal(row.valueMan, 117000);
+  assert.equal(row.equityMan, row.valueMan - row.loanBalanceMan);
+  assert.equal(row.equityLossPct, -20.5);          // (41,315 − 52,000) ÷ 52,000
+  // 원금을 더 상환한 3년 보유가 2년보다 자기자본이 크다
+  const r3 = I.riskAxes({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYears: 3 });
+  const row3 = r3.axes.equity.rows.find((x) => x.dropPct === -10);
+  assert.ok(row3.equityMan > row.equityMan);
+  assert.match(r.axes.equity.note, /평가손실/);
+});
+
+test('5번 질문 — 환금성은 절대 기준(1.0%/0.5%)과 3개월 건수로 판정한다', () => {
+  const mk = (rate, trades, extra = {}) => ({
+    turnoverRatePct: rate, trade3m: trades, count3m: trades, count12m: trades * 4,
+    sellThroughMonths: extra.sellThroughMonths == null ? null : extra.sellThroughMonths,
+    listingCount: extra.listingCount == null ? 0 : extra.listingCount,
+    sellThroughNote: extra.note || null,
+    quarterly: extra.quarterly || null,
+    monthsSinceLastTrade: 0, turnover: { rateHouseholdsPct: rate }, listingToTrade: {}
+  });
+  const q = (liq) => I.evaluateFiveQuestions({ fairPrice: {}, downside: {}, supplyJeonse: {}, liquidity: liq }).questions.find((x) => x.key === 'q5');
+  assert.equal(q(mk(1.2, 3)).level, 'good');
+  assert.equal(q(mk(1.2, 1)).level, 'mid');       // 1건 착시 보완
+  assert.equal(q(mk(0.7, 4)).level, 'mid');
+  assert.equal(q(mk(0.4, 4)).level, 'bad');
+  assert.equal(q(mk(0, 0)).level, 'bad');
+  assert.equal(q(mk(null, 0)).level, 'unknown');
+  assert.equal(q(mk(1.2, 3, { sellThroughMonths: 2.5, listingCount: 8 })).question, '필요할 때 적정 가격에 팔 수 있는가?');
+});
+
+test('매물 소화개월수와 분기 회전율 분포 — 매물÷월 거래, p25/p50을 계산한다', () => {
+  const c = DATA.complexes.find((x) => x.complexNo === '103305');
+  const L = I.analyzeLiquidity({
+    monthly: c.monthlyTrades, households: c.households, householdsOfType: c.smallestType.householdsOfType,
+    listingCount: c.listings.smallestDeal, trades2021: c.smallestType.trades2021
+  });
+  assert.ok(L.sellThroughMonths != null && L.sellThroughMonths > 0);
+  assert.equal(L.sellThroughMonths, Math.round((c.listings.smallestDeal / (L.count3m / 3)) * 10) / 10);
+  assert.ok(L.quarterly.p50 != null && L.quarterly.p25 != null);
+  assert.ok(L.quarterly.p50 >= L.quarterly.p25);
+  assert.equal(L.quarterly.status, 'ok');
+});
+
+test('5번 질문 2번 문구 — 하락·현금흐름·강제 매도 위험을 함께 묻는다', () => {
+  const A = I.analyzeAll(DATA, 'smallest', { affordability: { monthlyIncomeMan: null } });
+  const q2 = A.fiveQuestions.byComplex['103305'].fiveQuestions.questions.find((x) => x.key === 'q2');
+  assert.equal(q2.question, '집값 하락·현금흐름·강제 매도 위험을 감당할 수 있는가?');
+  assert.ok(q2.axes);
+  assert.match(q2.evidence.join(' '), /현금흐름 안정성/);
+});

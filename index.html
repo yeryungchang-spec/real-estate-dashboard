@@ -239,13 +239,14 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.4.0"></script>
+<script src="indicators.js?v=3.5.0"></script>
 <script>
 (function () {
   'use strict';
   const I = window.Indicators;
   const state = { tab: 'overview', mode: 'smallest', region: 'all', complexNo: null, trendMode: 'region', trendPick: [],
-    sim: { buyEok: 13, loanEok: 7.8, rate: 5.11, years: 2, repayment: 'equalPayment', tax: 'oneHome' } };
+    sim: { buyEok: 13, loanEok: 7.8, rate: 5.11, years: 2, repayment: 'equalPayment', tax: 'oneHome',
+      incomeMan: null, livingMan: null, emergencyMan: null, jeonseObligationMan: null, cashNeed12mMan: null } };
   let DATA = null, ANAL = null;
 
   const REGIONS = ['신길·보라매', '우장산', '철산'];
@@ -626,6 +627,19 @@
 
   function kpi(lbl, val, sub, tone) {
     return `<div class="kpi"><div class="lbl">${lbl}</div><div class="val num" ${tone ? `style="color:${tone}"` : ''}>${val}</div><div class="sub">${sub}</div></div>`;
+  }
+
+  // 소득·자산 입력(없으면 null 유지 — 임의 추정 금지)
+  const AFF_KEYS = ['incomeMan', 'livingMan', 'emergencyMan', 'jeonseObligationMan', 'cashNeed12mMan', 'buyEok', 'loanEok', 'rate', 'years', 'repayment', 'tax'];
+  function affInputs() {
+    const s = state.sim;
+    return {
+      buyPriceMan: Math.round(s.buyEok * 10000), loanAmountMan: Math.round(s.loanEok * 10000),
+      ratePct: s.rate, holdingYears: s.years, repayment: s.repayment,
+      monthlyIncomeMan: s.incomeMan, monthlyLivingCostMan: s.livingMan,
+      emergencyFundMan: s.emergencyMan, jeonseDepositObligationMan: s.jeonseObligationMan,
+      cashNeedWithin12mMan: s.cashNeed12mMan, taxOption: s.tax
+    };
   }
 
   // ---------------------------------------------------------------- 매물 대비 거래 비율
@@ -1140,18 +1154,18 @@
     <section class="card">
       <div class="card-h"><h2>환금성 — 필요할 때 팔 수 있는가</h2><span class="hint">거래 건수 · 회전율 · 무거래 기간</span></div>
       <div class="kpis">
+        ${kpi('3개월 회전율(평형 기준)', a.liquidity.turnoverRatePct == null ? '–' : a.liquidity.turnoverRatePct + '%', `연 환산 ${a.liquidity.turnoverRatePct == null ? '–' : (a.liquidity.turnoverRatePct * 4).toFixed(1) + '%'} · <span class="pill ${a.liquidity.level === 'high' ? 'green' : a.liquidity.level === 'mid' ? 'amber' : a.liquidity.level === 'low' ? 'red' : 'gray'}">${esc(a.liquidity.levelLabel || '데이터 부족')}</span>`, a.liquidity.level === 'high' ? '#059669' : a.liquidity.level === 'low' ? '#E11D48' : '#191F28')}
         ${kpi('3개월 거래', num(a.liquidity.count3m) + '건', `6개월 ${num(a.liquidity.count6m)} · 12개월 ${num(a.liquidity.count12m)}건`)}
-        ${kpi('전체 세대수 회전율', a.liquidity.turnover.rateHouseholdsPct == null ? '–' : a.liquidity.turnover.rateHouseholdsPct + '%', `3개월 거래 ÷ ${num(a.households)}세대`)}
-        ${kpi('평형 세대수 회전율', a.liquidity.turnover.rateTypePct == null ? '–' : a.liquidity.turnover.rateTypePct + '%', `3개월 거래 ÷ ${num(a.turnover.denominator.householdsOfType)}세대`)}
+        ${kpi('매물 소화개월수', a.liquidity.sellThroughMonths == null ? '산출 불가' : a.liquidity.sellThroughMonths + '개월', a.liquidity.sellThroughMonths == null ? esc(a.liquidity.sellThroughNote || '') : `현재 매물 ${num(a.liquidity.listingCount)}건 ÷ 월 ${(a.liquidity.count3m / 3).toFixed(1)}건`)}
         ${kpi('최근 거래 없는 기간', a.liquidity.monthsSinceLastTrade == null ? '–' : (a.liquidity.monthsSinceLastTrade === 0 ? '이번 달 있음' : a.liquidity.monthsSinceLastTrade + '개월'), `최근 거래 ${esc(a.liquidity.lastTradeMonth || '–')}`)}
       </div>
       <div class="stat-line">
+        <span>단지 전체 회전율 <b>${a.liquidity.turnover.rateHouseholdsPct == null ? '–' : a.liquidity.turnover.rateHouseholdsPct + '%'}</b> (${num(a.households)}세대 기준)</span>
         <span>매물 대비 월 거래 <b>${a.liquidity.listingToTrade.ratioPct == null ? '–' : a.liquidity.listingToTrade.ratioPct + '%'}</b></span>
-        <span>매물 1건당 월 거래 <b>${a.liquidity.listingPerMonthTrade == null ? '–' : a.liquidity.listingPerMonthTrade + '건'}</b></span>
-        <span>경쟁 단지 중위 매물 <b>${a.liquidity.competitor && a.liquidity.competitor.medianListingCount != null ? num(a.liquidity.competitor.medianListingCount) + '건' : '–'}</b> (${a.liquidity.competitor ? a.liquidity.competitor.count : 0}곳)</span>
+        <span>참고: 2021~26 분기 회전율 중위 <b>${a.liquidity.quarterly && a.liquidity.quarterly.p50 != null ? a.liquidity.quarterly.p50 + '%' : '데이터 부족'}</b>${a.liquidity.quarterly && a.liquidity.quarterly.p25 != null ? ` (하위 25% ${a.liquidity.quarterly.p25}%)` : ''}</span>
         <span>표본 ${a.liquidity.turnover.tradeCount == null ? '–' : a.liquidity.turnover.tradeCount}건 · ${esc(a.liquidity.turnover.statusLabel)}</span>
       </div>
-      <div class="guide"><b>왜 두 회전율을 따로 보나</b> · 전체 세대수 회전율은 단지 전체 대비 거래 비중, 평형 세대수 회전율은 실제로 사고파는 그 평형만의 비중입니다. 평형 세대수가 적은 단지는 한두 건에 회전율이 크게 뛰므로 표본 ${a.liquidity.turnover.minSample}건 미만이면 '표본 부족'으로 둡니다.</div>
+      <div class="guide"><b>판정 기준(절대)</b> · 3개월 회전율 = 최근 3개월 거래 ÷ 평형 세대수 × 100. <b>양호 ≥1.0%(연 환산 4%대)이면서 3개월 2건 이상 · 주의 0.5~1.0% · 위험 <0.5% 또는 0건</b>입니다. 1.0%/0.5%는 '연 4%/2%'로, 1~3개월 안에 팔릴 수 있는 수준인지를 뜻하며, 300세대 기준 월 1건(연 4%) 거래를 양호선으로 잡았습니다. 3개월 2건 조건은 세대수가 적은 단지에서 1건만으로 회전율이 튀는 착시를 막기 위한 것입니다. <b>매물 소화개월수</b>는 지금 매물을 내놨을 때 앞선 매물이 빠지는 데 걸리는 기간(현재 매물 ÷ 최근 3개월 월평균 거래)입니다. 과거 분포(중위·하위 25%)는 참고 맥락으로만 보여 주며 절대 기준을 대체하지 않습니다.</div>
     </section>
 
     <section class="card" style="margin-top:20px">
@@ -1224,7 +1238,7 @@
       <p class="lede">답한 질문 <b>${sm.answered == null ? '–' : sm.answered}/${sm.total == null ? 5 : sm.total}</b> · 양호 ${sm.good == null ? '–' : sm.good} · 주의 ${sm.mid == null ? '–' : sm.mid} · 위험 ${sm.bad == null ? '–' : sm.bad} → <b>${esc(sm.verdict || '–')}</b></p>
       <div class="qlist">${rows}</div>
       <div class="note">${esc(q.note || '')}</div>
-      <div class="guide"><b>판정 기준</b> · 1) 호가가 적정가보다 2% 이상 싸면 양호 · 2) 10~15% 하락 시 자기자본 손실이 −15% 이내면 양호, −30% 밖이면 위험 · 3) 전세 중앙값 12개월 변화가 0% 이상이면 양호 · 4) 36개월 공급부담률 1% 미만 양호, 3% 이상 위험 · 5) 3개월 회전율 1% 이상이면 양호. 데이터가 없으면 판정하지 않고 '산출 불가'로 남깁니다.</div>
+      <div class="guide"><b>판정 기준</b> · 1) 호가가 적정가보다 2% 이상 싸면 양호 · 2) <b>4축 분리 판정</b>: 현금흐름(금리 +1/+2%p·소득 −20%에서 흑자면 양호, 소득·생활비 미입력이면 판정 보류) · 강제 매도(비상자금 3개월치 미만이거나 반환·현금 필요액 미충당이면 위험) · 자기자본(집값 −15%에서 자기자본 손실 −20% 이내 양호, −40% 밖 위험) · 장기 보유(3·5·10년 매도 후 현금과 연 유출입 비중) · 3) 전세 중앙값 12개월 변화가 0% 이상이면 양호 · 4) 36개월 공급부담률 1% 미만 양호, 3% 이상 위험 · 5) <b>3개월 회전율 ≥1.0%(연 4%대)이고 3개월 2건 이상이면 양호</b>, 0.5~1.0% 주의, 0.5% 미만 또는 0건 위험. 데이터가 없으면 판정하지 않고 '산출 불가·데이터 부족'으로 남깁니다.</div>
       <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#4E5968">질문별 근거 수치 보기</summary>${evidence}</details>
     </section>`;
   }
@@ -1234,6 +1248,10 @@
     const buy = Math.round(s.buyEok * 10000), loan = Math.round(s.loanEok * 10000);
     const down = I.simulateDownside({ buyPriceMan: buy, loanAmountMan: loan, ratePct: s.rate, holdingYears: s.years, repayment: s.repayment, scenarios: [-5, -10, -15, -20, -30] });
     const fin = I.simulateFinanceTax({ buyPriceMan: buy, loanAmountMan: loan, ratePct: s.rate, holdingYears: Math.max(3, s.years), holdingYearsList: [3, 5, 10], repayment: s.repayment, taxOption: s.tax, exitPriceMan: buy });
+    const risk = I.riskAxes(affInputs());
+    const ax = risk.axes || {};
+    const axTone = (lv) => lv === 'good' ? 'green' : lv === 'mid' ? 'amber' : lv === 'bad' ? 'red' : 'gray';
+    const axWord = (lv) => lv === 'good' ? '양호' : lv === 'mid' ? '주의' : lv === 'bad' ? '위험' : '판정 보류';
     const scRows = (down.scenarios || []).map(x => `<tr>
       <td style="font-weight:700;color:${x.dropPct < 0 ? '#3182F6' : '#191F28'}">${x.dropPct}%</td>
       <td class="num">${eok0(x.sellPriceMan)}</td>
@@ -1276,6 +1294,14 @@
           <option value="oneHome" ${s.tax === 'oneHome' ? 'selected' : ''}>1세대 1주택(12억 초과분)</option>
           <option value="general" ${s.tax === 'general' ? 'selected' : ''}>일반과세(누진)</option></select></label>
       </div>
+      <div class="sim-grid" style="margin-top:12px">
+        <label>월 소득(만원)<input type="number" step="10" min="0" placeholder="미입력" value="${s.incomeMan == null ? '' : s.incomeMan}" data-sim="incomeMan"></label>
+        <label>월 생활비(만원)<input type="number" step="10" min="0" placeholder="미입력" value="${s.livingMan == null ? '' : s.livingMan}" data-sim="livingMan"></label>
+        <label>비상자금(만원)<input type="number" step="100" min="0" placeholder="미입력" value="${s.emergencyMan == null ? '' : s.emergencyMan}" data-sim="emergencyMan"></label>
+        <label>전세보증금 반환 의무(만원)<input type="number" step="1000" min="0" placeholder="없으면 0" value="${s.jeonseObligationMan == null ? '' : s.jeonseObligationMan}" data-sim="jeonseObligationMan"></label>
+        <label>1~2년 내 현금 필요(만원)<input type="number" step="100" min="0" placeholder="없으면 0" value="${s.cashNeed12mMan == null ? '' : s.cashNeed12mMan}" data-sim="cashNeed12mMan"></label>
+      </div>
+      <div class="note">소득·생활비·비상자금·전세보증금·현금필요를 비우면 <b>임의로 추정하지 않고 '미입력 — 판정 보류'</b>로 둡니다. 입력하면 위험 판정이 즉시 바뀝니다.</div>
       <div class="kpis" style="margin-top:14px">
         ${kpi('월 상환액', (down.monthlyPaymentMan == null ? '–' : num(down.monthlyPaymentMan) + '만'), `대출 ${eok0(down.loanAmountMan)} · ${s.rate}% · 30년`, '#3182F6')}
         ${kpi('투입 자기자본', eok0(down.equityInMan), '매수가 − 대출 + 취득세·매입보수')}
@@ -1286,7 +1312,48 @@
     </section>
 
     <section class="card">
-      <div class="card-h"><h2>가격 하락 시나리오 — 실제 자기자본 손익</h2><span class="hint">${s.years}년 보유 · 대출잔액·이자·세금·수수료 포함</span></div>
+      <div class="card-h"><h2>위험 4축 판정</h2><span class="hint">현금흐름 · 강제 매도 · 자기자본 하락 · 장기 보유를 따로 판정</span></div>
+      <div class="kpis">
+        ${kpi('현금흐름 안정성', axWord(ax.cashflow ? ax.cashflow.level : null), ax.cashflow ? esc(ax.cashflow.statusLabel) : '–', ax.cashflow && ax.cashflow.level === 'bad' ? '#E11D48' : '#191F28')}
+        ${kpi('강제 매도 위험', axWord(ax.forcedSale ? ax.forcedSale.level : null), ax.forcedSale ? esc(ax.forcedSale.statusLabel) : '–')}
+        ${kpi('자기자본 하락 위험', axWord(ax.equity ? ax.equity.level : null), ax.equity && ax.equity.rows ? `-15% 시 자기자본 ${(() => { const r = ax.equity.rows.find(x => x.dropPct === -15); return r && r.equityLossPct != null ? r.equityLossPct + '%' : '–'; })()}` : '–')}
+        ${kpi('장기 보유 가능성', axWord(ax.longHold ? ax.longHold.level : null), ax.longHold && ax.longHold.outflowToIncomePct != null ? `연 유출입 비중 ${ax.longHold.outflowToIncomePct}%` : (ax.longHold && ax.longHold.incomeMissing ? '소득 미입력' : '–'))}
+      </div>
+      <div class="stat-line" style="margin-top:10px"><span>종합 <b>${esc(risk.summary || '–')}</b></span>${risk.missingInputs && risk.missingInputs.length ? `<span class="pill amber">미입력: ${esc(risk.missingInputs.join('·'))}</span>` : `<span class="pill green">입력 완료</span>`}</div>
+
+      <div class="table-wrap" style="margin-top:16px"><table class="tbl">
+        <thead><tr><th>현금흐름</th><th>금리</th><th>월 상환액</th><th>소득−상환−생활비</th><th>소득 −20% 시</th></tr></thead>
+        <tbody>${(ax.cashflow && ax.cashflow.rows || []).map(r => `<tr>
+          <td style="font-weight:700">${r.addPp === 0 ? '현재' : '+' + r.addPp + '%p'}</td>
+          <td class="num">${r.ratePct}%</td>
+          <td class="num">${r.monthlyPaymentMan == null ? '–' : num(r.monthlyPaymentMan) + '만'}</td>
+          <td class="num" style="color:${r.surplusMan == null ? '#8B95A1' : r.surplusMan >= 0 ? '#059669' : '#E11D48'}">${r.surplusMan == null ? '미입력' : (r.surplusMan >= 0 ? '+' : '') + num(r.surplusMan) + '만'}</td>
+          <td class="num" style="color:${r.surplusIncomeDown20Man == null ? '#8B95A1' : r.surplusIncomeDown20Man >= 0 ? '#059669' : '#E11D48'}">${r.surplusIncomeDown20Man == null ? '미입력' : (r.surplusIncomeDown20Man >= 0 ? '+' : '') + num(r.surplusIncomeDown20Man) + '만'}</td>
+        </tr>`).join('')}</tbody></table></div>
+
+      <div class="stat-line" style="margin-top:12px">
+        <span>비상자금 <b>${ax.forcedSale && ax.forcedSale.coverageMonths != null ? ax.forcedSale.coverageMonths + '개월치' : '미입력'}</b></span>
+        <span>월 유출 <b>${ax.forcedSale && ax.forcedSale.monthlyOutflowMan != null ? num(ax.forcedSale.monthlyOutflowMan) + '만' : '–'}</b></span>
+        <span>반환·현금 필요 <b>${ax.forcedSale && ax.forcedSale.requiredCashMan != null ? num(ax.forcedSale.requiredCashMan) + '만' : '미입력'}</b></span>
+        <span>${ax.forcedSale && ax.forcedSale.coverageMonths != null ? `기준: 3개월 미만 위험 · 6개월 미만 주의` : '비상자금·전세보증금·현금필요를 입력하면 판정'}</span>
+      </div>
+
+      <div class="table-wrap" style="margin-top:16px"><table class="tbl">
+        <thead><tr><th>집값</th><th>주택 평가액</th><th>대출잔액</th><th>자기자본(평가−잔액)</th><th>자기자본 손실률</th><th>원금상환 반영</th></tr></thead>
+        <tbody>${(ax.equity && ax.equity.rows || []).map(r => `<tr>
+          <td style="font-weight:700;color:${r.dropPct < 0 ? '#3182F6' : '#191F28'}">${r.dropPct}%</td>
+          <td class="num">${eok0(r.valueMan)}</td>
+          <td class="num">${eok0(r.loanBalanceMan)}</td>
+          <td class="num" style="font-weight:700">${eok0(r.equityMan)}</td>
+          <td class="num" style="color:${r.equityLossPct == null ? '#8B95A1' : r.equityLossPct >= -20 ? '#059669' : r.equityLossPct >= -40 ? '#D97706' : '#E11D48'}">${r.equityLossPct == null ? '–' : pct(r.equityLossPct)}</td>
+          <td class="num">${r.principalRepaidMan == null ? '–' : eok0(r.principalRepaidMan)}</td>
+        </tr>`).join('')}</tbody></table></div>
+      <div class="guide"><b>읽는 법</b> · 집값 하락은 <b>평가손실</b>입니다. 실제 현금이 나가거나 강제 매도가 일어나는 것이 아니며, 표의 자기자본은 <b>평가액 − 대출잔액</b>입니다. 보유기간에 원금을 상환하면 대출잔액이 줄어 자기자본이 그만큼 늘어납니다(마지막 열). 강제 매도는 비상자금이 3개월치 미만이거나 반환·현금 필요액을 비상자금으로 못 채울 때만 '위험'으로 봅니다.</div>
+      <div class="note">${esc(risk.note || '')} · ${esc(risk.formula || '')}</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>가격 하락 시나리오 — 자기자본 손익(현금 흐름 기준)</h2><span class="hint">${s.years}년 보유 · 대출잔액·이자·세금·수수료 포함</span></div>
       <div class="table-wrap"><table class="tbl">
         <thead><tr><th>하락률</th><th>매도가</th><th>자기자본 손익</th><th>수익률</th><th>대출잔액</th><th>총비용</th></tr></thead>
         <tbody>${scRows}</tbody></table></div>
@@ -1337,6 +1404,17 @@
           <td class="num" style="font-weight:700;color:${h.equityIrrPct == null ? '#8B95A1' : (h.equityIrrPct >= 0 ? '#E11D48' : '#3182F6')}">${h.equityIrrPct == null ? '–' : pct(h.equityIrrPct)}</td>
         </tr>`).join('')}</tbody></table></div>
       <div class="guide"><b>읽는 법</b> · <b>매도 후 현금</b>은 매도대금에서 대출잔액·매도비용·양도세를 뺀, 손에 실제로 들어오는 돈입니다. 여기서 그동안 넣은 자기자본(취득비용 포함)과 보유 중 지출(원금상환·이자·보유비용)을 빼면 <b>순현금손익</b>이 됩니다. <b>자기자본 수익률(IRR)</b>은 이 현금흐름들의 내부수익률을 연환산한 값으로, 단순 손익÷자기자본과 달리 돈이 들어간 시점을 반영합니다.</div>
+      <div class="table-wrap" style="margin-top:14px"><table class="tbl">
+        <thead><tr><th>보유</th><th>누적 원금상환</th><th>누적 이자</th><th>누적 보유비용</th><th>매도 후 현금</th><th>순현금손익</th><th>IRR</th></tr></thead>
+        <tbody>${(ax.longHold && ax.longHold.rows || []).map(r => `<tr>
+          <td style="font-weight:700">${r.years}년</td>
+          <td class="num">${eok0(r.principalRepaidMan)}</td>
+          <td class="num">${eok0(r.interestMan)}</td>
+          <td class="num">${eok0(r.holdingCostMan)}</td>
+          <td class="num" style="font-weight:700">${eok0(r.cashAfterSaleMan)}</td>
+          <td class="num" style="color:${r.netCashMan == null ? '#8B95A1' : r.netCashMan >= 0 ? '#E11D48' : '#3182F6'}">${eok0(r.netCashMan)}</td>
+          <td class="num">${pct(r.equityIrrPct)}</td>
+        </tr>`).join('')}</tbody></table></div>
       <div class="note">${esc(fin.cashFlowFormula || '')}<br><b>세금(취득세·보유세·양도세)은 추정치입니다.</b> 주택 수·실거주 여부·조정대상지역·보유기간 등 실제 조건을 입력하지 않았으므로 확정 세액이 아닙니다(취득세 3.3%, 보유세 0.2%/년, 1주택 장특공제 40% 가정).</div>
     </section>`;
   }
@@ -1594,7 +1672,10 @@
       el.onchange = e => {
         const k = e.target.getAttribute('data-sim');
         const v = e.target.value;
-        state.sim[k] = (k === 'repayment' || k === 'tax') ? v : Number(v);
+        if (k === 'repayment' || k === 'tax') state.sim[k] = v;
+        else if (v === '' || v == null) state.sim[k] = null;
+        else state.sim[k] = Number(v);
+        if (AFF_KEYS.indexOf(k) >= 0) ANAL = I.analyzeAll(DATA, state.mode, { affordability: affInputs() });
         render();
       };
     });
@@ -1655,7 +1736,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.4.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.5.0', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};
