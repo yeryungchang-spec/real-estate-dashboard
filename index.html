@@ -83,6 +83,18 @@
   .chip.on{background:var(--blue-soft); color:var(--blue); border-color:#CFE3FD}
   select.sel{font:inherit; font-size:14px; font-weight:700; color:var(--text); background:#fff; border:1px solid var(--line); border-radius:10px; padding:9px 12px; min-width:220px}
   svg{display:block; width:100%; height:auto}
+  .chart-wrap{position:relative}
+  .ask-pt{cursor:pointer; outline:none}
+  .ask-pt circle.bub{transition:opacity .12s ease, stroke-width .12s ease}
+  .ask-pt:hover circle.bub, .ask-pt:focus circle.bub, .ask-pt.on circle.bub{stroke:#191F28; stroke-width:2}
+  .ask-tip{position:absolute; z-index:30; background:#191F28; color:#fff; border-radius:12px; padding:10px 14px 11px; font-size:12.5px; line-height:1.55; box-shadow:0 8px 24px rgba(17,24,39,.28); max-width:min(260px,80vw); transform:translate(-50%,-100%); margin-top:-10px}
+  .ask-tip .t-h{font-size:16px; font-weight:800; letter-spacing:-.3px}
+  .ask-tip .t-r{color:#D1D6DB}
+  .ask-tip .t-r b{color:#fff}
+  .ask-tip .t-x{position:absolute; top:4px; right:8px; color:#8B95A1; font-size:15px; line-height:1; cursor:pointer; padding:2px}
+  .ask-tip .t-n{display:block; margin-top:3px; color:#B0B8C1; font-size:11.5px}
+  .ask-legend{display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--text2); margin-top:8px}
+  .ask-legend .dot{display:inline-block; border-radius:999px; background:#3182F6; opacity:.8; vertical-align:middle; margin-right:5px}
   .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text2); margin-top:8px}
   .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
   .chart-scroll{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch}
@@ -383,26 +395,67 @@
   }
 
   /** 개별 매물 스캐터: x=괴리율(%), y=매물(호가 순) */
-  function svgAskScatter(asks, base, color) {
-    if (!asks || !asks.length || !base) return '<div class="empty">매물 호가 또는 직전 실거래가가 없어 표시할 수 없습니다.</div>';
-    const vals = asks.map(p => ((p - base) / base) * 100).sort((a, b) => a - b);
-    const W = chartW('scatter'), H = 260, padL = 52, padR = 20, padT = 18, padB = 34;
-    const lo = Math.min(-6, vals[0] - 2), hi = Math.max(6, vals[vals.length - 1] + 2);
-    const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
-    const y = i => padT + (asks.length === 1 ? (H - padT - padB) / 2 : (i * (H - padT - padB)) / (asks.length - 1));
+  /**
+   * 매물 호가 분포 — 개별 매물을 0.1억(1,000만원) 단위로 묶은 거품(bubble) 차트.
+   *  - x축: 호가(억), y축: 그 가격대의 매물 수, 거품 크기 = 매물 수
+   *  - 거품을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명을 띄운다.
+   *  - 개별 호가 배열(listings.asks)만 사용하며, 없는 매물 가격을 만들어 넣지 않는다.
+   */
+  function svgAskBubbles(asks, base, color, name) {
+    const list = (asks || []).filter(p => typeof p === 'number' && isFinite(p) && p > 0);
+    if (!list.length) return '<div class="empty">개별 매물 호가가 없어 표시할 수 없습니다(매물 0건 또는 수집 대상 아님).</div>';
+    if (!base) return '<div class="empty">직전 실거래가가 없어 괴리율을 계산할 수 없습니다.</div>';
+    const pts = I.askPriceBuckets(list, { bucketMan: 1000 })   // 0.1억 = 1,000만원 단위
+      .map(b => ({ price: b.priceMan, count: b.count, gap: ((b.priceMan - base) / base) * 100 }));
+    const maxCount = Math.max.apply(null, pts.map(p => p.count));
+    const W = chartW('bubble'), H = 300, padL = 52, padR = 24, padT = 30, padB = 52;
+    const all = list.concat([base]);
+    let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    const pad = Math.max(1500, (hi - lo) * 0.18);
+    lo -= pad; hi += pad;
+    if (hi - lo < 6000) { const mid = (hi + lo) / 2; lo = mid - 3000; hi = mid + 3000; }
+    const X = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
+    const ih = H - padT - padB;
+    const Y = c => padT + ih - (c / Math.max(1, maxCount)) * ih;
+    const R = c => 7 + 3.6 * Math.sqrt(c);           // 크기 = 매물 수
+    const yTicks = maxCount <= 3 ? maxCount : 4;
     let g = '';
-    for (let t = Math.ceil(lo / 5) * 5; t <= hi; t += 5) {
-      g += `<line x1="${x(t).toFixed(1)}" y1="${padT}" x2="${x(t).toFixed(1)}" y2="${H - padB}" stroke="#F1F3F6"/>`;
-      g += `<text x="${x(t).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
+    // y축(매물 수)
+    for (let k = 0; k <= yTicks; k++) {
+      const c = Math.round((maxCount * k) / yTicks), yy = Y(c);
+      g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#F1F3F6"/>`;
+      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#8B95A1">${c}건</text>`;
     }
-    g += `<line x1="${x(0).toFixed(1)}" y1="${padT - 6}" x2="${x(0).toFixed(1)}" y2="${H - padB}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
-    g += `<text x="${x(0).toFixed(1)}" y="${padT - 8}" text-anchor="middle" font-size="12" fill="#8B95A1">직전 실거래 ${eok0(base)}</text>`;
-    asks.forEach((p, i) => {
-      const d = ((p - base) / base) * 100;
-      g += `<circle cx="${x(d).toFixed(1)}" cy="${y(i).toFixed(1)}" r="6" fill="${color}" opacity=".85"><title>호가 ${eok0(p)} (${pct(d)}) · 직전 실거래 대비</title></circle>`;
+    // x축(호가 억)
+    const stepEok = (hi - lo) > 60000 ? 2 : 1;
+    const startEok = Math.ceil(lo / 10000 / stepEok) * stepEok;
+    for (let e = startEok; e * 10000 <= hi; e += stepEok) {
+      const xx = X(e * 10000);
+      g += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + ih}" stroke="#F7F9FC"/>`;
+      g += `<text x="${xx.toFixed(1)}" y="${H - 26}" text-anchor="middle" font-size="12" fill="#8B95A1">${(e * 10000 / 10000).toFixed(0)}억</text>`;
+    }
+    // 직전 실거래 기준선
+    const xb = X(base);
+    g += `<line x1="${xb.toFixed(1)}" y1="${padT - 8}" x2="${xb.toFixed(1)}" y2="${padT + ih}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
+    g += `<text x="${xb.toFixed(1)}" y="${padT - 12}" text-anchor="middle" font-size="11.5" fill="#6B7684">직전 실거래 ${eok0(base)}</text>`;
+    // 거품
+    pts.forEach(p => {
+      const cx = X(p.price), cy = Y(p.count), r = R(p.count);
+      const gapTxt = pct(p.gap);
+      g += `<g class="ask-pt" data-ask-price="${p.price}" data-ask-gap="${p.gap.toFixed(2)}" data-ask-count="${p.count}" data-ask-name="${esc(name)}" role="button" tabindex="0" aria-label="호가 ${eok0(p.price)}, 직전 실거래 대비 ${gapTxt}, 매물 ${p.count}건">`
+        + `<circle class="bub" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" opacity=".82"/>`
+        + `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 9).toFixed(1)}" fill="transparent"/>`
+        + (r >= 12 ? `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">${p.count}</text>` : '')
+        + `</g>`;
     });
-    g += `<text x="${padL}" y="${padT - 8}" font-size="12" fill="#8B95A1">높은 호가 ↑</text>`;
-    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
+    g += `<text x="${padL}" y="${padT - 12}" font-size="11.5" fill="#8B95A1">거품 크기 = 매물 수</text>`;
+    const big = 16, med = 11, small = 7.5;
+    const legend = '<div class="ask-legend">' +
+      `<span><i class="dot" style="width:${big}px;height:${big}px"></i>많음</span>` +
+      `<span><i class="dot" style="width:${med}px;height:${med}px"></i>보통</span>` +
+      `<span><i class="dot" style="width:${small}px;height:${small}px"></i>1건</span>` +
+      `<span>점을 누르면 가격·괴리율·건수가 표시됩니다 · 0.1억 단위 묶음</span></div>`;
+    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="매물 호가 분포">${g}</svg>`, W) + legend;
   }
 
   /** 가격 × 거래량 4분면: x=최근 3개월 거래량 vs 직전 3개월(%), y=최근 3개월 중위가 vs 직전 3개월(%) */
@@ -850,8 +903,16 @@
     const volPts = ser.map(s => ({ v: s.count }));
     const L = Object.assign({}, v.listings || {}, bandListings);
     const base = a.recentMan;
-    const asks = (L.asks || []).slice(0, 40);
+    const asks = (L.asks || []).slice(0, 80);
     const bt = a.backtest;
+    // 2021~2026 실거래 원장(층 포함) 기반 통계 — 없으면 기존 3년 월별집계로 대체
+    const ledger = v.trades2021 || [];
+    const hist = I.historyStats(ledger, {});
+    const histSeries = (hist.series && hist.series.length) ? hist.series : v.monthlyTrades;
+    const fl = I.floorStats(ledger, {});
+    const fairCheck = I.fairPriceTrackRecord(histSeries, {});
+    const rb = I.regimeBacktest(histSeries, {});
+    const y2021 = (hist.yearly || []).filter(y => y.year === '2021')[0] || null;
     const factors = (a.scores.improved.factors || []).filter(f => f.weight > 0);
     const weightText = factorWeightedText();
 
@@ -912,8 +973,52 @@
         <span>이 단지 평당 <b>${a.fairPrice.competitor.ownPyeongMan == null ? '–' : num(a.fairPrice.competitor.ownPyeongMan) + '만'}</b>${a.fairPrice.competitor.diffPct == null ? '' : ` (${pct(a.fairPrice.competitor.diffPct)})`}</span>
         <span>KB 시세 <b>${a.fairPrice.kbValuation.lowMan == null ? '–' : eok0(a.fairPrice.kbValuation.lowMan) + '~' + eok0(a.fairPrice.kbValuation.highMan)}</b></span>
       </div>
+      <div class="stat-line" style="margin-top:10px">
+        <span>과거 검증 <b>${fairCheck.n ? fairCheck.n + '회' : '표본 없음'}</b></span>
+        <span>6개월 후 실현가 대비 평균 오차 <b>${fairCheck.maePct == null ? '–' : fairCheck.maePct + '%p'}</b></span>
+        <span>편향 <b>${fairCheck.biasPct == null ? '–' : pct(fairCheck.biasPct)}</b></span>
+        <span>±5% 이내 <b>${fairCheck.within5Pct == null ? '–' : fairCheck.within5Pct + '%'}</b></span>
+        <span class="pill ${fairCheck.status === 'ok' ? 'green' : 'gray'}">${esc(fairCheck.statusLabel || '–')}</span>
+      </div>
       <div class="note">층·향·동·거래 특성 보정: ${esc(a.fairPrice.conditionAdjustment.note)}</div>
-      <div class="guide"><b>어떻게 계산했나</b> · ${esc(a.fairPrice.formula)}</div>
+      <div class="guide"><b>어떻게 계산했나</b> · ${esc(a.fairPrice.formula)}<br><b>과거 검증</b> · ${esc(fairCheck.formula || '')} ${fairCheck.n ? `검증 ${fairCheck.n}회(2022~2026, 6개월 간격), 평균 절대오차 ${fairCheck.maePct}%p. 오차가 크면 적정가를 그대로 믿지 말고 호가·최근 거래와 함께 보세요.` : '검증 표본이 부족합니다.'}</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>5년 이력(2021~2026) — 고점 대비·국면별 흐름</h2><span class="hint">실거래 ${num(hist.tradeCount)}건 · ${esc(hist.fromMonth || '–')}~${esc(hist.toMonth || '–')}</span></div>
+      <div class="kpis">
+        ${kpi('현재 중위가', eok0(hist.currentMedianMan), `${esc(hist.currentMonth || '–')} 기준 최근 3개월 중위`)}
+        ${kpi('5년 최고 중위가', eok0(hist.peak ? hist.peak.priceMan : null), hist.peak ? esc(hist.peak.month) + ' · 최고 단일거래 ' + eok0(hist.peakTrade ? hist.peakTrade.priceMan : null) : '–')}
+        ${kpi('고점 대비', pct(hist.drawdownFromPeakPct), '고점 대비 현재 위치(음수 = 하락)', hist.drawdownFromPeakPct == null ? '#8B95A1' : (hist.drawdownFromPeakPct < 0 ? '#3182F6' : '#E11D48'))}
+        ${kpi('2021년 중위가', y2021 ? eok0(y2021.medianMan) : '–', y2021 ? `현재 ${pct(hist.currentMedianMan && y2021.medianMan ? (hist.currentMedianMan / y2021.medianMan - 1) * 100 : null)} · ${num(y2021.count)}건` : '2021년 거래 없음(준공 전 등)')}
+      </div>
+      <div class="table-wrap" style="margin-top:14px"><table class="tbl">
+        <thead><tr><th>연도</th><th>거래</th><th>거래 있는 달</th><th>중위가</th><th>전년 대비</th></tr></thead>
+        <tbody>${(hist.yearly || []).map(y => `<tr><td style="font-weight:700">${esc(y.year)}</td><td class="num">${num(y.count)}건</td><td class="num">${num(y.monthsWithTrade)}개월</td><td class="num">${eok0(y.medianMan)}</td><td class="num">${y.changePct == null ? '–' : pct(y.changePct)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">실거래 없음</td></tr>'}</tbody></table></div>
+      <div class="table-wrap" style="margin-top:14px"><table class="tbl">
+        <thead><tr><th>국면</th><th>기간</th><th>거래</th><th>중위가</th><th>직전 국면 대비</th><th>고점 대비</th></tr></thead>
+        <tbody>${(hist.cycle || []).map(cp => `<tr><td style="font-weight:700">${esc(cp.label)}</td><td class="num">${esc(cp.from)}~${esc(cp.to)}</td><td class="num">${num(cp.count)}건</td><td class="num">${cp.medianMan == null ? '미확보' : eok0(cp.medianMan)}</td><td class="num">${cp.changeFromPrevPhasePct == null ? '–' : pct(cp.changeFromPrevPhasePct)}</td><td class="num">${cp.changeFromPeakPct == null ? '–' : pct(cp.changeFromPeakPct)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="table-wrap" style="margin-top:14px"><table class="tbl">
+        <thead><tr><th>보유기간</th><th>표본</th><th>중위 수익률</th><th>평균</th><th>최고</th><th>최저</th><th>플러스 비율</th><th>판정</th></tr></thead>
+        <tbody>${[3, 6, 12, 24].map(h => { const x = hist.horizons[h] || {}; return `<tr><td style="font-weight:700">${h}개월</td><td class="num">${num(x.n)}</td><td class="num" style="font-weight:700;color:${x.medianPct == null ? '#8B95A1' : (x.medianPct >= 0 ? '#E11D48' : '#3182F6')}">${x.medianPct == null ? '산출 보류' : pct(x.medianPct)}</td><td class="num">${x.meanPct == null ? '–' : pct(x.meanPct)}</td><td class="num">${x.bestPct == null ? '–' : pct(x.bestPct)}</td><td class="num">${x.worstPct == null ? '–' : pct(x.worstPct)}</td><td class="num">${x.hitRatePct == null ? '–' : x.hitRatePct + '%'}</td><td><span class="pill ${x.status === 'ok' ? 'green' : 'gray'}">${esc(x.statusLabel || '–')}</span></td></tr>`; }).join('')}</tbody></table></div>
+      <div class="guide"><b>읽는 법</b> · ${esc(hist.formula || '')}<br>${esc(hist.note || '')} 보유기간 수익률은 거래비용을 빼지 않은 값입니다(비용 반영은 아래 백테스트 국면 표의 '순수익률').</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>층별 거래 비교 — 같은 단지·같은 평형</h2><span class="hint">저층 1~4 · 중층 5~15 · 고층 16층+ · ${num(fl.overall.count)}건</span></div>
+      <p class="lede">같은 평형 안에서 층 구간별 실제 거래 중위가를 비교합니다. 매물 호가가 아니라 <b>계약된 실거래</b> 기준입니다.</p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>층 구간</th><th>거래</th><th>중위가</th><th>전체 대비</th><th>최저~최고</th><th>판정</th></tr></thead>
+        <tbody>${(fl.buckets || []).map(b => `<tr><td style="font-weight:700">${esc(b.label)}</td><td class="num">${num(b.count)}건</td><td class="num">${b.medianMan == null ? '거래 없음' : eok0(b.medianMan)}</td><td class="num">${b.diffVsOverallPct == null ? '–' : pct(b.diffVsOverallPct)}</td><td class="num">${b.minMan == null ? '–' : eok0(b.minMan) + '~' + eok0(b.maxMan)}</td><td><span class="pill ${b.status === 'ok' ? 'green' : b.status === 'insufficient_sample' ? 'amber' : 'gray'}">${b.status === 'ok' ? '산출' : b.status === 'insufficient_sample' ? '표본 부족' : '거래 없음'}</span></td></tr>`).join('')}
+        ${fl.unknownFloor && fl.unknownFloor.count ? `<tr><td>층 미상</td><td class="num">${num(fl.unknownFloor.count)}건</td><td class="num">${eok0(fl.unknownFloor.medianMan)}</td><td class="num">–</td><td class="num">–</td><td><span class="pill gray">층 정보 없음</span></td></tr>` : ''}
+        </tbody></table></div>
+      <div class="stat-line">
+        <span>전체 중위가 <b>${eok0(fl.overall.medianMan)}</b></span>
+        <span>층 정보 보유 <b>${fl.floorCoveragePct == null ? '–' : fl.floorCoveragePct + '%'}</b></span>
+        <span>동 정보 보유 <b>${fl.dongCoveragePct == null ? '–' : fl.dongCoveragePct + '%'}</b></span>
+        <span class="pill ${fl.status === 'ok' ? 'green' : 'gray'}">${fl.status === 'ok' ? '산출' : '표본 부족'}</span>
+      </div>
+      <div class="guide"><b>한계 — 반드시 같이 보세요</b> · ${esc(fl.note)} ${esc(fl.limitation)}</div>
     </section>
 
     ${fiveQuestionsCard(ANAL.fiveQuestions.byComplex[a.complexNo] ? ANAL.fiveQuestions.byComplex[a.complexNo].fiveQuestions : null, '이 단지의 5가지 질문', `매수 호가 ${eok0(ANAL.fiveQuestions.byComplex[a.complexNo] ? ANAL.fiveQuestions.byComplex[a.complexNo].buyPriceMan : null)} 기준`)}
@@ -980,8 +1085,8 @@
 
     <section class="card">
       <div class="card-h"><h2>매물 호가 분포</h2><span class="hint">${num(asks.length)}건 · 직전 실거래 대비</span></div>
-      <p class="lede">각 점이 매물 1건입니다. 오른쪽일수록 직전 실거래보다 비싼 호가이고, 위쪽은 높은 호가입니다. 0% 선 왼쪽에 점이 있으면 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
-      ${svgAskScatter(asks, base, '#3182F6')}
+      <p class="lede">점 하나가 <b>0.1억 단위로 묶인 호가대</b>이고, <b>거품이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 점을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명이 뜹니다. 직전 실거래선 왼쪽은 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
+      ${svgAskBubbles(asks, base, '#3182F6', a.name)}
       <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span><span>매물 <b>${num(L.smallestDeal)}건</b></span><span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span><span>매물 대비 거래 <b>${ratioText(a.listingToTrade)}</b></span><span>거래회전율 <b>${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'}</b></span></div>
       <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade))}). 10% 이상이면 매물 소화가 빠른 편, 5% 미만이면 매물이 쌓여 협상 여지가 큰 상태이고, 매물이 0건이면 비율을 내지 않고 '–'로 둡니다. 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
     </section>
@@ -992,6 +1097,21 @@
         ${btCard('3개월', bt.m3)}${btCard('6개월', bt.m6)}${btCard('12개월', bt.m12)}${btCard('24개월', bt.m24)}
       </div>
       <div class="guide"><b>이 숫자 보는 법</b> · 각 시점의 실거래 중위가로 사서 오늘 중위가로 팔았다고 가정한 단순 수익률입니다(세금·수수료 제외). <b>표본이 얇은 단지는 한 건에 크게 흔들리므로</b> 거래량과 함께 판단하세요.</div>
+      <div class="card-h" style="margin-top:20px"><h2 style="font-size:15px">국면별 신호 성과 — 2021~2026</h2><span class="hint">상승장 · 하락장 · 금리 상승기 · 거래 절벽기</span></div>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>국면</th><th>신호</th><th>3개월</th><th>6개월</th><th>12개월</th><th>24개월</th><th>판정</th></tr></thead>
+        <tbody>${I.REGIME_ORDER.map(rg => {
+          const row = rb.byRegime[rg] || { horizons: {} };
+          const cell = h => { const x = row.horizons[h] || {}; return `<td class="num" style="color:${x.medianNetPct == null ? '#8B95A1' : (x.medianNetPct >= 0 ? '#E11D48' : '#3182F6')}">${x.medianNetPct == null ? '–' : pct(x.medianNetPct)}<br><small style="color:#8B95A1">n=${num(x.n)}</small></td>`; };
+          return `<tr><td style="font-weight:700">${esc(rg)}</td><td class="num">${num(row.count)}</td>${cell(3)}${cell(6)}${cell(12)}${cell(24)}<td><span class="pill ${row.statusLabel === '산출' ? 'green' : 'gray'}" style="white-space:normal;line-height:1.4">${esc(row.statusLabel || '–')}</span></td></tr>`;
+        }).join('')}</tbody></table></div>
+      <div class="stat-line">
+        <span>전체 신호 <b>${num(rb.signalCount)}건</b></span>
+        <span>저평가 신호 <b>${num(rb.byType.undervalued ? rb.byType.undervalued.count : 0)}건</b></span>
+        <span>거래회복 신호 <b>${num(rb.byType.volume_price ? rb.byType.volume_price.count : 0)}건</b></span>
+        <span>거래비용 <b>${rb.costPct}%</b> 차감 후</span>
+      </div>
+      <div class="guide"><b>국면 구분·표본 기준</b> · ${esc(rb.rule)}<br>${esc(rb.formula)}<br><b>표본 5건 미만 국면은 적중률·수익률을 주장하지 않고 '표본 부족 — 성과 판정 보류'로 둡니다.</b> ${rb.note ? esc(rb.note) : ''}</div>
     </section>
 
     <section class="card">
@@ -1106,6 +1226,35 @@
         <tbody>${holdRows}</tbody></table></div>
       <div class="guide"><b>읽는 법</b> · 가격이 그대로여도 취득세·이자·보유세·관리비·매도비용이 쌓이면 세후 수익률은 마이너스가 됩니다. 양도차익이 12억 이하면 1주택은 양도세가 0이고, 12억 초과분만 과세됩니다. 표의 수익률은 투입 자기자본 대비입니다.</div>
       <div class="note">산식: ${esc(down.formula || '')}</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>현금흐름 분해 — 원금·이자·비용·세금을 따로</h2><span class="hint">매도가 = 매수가(보합) 가정 · <span class="pill amber">추정치(조건 미확정 — 참고용)</span></span></div>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>보유</th><th>원금 상환</th><th>이자</th><th>취득비용</th><th>보유비용</th><th>매도비용</th><th>양도세</th><th>합계</th></tr></thead>
+        <tbody>${(fin.holding || []).map(h => `<tr>
+          <td style="font-weight:700">${h.years}년</td>
+          <td class="num">${eok0(h.principalRepaidMan)}</td>
+          <td class="num">${eok0(h.interestPaidMan)}</td>
+          <td class="num">${eok0(h.acquisitionCostMan)}</td>
+          <td class="num">${eok0(h.holdingCostMan)}</td>
+          <td class="num">${eok0(h.sellingCostMan)}</td>
+          <td class="num">${eok0(h.transferTaxMan)}<br><small style="color:#8B95A1">추정</small></td>
+          <td class="num" style="font-weight:700">${eok0(h.totalCostMan)}</td>
+        </tr>`).join('')}</tbody></table></div>
+      <div class="table-wrap" style="margin-top:14px"><table class="tbl">
+        <thead><tr><th>보유</th><th>매도가</th><th>대출잔액</th><th>매도 후 현금</th><th>투입 자기자본</th><th>순현금손익</th><th>자기자본 수익률(IRR)</th></tr></thead>
+        <tbody>${(fin.holding || []).map(h => `<tr>
+          <td style="font-weight:700">${h.years}년</td>
+          <td class="num">${eok0(fin.exitPriceMan)}</td>
+          <td class="num">${eok0(h.loanBalanceMan)}</td>
+          <td class="num" style="font-weight:700">${eok0(h.cashAfterSaleMan)}</td>
+          <td class="num">${eok0(h.investedCashMan)}</td>
+          <td class="num" style="font-weight:700;color:${h.netCashMan == null ? '#8B95A1' : (h.netCashMan >= 0 ? '#E11D48' : '#3182F6')}">${h.netCashMan == null ? '–' : (h.netCashMan >= 0 ? '+' : '') + eok0(h.netCashMan)}</td>
+          <td class="num" style="font-weight:700;color:${h.equityIrrPct == null ? '#8B95A1' : (h.equityIrrPct >= 0 ? '#E11D48' : '#3182F6')}">${h.equityIrrPct == null ? '–' : pct(h.equityIrrPct)}</td>
+        </tr>`).join('')}</tbody></table></div>
+      <div class="guide"><b>읽는 법</b> · <b>매도 후 현금</b>은 매도대금에서 대출잔액·매도비용·양도세를 뺀, 손에 실제로 들어오는 돈입니다. 여기서 그동안 넣은 자기자본(취득비용 포함)과 보유 중 지출(원금상환·이자·보유비용)을 빼면 <b>순현금손익</b>이 됩니다. <b>자기자본 수익률(IRR)</b>은 이 현금흐름들의 내부수익률을 연환산한 값으로, 단순 손익÷자기자본과 달리 돈이 들어간 시점을 반영합니다.</div>
+      <div class="note">${esc(fin.cashFlowFormula || '')}<br><b>세금(취득세·보유세·양도세)은 추정치입니다.</b> 주택 수·실거주 여부·조정대상지역·보유기간 등 실제 조건을 입력하지 않았으므로 확정 세액이 아닙니다(취득세 3.3%, 보유세 0.2%/년, 1주택 장특공제 40% 가정).</div>
     </section>`;
   }
 
@@ -1229,6 +1378,34 @@
     if (scrollY > 0 && state.tab !== 'overview') window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
+  // 매물 거품 툴팁 — 가격·직전 실거래 대비 괴리율·매물 수·단지명을 그 자리에서 보여 준다.
+  function showAskTip(el) {
+    const wrap = el.closest('.chart-wrap') || el.closest('section.card');
+    if (!wrap) return;
+    let tip = wrap.querySelector('.ask-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'ask-tip'; wrap.appendChild(tip); }
+    document.querySelectorAll('.ask-pt.on').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    const price = Number(el.getAttribute('data-ask-price'));
+    const gap = Number(el.getAttribute('data-ask-gap'));
+    const count = Number(el.getAttribute('data-ask-count'));
+    const name = el.getAttribute('data-ask-name') || '';
+    tip.innerHTML = `<span class="t-x" role="button" aria-label="닫기">×</span>`
+      + `<div class="t-h">${eok0(price)}</div>`
+      + `<div class="t-r">직전 실거래 대비 <b>${pct(gap)}</b> · 매물 <b>${num(count)}건</b></div>`
+      + `<span class="t-n">${esc(name)}</span>`;
+    tip.querySelector('.t-x').onclick = (ev) => { ev.stopPropagation(); tip.remove(); el.classList.remove('on'); };
+    const r = (el.getBoundingClientRect ? el.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 });
+    const rr = wrap.getBoundingClientRect();
+    const cx = r.left - rr.left + r.width / 2 + (wrap.scrollLeft || 0);
+    const cy = r.top - rr.top + (wrap.scrollTop || 0);
+    tip.style.display = 'block';
+    const tw = tip.offsetWidth || 200;
+    const half = tw / 2 + 6;
+    tip.style.left = Math.min(Math.max(cx, half), Math.max(half, rr.width - half)) + 'px';
+    tip.style.top = Math.max(cy, 6) + 'px';
+  }
+
   function bind() {
     document.querySelectorAll('[data-goto]').forEach(el => {
       el.onclick = () => { state.complexNo = el.getAttribute('data-goto'); state.tab = 'complex'; render(); };
@@ -1242,6 +1419,10 @@
         state.sim[k] = (k === 'repayment' || k === 'tax') ? v : Number(v);
         render();
       };
+    });
+    document.querySelectorAll('.ask-pt').forEach(el => {
+      el.onclick = (ev) => { ev.stopPropagation(); showAskTip(el); };
+      el.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showAskTip(el); } };
     });
     const tm = document.getElementById('trendModeBox');
     if (tm) tm.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { state.trendMode = b.dataset.tm; render(); });
@@ -1267,6 +1448,16 @@
       render();
     });
   }
+
+  document.addEventListener('click', (ev) => {
+    const tipHost = ev.target.closest ? ev.target.closest('.chart-wrap') : null;
+    document.querySelectorAll('.ask-tip').forEach(t => {
+      if (!tipHost || !tipHost.contains(ev.target)) { t.remove(); }
+    });
+    if (!ev.target.closest || !ev.target.closest('.ask-pt')) {
+      document.querySelectorAll('.ask-pt.on').forEach(x => x.classList.remove('on'));
+    }
+  }, true);
 
   async function init() {
     try {

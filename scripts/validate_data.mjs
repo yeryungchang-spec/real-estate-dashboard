@@ -133,6 +133,44 @@ const checkValuation = (label, v) => {
   if (isNum(v.rebLowMan) && isNum(v.rebHighMan) && v.rebLowMan > v.rebHighMan) err(`${label}: 시세 하한 > 상한`);
 };
 
+// 2021~2026 실거래 원장(층 포함) 검증 — 거래일·가격·층·중복·월별집계 정합
+const checkLedger = (label, view) => {
+  const rows = view.trades2021;
+  if (!Array.isArray(rows)) { warn(`${label}.trades2021 없음(2021~ 이력 미적재)`); return; }
+  const meta = view.trades2021Meta || {};
+  if (!rows.length) { warn(`${label}.trades2021 빈 배열`); return; }
+  if (isNum(meta.count) && meta.count !== rows.length) err(`${label}.trades2021Meta.count(${meta.count}) ≠ 실제 ${rows.length}건`);
+  const seen = new Set();
+  let prev = '';
+  rows.forEach((t) => {
+    if (!t || typeof t !== 'object') { err(`${label}.trades2021 항목 형식 오류`); return; }
+    if (!isDate(t.d)) err(`${label}.trades2021 날짜 오류(${t.d})`);
+    else if (t.d < '2021-01-01' || t.d > '2026-11-30') err(`${label}.trades2021 범위 밖 날짜(${t.d})`);
+    if (!isNum(t.p) || t.p <= 0) err(`${label}.trades2021 가격 오류(${t.p})`);
+    if (t.f != null && (!isNum(t.f) || t.f < -5 || t.f > 80)) err(`${label}.trades2021 층 오류(${t.f})`);
+    const key = `${t.d}|${t.f}|${t.p}`;
+    if (seen.has(key)) err(`${label}.trades2021 중복 거래(${key})`);
+    seen.add(key);
+    if (prev && t.d < prev) err(`${label}.trades2021 날짜 정렬 안 됨(${t.d} < ${prev})`);
+    prev = t.d;
+  });
+  // 2024~2026 구간은 기존 3년 월별집계와 중위가가 맞아야 한다(2% 초과 차이는 경고).
+  const byMonth = new Map();
+  rows.forEach((t) => {
+    if (!t || !isDate(t.d) || !isNum(t.p)) return;
+    const m = t.d.slice(0, 7);
+    if (!byMonth.has(m)) byMonth.set(m, []);
+    byMonth.get(m).push(t.p);
+  });
+  (view.monthlyTrades || []).forEach((mm) => {
+    if (mm.month < '2024-01' || !byMonth.has(mm.month) || mm.medianPriceMan == null) return;
+    const med = median(byMonth.get(mm.month));
+    if (med && Math.abs(med - mm.medianPriceMan) / mm.medianPriceMan > 0.02) {
+      warn(`${label}.trades2021 ${mm.month} 중위 ${Math.round(med)} vs 월별집계 ${mm.medianPriceMan} (2% 초과 차이)`);
+    }
+  });
+};
+
 const checkTradeBlock = (label, block) => {
   ['recentTrade', 'peakTrade'].forEach((k) => {
     const t = block[k];
@@ -165,6 +203,7 @@ const checkTradeBlock = (label, block) => {
   checkValuation(label, c.valuation);
   checkTradeBlock(label, c);
   checkMonthly(label, c.monthlyTrades || c.monthlyTrades2026);
+  checkLedger(label, c.smallestType);
   if (!Array.isArray(c.includedTypes) || c.includedTypes.length === 0) err(`${label}.includedTypes 누락(합산 타입 목록 필요)`);
   if (!isNum(c.smallestType.householdsOfType) || c.smallestType.householdsOfType <= 0) err(`${label}.smallestType.householdsOfType 오류`);
   const monthly35 = c.monthlyTrades || c.monthlyTrades2026 || [];
@@ -175,6 +214,11 @@ const checkTradeBlock = (label, block) => {
     if (a.length && (c.listings.minAskMan !== Math.min(...a))) err(`${label}.listings.minAskMan ≠ asks 최소값`);
     if (a.length && isNum(c.listings.maxAskMan) && c.listings.maxAskMan !== Math.max(...a)) err(`${label}.listings.maxAskMan ≠ asks 최대값`);
     if (isNum(c.listings.medianAskMan) && a.length && Math.abs(c.listings.medianAskMan - median(a)) > 0.51) err(`${label}.listings.medianAskMan ≠ 중앙값`);
+    if (a.length) {
+      if (!Array.isArray(c.listings.askPricesMan)) err(`${label}.listings.askPricesMan 없음(개별 호가 배열 필요)`);
+      else if (c.listings.askPricesMan.length !== a.length) err(`${label}.listings.askPricesMan 길이(${c.listings.askPricesMan.length}) ≠ asks(${a.length})`);
+      else if (a.slice().sort((x, y) => x - y).some((v, k) => v !== c.listings.askPricesMan[k])) err(`${label}.listings.askPricesMan ≠ asks 정렬값`);
+    }
   }
   if (!Array.isArray(c.jeonseTrades)) err(`${label}.jeonseTrades 배열 아님(전세 실거래 미수집이면 [])`);
   if (!('locationAttributes' in c)) warn(`${label}.locationAttributes 필드 없음`);
@@ -182,6 +226,7 @@ const checkTradeBlock = (label, block) => {
     checkValuation(`${label}.type59`, c.type59.valuation);
     checkTradeBlock(`${label}.type59`, c.type59);
     checkMonthly(`${label}.type59`, c.type59.monthlyTrades || c.type59.monthlyTrades2026);
+    checkLedger(`${label}.type59`, c.type59);
   }
 });
 

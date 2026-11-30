@@ -594,9 +594,16 @@
    * 신호 규칙: 해당 월까지 3개월 거래량 합계가 직전 3개월보다 많고(거래 회복),
    *            당월 중위가가 직전 3개월 중위가 평균 이하(가격 조정).
    */
+  /**
+   * 매수 신호 백테스트: as-of 원칙(신호 시점까지의 정보만 사용).
+   * 신호 두 가지 — ① volume_price: 3개월 거래량이 직전 3개월보다 많고 당월 중위가가 직전 3개월 평균 이하
+   *                 ② undervalued : 당월 중위가가 직전 12개월 중위가의 97% 이하
+   * 전방 수익률은 3·6·12·24개월이며, 거래비용(기본 4.3%)을 뺀 netPct도 함께 계산한다.
+   */
   function signalBacktest(monthly, opts) {
     var o = opts || {};
-    var horizons = o.horizons || [3, 6, 12];
+    var horizons = o.horizons || [3, 6, 12, 24];
+    var costPct = o.costPct == null ? 4.3 : toNum(o.costPct);
     var series = monthlySeries(monthly).filter(function (m) { return !m.isPartial; });
     var signals = [];
     for (var i = 5; i < series.length; i++) {
@@ -604,16 +611,25 @@
       if (prev3.length < 3 || last3.length < 3) continue;
       var volNow = sum(last3.map(function (m) { return m.count; }));
       var volPrev = sum(prev3.map(function (m) { return m.count; }));
-      if (!(volNow > volPrev)) continue;
+      var recovery = volNow > volPrev;
       var prevMedians = prev3.map(function (m) { return m.medianMan; }).filter(function (v) { return v != null; });
       var pm = mean(prevMedians);
-      if (cur.medianMan == null || pm == null || cur.medianMan > pm) continue;
-      var regimePrice = changeFromPeak(cur.medianMan, pm);
+      var priceDown = cur.medianMan != null && pm != null && cur.medianMan <= pm;
+      var trail = series.slice(Math.max(0, i - 11), i + 1).map(function (m) { return m.medianMan; })
+        .filter(function (v) { return v != null; });
+      var m12 = trail.length >= 6 ? median(trail) : null;
+      var undervalued = m12 != null && cur.medianMan != null && cur.medianMan <= m12 * 0.97;
+      var types = [];
+      if (recovery && priceDown) types.push('volume_price');
+      if (undervalued) types.push('undervalued');
+      if (!types.length) continue;
       signals.push({
         month: cur.month,
         priceMan: cur.medianMan,
         volumeNow: volNow, volumePrev: volPrev,
-        regime: (regimePrice != null && regimePrice > 0) ? '상승장' : '하락장',
+        types: types,
+        trail12MedianMan: m12 == null ? null : round(m12, 0),
+        regime: regimeOfMonth(series, i),
         forward: horizons.reduce(function (acc, h) {
           var target = addMonths(cur.month, h);
           var end = null;
@@ -622,31 +638,42 @@
           }
           if (!end || end.medianMan == null) {
             acc[h] = {
-              pct: null,
+              pct: null, netPct: null,
               status: h >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING,
               reason: '전방 ' + h + '개월(' + target + ') 실거래 없음'
             };
           } else {
-            acc[h] = { pct: round(((end.medianMan - cur.medianMan) / cur.medianMan) * 100, 2), status: STATUS.OK, toMonth: end.month };
+            var gross = ((end.medianMan - cur.medianMan) / cur.medianMan) * 100;
+            acc[h] = { pct: round(gross, 2), netPct: round(gross - costPct, 2), status: STATUS.OK, toMonth: end.month };
           }
           return acc;
         }, {})
       });
     }
-    return { signals: signals, rule: '3개월 거래량 > 직전 3개월 AND 당월 중위가 ≤ 직전 3개월 평균', horizons: horizons };
+    return {
+      signals: signals,
+      rule: '신호 = (3개월 거래량 > 직전 3개월 AND 당월 중위가 ≤ 직전 3개월 평균) 또는 (당월 중위가 ≤ 직전 12개월 중위가 × 0.97)',
+      horizons: horizons, costPct: costPct
+    };
   }
 
-  function summarizeHorizon(signals, h) {
+  function summarizeHorizon(signals, h, opts) {
+    var o = opts || {};
+    var minN = o.minSample == null ? MIN_SAMPLE_DEFAULT : o.minSample;
     var vals = signals.map(function (s) { return s.forward && s.forward[h] ? s.forward[h].pct : null; })
       .filter(function (v) { return v != null; });
+    var netVals = signals.map(function (s) { return s.forward && s.forward[h] ? s.forward[h].netPct : null; })
+      .filter(function (v) { return v != null; });
     var n = vals.length;
-    var status = n === 0 ? (h >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING) : (n < MIN_SAMPLE_DEFAULT ? STATUS.INSUFFICIENT : STATUS.OK);
+    var status = n === 0 ? (h >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING) : (n < minN ? STATUS.INSUFFICIENT : STATUS.OK);
     return {
       horizon: h, n: n,
       avgPct: n ? round(mean(vals), 2) : null,
       medianPct: n ? round(median(vals), 2) : null,
+      medianNetPct: netVals.length ? round(median(netVals), 2) : null,
       hitRatePct: n ? round((vals.filter(function (v) { return v > 0; }).length / n) * 100, 1) : null,
-      status: status, statusLabel: STATUS_LABEL[status]
+      status: status,
+      statusLabel: n === 0 ? '데이터 부재 — 성과 판정 보류' : (n < minN ? '표본 부족(' + n + '건) — 성과 판정 보류' : STATUS_LABEL[status])
     };
   }
 
@@ -655,21 +682,23 @@
     (results || []).forEach(function (r) {
       (r.signals || []).forEach(function (s) { signals.push(s); });
     });
-    var horizons = [3, 6, 12];
+    var horizons = [3, 6, 12, 24];
     var byHorizon = {};
-    horizons.forEach(function (h) { byHorizon[h] = summarizeHorizon(signals, h); });
+    horizons.forEach(function (h) { byHorizon[h] = summarizeHorizon(signals, h, { minSample: MIN_SAMPLE_REGIME }); });
     var regimes = {};
-    ['상승장', '하락장'].forEach(function (rg) {
+    [REGIME.UP, REGIME.DOWN, REGIME.HIKE, REGIME.CLIFF].forEach(function (rg) {
       var sub = signals.filter(function (s) { return s.regime === rg; });
       var r = { count: sub.length };
-      horizons.forEach(function (h) { r[h] = summarizeHorizon(sub, h); });
+      horizons.forEach(function (h) { r[h] = summarizeHorizon(sub, h, { minSample: MIN_SAMPLE_REGIME }); });
+      r.statusLabel = sub.length === 0 ? '신호 없음 — 성과 판정 보류'
+        : (sub.length < MIN_SAMPLE_REGIME ? '표본 부족(' + sub.length + '건) — 성과 판정 보류' : '산출');
       regimes[rg] = r;
     });
     return {
       signalCount: signals.length,
       byHorizon: byHorizon,
       regimes: regimes,
-      note: signals.length < MIN_SAMPLE_DEFAULT ? '표본 부족 — 신호 표본이 ' + signals.length + '건으로 적중률 해석은 산출 보류' : null
+      note: signals.length < MIN_SAMPLE_REGIME ? '표본 부족 — 신호 표본이 ' + signals.length + '건으로 적격 판정은 산출 보류(국면별 5건 이상 필요)' : null
     };
   }
 
@@ -977,6 +1006,24 @@
     };
   }
 
+  /** 월 단위 현금흐름 배열(0번 = 최초 투입, 음수 지출)의 연환산 IRR(%). 해가 없으면 null. */
+  function irrMonthlyPct(flows) {
+    var f = (flows || []).map(function (v) { var n = toNum(v); return n == null ? 0 : n; });
+    if (f.length < 2) return null;
+    var hasPos = f.some(function (v) { return v > 0; }), hasNeg = f.some(function (v) { return v < 0; });
+    if (!hasPos || !hasNeg) return null;
+    function npv(r) { var t = 0; for (var k = 0; k < f.length; k++) t += f[k] / Math.pow(1 + r, k); return t; }
+    var lo = -0.9, hi = 1.0, nlo = npv(lo), nhi = npv(hi);
+    if (!isFinite(nlo) || !isFinite(nhi) || nlo * nhi > 0) return null;
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2, v = npv(mid);
+      if (Math.abs(v) < 1e-7) return normalizeZero(round((Math.pow(1 + mid, 12) - 1) * 100, 2));
+      if (v * nlo > 0) { lo = mid; nlo = v; } else { hi = mid; }
+    }
+    return normalizeZero(round((Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100, 2));
+  }
+  function normalizeZero(v) { return v === 0 ? 0 : v; }
+
   // ---------------------------------------------------------------- 6순위 금융·세금 시뮬레이터
   var CAPITAL_GAINS_BRACKETS = [[14000, 6], [50000, 15], [88000, 24], [150000, 35], [300000, 38], [500000, 40], [1000000, 42], [Infinity, 45]];
   function progressiveGainTaxMan(gainMan) {
@@ -1049,13 +1096,44 @@
       var totalCost = acquisitionTax + brokerageBuy + (interest || 0) + holdingTax + maintenance + sellCost + tax;
       var remainingAtExit = s ? Math.round(s.balanceAt(n)) : null;
       var net = exitPrice - buy - totalCost;
+      // 현금흐름 분해 — 원금상환·이자·취득비용·보유비용·매도비용·양도세를 각각 따로 낸다.
+      var principalRepaid = remainingAtExit == null ? null : Math.max(0, Math.round(loan - remainingAtExit));
+      var acquisitionCost = Math.round(acquisitionTax + brokerageBuy);
+      var holdingCost = Math.round(holdingTax + maintenance);
+      var sellingCost = Math.round(sellCost);
+      var transferTax = tax;
+      var cashAfterSale = remainingAtExit == null ? null : Math.round(exitPrice - remainingAtExit - sellingCost - transferTax);
+      var investedCash = remainingAtExit == null ? null
+        : Math.round(equityIn + principalRepaid + (interest || 0) + holdingTax + maintenance);
+      var flows = null;
+      if (s && cashAfterSale != null) {
+        flows = [-equityIn];
+        for (var mi = 0; mi < n; mi++) {
+          var row = s.rows[mi];
+          var out = row.principal + row.interest + holdingTax / n + maintenance / n;
+          flows.push(mi === n - 1 ? (-out + cashAfterSale) : -out);
+        }
+      }
       return {
         years: h, interestMan: interest == null ? null : Math.round(interest), remainingLoanMan: remainingAtExit,
         holdingTaxMan: Math.round(holdingTax), maintenanceMan: Math.round(maintenance), sellCostMan: Math.round(sellCost),
         capitalGainsTaxMan: tax, capitalGainsTaxOneHomeMan: oneHome, capitalGainsTaxGeneralMan: general,
         totalCostMan: Math.round(totalCost), netMan: Math.round(net),
         netPct: round(net / equityIn * 100, 2),
-        netAnnualizedPct: round((Math.pow(1 + net / equityIn, 1 / h) - 1) * 100, 2)
+        netAnnualizedPct: round((Math.pow(1 + net / equityIn, 1 / h) - 1) * 100, 2),
+        // 분리 표시용
+        principalRepaidMan: principalRepaid,          // 원금 상환액
+        interestPaidMan: interest == null ? null : Math.round(interest),
+        acquisitionCostMan: acquisitionCost,           // 취득비용(취득세 + 매입 중개보수)
+        holdingCostMan: holdingCost,                   // 보유비용(보유세 + 관리비)
+        sellingCostMan: sellingCost,                   // 매도비용(중개보수)
+        transferTaxMan: transferTax,                   // 양도세(추정)
+        loanBalanceMan: remainingAtExit,               // 보유기간 말 대출잔액
+        cashAfterSaleMan: cashAfterSale,               // 매도대금 − 대출잔액 − 매도비용 − 양도세
+        investedCashMan: investedCash,                 // 투입+보유 중 지출한 자기자본(원금상환 포함)
+        netCashMan: cashAfterSale == null ? null : Math.round(cashAfterSale - investedCash),
+        equityIrrPct: flows ? irrMonthlyPct(flows) : null,
+        taxLabel: '추정치(조건 미확정 — 참고용)'
       };
     });
     return {
@@ -1063,6 +1141,8 @@
       buyPriceMan: buy, loanAmountMan: Math.round(loan), ratePct: baseRate, holdingYears: years, loanTermYears: termYears,
       equityInMan: Math.round(equityIn), exitPriceMan: o.exitPriceMan != null ? toNum(o.exitPriceMan) : buy,
       paymentTable: paymentTable, stress: stress, holding: holding,
+      taxLabel: '추정치(조건 미확정 — 참고용)',
+      cashFlowFormula: '매도 후 현금 = 매도가 − 대출잔액 − 매도비용 − 양도세 · 투입자기자본 = 매수가 − 대출 + 취득비용 · 자기자본 IRR = 월별 현금흐름(원금+이자+보유비용, 매도 후 현금)의 내부수익률 연환산',
       formula: '원리금균등 월상환 = P·r/(1−(1+r)^−n) · 원금균등 = P/n + 잔액·r · 양도세(1주택) = 양도차익 × (양도가−12억)/양도가 × (1−장특공제 40%) × 22% · 일반 = 누진세율(6~45%)+지방소득세 10%',
       assumptions: '취득세 3.3% · 매입/매도 중개보수 0.5% · 보유세 0.2%/년 · 관리비 월 20만원 · 매도가 미입력 시 매수가(보합) 가정 · 장특공제는 보유만 40% 적용(거주 요건 미충족 가정)'
     };
@@ -1817,6 +1897,364 @@
     };
   }
 
+  // ================================================================ 7. 5년 이력·층별·적정가 검증·국면 백테스트 (2021~2026)
+  var REGIME = Object.freeze({
+    UP: '상승장',
+    DOWN: '하락장',
+    HIKE: '금리 상승기',
+    CLIFF: '거래 절벽기',
+    MIXED: '혼조',
+    NA: '판정 유보'
+  });
+  var REGIME_ORDER = [REGIME.UP, REGIME.DOWN, REGIME.HIKE, REGIME.CLIFF];
+  var MIN_SAMPLE_REGIME = 5;   // 국면별 성과 판정 최소 표본
+  var MIN_SAMPLE_STAT = 3;
+
+  /** 거래 원장([{d,f,p}] 또는 [{date,floor,priceMan}]) → 월별 시계열(빈 달은 count 0으로 채움). */
+  function tradeMonthlySeries(trades, opts) {
+    var o = opts || {};
+    var rows = (trades || []).map(function (t) {
+      var date = String(t.d || t.date || '');
+      var p = toNum(t.p != null ? t.p : t.priceMan);
+      return { month: monthOf(date), priceMan: p, floor: t.f != null ? toNum(t.f) : toNum(t.floor), dong: t.g || t.dong || null };
+    }).filter(function (t) { return t.month && t.priceMan != null && t.priceMan > 0; });
+    if (!rows.length) return [];
+    rows.sort(function (a, b) { return a.month < b.month ? -1 : a.month > b.month ? 1 : 0; });
+    var bucket = {};
+    rows.forEach(function (r) { (bucket[r.month] = bucket[r.month] || []).push(r.priceMan); });
+    var months = Object.keys(bucket).sort();
+    var from = o.fromMonth || months[0];
+    var to = o.toMonth || months[months.length - 1];
+    var out = [];
+    var idx = monthIndex(from), endIdx = monthIndex(to);
+    if (idx == null || endIdx == null) return [];
+    for (; idx <= endIdx; idx++) {
+      var m = monthFromIndex(idx);
+      var prices = (bucket[m] || []).slice().sort(function (a, b) { return a - b; });
+      out.push({
+        month: m,
+        count: prices.length,
+        pricesMan: prices,
+        medianMan: prices.length ? round(median(prices), 0) : null
+      });
+    }
+    return out;
+  }
+
+  /**
+   * 매물 호가를 가격대(기본 0.1억 = 1,000만원)로 묶어 개수를 센다. 거품 크기 = 매물 수.
+   * 없는 매물을 만들지 않도록 입력 배열에 있는 값만 사용한다.
+   */
+  function askPriceBuckets(asks, opts) {
+    var o = opts || {};
+    var bucket = toNum(o.bucketMan) && toNum(o.bucketMan) > 0 ? toNum(o.bucketMan) : 1000;
+    var list = (asks || []).map(toNum).filter(function (v) { return v != null && v > 0; });
+    var map = {};
+    list.forEach(function (p) {
+      var k = Math.round(p / bucket) * bucket;
+      map[k] = (map[k] || 0) + 1;
+    });
+    return Object.keys(map).map(Number).sort(function (a, b) { return a - b; })
+      .map(function (price) { return { priceMan: price, count: map[price] }; });
+  }
+
+  /** 국면별 구간 정의(사이클 검증용). */
+  var CYCLE_PHASES = [
+    { key: 'peak2021', label: '2021 고점 형성기', from: '2021-01', to: '2021-12' },
+    { key: 'decline2022', label: '2022~2023 하락기(금리 인상)', from: '2022-01', to: '2023-12' },
+    { key: 'recover2024', label: '2024~2025 회복·혼조', from: '2024-01', to: '2025-12' },
+    { key: 'now2026', label: '2026 현재', from: '2026-01', to: '2026-12' }
+  ];
+
+  /**
+   * 5년 이력 통계: 고점 대비 하락률, 연도별, 사이클 국면, 3·6·12·24개월 수익률.
+   * 확보된 실거래만 사용하며, 거래가 없는 구간은 null로 남긴다(추정 금지).
+   */
+  function historyStats(trades, opts) {
+    var o = opts || {};
+    var series = tradeMonthlySeries(trades, o);
+    var withTrade = series.filter(function (m) { return m.count > 0; });
+    if (!withTrade.length) {
+      return { status: STATUS.MISSING, reason: '2021년 이후 실거래 없음', series: [], yearly: [], cycle: [], horizons: {} };
+    }
+    var last = withTrade[withTrade.length - 1];
+    var first = withTrade[0];
+
+    // 월 중위가 기준 고점(단일 거래 스파이크를 피하려고 월 중위가 사용) + 원장 최고가
+    var peak = null, peakTrade = null;
+    withTrade.forEach(function (m) {
+      if (m.medianMan != null && (peak == null || m.medianMan > peak.priceMan)) peak = { priceMan: m.medianMan, month: m.month };
+      m.pricesMan.forEach(function (p) { if (peakTrade == null || p > peakTrade.priceMan) peakTrade = { priceMan: p, month: m.month }; });
+    });
+    var last3 = []; for (var i = Math.max(0, withTrade.length - 3); i < withTrade.length; i++) last3.push(withTrade[i].medianMan);
+    var currentMan = median(last3);
+    var currentMonth = last.month;
+    var drawdownFromPeakPct = pctChange(currentMan, peak ? peak.priceMan : null);
+    var rebased = null;
+    if (peak && peak.priceMan) rebased = round(((currentMan / peak.priceMan) - 1) * 100, 1);
+
+    // 연도별
+    var byYear = {};
+    withTrade.forEach(function (m) {
+      var y = m.month.slice(0, 4);
+      byYear[y] = byYear[y] || { year: y, count: 0, prices: [], months: 0 };
+      byYear[y].count += m.count;
+      byYear[y].months += 1;
+      m.pricesMan.forEach(function (p) { byYear[y].prices.push(p); });
+    });
+    var years = Object.keys(byYear).sort();
+    var yearly = years.map(function (y, k) {
+      var b = byYear[y];
+      var med = b.prices.length ? round(median(b.prices), 0) : null;
+      var prev = k > 0 ? (byYear[years[k - 1]].prices.length ? round(median(byYear[years[k - 1]].prices), 0) : null) : null;
+      return { year: y, count: b.count, monthsWithTrade: b.months, medianMan: med, changePct: round(pctChange(med, prev), 2) };
+    });
+
+    // 사이클 국면
+    var cycle = CYCLE_PHASES.map(function (ph, k) {
+      var prices = [], months = 0;
+      withTrade.forEach(function (m) {
+        if (m.month >= ph.from && m.month <= ph.to) { months += 1; m.pricesMan.forEach(function (p) { prices.push(p); }); }
+      });
+      var med = prices.length ? round(median(prices), 0) : null;
+      var prevPhase = k > 0 ? cyclePrevMedian(k) : null;
+      function cyclePrevMedian(kk) {
+        var prevPh = CYCLE_PHASES[kk - 1], pp = [];
+        withTrade.forEach(function (m) {
+          if (m.month >= prevPh.from && m.month <= prevPh.to) m.pricesMan.forEach(function (p) { pp.push(p); });
+        });
+        return pp.length ? round(median(pp), 0) : null;
+      }
+      return {
+        key: ph.key, label: ph.label, from: ph.from, to: ph.to,
+        count: prices.length, monthsWithTrade: months, medianMan: med,
+        changeFromPrevPhasePct: round(pctChange(med, prevPhase), 2),
+        changeFromPeakPct: round(pctChange(med, peak ? peak.priceMan : null), 2),
+        status: prices.length === 0 ? STATUS.MISSING : (prices.length < MIN_SAMPLE_STAT ? STATUS.INSUFFICIENT : STATUS.OK)
+      };
+    });
+
+    // 3·6·12·24개월 수익률(롤링) — 시작월 중위가 → N개월 뒤 중위가
+    var horizons = {};
+    [3, 6, 12, 24].forEach(function (h) {
+      var vals = [], pairs = [];
+      withTrade.forEach(function (m) {
+        var target = addMonths(m.month, h);
+        var end = withTrade.filter(function (x) { return x.month === target; })[0];
+        if (!end || m.medianMan == null || end.medianMan == null) return;
+        var p = pctChange(end.medianMan, m.medianMan);
+        if (p == null) return;
+        vals.push(p);
+        pairs.push({ from: m.month, to: end.month, pct: round(p, 2) });
+      });
+      var n = vals.length;
+      horizons[h] = {
+        horizon: h, n: n,
+        medianPct: n ? round(median(vals), 2) : null,
+        meanPct: n ? round(mean(vals), 2) : null,
+        hitRatePct: n ? round((vals.filter(function (v) { return v > 0; }).length / n) * 100, 1) : null,
+        bestPct: n ? round(Math.max.apply(null, vals), 2) : null,
+        worstPct: n ? round(Math.min.apply(null, vals), 2) : null,
+        status: n === 0 ? STATUS.MISSING : (n < MIN_SAMPLE_STAT ? STATUS.INSUFFICIENT : STATUS.OK),
+        statusLabel: n === 0 ? '산출 보류(해당 기간 거래 없음)' : (n < MIN_SAMPLE_STAT ? '표본 부족' : '산출'),
+        samples: pairs
+      };
+    });
+
+    return {
+      status: withTrade.length >= MIN_SAMPLE_STAT ? STATUS.OK : STATUS.INSUFFICIENT,
+      statusLabel: withTrade.length >= MIN_SAMPLE_STAT ? '산출' : '표본 부족',
+      fromMonth: first.month, toMonth: last.month,
+      monthsObserved: series.length, monthsWithTrade: withTrade.length,
+      tradeCount: withTrade.reduce(function (s, m) { return s + m.count; }, 0),
+      currentMedianMan: currentMan, currentMonth: currentMonth,
+      peak: peak, peakTrade: peakTrade,
+      drawdownFromPeakPct: round(drawdownFromPeakPct, 1),
+      yearly: yearly, cycle: cycle, horizons: horizons, series: series,
+      formula: '고점 대비 = 최근 3개월 중위가 ÷ 2021~2026 월 중위가 최고점 − 1 · 국면 = 구간 내 실거래 중위가 · N개월 수익률 = 시작월 중위가 → N개월 뒤 중위가(롤링, 거래비용 미반영)',
+      note: '거래가 없는 달은 0건으로 두고 중위가를 만들지 않았다. 추정·보간 없음.'
+    };
+  }
+
+  /**
+   * 같은 단지·같은 평형의 층 구간별 거래 비교.
+   * 저층 1~4층 / 중층 5~15층 / 고층 16층 이상. 향·동 데이터가 없어 보정하지 않는다.
+   */
+  function floorStats(trades, opts) {
+    var o = opts || {};
+    var rows = (trades || []).map(function (t) {
+      return {
+        date: String(t.d || t.date || ''),
+        floor: t.f != null ? toNum(t.f) : toNum(t.floor),
+        priceMan: toNum(t.p != null ? t.p : t.priceMan),
+        dong: t.g || t.dong || null
+      };
+    }).filter(function (t) { return t.priceMan != null && t.priceMan > 0; });
+    if (o.fromMonth) rows = rows.filter(function (t) { return monthOf(t.date) >= o.fromMonth; });
+    var all = rows.map(function (t) { return t.priceMan; });
+    var overall = { count: all.length, medianMan: all.length ? round(median(all), 0) : null };
+    var defs = [
+      { key: 'low', label: '저층(1~4층)', min: 1, max: 4 },
+      { key: 'mid', label: '중층(5~15층)', min: 5, max: 15 },
+      { key: 'high', label: '고층(16층~)', min: 16, max: Infinity }
+    ];
+    var buckets = defs.map(function (d) {
+      var prices = rows.filter(function (t) { return t.floor != null && t.floor >= d.min && t.floor <= d.max; }).map(function (t) { return t.priceMan; });
+      var med = prices.length ? round(median(prices), 0) : null;
+      return {
+        key: d.key, label: d.label, from: d.min, to: d.max === Infinity ? null : d.max,
+        count: prices.length, medianMan: med,
+        minMan: prices.length ? Math.min.apply(null, prices) : null,
+        maxMan: prices.length ? Math.max.apply(null, prices) : null,
+        diffVsOverallPct: round(pctChange(med, overall.medianMan), 1),
+        status: prices.length === 0 ? STATUS.MISSING : (prices.length < MIN_SAMPLE_STAT ? STATUS.INSUFFICIENT : STATUS.OK)
+      };
+    });
+    var unknown = rows.filter(function (t) { return t.floor == null; });
+    var withFloor = rows.length - unknown.length;
+    var dongRows = (trades || []).filter(function (t) { return t && (t.g || t.dong); }).length;
+    return {
+      overall: overall,
+      buckets: buckets,
+      unknownFloor: { count: unknown.length, medianMan: unknown.length ? round(median(unknown.map(function (t) { return t.priceMan; })), 0) : null },
+      floorCoveragePct: rows.length ? round((withFloor / rows.length) * 100, 1) : null,
+      dongCoveragePct: rows.length ? round((dongRows / rows.length) * 100, 1) : null,
+      status: rows.length === 0 ? STATUS.MISSING : (rows.length < MIN_SAMPLE_STAT ? STATUS.INSUFFICIENT : STATUS.OK),
+      note: '층은 핀.랜드 실거래 응답의 floor 값이다. 향·동 조건이 없어 층 차이만 비교하며, 저층·고층 프리미엄을 임의 보정하지 않는다.',
+      limitation: '동(dong) 정보는 응답에 일부만 포함되어 있어(계약일 기준 최근 등기분 중심, 단지별 보유율은 위 통계 참조) 동별 중위가 비교는 하지 않았다. 향(방향)·조망·수리 상태는 수집 대상에 없어 어떤 보정도 적용하지 않았다.'
+    };
+  }
+
+  /**
+   * 적정가 산식 검증: 과거 시점(as-of)에서 3·6·12개월 중앙값만으로 적정가를 만들고,
+   * 그 뒤 6개월 실제 중위가와 비교해 오차를 측정한다(사후 검증).
+   */
+  function fairPriceTrackRecord(monthly, opts) {
+    var o = opts || {};
+    var horizon = o.checkHorizonMonths == null ? 6 : o.checkHorizonMonths;
+    var step = o.stepMonths == null ? 6 : o.stepMonths;
+    var series = monthlySeries(monthly).filter(function (m) { return !m.isPartial; });
+    if (series.length < 18) return { status: STATUS.MISSING, n: 0, samples: [], note: '검증에 필요한 18개월 이상 이력이 없다.' };
+    var lastMonth = series[series.length - 1].month;
+    var samples = [];
+    // 최소 12개월 이력이 쌓인 시점부터 6개월 간격으로 검증
+    for (var i = 12; i + horizon < series.length; i += step) {
+      var asOf = series[i].month;
+      if (asOf < addMonths(series[0].month, 12)) continue;
+      var target = addMonths(asOf, horizon);
+      var window = series.filter(function (m) { return m.month > asOf && m.month <= target; });
+      var prices = [];
+      window.forEach(function (m) { (m.pricesMan || []).forEach(function (p) { prices.push(p); }); });
+      if (!prices.length) continue;
+      var fair = calcFairPrice({ monthly: monthly, asOfMonth: asOf });
+      if (fair.fairPriceMan == null) continue;
+      var realized = round(median(prices), 0);
+      samples.push({
+        asOfMonth: asOf, checkToMonth: target,
+        fairPriceMan: fair.fairPriceMan, realizedMedianMan: realized,
+        errorPct: round(((fair.fairPriceMan - realized) / realized) * 100, 2),
+        tradeCount: prices.length
+      });
+    }
+    var n = samples.length;
+    if (!n) return { status: STATUS.MISSING, n: 0, samples: [], note: '검증 표본을 만들지 못했다(전방 6개월 거래 없음).' };
+    var errs = samples.map(function (s) { return s.errorPct; });
+    var abs = errs.map(Math.abs);
+    return {
+      status: n >= MIN_SAMPLE_STAT ? STATUS.OK : STATUS.INSUFFICIENT,
+      statusLabel: n >= MIN_SAMPLE_STAT ? '산출' : '표본 부족',
+      horizonMonths: horizon, n: n,
+      maePct: round(mean(abs), 2),
+      medianAbsErrorPct: round(median(abs), 2),
+      biasPct: round(mean(errs), 2),
+      within5Pct: round((abs.filter(function (v) { return v <= 5; }).length / n) * 100, 1),
+      samples: samples,
+      formula: '적정가(그 시점까지의 3·6·12개월 중위가 가중) vs 그 뒤 ' + horizon + '개월 실거래 중위가 오차율',
+      note: '오차율 = (적정가 ÷ 실현 중위가 − 1) × 100. 양수면 적정다가 실제보다 높게(보수적 매수), 음수면 낮게 계산된 것이다.'
+    };
+  }
+
+  /** 그 달의 국면 분류(as-of 원칙). */
+  function regimeOfMonth(series, i, opts) {
+    var o = opts || {};
+    if (!series || i < 0 || i >= series.length) return REGIME.NA;
+    var month = series[i].month;
+    // 거래 절벽: 최근 3개월 합 < 직전 12개월(3개월 합 4개) 중위의 50% — 금리 상승기보다 먼저 본다(2022~23에도 나타난다).
+    var recent3 = 0;
+    for (var k = Math.max(0, i - 2); k <= i; k++) recent3 += series[k].count || 0;
+    var base = [];
+    for (var j = 3; j <= 12; j += 3) {
+      var e = i - j;
+      if (e < 2) { base = []; break; }
+      var s = 0;
+      for (var q = e - 2; q <= e; q++) s += series[q].count || 0;
+      base.push(s);
+    }
+    var baseline = base.length ? median(base) : null;
+    if (baseline != null && baseline > 0 && recent3 < baseline * 0.5) return REGIME.CLIFF;
+    if (month >= '2022-01' && month <= '2023-12') return REGIME.HIKE;
+    // 12개월 모멘텀
+    if (i >= 12 && series[i].medianMan != null && series[i - 12].medianMan != null) {
+      var mom = pctChange(series[i].medianMan, series[i - 12].medianMan);
+      if (mom != null && mom > 2) return REGIME.UP;
+      if (mom != null && mom < -2) return REGIME.DOWN;
+      return REGIME.MIXED;
+    }
+    return REGIME.NA;
+  }
+
+  /**
+   * 국면 분리 백테스트. 신호 두 가지를 따로 집계한다.
+   *  - volume_price: 3개월 거래량이 직전 3개월보다 많고, 당월 중위가가 직전 3개월 평균 이하
+   *  - undervalued : 당월 중위가가 직전 12개월 중위가의 97% 이하(적정가 대비 저평가)
+   * 전방 수익률은 3·6·12·24개월, 거래비용(기본 4.3%: 취득 3.3 + 매입·매도 중개 각 0.5) 차감 순수익률도 함께 낸다.
+   */
+  function regimeBacktest(monthly, opts) {
+    var o = opts || {};
+    var costPct = o.costPct == null ? 4.3 : toNum(o.costPct);
+    var base = signalBacktest(monthly, { horizons: o.horizons || [3, 6, 12, 24], costPct: costPct });
+    var signals = base.signals || [];
+    function summarize(sub, h) {
+      var vals = sub.map(function (s) { return s.forward && s.forward[h] ? s.forward[h].netPct : null; })
+        .filter(function (v) { return v != null; });
+      var n = vals.length;
+      var st = n === 0 ? STATUS.MISSING : (n < MIN_SAMPLE_REGIME ? STATUS.INSUFFICIENT : STATUS.OK);
+      return {
+        n: n,
+        medianPct: n ? round(median(vals), 2) : null,
+        meanPct: n ? round(mean(vals), 2) : null,
+        hitRatePct: n ? round((vals.filter(function (v) { return v > 0; }).length / n) * 100, 1) : null,
+        status: st,
+        statusLabel: n === 0 ? '데이터 부재 — 성과 판정 보류' : (n < MIN_SAMPLE_REGIME ? '표본 부족(' + n + '건) — 성과 판정 보류' : '산출')
+      };
+    }
+    var byRegime = {};
+    REGIME_ORDER.forEach(function (rg) {
+      var sub = signals.filter(function (s) { return s.regime === rg; });
+      var row = { regime: rg, count: sub.length, horizons: {} };
+      [3, 6, 12, 24].forEach(function (h) { row.horizons[h] = summarize(sub, h); });
+      row.statusLabel = sub.length === 0 ? '신호 없음 — 성과 판정 보류'
+        : (sub.length < MIN_SAMPLE_REGIME ? '표본 부족(' + sub.length + '건) — 성과 판정 보류' : '산출');
+      byRegime[rg] = row;
+    });
+    var byType = {};
+    ['volume_price', 'undervalued'].forEach(function (tp) {
+      var sub = signals.filter(function (s) { return (s.types || []).indexOf(tp) >= 0; });
+      var row = { type: tp, count: sub.length, horizons: {} };
+      [3, 6, 12, 24].forEach(function (h) { row.horizons[h] = summarize(sub, h); });
+      byType[tp] = row;
+    });
+    return {
+      signals: signals,
+      signalCount: signals.length,
+      byRegime: byRegime, byType: byType,
+      costPct: costPct,
+      rule: '국면: 2022-01~2023-12 금리 상승기 → 3개월 거래량이 직전 12개월 중위의 50% 미만이면 거래 절벽기 → 12개월 모멘텀 ±2%로 상승장·하락장, 그 외 혼조',
+      note: signals.length < MIN_SAMPLE_REGIME ? '전체 신호 ' + signals.length + '건 — 국면별 적중률은 표본이 5건 이상인 경우만 판정한다.' : null,
+      formula: '순수익률 = 전방 N개월 중위가 수익률 − 거래비용 ' + costPct + '%(취득세 3.3 + 매입·매도 중개 각 0.5)'
+    };
+  }
+
   return {
     CALCULATION_VERSION: CALCULATION_VERSION,
     MIN_SAMPLE_DEFAULT: MIN_SAMPLE_DEFAULT,
@@ -1858,6 +2296,11 @@
     // 매핑
     districtKeyOfRegion: districtKeyOfRegion, districtLabelOfRegion: districtLabelOfRegion,
     resolveView: resolveView, buildMarketInputs: buildMarketInputs, buildRegionInputs: buildRegionInputs,
-    analyzeComplex: analyzeComplex, analyzeAll: analyzeAll, dataQuality: dataQuality, freshnessDays: freshnessDays
+    analyzeComplex: analyzeComplex, analyzeAll: analyzeAll, dataQuality: dataQuality, freshnessDays: freshnessDays,
+    // 5년 이력·층별·적정가 검증·국면 백테스트 (2021~)
+    REGIME: REGIME, REGIME_ORDER: REGIME_ORDER, CYCLE_PHASES: CYCLE_PHASES,
+    tradeMonthlySeries: tradeMonthlySeries, historyStats: historyStats, floorStats: floorStats,
+    fairPriceTrackRecord: fairPriceTrackRecord, regimeOfMonth: regimeOfMonth, regimeBacktest: regimeBacktest,
+    irrMonthlyPct: irrMonthlyPct, askPriceBuckets: askPriceBuckets
   };
 });

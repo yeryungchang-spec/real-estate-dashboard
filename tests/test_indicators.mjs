@@ -348,7 +348,8 @@ test('매수 신호 백테스트: as-of 규칙으로 신호·전방수익·국�
   assert.equal(bt.signals.length, 2);
   const s = bt.signals[0];
   assert.equal(s.month, '2026-06');
-  assert.equal(s.regime, '하락장');
+  // 국면은 12개월 모멘텀으로 판정하므로, 10개월짜리 단기 시계열에서는 '판정 유보'가 맞다.
+  assert.equal(s.regime, '판정 유보');
   assert.equal(s.forward[3].pct, 1.02);
   assert.equal(s.forward[6].status, 'missing');
   assert.equal(s.forward[12].status, 'no_history');
@@ -357,7 +358,9 @@ test('매수 신호 백테스트: as-of 규칙으로 신호·전방수익·국�
   assert.equal(agg.byHorizon[3].n, 2);
   assert.equal(agg.byHorizon[3].status, 'insufficient_sample');
   assert.equal(agg.byHorizon[3].hitRatePct, 50); // 2026-06 +1.02%, 2026-07 0%
-  assert.equal(agg.regimes['하락장'].count, 2);
+  // 10개월 시계열은 12개월 모멘텀이 없어 '판정 유보'가 되므로 4개 국면 모두 0건이다.
+  assert.equal(agg.regimes['하락장'].count, 0);
+  assert.ok(agg.regimes['금리 상승기']);
   assert.ok(agg.note);
 });
 
@@ -673,4 +676,176 @@ test('보유기간별 세후 수익률 — 가격 보합이면 비용 때문에 
   const n = f.holding.map((h) => h.netPct);
   assert.equal(n[0] > n[1] && n[1] > n[2], true, `세후 ${n.join(' > ')}`);
   assert.equal(f.holding[0].remainingLoanMan > f.holding[2].remainingLoanMan, true, '오래 보유할수록 대출잔액이 줄어든다');
+});
+
+// ================================================================ 2021~ 이력·층별·적정가 검증·국면 백테스트
+test('국면 분류 — 2022~2023은 금리 상승기, 12개월 모멘텀 ±2%로 상승장·하락장, 이력 부족은 판정 유보', () => {
+  const rows = [];
+  // 2021 상승 → 2022~2023 하락 → 2024 반등
+  const put = (m, p) => rows.push([m, [p, p]]);
+  for (let m = 1; m <= 12; m++) put(`2021-${String(m).padStart(2, '0')}`, 100000 + m * 1000);
+  for (let m = 1; m <= 12; m++) put(`2022-${String(m).padStart(2, '0')}`, 112000 - m * 1000);
+  for (let m = 1; m <= 12; m++) put(`2023-${String(m).padStart(2, '0')}`, 100000 - m * 1000);
+  for (let m = 1; m <= 6; m++) put(`2024-${String(m).padStart(2, '0')}`, 88000 + m * 1500);
+  const series = I.tradeMonthlySeries(rows.map(([month, prices]) => ({ d: month + '-15', f: 10, p: prices[0] })));
+  const idx = (m) => series.findIndex((x) => x.month === m);
+  assert.equal(I.regimeOfMonth(series, idx('2021-06')), '판정 유보'); // 12개월 이력 없음
+  assert.equal(I.regimeOfMonth(series, idx('2022-06')), '금리 상승기');
+  assert.equal(I.regimeOfMonth(series, idx('2023-11')), '금리 상승기');
+  assert.equal(I.regimeOfMonth(series, idx('2024-06')), '상승장');   // 12개월 전보다 +9.1%
+});
+
+test('거래 절벽기 — 최근 3개월 거래가 직전 12개월 중위의 50% 미만이면 절벽으로 분류한다', () => {
+  const series = [];
+  for (let i = 0; i < 18; i++) {
+    const m = I.addMonths('2024-01', i);
+    const n = i >= 12 ? 0 : 3;   // 2025-01부터 거래 급감
+    series.push({ month: m, count: n, pricesMan: new Array(n).fill(100000), medianMan: n ? 100000 : null });
+  }
+  assert.equal(I.regimeOfMonth(series, 15), '거래 절벽기');   // 2025-04
+  assert.equal(I.regimeOfMonth([{ month: '2024-01', count: 0, medianMan: null }], 0), '판정 유보');
+});
+
+test('5년 이력 통계 — 고점 대비 하락률·연도별·국면별·3·6·12·24개월 수익률을 실거래만으로 계산한다', () => {
+  const trades = [
+    { d: '2021-06-10', f: 5, p: 100000 }, { d: '2021-12-10', f: 9, p: 120000 },
+    { d: '2022-06-10', f: 7, p: 90000 }, { d: '2023-06-10', f: 3, p: 80000 },
+    { d: '2024-06-10', f: 11, p: 95000 }, { d: '2026-09-10', f: 15, p: 110000 },
+    { d: '2026-10-10', f: 16, p: 111000 }, { d: '2026-11-10', f: 2, p: 109000 }
+  ];
+  const h = I.historyStats(trades, {});
+  assert.equal(h.status, 'ok');
+  assert.equal(h.tradeCount, 8);
+  assert.equal(h.peak.month, '2021-12');
+  assert.equal(h.peak.priceMan, 120000);
+  assert.equal(h.currentMonth, '2026-11');
+  assert.equal(h.currentMedianMan, 110000);          // 최근 3개월(110000,111000,109000) 중위
+  assert.equal(h.drawdownFromPeakPct, -8.3);          // 110000/120000-1
+  assert.equal(h.yearly.find((y) => y.year === '2022').medianMan, 90000);
+  assert.equal(h.yearly.find((y) => y.year === '2023').changePct, -11.11);
+  const upd = h.cycle.find((c) => c.key === 'peak2021');
+  assert.equal(upd.medianMan, 110000);                // 2021 두 건 중위
+  const hor = h.horizons[12];
+  assert.equal(hor.n, 3);                             // 2021-06→2022-06, 2022-06→2023-06, 2023-06→2024-06
+  assert.equal(hor.medianPct, -10);   // [-10, -11.11, +18.75]의 중위
+  assert.equal(h.horizons[24].status, 'insufficient_sample'); // 24개월 표본 2건 → 표본 부족
+  assert.ok(h.formula.includes('고점 대비'));
+});
+
+test('이력 없는 기간은 추정하지 않는다 — 거래가 없으면 status=missing', () => {
+  const h = I.historyStats([], {});
+  assert.equal(h.status, 'missing');
+  assert.equal(h.series.length, 0);
+  assert.ok(h.reason);
+});
+
+test('층별 비교 — 저층·중층·고층 중위가와 전체 대비 차이, 동·향 보정 없음 한계 문구', () => {
+  const trades = [
+    { d: '2026-01-05', f: 2, p: 90000 }, { d: '2026-02-05', f: 3, p: 92000 },
+    { d: '2026-03-05', f: 10, p: 100000 }, { d: '2026-04-05', f: 20, p: 110000 },
+    { d: '2026-05-05', f: null, p: 95000 }
+  ];
+  const f = I.floorStats(trades, {});
+  const low = f.buckets.find((b) => b.key === 'low');
+  const mid = f.buckets.find((b) => b.key === 'mid');
+  const high = f.buckets.find((b) => b.key === 'high');
+  assert.equal(low.count, 2);
+  assert.equal(low.medianMan, 91000);
+  assert.equal(low.status, 'insufficient_sample');   // 3건 미만
+  assert.equal(mid.medianMan, 100000);
+  assert.equal(f.overall.count, 5);
+  assert.equal(f.unknownFloor.count, 1);
+  assert.equal(f.floorCoveragePct, 80);
+  assert.ok(f.note.includes('향') && f.limitation.includes('향'));
+  // 전체 중위 95000 대비 고층 +15.8%, 저층 -4.2%
+  assert.equal(high.diffVsOverallPct, 15.8);
+  assert.equal(low.diffVsOverallPct, -4.2);
+});
+
+test('적정가 사후 검증 — 과거 시점 적정가와 이후 6개월 실현 중위가의 오차를 계산한다', () => {
+  const rows = [];
+  for (let i = 0; i < 36; i++) {
+    const m = I.addMonths('2024-01', i);
+    rows.push({ month: m, pricesMan: [100000 + i * 1000], count: 1, medianPriceMan: 100000 + i * 1000 });
+  }
+  const pt = I.fairPriceTrackRecord(rows, { stepMonths: 6, checkHorizonMonths: 6 });
+  assert.equal(pt.status, 'ok');
+  assert.ok(pt.n >= 3, `검증 표본 ${pt.n}`);
+  assert.ok(pt.maePct > 0);
+  assert.ok(pt.biasPct < 0);                         // 상승장에서 적정가가 실현가보다 낮게 나온다
+  assert.ok(pt.samples.every((x) => x.errorPct != null));
+  assert.ok(pt.formula.includes('오차율'));
+});
+
+test('국면 백테스트 — 4개 국면을 구분하고 표본 5건 미만은 성과 판정 보류로 둔다', () => {
+  const rows = [];
+  for (let i = 0; i < 40; i++) {
+    const m = I.addMonths('2022-01', i);
+    const base = 100000 + Math.round(Math.sin(i / 3) * 5000);
+    const n = i % 5 === 0 ? 4 : 2;   // 거래량 변동
+    rows.push({ month: m, pricesMan: new Array(n).fill(base), count: n, medianPriceMan: base });
+  }
+  const rb = I.regimeBacktest(rows, {});
+  assert.ok(rb.byRegime['상승장']);
+  assert.ok(rb.byRegime['하락장']);
+  assert.ok(rb.byRegime['금리 상승기']);
+  assert.ok(rb.byRegime['거래 절벽기']);
+  Object.values(rb.byRegime).forEach((r) => {
+    if (r.count < 5) assert.match(r.statusLabel, /표본 부족|신호 없음/);
+  });
+  assert.equal(rb.costPct, 4.3);
+  const any = rb.signals[0];
+  if (any) {
+    const h = rb.signals.find((s) => s.forward[3] && s.forward[3].status === 'ok');
+    if (h) assert.equal(Number((h.forward[3].pct - h.forward[3].netPct).toFixed(2)), 4.3);
+  }
+});
+
+test('현금흐름 분해 — 원금상환·이자·취득·보유·매도비용·양도세가 분리되고 매도 후 현금·자기자본 IRR이 맞는다', () => {
+  const f = I.simulateFinanceTax({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYearsList: [3, 5, 10] });
+  const h = f.holding[0];
+  assert.equal(h.taxLabel, '추정치(조건 미확정 — 참고용)');
+  // 원금상환 + 대출잔액 = 대출금
+  assert.equal(Math.abs((h.principalRepaidMan + h.loanBalanceMan) - 78000) <= 1, true);
+  // 매도 후 현금 = 매도가 − 대출잔액 − 매도비용 − 양도세
+  assert.equal(h.cashAfterSaleMan, f.exitPriceMan - h.loanBalanceMan - h.sellingCostMan - h.transferTaxMan);
+  // 투입자기자본 = 자기자본 + 원금상환 + 이자 + 보유비용
+  assert.equal(h.investedCashMan, f.equityInMan + h.principalRepaidMan + h.interestPaidMan + h.holdingCostMan);
+  // 순현금손익은 기존 netMan과 같아야 한다(원금상환은 잔액 감소로 상쇄)
+  assert.equal(h.netCashMan, h.netMan);
+  // 비용 합계 = 취득 + 보유 + 매도 + 양도세 + 이자
+  assert.equal(h.totalCostMan, h.acquisitionCostMan + h.holdingCostMan + h.sellingCostMan + h.transferTaxMan + h.interestPaidMan);
+  assert.ok(h.equityIrrPct != null && isFinite(h.equityIrrPct), `IRR ${h.equityIrrPct}`);
+  // 가격 보합이면 IRR은 음수(이자·비용 부담)
+  assert.ok(h.equityIrrPct < 0, `보합 3년 IRR ${h.equityIrrPct}`);
+  assert.ok(f.cashFlowFormula.includes('매도 후 현금'));
+});
+
+test('IRR — 단순 현금흐름의 내부수익률을 연환산한다', () => {
+  // 1억 투입, 12개월 뒤 1.1억 회수 → 연 10%
+  const flows = [-100000]; for (let i = 1; i <= 12; i++) flows.push(i === 12 ? 110000 : 0);
+  assert.equal(I.irrMonthlyPct(flows), 10);
+  assert.equal(I.irrMonthlyPct([-100, 100]), 0);
+  assert.equal(I.irrMonthlyPct([-100, -100]), null);
+});
+
+test('매물 호가 거품 — 0.1억 단위로 묶어 매물 수를 세고, 없는 가격을 만들지 않는다', () => {
+  const b = I.askPriceBuckets([143000, 143400, 147000, 152000, 152600], { bucketMan: 1000 });
+  assert.deepEqual(b, [
+    { priceMan: 143000, count: 2 },
+    { priceMan: 147000, count: 1 },
+    { priceMan: 152000, count: 1 },
+    { priceMan: 153000, count: 1 }
+  ]);
+  assert.deepEqual(I.askPriceBuckets([], {}), []);
+  assert.deepEqual(I.askPriceBuckets([null, 0, -5], {}), []);
+});
+
+test('매물 호가 배열 — 12개 단지 모두 개별 호가와 askPricesMan이 일치한다', () => {
+  DATA.complexes.forEach((c) => {
+    const a = (c.listings && c.listings.asks) || [];
+    if (!a.length) return;
+    assert.deepEqual(c.listings.askPricesMan, a.slice().sort((x, y) => x - y), c.name);
+    a.forEach(p => assert.ok(p > 0 && p < 400000, `${c.name} 호가 ${p}`));
+  });
 });
