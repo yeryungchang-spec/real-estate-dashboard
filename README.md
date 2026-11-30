@@ -151,10 +151,11 @@
 
 - 현재 데이터는 **2026-11-30 수동 스냅샷**입니다. 화면의 기준일은 마지막 성공 수집 시각이며, 자동 수집의 증명이 아닙니다.
 - 정기 수집 계획: 평일 18:10(KST) — 공공데이터 API 키 발급 후 GitHub Actions `schedule`로 연결 예정.
-- **배포 게이트**: `.github/workflows/validate-and-deploy.yml`이
+- **배포 게이트**: `ci/validate-and-deploy.yml`(활성화 시 `.github/workflows/`)이
   1) `node scripts/validate_data.mjs` (스키마·결측 규칙·개인정보 잔존 검사),
   2) `node --test tests/test_indicators.mjs` (단위 테스트)
   를 모두 통과해야 배포 단계로 진행합니다.
+- **현재 상태**: GitHub App에 `workflows` 권한이 없어 워크플로 파일은 `ci/`에 준비해 두었습니다(활성화 방법은 `ci/README.md`). 활성화 전에는 push 시 Pages(브랜치 배포)가 자동 갱신되며, 위 두 명령은 로컬에서 수동 실행해 확인합니다.
 - 관측 월별 기준일: 매매 실거래 2026-11(잠정), 미분양 2026-10(11-30 공표, 월간 지연), 금리 2026-11-28, 지수 2026-11-23.
 
 ---
@@ -206,7 +207,7 @@ real-estate-dashboard/
 │   ├── validate_data.mjs          # 데이터 검증기
 │   └── upgrade_data_schema.py     # v1 → v2 스키마 보강(재현용)
 ├── tests/test_indicators.mjs      # node --test 단위 테스트
-├── .github/workflows/validate-and-deploy.yml
+├── ci/validate-and-deploy.yml      # CI 게이트(활성화 대기: .github/workflows/로 이동)
 └── README.md
 ```
 

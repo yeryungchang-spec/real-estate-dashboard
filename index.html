@@ -1262,7 +1262,7 @@
             <tbody id="backtestBody">${backtestRowsHtml(list)}</tbody>
           </table>
         </div>
-        <div class="table-foot">12·24개월은 2025년 이전 이력이 없어 '이력 부족'으로 표시합니다(임의 추정 금지). 행 클릭 시 단지 상세로 이동.</div>`;
+        <div class="table-foot">12·24개월은 2025년 이전 이력이 없어 '데이터 부족(2025년 이전 이력 미수집)'으로 표시합니다(임의 추정 금지). 행 클릭 시 단지 상세로 이동.</div>`;
     }
 
     // ------------------------------------------------------------ 시뮬레이터·체크리스트
@@ -1368,7 +1368,7 @@
           </div>
           <div class="status-block">
             <h4>검증·배포 게이트</h4>
-            <p class="muted">${v.note || ''} · <code>node scripts/validate_data.mjs</code>, <code>node --test tests/test_indicators.mjs</code>가 모두 통과해야 GitHub Actions가 배포합니다. 지표 산식이 바뀌면 <code>meta.calculationVersion</code>을 올립니다.</p>
+            <p class="muted">${v.note || ''} · <code>node scripts/validate_data.mjs</code>, <code>node --test tests/test_indicators.mjs</code>가 모두 통과해야 배포합니다. CI 워크플로는 <code>ci/validate-and-deploy.yml</code>에 준비되어 있으며(권한 승인 후 활성화), 활성화 전에는 두 명령을 수동 실행합니다. 지표 산식이 바뀌면 <code>meta.calculationVersion</code>을 올립니다.</p>
           </div>
         </div>`;
     }
