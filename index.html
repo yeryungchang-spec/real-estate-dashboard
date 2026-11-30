@@ -403,8 +403,8 @@
     if (!pts.length) return '<div class="empty">거래량·가격 변화를 계산할 만한 표본이 없습니다.</div>';
     let xMin = Math.min(0, ...pts.map(p => p.x)), xMax = Math.max(0, ...pts.map(p => p.x));
     let yMin = Math.min(0, ...pts.map(p => p.y)), yMax = Math.max(0, ...pts.map(p => p.y));
-    const padX = (xMax - xMin) * 0.1 || 10, padY = (yMax - yMin) * 0.18 || 1;
-    xMin -= padX; xMax += padX; yMin -= padY; yMax += padY;
+    const spanX = (xMax - xMin) || 20, spanY = (yMax - yMin) || 2;
+    xMin -= spanX * 0.1; xMax += spanX * 0.1; yMin -= spanY * 0.16; yMax += spanY * 0.24;
     const iw = W - padL - padR, ih = H - padT - padB;
     const X = v => padL + ((v - xMin) / (xMax - xMin)) * iw;
     const Y = v => padT + ih - ((v - yMin) / (yMax - yMin)) * ih;
@@ -432,12 +432,13 @@
     }
     g += `<line x1="${zx.toFixed(1)}" y1="${padT}" x2="${zx.toFixed(1)}" y2="${padT + ih}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
     g += `<line x1="${padL}" y1="${zy.toFixed(1)}" x2="${padL + iw}" y2="${zy.toFixed(1)}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
-    const ql = (x, y, anchor, name, sub, fill) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12.5" font-weight="800" fill="${fill}">${esc(name)}</text>`
-      + `<text x="${x}" y="${y + 16}" text-anchor="${anchor}" font-size="12" fill="#8B95A1">${esc(sub)}</text>`;
-    g += ql(padL + iw - 12, padT + 22, 'end', '거래 동반 상승', '거래↑ · 가격↑', '#047857');
-    g += ql(padL + 12, padT + 22, 'start', '거래 위축 · 호가 고집', '거래↓ · 가격↑', '#B45309');
-    g += ql(padL + 12, padT + ih - 28, 'start', '조정 · 급매 출현', '거래↓ · 가격↓', '#1D4ED8');
-    g += ql(padL + iw - 12, padT + ih - 28, 'end', '회복 · 저평가', '거래↑ · 가격↓', '#0F766E');
+    const ql = (x, y, anchor, name, sub, fill) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12.5" font-weight="800" fill="${fill}" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">${esc(name)}</text>`
+      + `<text x="${x}" y="${y + 16}" text-anchor="${anchor}" font-size="12" fill="#6B7684" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">${esc(sub)}</text>`;
+    let labels = '';
+    labels += ql(padL + iw - 12, padT + 22, 'end', '거래 동반 상승', '거래↑ · 가격↑', '#047857');
+    labels += ql(padL + 12, padT + 22, 'start', '거래 위축 · 호가 고집', '거래↓ · 가격↑', '#B45309');
+    labels += ql(padL + 12, padT + ih - 28, 'start', '조정 · 급매 출현', '거래↓ · 가격↓', '#1D4ED8');
+    labels += ql(padL + iw - 12, padT + ih - 28, 'end', '회복 · 저평가', '거래↑ · 가격↓', '#0F766E');
     const hhMax = Math.max(1, ...pts.map(p => p.hh || 1));
     pts.forEach(p => {
       const r = 9 + Math.sqrt((p.hh || 1) / hhMax) * 7;
@@ -447,6 +448,7 @@
     });
     g += `<text x="${padL + iw}" y="${padT + ih + 40}" text-anchor="end" font-size="12" fill="#8B95A1">거래량 변화(%) →</text>`;
     g += `<text x="${padL}" y="${padT - 14}" font-size="12" fill="#8B95A1">↑ 가격 변화(%)</text>`;
+    g += labels;
     return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
