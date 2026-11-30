@@ -1068,11 +1068,13 @@
     var regionInputs = buildRegionInputs(data, complex.region);
     var marketInputs = buildMarketInputs(data);
     var age = (o.asOfYear || 2026) - (toNum(complex.approvedYear) || o.asOfYear || 2026);
+    // 표본 3건 미만(표본 부족)인 실거래 기반 비율은 화면에 표시하되 점수 산정에서는 제외한다.
+    var turnoverUsable = turnover.status === STATUS.OK;
     var inputs = {
       askGapPct: askGapPct,
       fromPeakPct: fromPeakPct,
-      turnoverRatePct: turnover.rateHouseholdsPct,
-      avg3mTrades: turn3(avg3.avg),
+      turnoverRatePct: turnoverUsable ? turnover.rateHouseholdsPct : null,
+      avg3mTrades: turnoverUsable ? turn3(avg3.avg) : null,
       volumeRecoveryPct: recovery.pct,
       askJeonseRatioPct: jeonseAsk.ratioPct,
       actualJeonseRatioPct: jeonseActual.usableForScore ? jeonseActual.ratioPct : null,

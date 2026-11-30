@@ -414,6 +414,17 @@ test('실제 data.json 15개 단지가 모두 계산된다(결측은 상태코�
   assert.equal(region.netMigration12m, -2651);
 });
 
+test('표본 3건 미만 거래회전율은 화면에 표시하되 점수 산정에서는 제외한다', () => {
+  const c = DATA.complexes.find((x) => x.name === '보라매 e-편한세상');
+  const a = I.analyzeComplex(DATA, c, 'smallest');
+  assert.equal(a.turnover.status, 'insufficient_sample');
+  assert.ok(a.turnover.rateHouseholdsPct != null, '표시용 값은 유지');
+  assert.equal(a.inputs.turnoverRatePct, null, '점수 입력에서는 제외');
+  assert.equal(a.inputs.avg3mTrades, null);
+  const factor = a.scores.improved.factors.find((f) => f.key === 'tradeRecovery');
+  assert.equal(factor.subs.find((s) => s.key === 'turnoverRatePct').value, null);
+});
+
 test('전용 59㎡ 통일 뷰가 type59 데이터를 사용한다', () => {
   const c = DATA.complexes.find((x) => x.name === '신길센트럴자이');
   const v = I.resolveView(c, 'type59');
