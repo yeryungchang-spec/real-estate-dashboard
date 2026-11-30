@@ -153,7 +153,7 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.0.0"></script>
+<script src="indicators.js?v=3.0.1"></script>
 <script>
 (function () {
   'use strict';
@@ -768,7 +768,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.0.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.0.1', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};
