@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 집 마련 · 일일 시황 대시보드</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --sidebar: #111827;
+      --sidebar-text: #e5e7eb;
+      --sidebar-muted: #9ca3af;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; color: #fff; }
+    .brand span { font-size: 12px; color: var(--sidebar-muted); }
+    .nav-group { display: flex; flex-direction: column; gap: 6px; }
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sidebar-muted);
+      padding: 0 8px 4px;
+    }
+    .nav-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-align: left;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); }
+    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .nav-count {
+      font-size: 12px;
+      background: rgba(255,255,255,0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-btn.active .nav-count { background: rgba(255,255,255,0.25); }
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--sidebar-muted);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 14px;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 28px 32px 48px;
+      max-width: 1280px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar h2 { font-size: 22px; font-weight: 800; }
+    .date-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Conclusion Banner */
+    .conclusion-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+    }
+    .conclusion-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .conclusion-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .conclusion-list { list-style: none; display: grid; gap: 6px; font-size: 14px; color: #dbeafe; }
+    .conclusion-list li strong { color: #fff; }
+
+    /* Section Header */
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Macro & Judgment Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); }
+
+    /* Volume comparison bar */
+    .vol-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+    .bar-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .bar-track { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+    .control-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #f9fafb;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+    .apt-name { font-weight: 700; font-size: 14px; color: var(--text); text-decoration: none; }
+    .apt-name:hover { color: var(--accent); text-decoration: underline; }
+    .apt-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .sub-num { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
+      .nav-group { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; padding: 8px 12px; gap: 8px; }
+      .main { padding: 18px 16px 40px; }
+      .vol-panel { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>🏠 내 집 마련 시황</h1>
+      <span>관심단지 맞춤 일일 대시보드</span>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">권역별 매물 필터</div>
+      <button class="nav-btn active" data-region="ALL">
+        <span>전체 단지</span>
+        <span class="nav-count" id="cnt-ALL">15</span>
+      </button>
+      <button class="nav-btn" data-region="철산">
+        <span>철산</span>
+        <span class="nav-count" id="cnt-철산">3</span>
+      </button>
+      <button class="nav-btn" data-region="우장산">
+        <span>우장산·발산</span>
+        <span class="nav-count" id="cnt-우장산">4</span>
+      </button>
+      <button class="nav-btn" data-region="신길보라매">
+        <span>신길·보라매 (신풍역)</span>
+        <span class="nav-count" id="cnt-신길보라매">8</span>
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">매수 판단 체크리스트</div>
+      <div style="font-size:12.5px; color:#d1d5db; padding:4px 8px; display:grid; gap:8px;">
+        <div>• <strong>예산:</strong> 10~12억대 (생애최초)</div>
+        <div>• <strong>규제:</strong> 투기과열 LTV 40%</div>
+        <div>• <strong>매물↑·거래↓:</strong> 하락 선행 신호</div>
+        <div>• <strong>괴리율(-):</strong> 호가 &lt; 직전 실거래</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div>기준일: <strong style="color:#fff;">2026-11-30</strong></div>
+      <div>매일 18:10 자동 업데이트</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h2>부동산 시황 &amp; 관심단지 대시보드</h2>
+      <span class="date-badge">업데이트: 2026.11.30 19:20 KST</span>
+    </div>
+
+    <!-- Conclusion -->
+    <section class="conclusion-card">
+      <span class="conclusion-tag">오늘의 결론 · 매수 타이밍 판단</span>
+      <h3>금리 인상 + 매물 급증 + 거래량 -37% 감소 → 지금은 추격 매수보다 관망·급매 선별이 유리해요</h3>
+      <ul class="conclusion-list">
+        <li>• <strong>매크로 환경:</strong> 한은 기준금리 <strong>3.25%</strong>(추가 인상 우위)로 은행채 5년물 <strong>4.059%</strong>(4%대 재진입), 주담대 금리 <strong>4.33~6.60%</strong> 부담이 커졌어요.</li>
+        <li>• <strong>거래 절벽·매물 적체:</strong> 서울 아파트 매물은 3개월 새 <strong>+23.9%</strong>(8.3만 건) 늘어난 반면, 10월 거래량은 26년 상반기 월평균 대비 <strong>-37%</strong> 줄었어요.</li>
+        <li>• <strong>관심단지 핵심:</strong> 10~12억 예산권엔 <strong>철산푸르지오하늘채(59㎡ 12.5억)</strong>·<strong>보라매경남아너스빌(59㎡ 13억)</strong>이 가장 가깝고, <strong>철산역 클래스티지(59㎡ 호가 14.2억 vs 실거래 14.95억, -5.0%)</strong>는 호가가 실거래보다 낮게 나온 매물이 보여요.</li>
+      </ul>
+    </section>
+
+    <!-- Macro Indicators -->
+    <section>
+      <div class="section-title">📊 매크로 변수 &amp; 하락장 선행지표</div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">한은 기준금리 / 은행채 5년</div>
+          <div class="kpi-value">3.25% <span style="font-size:15px; color:var(--muted)">/ 4.059%</span></div>
+          <span class="pill pill-red">추가 인상 우위 (3.5~3.75%)</span>
+          <div class="kpi-sub">5대 은행 주담대 4.33~6.60%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">서울 아파트 매물량 (아실)</div>
+          <div class="kpi-value">83,087건</div>
+          <span class="pill pill-red">3개월 전 대비 +23.9%</span>
+          <div class="kpi-sub">25개 자치구 전체 매물 증가</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">서울 거래량 (26년 상반기 대비)</div>
+          <div class="kpi-value">4,122건 <span style="font-size:14px; color:var(--red)">(-37.0%)</span></div>
+          <span class="pill pill-amber">상반기 월평균 6,545건</span>
+          <div class="kpi-sub">8월 3,618 · 9월 3,296 · 10월 잠정</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KB 매수우위지수 / 서울 경매</div>
+          <div class="kpi-value">51.1 <span style="font-size:15px; color:var(--muted)">/ 93.2%</span></div>
+          <span class="pill pill-amber">올해 최저 · 5주 연속 하락</span>
+          <div class="kpi-sub">11월 4주 경매 낙찰률 15.6%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volume Comparison -->
+    <section class="vol-panel">
+      <div>
+        <div class="section-title" style="margin-bottom:10px;">📉 26년 상반기 대비 서울·권역 거래량 비교</div>
+        <div class="bar-row">
+          <div class="bar-head"><span>26년 상반기(1~6월) 월평균</span><span>6,545건 (기준 100%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:#94a3b8;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>26년 9월 거래량</span><span style="color:var(--red)">3,296건 (-49.6%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:50.4%; background:var(--red);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>26년 10월 거래량 (잠정)</span><span style="color:var(--amber)">4,122건 (-37.0%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:63%; background:var(--amber);"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title" style="margin-bottom:10px;">📍 관심 자치구 최근 12개월 거래 증감</div>
+        <div style="display:grid; gap:10px; font-size:13.5px;">
+          <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#f9fafb; border-radius:8px;">
+            <span><strong>동작구</strong> (보라매 e-편한세상 등)</span>
+            <span style="color:var(--red); font-weight:700;">▼ -46.9% (2,069건)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#f9fafb; border-radius:8px;">
+            <span><strong>영등포구</strong> (신길·신풍·대림)</span>
+            <span style="color:var(--red); font-weight:700;">▼ -33.8% (2,818건)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#f9fafb; border-radius:8px;">
+            <span><strong>강서구</strong> (우장산·발산)</span>
+            <span style="color:var(--green); font-weight:700;">▲ +5.1% (4,267건)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complex Table -->
+    <section>
+      <div class="section-title">🏘️ 관심단지별 매물·호가·직전 실거래 대비 괴리율 (<span id="shown-count">15</span>곳)</div>
+      <div class="controls" style="margin-bottom:12px;">
+        <div class="control-group">
+          <input type="search" id="searchInput" placeholder="단지명·동 검색..." />
+          <select id="budgetFilter">
+            <option value="ALL">전체 가격대</option>
+            <option value="13">59㎡ 최저 13.5억 이하</option>
+            <option value="15">59㎡ 최저 15억 이하</option>
+            <option value="16">59㎡ 최저 16억 초과</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="sortSelect" style="font-size:12.5px; color:var(--muted); font-weight:600;">정렬:</label>
+          <select id="sortSelect">
+            <option value="default">권역별 기본순</option>
+            <option value="priceAsc">최저 호가 낮은순</option>
+            <option value="gapAsc">실거래 대비 호가 괴리율 낮은순</option>
+            <option value="listingsDesc">매매 매물 많은순</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>권역 · 단지명</th>
+              <th>매매 / 전세 매물</th>
+              <th>59㎡ 최저 호가</th>
+              <th>84㎡ 최저 호가</th>
+              <th>전세 호가 (전세가율)</th>
+              <th>최근 실거래가</th>
+              <th>직전 실거래 대비 호가</th>
+            </tr>
+          </thead>
+          <tbody id="aptBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const complexes = [
+      // 철산
+      {
+        region: "철산", name: "철산푸르지오하늘채", dong: "광명 철산동", id: "25901", info: "1,264세대 · 2010",
+        saleCnt: 30, jeonseCnt: 2, ask59: 12.5, ask84: 14.6, jeonseRange: "7.0~11.0억", jeonseRate: "52%",
+        lastTrade: "14.2억 (84㎡ · 26.10.20)", compareBase: 14.2, compareAsk: 14.6, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "철산", name: "철산센트럴푸르지오", dong: "광명 철산동", id: "122487", info: "798세대 · 2021",
+        saleCnt: 26, jeonseCnt: 3, ask59: 14.1, ask84: 15.8, jeonseRange: "7.5억", jeonseRate: "50~51%",
+        lastTrade: "11.7억 (59㎡ · 26.03.19)", compareBase: 11.7, compareAsk: 14.1, compareNote: "59㎡ 기준(3월 이후 미거래)"
+      },
+      {
+        region: "철산", name: "철산역 롯데캐슬&SK뷰 클래스티지", dong: "광명 철산동", id: "127424", info: "1,313세대 · 2022",
+        saleCnt: 33, jeonseCnt: 3, ask59: 14.2, ask84: 17.0, jeonseRange: "6.7~9.5억", jeonseRate: "47~48%",
+        lastTrade: "14.95억 (59㎡ · 26.11.23)", compareBase: 14.95, compareAsk: 14.2, compareNote: "59㎡ 기준"
+      },
+      // 우장산
+      {
+        region: "우장산", name: "강서힐스테이트", dong: "강서 화곡동", id: "103305", info: "2,603세대 · 2015",
+        saleCnt: 115, jeonseCnt: 28, ask59: 13.2, ask84: 16.0, jeonseRange: "6.8~12.0억", jeonseRate: "49~51%",
+        lastTrade: "14.65억 (59㎡ · 26.11.13)", compareBase: 14.65, compareAsk: 13.2, compareNote: "59㎡ 기준"
+      },
+      {
+        region: "우장산", name: "우장산 힐스테이트", dong: "강서 내발산동", id: "11337", info: "2,198세대 · 2005",
+        saleCnt: 30, jeonseCnt: 3, ask59: 13.9, ask84: 15.5, jeonseRange: "8.4~11.0억", jeonseRate: "50~52%",
+        lastTrade: "17.1억 (84㎡ · 26.11.19)", compareBase: 17.1, compareAsk: 15.5, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "우장산", name: "우장산숲아이파크", dong: "강서 화곡동", id: "131485", info: "576세대 · 2022",
+        saleCnt: 64, jeonseCnt: 24, ask59: 14.0, ask84: 16.0, jeonseRange: "6.95~8.7억", jeonseRate: "50~52%",
+        lastTrade: "14.0억 (59㎡ · 26.10.24)", compareBase: 14.0, compareAsk: 14.0, compareNote: "59㎡ 기준"
+      },
+      {
+        region: "우장산", name: "우장산 아이파크 e-편한세상", dong: "강서 화곡동", id: "22555", info: "2,517세대 · 2008",
+        saleCnt: 134, jeonseCnt: 20, ask59: 14.7, ask84: 15.8, jeonseRange: "7.3~10.0억", jeonseRate: "49~51%",
+        lastTrade: "16.3억 (84㎡ · 26.11.13)", compareBase: 16.3, compareAsk: 15.8, compareNote: "84㎡ 기준"
+      },
+      // 신길·보라매 (신풍역 포함)
+      {
+        region: "신길보라매", name: "보라매 경남아너스빌", dong: "영등포 신길동", id: "12473", info: "669세대 · 2005",
+        saleCnt: 19, jeonseCnt: 2, ask59: 13.0, ask84: 13.5, jeonseRange: "7.0~7.5억", jeonseRate: "51~54%",
+        lastTrade: "13.4억 (84㎡ · 26.10.17)", compareBase: 13.4, compareAsk: 13.5, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "신길보라매", name: "보라매 e-편한세상", dong: "동작 신대방동", id: "27576", info: "386세대 · 2010",
+        saleCnt: 9, jeonseCnt: 3, ask59: 14.3, ask84: 15.0, jeonseRange: "7.3~8.0억", jeonseRate: "47%",
+        lastTrade: "13.9억 (84㎡ · 26.10.22)", compareBase: 13.9, compareAsk: 15.0, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "신길보라매", name: "e편한세상 영등포 아델포레", dong: "영등포 대림동", id: "120522", info: "859세대 · 2020",
+        saleCnt: 44, jeonseCnt: 9, ask59: 14.7, ask84: 15.5, jeonseRange: "6.4~8.9억", jeonseRate: "49~50%",
+        lastTrade: "16.1억 (84㎡ · 26.10.29)", compareBase: 16.1, compareAsk: 15.5, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "신길보라매", name: "신길센트럴자이", dong: "영등포 신길동 · 신풍역", id: "117792", info: "1,008세대 · 2021",
+        saleCnt: 32, jeonseCnt: 12, ask59: 17.0, ask84: 19.3, jeonseRange: "7.4~12.5억", jeonseRate: "43~44%",
+        lastTrade: "17.77억 (59㎡ · 26.09.19)", compareBase: 17.77, compareAsk: 17.0, compareNote: "59㎡ 기준"
+      },
+      {
+        region: "신길보라매", name: "래미안에스티움", dong: "영등포 신길동 · 신풍역", id: "109434", info: "1,722세대 · 2017",
+        saleCnt: 80, jeonseCnt: 7, ask59: 17.0, ask84: 19.5, jeonseRange: "7.5~11.0억", jeonseRate: "45~47%",
+        lastTrade: "19.2억 (84㎡ · 26.08.26)", compareBase: 19.2, compareAsk: 19.5, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "신길보라매", name: "힐스테이트클래시안", dong: "영등포 신길동 · 신풍역", id: "119377", info: "1,476세대 · 2020",
+        saleCnt: 51, jeonseCnt: 14, ask59: 17.3, ask84: 20.5, jeonseRange: "7.7~10.3억", jeonseRate: "45~46%",
+        lastTrade: "17.3억 (59㎡ · 26.11.05)", compareBase: 17.3, compareAsk: 17.3, compareNote: "59㎡(11/6 2층 13.5억 제외)"
+      },
+      {
+        region: "신길보라매", name: "신길파크자이", dong: "영등포 신길동 · 신풍역", id: "121788", info: "641세대 · 2022",
+        saleCnt: 19, jeonseCnt: 14, ask59: 17.5, ask84: 19.5, jeonseRange: "7.8~11.0억", jeonseRate: "47~48%",
+        lastTrade: "19.6억 (84㎡ · 26.07.31)", compareBase: 19.6, compareAsk: 19.5, compareNote: "84㎡ 기준"
+      },
+      {
+        region: "신길보라매", name: "보라매SK뷰", dong: "영등포 신길동 · 신풍역", id: "117254", info: "1,546세대 · 2020",
+        saleCnt: 54, jeonseCnt: 4, ask59: 18.3, ask84: 19.4, jeonseRange: "10.5억", jeonseRate: "51%",
+        lastTrade: "20.95억 (84㎡ · 26.10.14)", compareBase: 20.95, compareAsk: 19.4, compareNote: "84㎡ 기준"
+      }
+    ];
+
+    complexes.forEach(c => {
+      c.gapPct = ((c.compareAsk - c.compareBase) / c.compareBase) * 100;
+    });
+
+    let activeRegion = "ALL";
+    const tbody = document.getElementById("aptBody");
+    const searchInput = document.getElementById("searchInput");
+    const budgetFilter = document.getElementById("budgetFilter");
+    const sortSelect = document.getElementById("sortSelect");
+    const shownCount = document.getElementById("shown-count");
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const b = budgetFilter.value;
+      const s = sortSelect.value;
+
+      let list = complexes.filter(c => {
+        if (activeRegion !== "ALL" && c.region !== activeRegion) return false;
+        if (q && !(c.name + " " + c.dong).toLowerCase().includes(q)) return false;
+        if (b === "13" && c.ask59 > 13.5) return false;
+        if (b === "15" && c.ask59 > 15.0) return false;
+        if (b === "16" && c.ask59 <= 16.0) return false;
+        return true;
+      });
+
+      if (s === "priceAsc") list.sort((a, b) => a.ask59 - b.ask59);
+      else if (s === "gapAsc") list.sort((a, b) => a.gapPct - b.gapPct);
+      else if (s === "listingsDesc") list.sort((a, b) => b.saleCnt - a.saleCnt);
+
+      shownCount.textContent = list.length;
+
+      tbody.innerHTML = list.map(c => {
+        const gap = c.gapPct;
+        const gapSign = gap > 0 ? "+" : "";
+        let pillClass = "pill-amber";
+        if (gap < 0) pillClass = "pill-green";
+        else if (gap >= 5) pillClass = "pill-red";
+
+        const ratio = c.jeonseCnt > 0 ? (c.saleCnt / c.jeonseCnt).toFixed(1) : "-";
+        return `
+          <tr>
+            <td>
+              <a class="apt-name" href="https://new.land.naver.com/complexes/${c.id}" target="_blank" rel="noopener">${c.name} ↗</a>
+              <div class="apt-meta">${c.dong} · ${c.info}</div>
+            </td>
+            <td class="num">
+              매매 ${c.saleCnt} <span class="sub-num">/ 전세 ${c.jeonseCnt}</span>
+              <div class="sub-num">매매/전세 비 ${ratio}배</div>
+            </td>
+            <td class="num">${c.ask59.toFixed(1)}억</td>
+            <td class="num">${c.ask84.toFixed(1)}억</td>
+            <td class="num">
+              ${c.jeonseRange}
+              <div class="sub-num">전세가율 ${c.jeonseRate}</div>
+            </td>
+            <td class="num">${c.lastTrade}</td>
+            <td>
+              <span class="pill ${pillClass}">${gapSign}${gap.toFixed(1)}%</span>
+              <div class="sub-num" style="margin-top:3px;">${c.compareNote}</div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    budgetFilter.addEventListener("change", render);
+    sortSelect.addEventListener("change", render);
+
+    render();
+  </script>
+</body>
+</html>
