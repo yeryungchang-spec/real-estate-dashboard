@@ -279,6 +279,26 @@
 
   /** 매물 대비 거래 비율: 최근 월평균 거래량 / 매물 수 × 100 (거래회전율과 별개 지표) */
   /**
+   * 평형 매물 비중 = 현재 매물 건수 ÷ 해당 평형(합산 시 합산) 전체 세대수 × 100.
+   * 매물 0건이면 0%로 계산하되 '산출 불가'가 아니라 '매물 없음(0.0%)'으로 둔다.
+   */
+  function listingSupplyRatio(opts) {
+    var o = opts || {};
+    var listings = toNum(o.listingCount);
+    var hh = toNum(o.householdsOfType);
+    var ok = listings != null && listings >= 0 && hh != null && hh > 0;
+    return {
+      listingCount: listings,
+      householdsOfType: hh,
+      ratioPct: ok ? round((listings / hh) * 100, 2) : null,
+      status: ok ? STATUS.OK : STATUS.MISSING,
+      statusLabel: ok ? (listings === 0 ? '매물 없음(0.0%)' : '산출') : '세대수 미확보',
+      note: ok ? null : '평형 세대수(householdsOfType)를 확인할 수 없어 매물 비중을 내지 않는다.',
+      formula: '현재 매물 건수 ÷ 평형 전체 세대수 × 100 (유사 평형 합산 시 합산 세대수 기준)'
+    };
+  }
+
+  /**
    * 매물 대비 거래 비율 = 최근 월평균 거래량 ÷ 현재 매물 수 × 100.
    *  - 매물 0건: 비율을 내지 않는다(품귀 상태 — '적체'로 표현하지 않는다).
    *  - 매물 1건 이상·거래 0건: 비율은 0%지만 라벨을 '최근 3개월 무거래'로 따로 둔다.
@@ -1753,6 +1773,7 @@
       askGapPct: askGapPct, fromPeakPct: fromPeakPct, pyeongPriceMan: pricing,
       avg3m: avg3.avg, avg3mWindow: avg3.window, trades2026: sum(series.map(function (m) { return m.count; })),
       turnover: turnover, listingToTrade: listingToTrade, listingSharePct: listingSharePct,
+      listingSupply: listingSupplyRatio({ listingCount: v.listings.dealCount, householdsOfType: v.householdsOfType }),
       jeonseAsk: jeonseAsk, jeonseActual: jeonseActual, highLow: highLow,
       volumeRecovery: recovery, volumeYoY: volumeYoY(null, null),
       listingChange: listingChangeRate(v.listings.dealCount, null),
@@ -2319,6 +2340,6 @@
     REGIME: REGIME, REGIME_ORDER: REGIME_ORDER, CYCLE_PHASES: CYCLE_PHASES,
     tradeMonthlySeries: tradeMonthlySeries, historyStats: historyStats, floorStats: floorStats,
     fairPriceTrackRecord: fairPriceTrackRecord, regimeOfMonth: regimeOfMonth, regimeBacktest: regimeBacktest,
-    irrMonthlyPct: irrMonthlyPct, askPriceBuckets: askPriceBuckets
+    irrMonthlyPct: irrMonthlyPct, askPriceBuckets: askPriceBuckets, listingSupplyRatio: listingSupplyRatio
   };
 });

@@ -876,3 +876,25 @@ test('매물 대비 거래 비율 — 매물 0건은 산출 불가(품귀), 매�
   assert.equal(missing.listingZero, false);
   assert.equal(missing.status, 'missing');
 });
+
+test('평형 매물 비중 — 현재 매물 건수 ÷ 평형 세대수(합산 기준)를 계산하고 0건도 0.0%로 둔다', () => {
+  const a = I.listingSupplyRatio({ listingCount: 9, householdsOfType: 97 });
+  assert.equal(a.ratioPct, 9.28);
+  assert.equal(a.status, 'ok');
+  assert.match(a.formula, /합산 세대수/);
+
+  const zero = I.listingSupplyRatio({ listingCount: 0, householdsOfType: 97 });
+  assert.equal(zero.ratioPct, 0);
+  assert.equal(zero.status, 'ok');
+  assert.match(zero.statusLabel, /0\.0%/);
+
+  const noHh = I.listingSupplyRatio({ listingCount: 5, householdsOfType: null });
+  assert.equal(noHh.ratioPct, null);
+  assert.equal(noHh.status, 'missing');
+
+  const A = I.analyzeAll(DATA, 'smallest');
+  const c = A.complexes.find((x) => x.complexNo === '22555');
+  assert.ok(c.listingSupply.householdsOfType > 0);
+  assert.equal(c.listingSupply.listingCount, c.view.listings.dealCount);
+  assert.ok(c.listingSupply.ratioPct != null);
+});
