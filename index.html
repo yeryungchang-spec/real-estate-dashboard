@@ -76,7 +76,7 @@
   .bars{margin:12px 0 10px; display:grid; gap:6px}
   .bar{display:grid; grid-template-columns:74px 1fr 38px; align-items:center; gap:8px; font-size:11.5px; color:var(--text2)}
   .bar .track{height:6px; background:#EEF1F5; border-radius:999px; overflow:hidden}
-  .bar .fill{height:100%; border-radius:999px; background:var(--blue)}
+  .bar .fill{display:block; height:100%; border-radius:999px; background:var(--blue)}
   .cc .tag{font-size:11.5px; color:var(--text2); display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
   .chips{display:flex; gap:8px; flex-wrap:wrap}
   .chip{font-size:12px; font-weight:700; color:var(--text2); background:#F1F3F6; border:1px solid var(--line); border-radius:999px; padding:5px 11px; cursor:pointer}
@@ -85,8 +85,18 @@
   svg{display:block; width:100%; height:auto}
   .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text2); margin-top:8px}
   .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .chart-scroll{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch}
+  .scroll-tip{display:none}
   .sumrow{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px}
   .sumcard{background:#F7F9FC; border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px}
+  .sumcard .vrow{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .sumcard .vl{font-size:11.5px; color:var(--text3); font-weight:700}
+  .sumcard .yrow{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px}
+  .sumcard .yc{background:#fff; border:1px solid var(--line); border-radius:8px; padding:7px 8px; text-align:center}
+  .sumcard .yc span{display:block; font-size:10.5px; color:var(--text3); font-weight:800; margin-bottom:1px}
+  .sumcard .yc b{font-size:13.5px; font-weight:800; color:var(--text); letter-spacing:-.2px; font-variant-numeric:tabular-nums}
+  .sumcard .chips-s{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+  .sumcard .chips-s .pill{white-space:nowrap}
   .sumcard .l{font-size:12px; color:var(--text3); font-weight:700}
   .sumcard .s+.s{margin-top:10px}
   .sumcard .v{font-size:19px; font-weight:800; margin-top:3px}
@@ -99,29 +109,59 @@
   .factors{display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; margin-top:6px}
   .factor{display:grid; grid-template-columns:88px 1fr 52px; align-items:center; gap:10px; font-size:12.5px; color:var(--text2)}
   .factor .track{height:7px; background:#EEF1F5; border-radius:999px; overflow:hidden}
-  .factor .fill{height:100%; border-radius:999px}
+  .factor .fill{display:block; height:100%; border-radius:999px}
   .bt{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
   .bt .b{background:#F7F9FC; border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 14px}
   .bt .b .k{font-size:11.5px; font-weight:700; color:var(--text3)}
   .bt .b .v{font-size:20px; font-weight:800; margin:2px 0}
   .bt .b .s{font-size:11.5px; color:var(--text2)}
   footer{max-width:1240px; margin:0 auto; padding:26px 20px 40px; font-size:12px; color:var(--text3); line-height:1.8}
+  /* 매수 심리 카드 */
+  .sent{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:2px 0 4px}
+  .sent .s{background:#F7F9FC; border:1px solid var(--line); border-radius:var(--radius-sm); padding:15px 16px 13px}
+  .sent .s.hi{background:var(--blue-soft); border-color:#BFD9FD}
+  .sent .k{font-size:12.5px; font-weight:800; color:var(--text2); display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .sent .v{font-size:27px; font-weight:800; letter-spacing:-.6px; margin:3px 0 1px}
+  .sent .m{font-size:11.8px; color:var(--text3); font-weight:600; min-height:22px}
+  .sent .track{height:8px; background:#E7ECF2; border-radius:999px; overflow:hidden; margin-top:9px}
+  .sent .fill{display:block; height:100%; border-radius:999px}
+  /* 매물 대비 거래 비율 가로 막대 */
+  .rbars{display:grid; gap:7px; margin:14px 0 4px}
+  .rrow{display:grid; grid-template-columns:172px 1fr 58px 156px; align-items:center; gap:12px; font-size:12.3px; color:var(--text2)}
+  .rrow .rn{font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rrow .rtrack{height:9px; background:#EEF1F5; border-radius:999px; overflow:hidden}
+  .rrow .rfill{display:block; height:100%; border-radius:999px}
+  .rrow .rv{font-weight:800; text-align:right; color:var(--text)}
+  .rrow .rc{font-size:11.5px; color:var(--text3); text-align:right; white-space:nowrap}
   @media(max-width:1080px){
     .kpis{grid-template-columns:repeat(2,1fr)}
     .ccc{grid-template-columns:repeat(2,1fr)}
     .grid2,.grid3{grid-template-columns:1fr}
     .sumrow,.bt{grid-template-columns:repeat(2,1fr)}
     .factors{grid-template-columns:1fr}
+    .rrow{grid-template-columns:130px 1fr 52px 112px; gap:8px}
+  }
+  /* 권역·단지 추세 요약 카드는 좀은 화면에서 1열 풀폭으로 */
+  @media(max-width:640px){
+    .sumrow{grid-template-columns:1fr}
   }
   @media(max-width:620px){
     .wrap{padding:0 14px 48px}
     .kpis{grid-template-columns:1fr}
     .ccc{grid-template-columns:1fr}
-    .sumrow,.bt{grid-template-columns:1fr 1fr}
+    .sumrow{grid-template-columns:1fr}
+    .bt{grid-template-columns:1fr 1fr}
     .brand{font-size:17px}
     .brand .sub{display:none}
     section.card{padding:18px 16px}
     .kpi .val{font-size:23px}
+    .sent{grid-template-columns:1fr}
+    .rrow{grid-template-columns:1fr 52px; row-gap:3px}
+    .rrow .rn{grid-column:1 / -1}
+    .rrow .rc{display:none}
+    /* 모바일에서는 차트를 줄이지 않고 가로 스크롤한다 — 글자 12px 이상 확보 */
+    .chart-scroll svg{width:var(--cw,640px); min-width:var(--cw,640px); max-width:none}
+    .scroll-tip{display:block; font-size:11.5px; font-weight:600; color:var(--text3); margin:0 0 6px}
   }
 </style>
 </head>
@@ -155,7 +195,7 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.0.1"></script>
+<script src="indicators.js?v=3.0.2"></script>
 <script>
 (function () {
   'use strict';
@@ -192,9 +232,24 @@
   }
   function monthSpan() { return MONTHS; }
 
+  // ---------------------------------------------------------------- 차트 폭(모바일 가로 스크롤)
+  // 모바일에서는 차트를 카드 폭에 맞춰 축소하지 않고 1:1 크기로 그려 가로로 밀어 본다.
+  // viewBox 단위와 렌더 폭을 같게 두어 축 라벨이 12px 이상으로 읽힌다.
+  const NARROW_MQ = window.matchMedia('(max-width:620px)');
+  function isNarrow() { return NARROW_MQ.matches; }
+  function chartW(kind) {
+    if (!isNarrow()) return 1000;
+    if (kind === 'bars') return 900;
+    if (kind === 'scatter') return 560;
+    return 640; // line / gap
+  }
+  function chartFrame(svg, w) {
+    return `<div class="chart-wrap"><div class="scroll-tip">↔ 옆으로 밀어서 전체 그래프 보기</div><div class="chart-scroll" style="--cw:${w}px">${svg}</div></div>`;
+  }
+
   // ---------------------------------------------------------------- SVG 헬퍼
   function svgLine(opts) {
-    const W = 1000, H = opts.height || 300, padL = 62, padR = 18, padT = 16, padB = 30;
+    const W = chartW('line'), H = opts.height || 300, padL = 62, padR = 18, padT = 16, padB = 30;
     const series = (opts.series || []).filter(s => s && s.points && s.points.some(p => p.v != null));
     const allV = series.flatMap(s => s.points.map(p => p.v)).filter(v => v != null);
     if (!allV.length) return '<div class="empty">표시할 값이 없습니다.</div>';
@@ -210,16 +265,16 @@
     for (let k = 0; k <= ticks; k++) {
       const v = min + ((max - min) * k) / ticks, yy = y(v);
       g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#EEF1F5"/>`;
-      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#8B95A1">${opts.fmtAxis ? opts.fmtAxis(v) : Math.round(v)}</text>`;
+      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#8B95A1">${opts.fmtAxis ? opts.fmtAxis(v) : Math.round(v)}</text>`;
     }
     const step = Math.max(1, Math.ceil(opts.n / 8));
     (opts.labels || []).forEach((lb, i) => {
       if (i % step !== 0 && i !== opts.n - 1) return;
-      g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">${esc(lb)}</text>`;
+      g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#8B95A1">${esc(lb)}</text>`;
     });
     if (opts.refValue != null && opts.refValue >= min && opts.refValue <= max) {
       g += `<line x1="${padL}" y1="${y(opts.refValue).toFixed(1)}" x2="${W - padR}" y2="${y(opts.refValue).toFixed(1)}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
-      if (opts.refLabel) g += `<text x="${W - padR}" y="${(y(opts.refValue) - 6).toFixed(1)}" text-anchor="end" font-size="11" fill="#8B95A1">${esc(opts.refLabel)}</text>`;
+      if (opts.refLabel) g += `<text x="${W - padR}" y="${(y(opts.refValue) - 6).toFixed(1)}" text-anchor="end" font-size="12" fill="#8B95A1">${esc(opts.refLabel)}</text>`;
     }
     series.forEach(s => {
       let d = '', pen = false;
@@ -235,11 +290,11 @@
         g += `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${s.dot || 2.6}" fill="#fff" stroke="${s.color}" stroke-width="1.8"><title>${esc(s.name)} · ${esc(opts.labels[i] || '')} · ${esc(s.tip ? s.tip(p) : p.v)}</title></circle>`;
       });
     });
-    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
   function svgBars(opts) {
-    const W = 1000, H = opts.height || 220, padL = 54, padR = 14, padT = 12, padB = 28;
+    const W = chartW('bars'), H = opts.height || 220, padL = 54, padR = 14, padT = 12, padB = 28;
     const series = opts.series || [];
     const allV = series.flatMap(s => s.points.map(p => p.v)).filter(v => v != null);
     if (!allV.length) return '<div class="empty">표시할 값이 없습니다.</div>';
@@ -250,12 +305,12 @@
     for (let k = 0; k <= 4; k++) {
       const v = (max * k) / 4, yy = padT + ih - (ih * k) / 4;
       g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#EEF1F5"/>`;
-      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#8B95A1">${Math.round(v)}</text>`;
+      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#8B95A1">${Math.round(v)}</text>`;
     }
     const step = Math.max(1, Math.ceil(opts.n / 8));
     (opts.labels || []).forEach((lb, i) => {
       if (i % step !== 0 && i !== opts.n - 1) return;
-      g += `<text x="${(padL + groupW * (i + 0.5)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">${esc(lb)}</text>`;
+      g += `<text x="${(padL + groupW * (i + 0.5)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#8B95A1">${esc(lb)}</text>`;
     });
     series.forEach((s, si) => {
       s.points.forEach((p, i) => {
@@ -265,14 +320,24 @@
         g += `<rect x="${X.toFixed(1)}" y="${(padT + ih - h).toFixed(1)}" width="${(barW - 1).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${s.color}" opacity=".9"><title>${esc(s.name)} · ${esc(opts.labels[i] || '')} · ${p.v}건</title></rect>`;
       });
     });
-    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
   /** 호가 분포 가로 스캐터: x=직전 실거래 대비 괴리율(%), y=행(단지 또는 매물) */
   function svgGapRows(rows, opts) {
     const o = opts || {};
-    const W = 1000, rowH = o.rowH || 34, padL = 205, padR = 54, padT = 26;
+    const W = chartW('gap'), rowH = o.rowH || 34, padR = 54, padT = 26;
     const H = padT + rows.length * rowH + 24;
+    // 왼쪽 단지명이 한 글자도 잘리지 않도록 가장 긴 라벨의 폭을 추정해 왼쪽 여백을 정한다.
+    // 한글·한자 12.6px, 영문·기호·공백 7.2px 기준(font-size 12 bold)에 여백 16px을 더한다.
+    const labelWidth = s => {
+      let w = 0;
+      for (const ch of String(s == null ? '' : s)) {
+        w += /[\u1100-\u11FF\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/.test(ch) ? 12.6 : 7.2;
+      }
+      return w;
+    };
+    const padL = Math.min(270, Math.max(185, Math.ceil(Math.max.apply(null, rows.map(r => labelWidth(r.label)).concat([0])) + 16)));
     let lo = -10, hi = 10;
     rows.forEach(r => [r.min, r.med, r.max].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
     const span = Math.max(6, hi - lo);
@@ -281,14 +346,14 @@
     const tickStep = span > 40 ? 20 : span > 20 ? 10 : 5;
     for (let t = Math.ceil(lo / tickStep) * tickStep; t <= hi; t += tickStep) {
       g += `<line x1="${x(t).toFixed(1)}" y1="${padT - 10}" x2="${x(t).toFixed(1)}" y2="${H - 22}" stroke="#F1F3F6"/>`;
-      g += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
+      g += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
     }
     g += `<line x1="${x(0).toFixed(1)}" y1="${padT - 10}" x2="${x(0).toFixed(1)}" y2="${H - 22}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
-    g += `<text x="${x(0).toFixed(1)}" y="${patTop(padT)}" text-anchor="middle" font-size="11" fill="#8B95A1">직전 실거래 = 0%</text>`;
+    g += `<text x="${x(0).toFixed(1)}" y="${patTop(padT)}" text-anchor="middle" font-size="12" fill="#8B95A1">직전 실거래 = 0%</text>`;
     rows.forEach((r, i) => {
       const cy = padT + i * rowH + rowH / 2;
-      const nm = r.label.length > 15 ? r.label.slice(0, 14) + '…' : r.label;
-      g += `<text x="${padL - 14}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="#4E5968">${esc(nm)}</text>`;
+      const nm = r.label;
+      g += `<text x="${padL - 14}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="12.5" font-weight="700" fill="#4E5968">${esc(nm)}</text>`;
       if (r.min != null && r.max != null) {
         g += `<line x1="${x(r.min).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x(r.max).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${r.color || '#CBD5E1'}" stroke-width="7" stroke-linecap="round" opacity=".35"/>`;
       }
@@ -297,30 +362,30 @@
       if (r.max != null) g += `<rect x="${(x(r.max) - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" rx="1.5" fill="${r.color || '#3182F6'}"><title>${esc(r.label)} · 최고 호가 ${eok0(r.maxMan)} · ${pct(r.max)}</title></rect>`;
     });
     function patTop(t) { return (t - 12).toFixed(1); }
-    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
   /** 개별 매물 스캐터: x=괴리율(%), y=매물(호가 순) */
   function svgAskScatter(asks, base, color) {
     if (!asks || !asks.length || !base) return '<div class="empty">매물 호가 또는 직전 실거래가가 없어 표시할 수 없습니다.</div>';
     const vals = asks.map(p => ((p - base) / base) * 100).sort((a, b) => a - b);
-    const W = 1000, H = 260, padL = 52, padR = 20, padT = 18, padB = 34;
+    const W = chartW('scatter'), H = 260, padL = 52, padR = 20, padT = 18, padB = 34;
     const lo = Math.min(-6, vals[0] - 2), hi = Math.max(6, vals[vals.length - 1] + 2);
     const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
     const y = i => padT + (asks.length === 1 ? (H - padT - padB) / 2 : (i * (H - padT - padB)) / (asks.length - 1));
     let g = '';
     for (let t = Math.ceil(lo / 5) * 5; t <= hi; t += 5) {
       g += `<line x1="${x(t).toFixed(1)}" y1="${padT}" x2="${x(t).toFixed(1)}" y2="${H - padB}" stroke="#F1F3F6"/>`;
-      g += `<text x="${x(t).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
+      g += `<text x="${x(t).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
     }
     g += `<line x1="${x(0).toFixed(1)}" y1="${padT - 6}" x2="${x(0).toFixed(1)}" y2="${H - padB}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
-    g += `<text x="${x(0).toFixed(1)}" y="${padT - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">직전 실거래 ${eok0(base)}</text>`;
+    g += `<text x="${x(0).toFixed(1)}" y="${padT - 8}" text-anchor="middle" font-size="12" fill="#8B95A1">직전 실거래 ${eok0(base)}</text>`;
     asks.forEach((p, i) => {
       const d = ((p - base) / base) * 100;
       g += `<circle cx="${x(d).toFixed(1)}" cy="${y(i).toFixed(1)}" r="6" fill="${color}" opacity=".85"><title>호가 ${eok0(p)} (${pct(d)}) · 직전 실거래 대비</title></circle>`;
     });
-    g += `<text x="${padL}" y="${padT - 8}" font-size="11" fill="#8B95A1">높은 호가 ↑</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+    g += `<text x="${padL}" y="${padT - 8}" font-size="12" fill="#8B95A1">높은 호가 ↑</text>`;
+    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
   // ---------------------------------------------------------------- 점수/등급
@@ -367,12 +432,128 @@
         <span class="pill gray">최저 ${eok0(a.askMan)}</span>
         <span class="pill ${cls(a.price3mPct)}">3M ${pct(a.price3mPct)}</span>
         <span class="pill gray">3년 ${num(t.tradeCount3y || 0)}건</span>
+        <span class="pill ${ratioBand(a.listingToTrade).cls}" title="최근 3개월 월평균 거래량 ÷ 매물 수 × 100 · ${esc(ratioCounts(a.listingToTrade))}">매물 대비 ${ratioText(a.listingToTrade)}</span>
       </div>
     </article>`;
   }
 
   function kpi(lbl, val, sub, tone) {
     return `<div class="kpi"><div class="lbl">${lbl}</div><div class="val num" ${tone ? `style="color:${tone}"` : ''}>${val}</div><div class="sub">${sub}</div></div>`;
+  }
+
+  // ---------------------------------------------------------------- 매물 대비 거래 비율
+  // 계산식: 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100 (indicators.js 의 a.listingToTrade)
+  function ratioBand(lt) {
+    if (!lt || lt.ratioPct == null) return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
+    if (lt.ratioPct >= 10) return { cls: 'green', label: '소화 빠름', color: '#059669' };
+    if (lt.ratioPct >= 5) return { cls: 'blue', label: '보통', color: '#3182F6' };
+    return { cls: 'amber', label: '매물 적체', color: '#D97706' };
+  }
+  function ratioText(lt) {
+    return lt && lt.ratioPct != null ? lt.ratioPct.toFixed(1) + '%' : '–';
+  }
+  function ratioCounts(lt) {
+    if (!lt || lt.avgListingCount == null) return '매물 수 미확보';
+    if (lt.avgListingCount === 0) return '매물 0건 · 산출 불가';
+    const m = lt.avgMonthlyTrades == null ? '–' : lt.avgMonthlyTrades.toFixed(1);
+    return `매물 ${num(lt.avgListingCount)}건 · 월 ${m}건`;
+  }
+
+  function ratioCard() {
+    const rows = ANAL.complexes.map(a => ({ a, lt: a.listingToTrade, band: ratioBand(a.listingToTrade) }))
+      .sort((x, y) => (y.lt && y.lt.ratioPct != null ? y.lt.ratioPct : -1) - (x.lt && x.lt.ratioPct != null ? x.lt.ratioPct : -1));
+    const maxR = Math.max(10, ...rows.map(r => (r.lt && r.lt.ratioPct) || 0));
+    const fast = rows.filter(r => r.lt && r.lt.ratioPct != null && r.lt.ratioPct >= 10).length;
+    const stuck = rows.filter(r => r.lt && r.lt.ratioPct != null && r.lt.ratioPct < 5).length;
+    const noData = rows.filter(r => !r.lt || r.lt.ratioPct == null).length;
+    const body = rows.map(r => {
+      const p = r.lt && r.lt.ratioPct;
+      const w = p == null ? 0 : Math.max(2, (p / maxR) * 100);
+      return `<div class="rrow" title="${esc(r.a.name)} · ${esc(r.band.label)}">
+        <span class="rn">${esc(r.a.name)}</span>
+        <span class="rtrack"><span class="rfill" style="width:${w.toFixed(1)}%;background:${r.band.color}"></span></span>
+        <span class="rv num">${ratioText(r.lt)}</span>
+        <span class="rc">${esc(ratioCounts(r.lt))}</span>
+      </div>`;
+    }).join('');
+    const head = `12개 단지 중 <b>${fast}곳이 10% 이상</b>(매물 소화 빠름), <b>${stuck}곳은 5% 미만</b>(매물 적체)입니다.`
+      + (noData ? ` 매물 0건으로 비율을 낼 수 없는 ${noData}곳은 막대를 비했습니다.` : '');
+    return `
+    <section class="card">
+      <div class="card-h"><h2>매물 대비 거래 비율 — 매물이 얼마나 빨리 소화되는가</h2><span class="hint">최근 3개월 월평균 거래량 ÷ 현재 매물 수</span></div>
+      <p class="lede">${head} 막대가 길수록 매물이 빨리 팔리는 단지이고, 짧을수록 매물이 쌓여 있는 상태라 <b>매수자 입장에서 협상 여지가 큽니다</b>. 매물 수와 월평균 거래 건수를 오른쪽에 같이 적었으니 비율과 함께 보세요.</p>
+      <div class="rbars">${body}</div>
+      <div class="legend"><span><i style="background:#059669"></i>10% 이상 · 소화 빠름</span><span><i style="background:#3182F6"></i>5~10% · 보통</span><span><i style="background:#D97706"></i>5% 미만 · 매물 적체</span></div>
+      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. 10% 이상이면 매물이 빨리 소화되는 편, 5% 미만이면 매물이 쌓여 협상 여지가 큰 상태입니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요. 막대 길이는 단지 간 비교용으로, 가장 큰 값에 맞춰 늘렸습니다.</div>
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 권역별 매물 대비 거래 비율
+  function ratioRegionCard() {
+    const groups = REGIONS.map(r => {
+      const list = ANAL.complexes.filter(a => a.region === r && a.listingToTrade && a.listingToTrade.avgListingCount != null);
+      const tr = list.reduce((s, a) => s + (a.listingToTrade.avgMonthlyTrades || 0), 0);
+      const ld = list.reduce((s, a) => s + (a.listingToTrade.avgListingCount || 0), 0);
+      const ratio = ld ? (tr / ld) * 100 : null;
+      return { r, ratio, tr, ld, n: list.length, band: ratioBand({ ratioPct: ratio }) };
+    }).sort((x, y) => (y.ratio == null ? -1 : y.ratio) - (x.ratio == null ? -1 : x.ratio));
+    const maxR = Math.max(10, ...groups.map(g => g.ratio || 0));
+    const body = groups.map(g => `<div class="rrow" title="${esc(g.r)} · ${esc(g.band.label)}">
+        <span class="rn" style="color:${COLORS[g.r]}">${esc(g.r)}</span>
+        <span class="rtrack"><span class="rfill" style="width:${g.ratio == null ? 0 : Math.max(2, (g.ratio / maxR) * 100).toFixed(1)}%;background:${g.band.color}"></span></span>
+        <span class="rv num">${g.ratio == null ? '–' : g.ratio.toFixed(1) + '%'}</span>
+        <span class="rc">매물 ${num(g.ld)}건 · 월 ${g.tr.toFixed(1)}건</span>
+      </div>`).join('');
+    return `
+    <section class="card">
+      <div class="card-h"><h2>권역별 매물 대비 거래 비율</h2><span class="hint">권역 매물 합계 대비 월평균 거래 합계</span></div>
+      <p class="lede">소속 단지의 매물 수와 최근 3개월 월평균 거래량을 권역별로 합산했습니다. 비율이 높은 권역은 매물이 빨리 빠지고, 낮은 권역은 매물이 쌓여 <b>가격 협상 여지가 큽니다</b>.</p>
+      <div class="rbars">${body}</div>
+      <div class="guide"><b>계산식</b> · 권역 합산 월평균 거래량 ÷ 권역 합산 현재 매물 수 × 100(단지별 수치를 단순 합산). 단지별 비교는 <b>전체</b> 탭의 '매물 대비 거래 비율' 카드에 있습니다.</div>
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 매수 심리(KB 매수우위지수)
+  function sentimentCard() {
+    const s = DATA.macro.sentiment || {};
+    const reg = s.regions || {};
+    const pick = key => {
+      const v = reg[key];
+      if (v == null) return null;
+      return typeof v === 'number' ? { value: v, changeP: null } : v;
+    };
+    const seoul = n(s.buyAdvantageIndex);
+    const gm = pick('gangnam11') || pick('강남');
+    const gb = pick('gangbuk14') || pick('강북');
+    const gmVal = gm && n(gm.value) != null ? n(gm.value) : null;
+    const diff = seoul != null && gmVal != null ? seoul - gmVal : null;
+    const block = (title, sub, value, changeP, hi) => {
+      const v = n(value);
+      const w = v == null ? 0 : Math.max(2, Math.min(100, v));
+      const color = v == null ? '#8B95A1' : (v < 100 ? (hi ? '#1B64DA' : '#3182F6') : '#E11D48');
+      const chg = changeP == null ? '' : `<span class="pill ${changeP > 0 ? 'red' : 'blue'}">전주 ${changeP > 0 ? '+' : ''}${Number(changeP).toFixed(1)}p</span>`;
+      return `<div class="s${hi ? ' hi' : ''}">
+        <div class="k">${esc(title)}</div>
+        <div class="v num" style="color:${color}">${v == null ? '–' : v.toFixed(1)}</div>
+        <div class="m">${chg} ${esc(sub)}</div>
+        <div class="track"><span class="fill" style="width:${w.toFixed(1)}%;background:${hi ? '#1B64DA' : '#7FB0F5'}"></span></div>
+      </div>`;
+    };
+    const seoulChg = n(s.changeP);
+    const base = (s.baseDate ? s.baseDate + ' 기준' : '기준일 미상')
+      + (s.publishedAt ? ' · ' + String(s.publishedAt).slice(5).replace('-', '.') + ' 발표' : '');
+    return `
+    <section class="card">
+      <div class="card-h"><h2>매수 심리 — KB 매수우위지수</h2><span class="hint">${esc(base || '기준일 미상')} · 0~200 · 100 미만이면 매수자 우위</span></div>
+      <p class="lede">지수가 낮을수록 사려는 사람보다 팔려는 사람이 많다는 뜻입니다. 서울 전체는 <b>${seoul == null ? '–' : seoul.toFixed(1)}</b>${seoulChg == null ? '' : ` (전주 ${seoulChg > 0 ? '+' : ''}${seoulChg.toFixed(1)}p)`}, 영등포·동작·강서가 들어가는 <b>강남 11개구는 ${gmVal == null ? '–' : gmVal.toFixed(1)}</b>${gm && gm.changeP != null ? ` (${gm.changeP > 0 ? '+' : ''}${Number(gm.changeP).toFixed(1)}p)` : ''}로 ${diff == null ? '서울 평균과 차이가 있습니다' : `서울 평균보다 ${Math.abs(diff).toFixed(1)}p ${diff > 0 ? '낮습니다' : '높습니다'}`}.</p>
+      <div class="sent">
+        ${block('서울 전체', '서울 평균', seoul, seoulChg, false)}
+        ${block('관심 서울 권역 · 강남 11개구', '영등포·동작·강서 포함', gmVal, gm && gm.changeP, true)}
+        ${block('강북 14개구', '서울 나머지 자치구', gb && n(gb.value), gb && gb.changeP, false)}
+      </div>
+      <div class="note">막대는 0~100 눈금이고 오른쪽 끝(100)이 매수자·매도자 균형입니다. 왼쪽으로 갈수록 살 사람이 적어 <b>매수자가 유리한 국면</b>입니다.</div>
+      <div class="guide"><b>이 카드 보는 법</b> · KB 매수우위지수는 중개업소 설문으로 0~200 범위이며 100 미만이면 매수자 우위입니다. 자치구별 수치는 KB 주간 동향에 공표되지 않아, 영등포·동작·강서가 속한 <b>강남 11개구(${gmVal == null ? '–' : gmVal.toFixed(1)})를 관심 서울 권역의 대용</b>으로 봅니다. 철산이 있는 광명시는 경기도라 이 지수에 들어가지 않습니다.</div>
+    </section>`;
   }
 
   // ---------------------------------------------------------------- 탭: 전체
@@ -421,6 +602,8 @@
       ${kpi('서울 미분양', num(mUnsold.seoul.total) + '호', `전월 대비 ${pct(mUnsold.seoul.changeMoMPct)} · 관심권역 0호`, '#059669')}
     </div>
 
+    ${sentimentCard()}
+
     <section class="card" style="margin-top:20px">
       <div class="card-h"><h2>호가 분포 — 직전 실거래 대비 얼마나 높은가</h2><span class="hint">최저 · 중위 · 최고 호가</span></div>
       <p class="lede">막대는 매물 호가 범위, 점은 중위, 사각형은 최저·최고입니다. 0% 선이 직전 실거래가이므로 <b>점이 0%보다 왼쪽이면 시세보다 싼 매물</b>입니다.</p>
@@ -428,6 +611,8 @@
       <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span>□ 최저 호가 · ● 중위 호가 · ■ 최고 호가</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 최저 호가가 0% 아래(파란 영역)면 직전 실거래보다 싼 급매가 있다는 뜻이고, 중위와 최고가 모두 0% 위에 몰려 있으면 호가가 실거래를 앞서 올라간 상태입니다. 최저와 최고의 폭이 넓을수록 <b>저층·세안고·올수리</b>처럼 조건 차이가 큰 매물이 섞여 있다는 신호입니다.</div>
     </section>
+
+    ${ratioCard()}
 
     <section class="card">
       <div class="card-h"><h2>7대 영역 판정</h2><span class="hint">시장 · 공급 · 전세 · 가격 · 입지 · 금융 · 위험</span></div>
@@ -528,12 +713,16 @@
     <section class="card">
       <div class="card-h"><h2>권역별 3년 가격 흐름 (2024.01 = 100)</h2><span class="hint">상승률 비교</span></div>
       ${svgLine({ series: idxSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 260, refValue: 100, refLabel: '2024.01 = 100' })}
+      <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${esc(x.r)}</span>`).join('')}<span>— — 2024.01 = 100</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 100 위로 올라간 폭이 3년 상승률입니다. 120이면 3년간 +20%. 상승폭이 큰 권역은 이미 선반영됐을 수 있으니 <b>호가 괴리</b>와 함께 보세요.</div>
     </section>
+
+    ${ratioRegionCard()}
 
     <section class="card">
       <div class="card-h"><h2>단지별 호가 괴리 비교</h2><span class="hint">직전 실거래 대비 %</span></div>
       ${svgGapRows(rows, { rowH: 30 })}
+      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span>□ 최저 호가 · ● 중위 호가 · ■ 최고 호가</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 0% 왼쪽은 실거래보다 싼 호가, 오른쪽은 비싼 호가입니다. 중위가 0% 근처면 호가가 시세에 붙어 있어 협상 여지가 적고, 최저만 크게 왼쪽이면 급매 1~2건이 섞인 상태입니다.</div>
     </section>`;
   }
@@ -592,7 +781,7 @@
       ${kpi('최저 매매 호가', eok0(L.minAskMan), `중위 ${eok0(L.medianAskMan)} · 최고 ${eok0(L.maxAskMan)}`, '#3182F6')}
       ${kpi('직전 실거래', eok0(base), `${esc((v.recentTrade && v.recentTrade.date) || '–')} 기준 중위가`)}
       ${kpi('최저 호가 괴리', pct(a.askGapPct), `최저 호가가 실거래 대비 ${a.askGapPct == null ? '–' : (a.askGapPct > 0 ? '높음' : '낮음')}`, a.askGapPct > 0 ? '#E11D48' : '#3182F6')}
-      ${kpi('매물 / 3년 거래', `${num(L.smallestDeal)}건 / ${num(v.tradeCount3y)}건`, `거래회전율 ${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'} (3개월/세대수)`)}
+      ${kpi('매물 대비 거래비율', ratioText(a.listingToTrade), `<span class="pill ${ratioBand(a.listingToTrade).cls}">${ratioBand(a.listingToTrade).label}</span> ${esc(ratioCounts(a.listingToTrade))}`, ratioBand(a.listingToTrade).color)}
     </div>
 
     <section class="card" style="margin-top:20px">
@@ -611,8 +800,8 @@
       <div class="card-h"><h2>매물 호가 분포</h2><span class="hint">${num(asks.length)}건 · 직전 실거래 대비</span></div>
       <p class="lede">각 점이 매물 1건입니다. 오른쪽일수록 직전 실거래보다 비싼 호가이고, 위쪽은 높은 호가입니다. 0% 선 왼쪽에 점이 있으면 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
       ${svgAskScatter(asks, base, '#3182F6')}
-      <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span></div>
-      <div class="guide"><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
+      <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span><span>매물 <b>${num(L.smallestDeal)}건</b></span><span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span><span>매물 대비 거래 <b>${ratioText(a.listingToTrade)}</b></span><span>거래회전율 <b>${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'}</b></span></div>
+      <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade))}). 10% 이상이면 매물 소화가 빠른 편, 5% 미만이면 매물이 쌓여 협상 여지가 큰 상태이고, 매물이 0건이면 비율을 내지 않고 '–'로 둡니다. 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
     </section>
 
     <section class="card">
@@ -670,16 +859,24 @@
       return { s, avg24: avg(2024), avg25: avg(2025), avg26: avg(2026), lo, hi, cur, v3, p3, chg: p3 ? ((v3 - p3) / p3) * 100 : null };
     });
 
-    const yearCards = yearStats.map(y => `
+    const yearCards = yearStats.map(y => {
+      const hiPct = y.cur != null && y.hi ? ((y.cur - y.hi) / y.hi) * 100 : null;
+      const tone = hiPct == null ? 'gray' : hiPct >= -2 ? 'red' : hiPct <= -10 ? 'blue' : 'gray';
+      return `
       <div class="sumcard">
         <div class="l" style="color:${y.s.color}">${esc(y.s.name)}</div>
-        <div class="v num">${eok0(y.cur)}</div>
-        <div class="s">2024 ${eok0(y.avg24)} → 2025 ${eok0(y.avg25)} → 2026 ${eok0(y.avg26)}</div>
-        <div class="s">
-          <span class="pill ${y.cur != null && y.hi ? (y.cur >= y.hi * 0.98 ? 'red' : y.cur <= y.lo * 1.02 ? 'blue' : 'gray') : 'gray'}">3년 ${eok0(y.lo)}~${eok0(y.hi)} 대비 ${y.cur != null && y.hi ? (((y.cur - y.hi) / y.hi) * 100).toFixed(1) + '%' : '–'}</span>
-          <span class="pill ${y.chg == null ? 'gray' : y.chg >= 0 ? 'red' : 'blue'}">3개월 거래 ${y.v3}건 (${y.chg == null ? '–' : pct(y.chg)})</span>
+        <div class="vrow"><div class="v num">${eok0(y.cur)}</div><div class="vl">최근월 중위 실거래가</div></div>
+        <div class="yrow">
+          <div class="yc"><span>2024</span><b>${eok0(y.avg24)}</b></div>
+          <div class="yc"><span>2025</span><b>${eok0(y.avg25)}</b></div>
+          <div class="yc"><span>2026</span><b>${eok0(y.avg26)}</b></div>
         </div>
-      </div>`).join('');
+        <div class="chips-s">
+          <span class="pill ${tone}" title="3년 저점 ${eok0(y.lo)} ~ 고점 ${eok0(y.hi)}">3년 고점 대비 ${hiPct == null ? '–' : (hiPct > 0 ? '+' : '') + hiPct.toFixed(1) + '%'}</span>
+          <span class="pill ${y.chg == null ? 'gray' : y.chg >= 0 ? 'red' : 'blue'}">최근 3개월 ${y.v3}건${y.chg == null ? '' : ' (' + pct(y.chg) + ')'}</span>
+        </div>
+      </div>`;
+    }).join('');
 
     const volSeries = seriesSet.map(s => ({ name: s.name, color: s.color, points: s.counts.map(v => ({ v })) }));
 
@@ -705,7 +902,7 @@
     <section class="card">
       <div class="card-h"><h2>연도별 요약 · 지금 위치</h2><span class="hint">2024 평균 → 2025 평균 → 2026 평균</span></div>
       <div class="sumrow">${yearCards}</div>
-      <div class="guide"><b>이 숫자 보는 법</b> · 2024→2025→2026 평균이 계단처럼 오르면 꾸준한 상승, 2026이 꺾이면 조정 초입입니다. '3년 저점~고점 대비'가 고점의 98% 이상이면 신고가 부근(추격 주의), 저점의 102% 이내면 바닥 부근입니다.</div>
+      <div class="guide"><b>이 숫자 보는 법</b> · 카드 위 큰 숫자는 최근월(2026.11) 중위 실거래가이고, 2024·2025·2026 칸은 각 해 월별 중위가의 평균입니다. 연도 평균이 계단처럼 오르면 꾸준한 상승, 2026이 꺾이면 조정 초입입니다. '3년 고점 대비'가 -2% 이내면 신고가 부근(추격 주의), -10% 이하이면 조정이 깊은 구간입니다.</div>
     </section>
 
     <section class="card">
@@ -724,6 +921,7 @@
         });
         return svgLine({ series: idx, labels, n: MONTHS.length, height: 260, refValue: 100, refLabel: '출발점 = 100' });
       })()}
+      <div class="legend">${seriesSet.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}<span>— — 출발점 = 100</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 출발점을 100으로 맞춰 비교한 그림입니다. 130이면 3년간 +30%. 상승률이 큰 쪽이 더 비싸진 것이니, 점수(가격 저평가 항목)와 함께 보면 추격 매수 여부를 판단할 수 있습니다.</div>
     </section>`;
   }
@@ -774,7 +972,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.0.1', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.0.2', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};
@@ -782,6 +980,13 @@
       if (stamp) stamp.textContent = `기준 ${DATA.updatedAt || '–'} · 3개년 ${meta.coverage ? meta.coverage.monthCount : 35}개월 · v${meta.schemaVersion || '3.0'}`;
       bindChrome();
       render();
+      // 창 폭이 바뀌면(모바일↔PC) 차트 viewBox 폭과 렌더 크기를 다시 맞춘다.
+      let narrowNow = isNarrow();
+      window.addEventListener('resize', () => {
+        if (isNarrow() === narrowNow) return;
+        narrowNow = isNarrow();
+        if (ANAL) render();
+      });
     } catch (err) {
       document.getElementById('main').innerHTML = `<div class="card"><b>데이터를 불러오지 못했습니다.</b><div class="note">${esc(err.message)}</div></div>`;
     }

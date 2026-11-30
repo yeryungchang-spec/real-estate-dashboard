@@ -141,9 +141,14 @@ macro["volumeMarket"] = {
     "unavailable": {"yoyPct": "2025년 동월 거래량 미수집"}
 }
 macro["sentiment"] = {
-    "buyAdvantageIndex": 51.1, "baseDate": "2026-11-29", "source": "KB부동산",
-    "regions": {"강남": 45.1, "강북": 58.0},
-    "note": "100 미만 매수우위"
+    "buyAdvantageIndex": 51.1, "changeP": -4.0, "prevWeek": 55.1,
+    "baseDate": "2026-11-23", "publishedAt": "2026-11-26",
+    "source": "KB부동산 주간 아파트 매수우위지수", "districtLevelPublished": False,
+    "regions": {
+        "gangnam11": {"label": "강남 11개구", "scope": "영등포·동작·강서 포함", "value": 45.1, "changeP": -5.9, "prevWeek": 51.0},
+        "gangbuk14": {"label": "강북 14개구", "value": 58.0, "changeP": -1.8, "prevWeek": 59.8}
+    },
+    "note": "100 미만 매수자 우위·100 초과 매도자 우위. 자치구별 수치는 KB 주간 동향에 공표되지 않아 관심 서울 권역(영등포·동작·강서)은 강남 11개구 값을 대용으로 본다. 철산(광명시)은 경기도로 이 지수에 포함되지 않는다."
 }
 macro["jeonseMarket"] = {
     "seoulWeeklyChangePct": 0.15,

@@ -231,6 +231,14 @@ if (!macro || typeof macro !== 'object') {
 
   const sent = macro.sentiment;
   if (!sent || !isNum(sent.buyAdvantageIndex)) err('macro.sentiment.buyAdvantageIndex 누락');
+  else {
+    if (sent.changeP != null && !isNum(sent.changeP)) err('macro.sentiment.changeP 숫자 아님');
+    Object.entries(sent.regions || {}).forEach(([k, v]) => {
+      const val = typeof v === 'number' ? v : (v && v.value);
+      if (!isNum(val) || val <= 0 || val > 200) err(`macro.sentiment.regions.${k} 값 오류(${JSON.stringify(v)})`);
+      if (typeof v === 'object' && v && v.changeP != null && !isNum(v.changeP)) err(`macro.sentiment.regions.${k}.changeP 숫자 아님`);
+    });
+  }
 
   const jm = macro.jeonseMarket;
   if (!jm || !isNum(jm.supplyDemandIndex)) err('macro.jeonseMarket.supplyDemandIndex 누락');

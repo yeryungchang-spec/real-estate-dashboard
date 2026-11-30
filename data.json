@@ -9424,7 +9424,7 @@
           {
             "label": "서울 매수우위지수(KB)",
             "value": "51.1",
-            "sub": "연중 최저 (100 미만 매수우위 · 강남 45.1 / 강북 58.0)"
+            "sub": "연중 최저 (100 미만 매수우위 · 강남 11개구 45.1 / 강북 14개구 58.0)"
           },
           {
             "label": "서울 아파트 거래량(10월)",
@@ -9827,13 +9827,28 @@
     },
     "sentiment": {
       "buyAdvantageIndex": 51.1,
-      "baseDate": "2026-11-29",
-      "source": "KB부동산",
+      "changeP": -4.0,
+      "prevWeek": 55.1,
+      "baseDate": "2026-11-23",
+      "publishedAt": "2026-11-26",
+      "source": "KB부동산 주간 아파트 매수우위지수",
+      "districtLevelPublished": false,
       "regions": {
-        "강남": 45.1,
-        "강북": 58.0
+        "gangnam11": {
+          "label": "강남 11개구",
+          "scope": "영등포·동작·강서 포함",
+          "value": 45.1,
+          "changeP": -5.9,
+          "prevWeek": 51.0
+        },
+        "gangbuk14": {
+          "label": "강북 14개구",
+          "value": 58.0,
+          "changeP": -1.8,
+          "prevWeek": 59.8
+        }
       },
-      "note": "100 미만 매수우위"
+      "note": "100 미만 매수자 우위·100 초과 매도자 우위. 자치구별 수치는 KB 주간 동향에 공표되지 않아 관심 서울 권역(영등포·동작·강서)은 강남 11개구 값을 대용으로 본다. 철산(광명시)은 경기도로 이 지수에 포함되지 않는다."
     },
     "jeonseMarket": {
       "seoulWeeklyChangePct": 0.15,
@@ -10023,7 +10038,7 @@
   "meta": {
     "schemaVersion": "3.0",
     "calculationVersion": "2.1.0",
-    "dataVersion": "2026-11-30.4",
+    "dataVersion": "2026-11-30.5",
     "fetchedAt": "2026-11-30T18:10:00+09:00",
     "lastSuccessAt": "2026-11-30T18:10:00+09:00",
     "referenceMonth": "2026-11",
