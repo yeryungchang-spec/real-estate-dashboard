@@ -1209,6 +1209,10 @@
     const liqHh = a.listingSupply ? a.listingSupply.householdsOfType : null;
     const liqShare = a.listingSupply ? a.listingSupply.ratioPct : null;
     const liqT3 = liq.count3m != null ? liq.count3m : (a.listingToTrade ? a.listingToTrade.count3m : null);
+    const liqStateShort = rSt.key === 'no-listing' ? '품귀' : rSt.key === 'no-trade' ? '적체' : rSt.key === 'active' ? '소화' : '미확인';
+    const liqStateSub = rSt.key === 'no-listing' ? '매물 0건 — 팔 물건이 없어 거래가 없는 상태'
+      : rSt.key === 'no-trade' ? `매물 ${num(liqListing)}건 있는데 3개월 거래 0건 — 안 팔리는 상태`
+        : rSt.key === 'active' ? `매물 ${num(liqListing)}건 · 3개월 거래 ${num(liqT3)}건` : '매물 수를 확인하지 못함';
     return `
     <section class="card">
       <div class="card-h" style="align-items:center">
@@ -1234,7 +1238,7 @@
       <div class="card-h"><h2>환금성 — 매물이 없어서 거래가 없는 건지, 매물이 있는데 안 팔리는 건지</h2><span class="hint">현재 매물 · 최근 3개월 거래 · 소화 속도</span></div>
       <p class="lede">이 카드 하나로 세 가지를 구분합니다. <b>① 매물 0건이면 품귀</b>(팔 물건이 없어 거래가 없는 상태), <b>② 매물은 있는데 최근 3개월 거래 0건이면 적체</b>(안 팔리는 상태), <b>③ 둘 다 있으면 소화</b>입니다. 지금 이 단지는 <span class="pill ${rSt.cls}">${esc(rSt.label)}</span>입니다.</p>
       <div class="kpis">
-        ${kpi('매물 유무 · 상태', esc(rSt.label), liqListing == null ? '매물 수 미확보' : (liqListing === 0 ? '현재 매물 0건 — 품귀(적체 아님)' : `매물 ${num(liqListing)}건 있음`), rSt.color)}
+        ${kpi('매물 유무 · 상태', liqStateShort, esc(liqStateSub), rSt.color)}
         ${kpi('현재 매물 / 모수', liqListing == null ? '–' : num(liqListing) + '건', liqHh == null ? '모수 세대수 미확보' : `모수 ${num(liqHh)}세대 중 ${liqShare == null ? '–' : liqShare.toFixed(1) + '%'}`, '#3182F6')}
         ${kpi('최근 3개월 거래', liqT3 == null ? '–' : num(liqT3) + '건', liqT3 == null ? '실거래 미확보' : `월평균 ${(liqT3 / 3).toFixed(1)}건 · 6개월 ${num(liq.count6m)}건`, liqT3 === 0 ? '#E11D48' : '#059669')}
         ${kpi('매물 소화개월수', liq.sellThroughMonths == null ? '–' : liq.sellThroughMonths + '개월', liq.sellThroughNote ? esc(liq.sellThroughNote) : '현재 매물 ÷ 최근 3개월 월평균 거래', '#D97706')}
