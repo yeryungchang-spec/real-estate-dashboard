@@ -1434,7 +1434,7 @@
                 <div class="sb-top">
                   <div>
                     <div class="sb-name"><span class="sb-rank">#${idx + 1}</span>${c.name}</div>
-                    <div class="sb-meta">${c.region} · ${c.approvedYear}년 · ${c.view.typeLabel.split(' ')[0]} · 호가 ${fmtEokShort(c.view.listings.minAskMan)}</div>
+                    <div class="sb-meta">${c.region} · ${c.approvedYear}년 · ${c.view.typeLabel.split(' ')[0]} · 호가 ${eokShort(c.askMan)}</div>
                   </div>
                   <div class="sb-score ${scoreCls(sc)}">${sc == null ? '-' : sc.toFixed(1)}<small>${s.coverage.present}/${s.coverage.total} · ${s.reliability.label}</small></div>
                 </div>
