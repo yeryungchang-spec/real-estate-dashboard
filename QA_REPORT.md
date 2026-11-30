@@ -208,11 +208,19 @@
 | 10 | 배포 후 실제 접속 | HTTP 200, 콘솔 오류 0, 5질문·시뮬레이터 동작 | 아래 §6 | 통과 |
 | 11 | 자동 수집 성공/실패(검증 스크립트) | 정상 exit 0, 깨진 데이터 exit 1 | 0 / 1 | 통과(워크플로 등록은 권한 문제로 미완) |
 
-## 6. 배포·라이브 확인
+## 6. 배포·라이브 확인 (실행 결과)
 
-- 커밋 `fab93e9` push → GitHub Pages 빌드 → https://yeryungchang-spec.github.io/real-estate-dashboard/
-- 확인 항목: `index.html`·`indicators.js`·`data.json` HTTP 200, 콘솔 오류 0건, 5질문 카드·시뮬레이터 탭 렌더.
-- 스크린샷: `downloads/dashboard-v31-overview.png`, `downloads/dashboard-v31-sim.png`, `downloads/dashboard-v31-mobile.png`
+- 배포: 커밋 `c43be8f` (cache-bust `indicators.js?v=3.1.1`) → GitHub Pages 빌드 `built` → https://yeryungchang-spec.github.io/real-estate-dashboard/
+- 라이브 HTML/`indicators.js`/`data.json` **HTTP 200**, 페이지 오류 0건.
+- 헤드리스 DOM으로 라이브 페이지를 실제 로드해 확인한 값:
+  - 탭 5개: 전체 · 지역별 · 단지별 · 추세 · **시뮬레이터**
+  - 5질문 카드 렌더, 12개 단지 요약 "답한 질문 5/5 · 양호 1 · 주의 2 · 위험 2 → 신중"
+  - 2번 질문: "자기자본 −3.39억(−59.5%)" (13억·대출 60%·2년 기준)
+  - 단지 상세 카드 5종(적정가·5질문·전세/역전세·미래공급·환금성) 모두 렌더
+  - 시뮬레이터: 월 상환액 424만(7.8억·5.11%·30년), 손익분기 14.45억(+11.2%), 금리 4·5·6·7% 표(372/419/468/519만), +1%p 473만·+2%p 525만, 3·5·10년 세후 표(−33.0%/−47.9%/−82.8%, 보합 가정)
+  - 입력 변경 동작: 금리 5.11→6% 입력 시 월 상환액 424→468만, 손익분기 14.45→14.59억으로 재계산
+- 모바일: `mobile-test.html`의 390×844 iframe에서 실제 렌더 확인 — KPI 1열 스택, 탭 가로 스크롤, 5질문 카드 정상.
+- 스크린샷(육안 확인): `downloads/dashboard-v31-overview-5q.png`, `downloads/dashboard-v31-simulator.png`, `downloads/dashboard-v31-mobile-390.png`
 
 ## 7. 향후 과제
 
