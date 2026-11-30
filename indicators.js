@@ -1955,7 +1955,25 @@
           var gaps = complexes.map(function (c) { return c.liquidity.monthsSinceLastTrade; }).filter(function (v) { return v != null; });
           return gaps.length ? Math.min.apply(null, gaps) : null;
         })(),
-        turnover: { rateHouseholdsPct: agg.turnover.length ? round(median(agg.turnover), 2) : null }
+        turnover: { rateHouseholdsPct: (function () {
+          var t = 0, h = 0;
+          complexes.forEach(function (c) {
+            t += (c.liquidity.count3m || 0);
+            var d = c.turnover && c.turnover.denominator ? c.turnover.denominator.householdsOfType : null;
+            if (d) h += d;
+          });
+          return h > 0 ? round((t / h) * 100, 2) : null;
+        })() },
+        turnoverRatePct: (function () {
+          var t = 0, h = 0;
+          complexes.forEach(function (c) {
+            t += (c.liquidity.count3m || 0);
+            var d = c.turnover && c.turnover.denominator ? c.turnover.denominator.householdsOfType : null;
+            if (d) h += d;
+          });
+          return h > 0 ? round((t / h) * 100, 2) : null;
+        })(),
+        trade3m: complexes.reduce(function (a, c) { return a + (c.liquidity.count3m || 0); }, 0)
       }
     };
     var aggregateQuestions = evaluateFiveQuestions(aggregateCtx);
@@ -2575,7 +2593,7 @@
     var longHold = {
       key: 'longHold', label: '장기 보유 가능성',
       status: holdRows.length ? STATUS.OK : STATUS.MISSING,
-      statusLabel: holdRows.length ? '산출' : '데이터 부족',
+      statusLabel: !holdRows.length ? '데이터 부족' : (toNum(o.monthlyIncomeMan) == null ? '소득 미입력 — 매도 후 현금만 산출' : '산출'),
       rows: holdRows,
       annualOutflowMan: annualOut == null ? null : Math.round(annualOut),
       outflowToIncomePct: burdenPct,
