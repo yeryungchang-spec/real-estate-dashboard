@@ -348,7 +348,7 @@
     const bars = fs.map(f => {
       const s = f.score == null ? null : Math.round(f.score);
       return `<div class="bar" title="${esc(f.label)} · 점수 ${s == null ? '–' : s}/100 · 가중치 ${f.weight}%">
-        <span>${esc(FACTOR_KO[f.key] || f.label)}</span>
+        <span>${esc(f.label)}</span>
         <span class="track"><span class="fill" style="width:${s == null ? 0 : s}%;background:${scoreColor(s)}"></span></span>
         <span class="num" style="text-align:right;color:#8B95A1">${s == null ? '–' : s}</span></div>`;
     }).join('');
@@ -362,7 +362,7 @@
       <div class="bars">${bars}</div>
       <div class="tag">
         <span class="pill gray">최저 ${eok0(a.askMan)}</span>
-        <span class="pill ${cls(t.price3mPct)}">3M ${pct(t.price3mPct)}</span>
+        <span class="pill ${cls(a.price3mPct)}">3M ${pct(a.price3mPct)}</span>
         <span class="pill gray">3년 ${num(t.tradeCount3y || 0)}건</span>
       </div>
     </article>`;
@@ -376,7 +376,7 @@
   function renderOverview() {
     const m = ANAL.market, mUnsold = DATA.macro.unsold;
     const avg = ANAL.averageComplexScore;
-    const tot3y = ANAL.complexes.reduce((s, c) => s + (c.view.trades3y || 0), 0);
+    const tot3y = ANAL.complexes.reduce((s, c) => s + (c.view.tradeCount3y || 0), 0);
     const last3 = ANAL.complexes.reduce((s, c) => s + (c.avg3m || 0), 0);
     const g = gradeOf(m.score);
     const rows = ANAL.complexes.map(c => {
@@ -553,7 +553,7 @@
     const factorRows = factors.map(f => {
       const s = f.score == null ? null : Math.round(f.score);
       return `<div class="factor" title="${esc(f.label)} · 가중치 ${f.weight}%">
-        <span>${esc(FACTOR_KO[f.key] || f.label)}</span>
+        <span>${esc(f.label)}</span>
         <span class="track"><span class="fill" style="width:${s == null ? 0 : s}%;background:${scoreColor(s)}"></span></span>
         <span class="num" style="text-align:right;color:#4E5968">${s == null ? '–' : s}</span></div>`;
     }).join('');
