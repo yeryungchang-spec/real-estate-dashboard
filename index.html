@@ -164,7 +164,8 @@
   .sent .fill{display:block; height:100%; border-radius:999px}
   /* 매물 대비 거래 비율 가로 막대 */
   .rbars{display:grid; gap:7px; margin:14px 0 4px}
-  .rrow{display:grid; grid-template-columns:172px 1fr 58px 156px; align-items:center; gap:12px; font-size:12.3px; color:var(--text2)}
+  .rrow{display:grid; grid-template-columns:172px 1fr 58px 178px; align-items:center; gap:12px; font-size:12.3px; color:var(--text2)}
+  .rrow .rc .pill{white-space:nowrap}
   .rrow .rn{font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .rrow .rtrack{height:9px; background:#EEF1F5; border-radius:999px; overflow:hidden}
   .rrow .rfill{display:block; height:100%; border-radius:999px}
@@ -792,7 +793,7 @@
       return { key: 'no-listing', label: '매물 없음 · 품귀', cls: 'gray', color: '#CBD5E1' };
     }
     if (lt.state === 'no-trade' || lt.tradeZero === true || lt.ratioPct === 0) {
-      return { key: 'no-trade', label: '매물 있는데 3개월 거래 0건 · 적체', cls: 'amber', color: '#94A3B8' };
+      return { key: 'no-trade', label: '적체 · 3개월 0건', cls: 'amber', color: '#94A3B8' };
     }
     if (lt.state === 'active' || (lt.avgListingCount > 0 && lt.avgMonthlyTrades > 0)) {
       return { key: 'active', label: '매물 · 거래 모두 있음', cls: 'green', color: '#059669' };
@@ -1800,7 +1801,7 @@
     const bar = document.getElementById('jumpBar');
     if (!bar || bar.hidden || !JUMP_TARGETS.length) return;
     const chips = Array.from(bar.querySelectorAll('[data-jump]'));
-    const line = jumpOffset() - 8;
+    const line = jumpOffset() + 6;
     let active = chips[0];
     chips.forEach(c => {
       const el = document.getElementById(c.getAttribute('data-jump'));
