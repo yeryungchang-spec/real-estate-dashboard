@@ -1,0 +1,301 @@
+#!/usr/bin/env node
+/**
+ * data.json 스키마·결측 규칙 검증기
+ * 사용: node scripts/validate_data.mjs [--data data.json]
+ * 실패(오류 1건 이상) 시 exit 1.
+ *
+ * 검증 축
+ *  1) meta(계산버전·데이터버전·수집시각·출처·실행로그)
+ *  2) 단지 필수 필드·타입, canonical_id, 월별 실거래 정합(건수=가격배열 길이)
+ *  3) macro 필수 블록과 '출처 또는 산출보류 사유' 존재
+ *  4) 결측 규칙: null 허용, 그러나 사유 없는 null·금지된 기본값 키는 오류/경고
+ *  5) 개인정보(공개 저장소) 잔존 문자열
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const dataArgIdx = args.indexOf('--data');
+const dataPath = dataArgIdx >= 0 ? path.resolve(args[dataArgIdx + 1]) : path.join(__dirname, '..', 'data.json');
+
+const errors = [];
+const warnings = [];
+const err = (msg) => errors.push(msg);
+const warn = (msg) => warnings.push(msg);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
+const isMonth = (v) => typeof v === 'string' && /^\d{4}-\d{2}$/.test(v);
+const isDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const isIso = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
+const median = (a) => {
+  const s = a.slice().sort((x, y) => x - y);
+  if (!s.length) return null;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+let raw;
+try {
+  raw = fs.readFileSync(dataPath, 'utf8');
+} catch (e) {
+  console.error(`data.json 읽기 실패: ${e.message}`);
+  process.exit(1);
+}
+
+let data;
+try {
+  data = JSON.parse(raw);
+} catch (e) {
+  console.error(`data.json JSON 파싱 실패: ${e.message}`);
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------- 0) 개인정보
+[String.fromCharCode(0xC694, 0xB839), 'yol' + 'yeong', '6449' + '-7454', '010-' + '6449'].forEach((token) => {
+  if (raw.includes(token)) err(`공개 저장소 금지 문자열 발견: "${token}"`);
+});
+
+// ---------------------------------------------------------------- 1) meta
+const meta = data.meta;
+if (!meta || typeof meta !== 'object') {
+  err('meta 블록이 없습니다.');
+} else {
+  if (!isStr(meta.calculationVersion)) err('meta.calculationVersion 누락');
+  if (!isStr(meta.dataVersion)) err('meta.dataVersion 누락');
+  if (!isIso(meta.fetchedAt)) err('meta.fetchedAt 이 ISO 시각이 아님');
+  if (!isIso(meta.lastSuccessAt)) err('meta.lastSuccessAt 이 ISO 시각이 아님');
+  if (!Array.isArray(meta.sources) || meta.sources.length === 0) err('meta.sources 배열이 비어 있음');
+  else {
+    meta.sources.forEach((s, i) => {
+      if (!isStr(s.id)) err(`meta.sources[${i}].id 누락`);
+      if (!isStr(s.name)) err(`meta.sources[${i}].name 누락`);
+      if (s.status !== 'not_collected' && s.status !== 'not_connected' && !s.referenceDate && !s.fetchedAt) {
+        warn(`meta.sources[${i}](${s.id}) 기준일(referenceDate/fetchedAt) 없음`);
+      }
+    });
+  }
+  if (!Array.isArray(meta.runLog) || meta.runLog.length === 0) err('meta.runLog 배열이 비어 있음');
+  else meta.runLog.forEach((r, i) => {
+    if (!isIso(r.runAt)) err(`meta.runLog[${i}].runAt 누락`);
+    if (!isStr(r.status)) err(`meta.runLog[${i}].status 누락`);
+    if (!isStr(r.source)) err(`meta.runLog[${i}].source 누락`);
+  });
+}
+
+// ---------------------------------------------------------------- 2) 단지
+const complexes = data.complexes;
+if (!Array.isArray(complexes) || complexes.length === 0) {
+  err('complexes 배열이 없거나 비어 있습니다.');
+}
+
+const checkMonthly = (label, monthly) => {
+  if (!Array.isArray(monthly) || monthly.length === 0) {
+    err(`${label}.monthlyTrades2026 누락`);
+    return;
+  }
+  const seen = new Set();
+  monthly.forEach((m, i) => {
+    if (!isMonth(m.month)) err(`${label}.monthlyTrades2026[${i}].month 형식 오류(${m.month})`);
+    if (seen.has(m.month)) err(`${label}.monthlyTrades2026 월 중복(${m.month})`);
+    seen.add(m.month);
+    if (!isNum(m.count) || m.count < 0 || !Number.isInteger(m.count)) err(`${label}.monthlyTrades2026[${i}].count 부적절(${m.count})`);
+    if (!Array.isArray(m.pricesMan)) err(`${label}.monthlyTrades2026[${i}].pricesMan 배열 아님`);
+    else {
+      if (m.count !== m.pricesMan.length) err(`${label} ${m.month}: count(${m.count}) ≠ pricesMan 길이(${m.pricesMan.length})`);
+      if (m.pricesMan.some((p) => !isNum(p) || p <= 0)) err(`${label} ${m.month}: 가격 배열에 0 이하/비숫자`);
+      const med = m.pricesMan.length ? median(m.pricesMan) : null;
+      if (med !== null && isNum(m.medianPriceMan) && Math.abs(m.medianPriceMan - med) > 0.51) {
+        err(`${label} ${m.month}: medianPriceMan(${m.medianPriceMan}) ≠ 계산 중앙값(${med})`);
+      }
+      if (med !== null && m.medianPriceMan == null) warn(`${label} ${m.month}: medianPriceMan 미기록`);
+    }
+    if (m.count === 0 && m.avgPriceMan != null) err(`${label} ${m.month}: 거래 0건인데 avgPriceMan 존재`);
+    if (m.count > 0 && !isNum(m.avgPriceMan)) warn(`${label} ${m.month}: 거래 ${m.count}건인데 avgPriceMan 없음`);
+  });
+  const last = monthly[monthly.length - 1];
+  if (last && last.month.endsWith('-11') && last.isPartial !== true) {
+    warn(`${label}: 진행 중인 11월에 isPartial 표시가 없음`);
+  }
+};
+
+const checkValuation = (label, v) => {
+  if (!v || typeof v !== 'object') { err(`${label}.valuation 누락`); return; }
+  if (v.jeonseRatioPct != null && (!isNum(v.jeonseRatioPct) || v.jeonseRatioPct < 0 || v.jeonseRatioPct > 100)) {
+    err(`${label}.valuation.jeonseRatioPct 범위 오류(${v.jeonseRatioPct})`);
+  }
+  if (!isStr(v.jeonseRatioBasis)) {
+    err(`${label}.valuation.jeonseRatioBasis 누락 — 시세/실거래 기준을 구분할 수 없음`);
+  }
+  if (v.rebLowMan != null && (!isNum(v.rebLowMan) || v.rebLowMan <= 0)) err(`${label}.valuation.rebLowMan 오류`);
+  if (v.rebHighMan != null && (!isNum(v.rebHighMan) || v.rebHighMan <= 0)) err(`${label}.valuation.rebHighMan 오류`);
+  if (isNum(v.rebLowMan) && isNum(v.rebHighMan) && v.rebLowMan > v.rebHighMan) err(`${label}: 시세 하한 > 상한`);
+};
+
+const checkTradeBlock = (label, block) => {
+  ['recentTrade', 'peakTrade'].forEach((k) => {
+    const t = block[k];
+    if (!t) { err(`${label}.${k} 누락`); return; }
+    if (!isNum(t.priceMan) || t.priceMan <= 0) err(`${label}.${k}.priceMan 오류(${t.priceMan})`);
+    if (!isDate(String(t.date || '').slice(0, 10)) && !isMonth(String(t.date || ''))) err(`${label}.${k}.date 오류(${t.date})`);
+  });
+};
+
+(complexes || []).forEach((c, i) => {
+  const label = `complexes[${i}](${c && c.name ? c.name : '?'})`;
+  if (!isStr(String(c.complexNo || ''))) err(`${label}.complexNo 누락`);
+  if (!isStr(c.canonicalId)) err(`${label}.canonicalId 누락`);
+  else if (String(c.canonicalId) !== `naver:${c.complexNo}`) err(`${label}.canonicalId(${c.canonicalId}) ≠ naver:${c.complexNo}`);
+  if (!isStr(c.name)) err(`${label}.name 누락`);
+  if (!isStr(c.region)) err(`${label}.region 누락`);
+  if (!isNum(c.households) || c.households <= 0) err(`${label}.households 오류`);
+  if (!isNum(c.approvedYear) || c.approvedYear < 1900 || c.approvedYear > 2035) err(`${label}.approvedYear 오류`);
+  if (!c.smallestType || !isNum(c.smallestType.exclusiveM2) || c.smallestType.exclusiveM2 <= 0) err(`${label}.smallestType.exclusiveM2 오류`);
+  if (!c.listings || typeof c.listings !== 'object') err(`${label}.listings 누락`);
+  else {
+    if (c.listings.minAskMan != null && (!isNum(c.listings.minAskMan) || c.listings.minAskMan <= 0)) err(`${label}.listings.minAskMan 오류`);
+    if (c.listings.minJeonseAskMan != null && (!isNum(c.listings.minJeonseAskMan) || c.listings.minJeonseAskMan <= 0)) err(`${label}.listings.minJeonseAskMan 오류`);
+    if (c.listings.smallestDeal != null && (!isNum(c.listings.smallestDeal) || c.listings.smallestDeal < 0)) err(`${label}.listings.smallestDeal 오류`);
+    if (isNum(c.listings.totalDeal) && isNum(c.listings.smallestDeal) && c.listings.totalDeal < c.listings.smallestDeal) {
+      warn(`${label}: 전체 매물(${c.listings.totalDeal}) < 기준평형 매물(${c.listings.smallestDeal})`);
+    }
+    if (c.listings.minAskMan == null) warn(`${label}: 최저 매매 호가 없음 → 호가 지표 산출 보류`);
+  }
+  checkValuation(label, c.valuation);
+  checkTradeBlock(label, c);
+  checkMonthly(label, c.monthlyTrades2026);
+  if (!Array.isArray(c.jeonseTrades)) err(`${label}.jeonseTrades 배열 아님(전세 실거래 미수집이면 [])`);
+  if (!('locationAttributes' in c)) warn(`${label}.locationAttributes 필드 없음`);
+  if (c.type59) {
+    checkValuation(`${label}.type59`, c.type59.valuation);
+    checkTradeBlock(`${label}.type59`, c.type59);
+    checkMonthly(`${label}.type59`, c.monthlyTrades2026);
+  }
+});
+
+// ---------------------------------------------------------------- 3) macro
+const macro = data.macro;
+if (!macro || typeof macro !== 'object') {
+  err('macro 블록이 없습니다.');
+} else {
+  if (!macro.overallVerdict || !isStr(macro.overallVerdict.signal)) err('macro.overallVerdict.signal 누락');
+  if (!Array.isArray(macro.sectors) || macro.sectors.length !== 7) err('macro.sectors 는 7개여야 합니다.');
+  else macro.sectors.forEach((s, i) => {
+    if (!isStr(s.title)) err(`macro.sectors[${i}].title 누락`);
+    if (!Array.isArray(s.metrics) || s.metrics.length === 0) err(`macro.sectors[${i}].metrics 비어 있음`);
+    if (!isStr(s.sourceTag)) err(`macro.sectors[${i}].sourceTag 누락(출처·시차 표기 필요)`);
+  });
+  if (!Array.isArray(macro.comboSignals) || macro.comboSignals.length !== 4) err('macro.comboSignals 는 4개여야 합니다.');
+
+  const dv = macro.districtVolumes;
+  if (!dv || !Array.isArray(dv.months)) err('macro.districtVolumes.months 누락');
+  else {
+    ['seoul', 'yeongdeungpo', 'gangseo', 'gwangmyeong'].forEach((k) => {
+      if (!Array.isArray(dv[k]) || dv[k].length !== dv.months.length) err(`macro.districtVolumes.${k} 길이 불일치`);
+      if (Array.isArray(dv[k]) && dv[k].some((v) => !isNum(v) || v < 0)) err(`macro.districtVolumes.${k} 값 오류`);
+    });
+    if (!dv.h1Avg || !isNum(dv.h1Avg.seoul)) err('macro.districtVolumes.h1Avg.seoul 누락');
+  }
+
+  const u = macro.unsold;
+  if (!u || !isNum(u.normal) || !isNum(u.afterCompletion)) err('macro.unsold 수치 누락');
+  else {
+    if (!isStr(u.baseDate)) err('macro.unsold.baseDate 누락');
+    if (!isStr(u.publishedAt)) err('macro.unsold.publishedAt 누락');
+    if (isNum(u.total) && u.total !== u.normal + u.afterCompletion) err('macro.unsold.total ≠ normal + afterCompletion');
+  }
+
+  const pi = macro.priceIndex;
+  if (!pi || !isNum(pi.seoulWeeklyMomPct)) err('macro.priceIndex.seoulWeeklyMomPct 누락');
+  else {
+    if (!isStr(pi.baseDate)) err('macro.priceIndex.baseDate 누락');
+    if (!isStr(pi.source)) err('macro.priceIndex.source 누락');
+    if (pi.yoyPct == null && !(pi.unavailable && pi.unavailable.yoyPct)) err('macro.priceIndex.yoyPct 결측 사유 누락');
+  }
+
+  const vm = macro.volumeMarket;
+  if (!vm || !isNum(vm.seoul) || !isNum(vm.seoulH1Avg)) err('macro.volumeMarket 수치 누락');
+  else if (vm.yoyPct == null && !(vm.unavailable && vm.unavailable.yoyPct)) err('macro.volumeMarket.yoyPct 결측 사유 누락');
+
+  const sent = macro.sentiment;
+  if (!sent || !isNum(sent.buyAdvantageIndex)) err('macro.sentiment.buyAdvantageIndex 누락');
+
+  const jm = macro.jeonseMarket;
+  if (!jm || !isNum(jm.supplyDemandIndex)) err('macro.jeonseMarket.supplyDemandIndex 누락');
+  else {
+    if (!isStr(jm.ratioBasis)) err('macro.jeonseMarket.ratioBasis 누락(시세/실거래 구분)');
+    Object.entries(jm.regionRatioPct || {}).forEach(([k, v]) => {
+      if (!isNum(v) || v <= 0 || v > 100) err(`macro.jeonseMarket.regionRatioPct.${k} 범위 오류`);
+    });
+    if (jm.seoulRatioPct == null && !(jm.unavailable && jm.unavailable.seoulRatioPct)) err('macro.jeonseMarket.seoulRatioPct 결측 사유 누락');
+  }
+
+  const sp = macro.supply;
+  if (!sp || typeof sp !== 'object') err('macro.supply 누락');
+  else {
+    if (!sp.unsold || !isNum(sp.unsold.normal)) err('macro.supply.unsold 누락');
+    ['unitsNext12m', 'unitsNext24m', 'unitsNext36m', 'burdenRatePct'].forEach((k) => {
+      if (sp[k] == null && !(sp.unavailable && (sp.unavailable.units || sp.unavailable.burden))) {
+        err(`macro.supply.${k} 결측 사유 누락 — 임의 기본값 금지`);
+      }
+    });
+    if (sp.unsold && sp.unsold.changeMoMPct == null && !(sp.unavailable && sp.unavailable.unsoldChangeMoM)) {
+      err('macro.supply.unsold.changeMoMPct 결측 사유 누락');
+    }
+    if (sp.unsold && sp.unsold.scope && sp.unsold.scope !== '전국') warn('macro.supply.unsold.scope 가 전국이 아님 — 지역 점수에 쓰지 말 것');
+  }
+
+  const pop = macro.population;
+  if (!pop || typeof pop.byRegion !== 'object') err('macro.population.byRegion 누락');
+  else Object.entries(pop.byRegion).forEach(([k, v]) => {
+    if (v != null && !isNum(v)) err(`macro.population.byRegion.${k} 값 오류`);
+    if (v == null && !(pop.unavailable && pop.unavailable[k])) err(`macro.population.byRegion.${k} 결측 사유 누락`);
+  });
+
+  const fin = macro.finance;
+  if (!fin || !isNum(fin.baseRatePct) || !isNum(fin.mortgageRatePct)) err('macro.finance 기준금리·주담대 금리 누락');
+  if (fin && fin.pirRange && (!Array.isArray(fin.pirRange) || fin.pirRange.length !== 2)) err('macro.finance.pirRange 형식 오류');
+}
+
+// ---------------------------------------------------------------- 4) history
+if (!Array.isArray(data.history)) err('history 배열 누락');
+else {
+  if (data.history.length < 2) warn('history 스냅샷 1회 — 매물 증감률·일별 추이는 다음 수집부터 산출');
+  data.history.forEach((h, i) => {
+    if (!isDate(h.date)) err(`history[${i}].date 오류`);
+    if (!h.complexes || typeof h.complexes !== 'object') err(`history[${i}].complexes 누락`);
+    else Object.keys(h.complexes).forEach((k) => {
+      if (!(complexes || []).some((c) => String(c.complexNo) === String(k))) err(`history[${i}]에 없는 단지 키(${k})`);
+    });
+  });
+}
+
+// ---------------------------------------------------------------- 5) 기본값 누수 점검
+const walk = (node, pathStr) => {
+  if (node == null) return;
+  if (Array.isArray(node)) { node.forEach((v, i) => walk(v, `${pathStr}[${i}]`)); return; }
+  if (typeof node === 'object') {
+    Object.entries(node).forEach(([k, v]) => {
+      if (/^(default|fallback)/i.test(k) && isNum(v)) err(`기본값 의심 키: ${pathStr}.${k}=${v} (임의 기본값 금지)`);
+      walk(v, `${pathStr}.${k}`);
+    });
+  }
+};
+walk(data, 'data');
+
+// ---------------------------------------------------------------- 결과
+const cCount = (complexes || []).length;
+const monthCount = (complexes || []).reduce((s, c) => s + ((c.monthlyTrades2026 || []).length), 0);
+console.log(`검증 대상: ${path.relative(process.cwd(), dataPath)}`);
+console.log(`단지 ${cCount}곳 · 월별 실거래 레코드 ${monthCount}개 · 출처 ${(meta && meta.sources ? meta.sources.length : 0)}건`);
+if (warnings.length) {
+  console.log(`\n경고 ${warnings.length}건:`);
+  warnings.forEach((w) => console.log(`  - ${w}`));
+}
+if (errors.length) {
+  console.error(`\n오류 ${errors.length}건:`);
+  errors.forEach((e) => console.error(`  ✗ ${e}`));
+  process.exit(1);
+}
+console.log('\n✅ 데이터 검증 통과 (오류 0건)');

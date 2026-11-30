@@ -1,0 +1,11 @@
+{
+  "name": "real-estate-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "아파트 매수 의사결정 대시보드 (정적 GitHub Pages)",
+  "scripts": {
+    "validate": "node scripts/validate_data.mjs",
+    "test": "node --test tests/test_indicators.mjs",
+    "check": "node scripts/validate_data.mjs && node --test tests/test_indicators.mjs"
+  }
+}
