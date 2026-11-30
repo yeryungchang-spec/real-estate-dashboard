@@ -544,10 +544,11 @@
     const a = ANAL.complexes.find(x => String(x.complexNo) === String(state.complexNo)) || ANAL.complexes[0];
     const c = a.raw;
     const v = view(c);
+    const bandListings = ((state.mode === 'type59' && c.type59) ? c.type59.listings : c.listings) || {};
     const ser = seriesOf(v);
     const pricePts = ser.map(s => ({ v: s.price }));
     const volPts = ser.map(s => ({ v: s.count }));
-    const L = v.listings || {};
+    const L = Object.assign({}, bandListings, v.listings || {});
     const base = a.recentMan;
     const asks = (L.asks || []).slice(0, 40);
     const bt = a.backtest;
