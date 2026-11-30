@@ -519,10 +519,13 @@
     function getViewData(c) {
       if (state.areaMode === 'type59' && c.type59) {
         const t = c.type59;
+        const m = String(t.exactSupplyExclusive || '').match(/([\d.]+)\s*\/\s*([\d.]+)/);
+        const supM2 = t.supplyM2 || (m ? parseFloat(m[1]) : 84);
+        const excM2 = t.exclusiveM2 || (m ? parseFloat(m[2]) : 59.9);
         return {
           isSwitched59: true,
-          typeLabel: `${t.exclusiveM2}㎡ (공급 ${t.supplyM2}㎡)`,
-          exclusiveM2: t.exclusiveM2,
+          typeLabel: `${excM2}㎡ (공급 ${supM2}㎡)`,
+          exclusiveM2: excM2,
           dealCount: t.listings.smallestDeal,
           jeonseCount: t.listings.smallestJeonse,
           minAskMan: t.listings.minAskMan,
