@@ -635,7 +635,7 @@
       const items = getFilteredComplexes();
       listEl.innerHTML = items.map(c => {
         const m = calcMetrics(c);
-        const active = state.view === 'detail' && state.selectedNo === c.complexNo ? 'active' : '';
+        const active = state.view === 'detail' && String(state.selectedNo) === String(c.complexNo) ? 'active' : '';
         return `
           <div class="complex-item ${active}" data-no="${c.complexNo}">
             <div class="ci-top">
@@ -944,8 +944,8 @@
       });
 
       const updateSim = () => {
-        const cno = Number(document.getElementById('simComplex').value);
-        const c = DATA.complexes.find(x => x.complexNo === cno);
+        const cno = document.getElementById('simComplex').value;
+        const c = DATA.complexes.find(x => String(x.complexNo) === String(cno)) || DATA.complexes[0];
         const m = calcMetrics(c);
         const askEok = (m.minAskMan || 0) / 10000;
         const loanEok = parseFloat(document.getElementById('simLoan').value) || 0;
@@ -1109,7 +1109,7 @@
 
     function renderDetail() {
       destroyCharts();
-      const c = DATA.complexes.find(x => x.complexNo === state.selectedNo) || DATA.complexes[0];
+      const c = DATA.complexes.find(x => String(x.complexNo) === String(state.selectedNo)) || DATA.complexes[0];
       const m = calcMetrics(c);
       const main = document.getElementById('mainView');
 
