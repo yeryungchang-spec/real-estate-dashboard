@@ -1552,10 +1552,20 @@
     });
     var listingToTrade = listingToTradeRatio({ avgMonthlyTrades: avg3.avg, avgListingCount: v.listings.dealCount });
     var jeonseAsk = jeonseRatioAsk({ saleAskMan: v.listings.minAskMan, jeonseAskMan: v.listings.minJeonseAskMan });
+    // 전세가율은 같은 기간(최근 12개월)의 매매·전세 실거래로만 계산한다(3년 혼합은 추세 왜곡).
+    var ratioFrom = addMonths(asOfMonth, -11);
+    var sale12 = series.filter(function (m) { return !m.isPartial && m.month >= ratioFrom && m.month <= asOfMonth; })
+      .map(function (m) { return m.medianMan; }).filter(function (x) { return x != null; });
+    var jeonse12 = (v.jeonseTrades || []).filter(function (m) { return m.month >= ratioFrom && m.month <= asOfMonth; })
+      .reduce(function (acc, m) {
+        if (Array.isArray(m.depositsMan)) (m.depositsMan || []).forEach(function (d) { acc.push(d); });
+        else if (m.medianDepositMan != null) acc.push(m.medianDepositMan);
+        return acc;
+      }, []);
     var jeonseActual = jeonseRatioActual({
-      salePrices: series.map(function (m) { return m.medianMan; }).filter(function (x) { return x != null; }),
-      jeonseDeposits: (v.jeonseTrades || []).map(function (t) { return t.depositMan != null ? t.depositMan : t.priceMan; }),
-      period: avg3.window
+      salePrices: sale12,
+      jeonseDeposits: jeonse12,
+      period: { fromMonth: ratioFrom, toMonth: asOfMonth }
     });
     var highLow = newHighLowShare({ monthly: v.monthlyTrades, minSample: 3 });
     var recentMan = v.recentTrade ? toNum(v.recentTrade.priceMan) : null;
@@ -1716,7 +1726,7 @@
     var aggregateAsk = (medianFair != null && aggregateFairGap != null) ? Math.round(medianFair * (1 + aggregateFairGap / 100)) : null;
     var aggregateDown = simulateDownside({
       buyPriceMan: buyPriceDefault, loanRatioPct: o.loanRatioPct != null ? o.loanRatioPct : 60,
-      ratePct: o.ratePct != null ? o.ratePct : 5.11, holdingYears: o.holdingYears != null ? o.holdingYears : 10,
+      ratePct: o.ratePct != null ? o.ratePct : 5.11, holdingYears: o.holdingYears != null ? o.holdingYears : 2,
       repayment: o.repayment || 'equalPayment'
     });
     var aggregateCtx = {

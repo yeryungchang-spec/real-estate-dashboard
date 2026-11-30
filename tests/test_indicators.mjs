@@ -397,8 +397,13 @@ test('실제 data.json 12개 단지가 모두 계산된다(결측은 상태코�
   a.complexes.forEach((c) => {
     assert.ok(c.scores.improved.score > 0, `${c.name}: 개선형 점수`);
     assert.ok(c.scores.spec.score > 0, `${c.name}: 원안 점수`);
-    assert.equal(c.jeonseActual.status, 'missing', `${c.name}: 전세 실거래 미수집 → 산출 보류`);
-    assert.equal(c.jeonseActual.ratioPct, null);
+    // 2026-11-30 전세 실거래 수집 후: 표본이 3건 이상이면 산출, 미만이면 표본 부족(래미안에스티움 39㎡).
+    if (c.jeonseActual.status === 'missing') {
+      assert.equal(c.jeonseActual.ratioPct, null, `${c.name}: 미수집이면 null`);
+    } else {
+      assert.ok(c.jeonseActual.ratioPct > 0 && c.jeonseActual.ratioPct < 100, `${c.name}: 전세가율 ${c.jeonseActual.ratioPct}`);
+      assert.equal(c.jeonseActual.basis, '실거래');
+    }
     if (c.view.listings.minJeonseAskMan != null) {
       assert.ok(c.jeonseAsk.ratioPct > 0, `${c.name}: 호가 전세가율`);
       assert.equal(c.jeonseAsk.basis, '호가');
