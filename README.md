@@ -184,6 +184,8 @@
 
 ## 10. 검증·테스트 실행
 
+Node.js 22 이상이 필요합니다.
+
 ```bash
 node scripts/validate_data.mjs        # data.json 스키마·결측 규칙 검증 (실패 시 exit 1)
 node --test tests/test_indicators.mjs # 지표·점수·백테스트 단위 테스트

@@ -1336,6 +1336,8 @@
             <div><span class="muted">기준월</span><b>${meta.referenceMonth || '-'}</b></div>
             <div><span class="muted">갱신 방식</span><b>${rp.mode === 'manual_snapshot' ? '수동 스냅샷' : (rp.mode || '-')}</b></div>
             <div><span class="muted">검증</span><b>${v.status === 'passed' ? '통과' : (v.status || '-')}</b> <span class="muted">${v.checkedAt || ''}</span></div>
+            <div><span class="muted">공표 지연</span><b>미분양 2026-10분 → 11-30 공표</b> <span class="muted">월간 지연</span></div>
+            <div><span class="muted">표본 기준</span><b>최근 3개월</b> <span class="muted">3건 미만 표본부족</span></div>
           </div>
           <p class="muted" style="margin:10px 0 0">${rp.note}</p>
           <p class="muted" style="margin:4px 0 0">${rp.planned || ''}</p>
