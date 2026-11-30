@@ -434,10 +434,10 @@
     g += `<line x1="${padL}" y1="${zy.toFixed(1)}" x2="${padL + iw}" y2="${zy.toFixed(1)}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
     const ql = (x, y, anchor, name, sub, fill) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12.5" font-weight="800" fill="${fill}">${esc(name)}</text>`
       + `<text x="${x}" y="${y + 16}" text-anchor="${anchor}" font-size="12" fill="#8B95A1">${esc(sub)}</text>`;
-    g += ql(padL + iw - 12, padT + 20, 'end', '거래 동반 상승', '거래↑ · 가격↑', '#047857');
-    g += ql(padL + 12, padT + 20, 'start', '거래 위축 · 호가 고집', '거래↓ · 가격↑', '#B45309');
-    g += ql(padL + 12, padT + ih - 8, 'start', '조정 · 급매 출현', '거래↓ · 가격↓', '#1D4ED8');
-    g += ql(padL + iw - 12, padT + ih - 8, 'end', '회복 · 저평가', '거래↑ · 가격↓', '#0F766E');
+    g += ql(padL + iw - 12, padT + 22, 'end', '거래 동반 상승', '거래↑ · 가격↑', '#047857');
+    g += ql(padL + 12, padT + 22, 'start', '거래 위축 · 호가 고집', '거래↓ · 가격↑', '#B45309');
+    g += ql(padL + 12, padT + ih - 28, 'start', '조정 · 급매 출현', '거래↓ · 가격↓', '#1D4ED8');
+    g += ql(padL + iw - 12, padT + ih - 28, 'end', '회복 · 저평가', '거래↑ · 가격↓', '#0F766E');
     const hhMax = Math.max(1, ...pts.map(p => p.hh || 1));
     pts.forEach(p => {
       const r = 9 + Math.sqrt((p.hh || 1) / hhMax) * 7;
