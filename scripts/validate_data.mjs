@@ -92,16 +92,16 @@ if (!Array.isArray(complexes) || complexes.length === 0) {
 
 const checkMonthly = (label, monthly) => {
   if (!Array.isArray(monthly) || monthly.length === 0) {
-    err(`${label}.monthlyTrades2026 누락`);
+    err(`${label}.monthlyTrades 누락`);
     return;
   }
   const seen = new Set();
   monthly.forEach((m, i) => {
-    if (!isMonth(m.month)) err(`${label}.monthlyTrades2026[${i}].month 형식 오류(${m.month})`);
-    if (seen.has(m.month)) err(`${label}.monthlyTrades2026 월 중복(${m.month})`);
+    if (!isMonth(m.month)) err(`${label}.monthlyTrades[${i}].month 형식 오류(${m.month})`);
+    if (seen.has(m.month)) err(`${label}.monthlyTrades 월 중복(${m.month})`);
     seen.add(m.month);
-    if (!isNum(m.count) || m.count < 0 || !Number.isInteger(m.count)) err(`${label}.monthlyTrades2026[${i}].count 부적절(${m.count})`);
-    if (!Array.isArray(m.pricesMan)) err(`${label}.monthlyTrades2026[${i}].pricesMan 배열 아님`);
+    if (!isNum(m.count) || m.count < 0 || !Number.isInteger(m.count)) err(`${label}.monthlyTrades[${i}].count 부적절(${m.count})`);
+    if (!Array.isArray(m.pricesMan)) err(`${label}.monthlyTrades[${i}].pricesMan 배열 아님`);
     else {
       if (m.count !== m.pricesMan.length) err(`${label} ${m.month}: count(${m.count}) ≠ pricesMan 길이(${m.pricesMan.length})`);
       if (m.pricesMan.some((p) => !isNum(p) || p <= 0)) err(`${label} ${m.month}: 가격 배열에 0 이하/비숫자`);
@@ -115,8 +115,8 @@ const checkMonthly = (label, monthly) => {
     if (m.count > 0 && !isNum(m.avgPriceMan)) warn(`${label} ${m.month}: 거래 ${m.count}건인데 avgPriceMan 없음`);
   });
   const last = monthly[monthly.length - 1];
-  if (last && last.month.endsWith('-11') && last.isPartial !== true) {
-    warn(`${label}: 진행 중인 11월에 isPartial 표시가 없음`);
+  if (last && last.month > '2026-11') {
+    warn(`${label}: 참고월(2026-11) 이후 데이터 포함`);
   }
 };
 
@@ -164,13 +164,24 @@ const checkTradeBlock = (label, block) => {
   }
   checkValuation(label, c.valuation);
   checkTradeBlock(label, c);
-  checkMonthly(label, c.monthlyTrades2026);
+  checkMonthly(label, c.monthlyTrades || c.monthlyTrades2026);
+  if (!Array.isArray(c.includedTypes) || c.includedTypes.length === 0) err(`${label}.includedTypes 누락(합산 타입 목록 필요)`);
+  if (!isNum(c.smallestType.householdsOfType) || c.smallestType.householdsOfType <= 0) err(`${label}.smallestType.householdsOfType 오류`);
+  const monthly35 = c.monthlyTrades || c.monthlyTrades2026 || [];
+  if (monthly35.length < 35) warn(`${label}: 월별 실거래 ${monthly35.length}개월(3개년 35개월 미만)`);
+  if (c.listings && Array.isArray(c.listings.asks)) {
+    const a = c.listings.asks;
+    if (a.some((p) => !isNum(p) || p <= 0)) err(`${label}.listings.asks 값 오류`);
+    if (a.length && (c.listings.minAskMan !== Math.min(...a))) err(`${label}.listings.minAskMan ≠ asks 최소값`);
+    if (a.length && isNum(c.listings.maxAskMan) && c.listings.maxAskMan !== Math.max(...a)) err(`${label}.listings.maxAskMan ≠ asks 최대값`);
+    if (isNum(c.listings.medianAskMan) && a.length && Math.abs(c.listings.medianAskMan - median(a)) > 0.51) err(`${label}.listings.medianAskMan ≠ 중앙값`);
+  }
   if (!Array.isArray(c.jeonseTrades)) err(`${label}.jeonseTrades 배열 아님(전세 실거래 미수집이면 [])`);
   if (!('locationAttributes' in c)) warn(`${label}.locationAttributes 필드 없음`);
   if (c.type59) {
     checkValuation(`${label}.type59`, c.type59.valuation);
     checkTradeBlock(`${label}.type59`, c.type59);
-    checkMonthly(`${label}.type59`, c.monthlyTrades2026);
+    checkMonthly(`${label}.type59`, c.type59.monthlyTrades || c.type59.monthlyTrades2026);
   }
 });
 
@@ -286,7 +297,7 @@ walk(data, 'data');
 
 // ---------------------------------------------------------------- 결과
 const cCount = (complexes || []).length;
-const monthCount = (complexes || []).reduce((s, c) => s + ((c.monthlyTrades2026 || []).length), 0);
+const monthCount = (complexes || []).reduce((s, c) => s + ((c.monthlyTrades || c.monthlyTrades2026 || []).length), 0);
 console.log(`검증 대상: ${path.relative(process.cwd(), dataPath)}`);
 console.log(`단지 ${cCount}곳 · 월별 실거래 레코드 ${monthCount}개 · 출처 ${(meta && meta.sources ? meta.sources.length : 0)}건`);
 if (warnings.length) {

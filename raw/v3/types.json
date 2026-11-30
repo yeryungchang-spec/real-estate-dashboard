@@ -1,0 +1,103 @@
+{
+  "_source": "fin.land.naver.com/front-api/v1/complex/pyeongList?complexNumber=... (2026-11-30 수집)",
+  "122487": {
+    "name": "철산센트럴푸르지오",
+    "region": "철산",
+    "smallestBand": [
+      {"num": 1, "label": "81A", "supplyM2": 81.29, "exclusiveM2": 59.98, "households": 295},
+      {"num": 2, "label": "81B", "supplyM2": 81.31, "exclusiveM2": 59.99, "households": 148}
+    ]
+  },
+  "127424": {
+    "name": "철산역 롯데캐슬&SK뷰 클래스티지",
+    "region": "철산",
+    "smallestBand": [
+      {"num": 1, "label": "82A", "supplyM2": 82.74, "exclusiveM2": 59.98, "households": 483},
+      {"num": 2, "label": "83B", "supplyM2": 83.81, "exclusiveM2": 59.98, "households": 276}
+    ]
+  },
+  "25901": {
+    "name": "철산푸르지오하늘채",
+    "region": "철산",
+    "smallestBand": [
+      {"num": 1, "label": "80A", "supplyM2": 80.58, "exclusiveM2": 59.98, "households": 140},
+      {"num": 2, "label": "80B", "supplyM2": 80.91, "exclusiveM2": 59.97, "households": 146}
+    ]
+  },
+  "22555": {
+    "name": "우장산 아이파크 e-편한세상",
+    "region": "우장산",
+    "smallestBand": [
+      {"num": 1, "label": "79D", "supplyM2": 79.93, "exclusiveM2": 59.98, "households": 345},
+      {"num": 2, "label": "79D1", "supplyM2": 79.93, "exclusiveM2": 59.98, "households": 185}
+    ]
+  },
+  "103305": {
+    "name": "강서힐스테이트",
+    "region": "우장산",
+    "smallestBand": [
+      {"num": 1, "label": "82", "supplyM2": 82.13, "exclusiveM2": 59.99, "households": 530}
+    ]
+  },
+  "131485": {
+    "name": "우장산숲아이파크",
+    "region": "우장산",
+    "smallestBand": [
+      {"num": 1, "label": "81C", "supplyM2": 81.57, "exclusiveM2": 59.99, "households": 20},
+      {"num": 2, "label": "81A", "supplyM2": 81.68, "exclusiveM2": 59.98, "households": 68},
+      {"num": 3, "label": "81B", "supplyM2": 81.70, "exclusiveM2": 59.99, "households": 196}
+    ]
+  },
+  "11337": {
+    "name": "우장산 힐스테이트",
+    "region": "우장산",
+    "smallestBand": [
+      {"num": 1, "label": "79", "supplyM2": 79.32, "exclusiveM2": 59.98, "households": 515}
+    ]
+  },
+  "27576": {
+    "name": "보라매 e-편한세상",
+    "region": "신길·보라매",
+    "smallestBand": [
+      {"num": 1, "label": "85", "supplyM2": 85.22, "exclusiveM2": 59.98, "households": 97}
+    ]
+  },
+  "12473": {
+    "name": "보라매경남아너스빌",
+    "region": "신길·보라매",
+    "smallestBand": [
+      {"num": 1, "label": "78", "supplyM2": 78.82, "exclusiveM2": 59.78, "households": 92}
+    ]
+  },
+  "120522": {
+    "name": "e편한세상 영등포 아델포레",
+    "region": "신길·보라매",
+    "smallestBand": [
+      {"num": 1, "label": "82A", "supplyM2": 82.72, "exclusiveM2": 59.96, "households": 127},
+      {"num": 2, "label": "85B", "supplyM2": 85.51, "exclusiveM2": 59.96, "households": 90},
+      {"num": 3, "label": "87C", "supplyM2": 87.16, "exclusiveM2": 59.97, "households": 68}
+    ]
+  },
+  "109434": {
+    "name": "래미안에스티움",
+    "region": "신길·보라매",
+    "smallestBand": [
+      {"num": 1, "label": "60", "supplyM2": 60.41, "exclusiveM2": 39.85, "households": 8}
+    ],
+    "type59Band": [
+      {"num": 3, "label": "82A", "supplyM2": 82.34, "exclusiveM2": 59.95, "households": 353},
+      {"num": 4, "label": "85B", "supplyM2": 85.49, "exclusiveM2": 59.95, "households": 54},
+      {"num": 5, "label": "86C", "supplyM2": 86.22, "exclusiveM2": 59.98, "households": 60}
+    ]
+  },
+  "121788": {
+    "name": "신길파크자이",
+    "region": "신길·보라매",
+    "smallestBand": [
+      {"num": 1, "label": "80A", "supplyM2": 80.6, "exclusiveM2": 59.97, "households": 54},
+      {"num": 8, "label": "80C", "supplyM2": 80.66, "exclusiveM2": 59.99, "households": 23},
+      {"num": 9, "label": "81D", "supplyM2": 81.25, "exclusiveM2": 59.96, "households": 14},
+      {"num": 2, "label": "82B", "supplyM2": 82.16, "exclusiveM2": 59.95, "households": 54}
+    ]
+  }
+}

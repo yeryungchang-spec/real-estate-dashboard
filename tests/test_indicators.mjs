@@ -276,7 +276,7 @@ test('3·6개월 수익률은 계산하고 12·24개월은 이력 부족으로 �
   assert.equal(b.m6.status, 'ok');
   assert.equal(b.m6.pct, 18.18);   // 4월 110,000 → 10월 130,000
   assert.equal(b.m12.status, 'no_history');
-  assert.match(b.m12.reason, /2025년 이전 이력 미수집/);
+  assert.match(b.m12.reason, /관측 시작 이전 이력 없음/);
   assert.equal(b.m24.status, 'no_history');
   assert.ok(b.mddPct <= 0);
 });
@@ -325,7 +325,7 @@ test('보유기간별 순수익률: 항목별 비용을 반영하고 이력 부�
   assert.equal(r6.netPct, 13.69);
   const r12 = I.netReturnFromSeries(rows, 12, {});
   assert.equal(r12.status, 'no_history');
-  assert.match(r12.reason, /2025년 이전 이력 미수집/);
+  assert.match(r12.reason, /관측 시작 이전 이력 없음/);
 });
 
 test('가격 모멘텀: 최근 3개월 vs 직전 3개월 중위가 변화율', () => {
@@ -389,9 +389,9 @@ test('거래량 변화와 이후 가격 변화의 관계를 요약한다', () =>
 });
 
 // ---------------------------------------------------------------- 실제 데이터
-test('실제 data.json 15개 단지가 모두 계산된다(결측은 상태코드로)', () => {
+test('실제 data.json 12개 단지가 모두 계산된다(결측은 상태코드로)', () => {
   const a = I.analyzeAll(DATA, 'smallest');
-  assert.equal(a.complexes.length, 15);
+  assert.equal(a.complexes.length, 12);
   assert.ok(a.market.score > 0 && a.market.score <= 100);
   assert.ok(a.market.coverage.presentFactors >= 4);
   a.complexes.forEach((c) => {
@@ -425,22 +425,62 @@ test('표본 3건 미만 거래회전율은 화면에 표시하되 점수 산정
   assert.equal(factor.subs.find((s) => s.key === 'turnoverRatePct').value, null);
 });
 
-test('전용 59㎡ 통일 뷰가 type59 데이터를 사용한다', () => {
-  const c = DATA.complexes.find((x) => x.name === '신길센트럴자이');
+test('전용 59㎡ 통일 뷰가 유사 타입 합산 type59 데이터를 사용한다', () => {
+  const c = DATA.complexes.find((x) => x.name === '래미안에스티움');
   const v = I.resolveView(c, 'type59');
   assert.equal(v.mode, 'type59');
-  assert.equal(v.householdsOfType, 319);
-  assert.ok(Math.abs(v.exclusiveM2 - 59.98) < 0.01);
+  assert.equal(v.householdsOfType, 467);          // 82A 353 + 85B 54 + 86C 60
+  assert.equal(v.includedTypes.length, 3);         // 유사 타입 합산
+  assert.ok(Math.abs(v.exclusiveM2 - 59.95) < 0.01);
   const smallest = I.resolveView(c, 'smallest');
-  assert.ok(Math.abs(smallest.exclusiveM2 - 52.95) < 0.01);
+  assert.ok(Math.abs(smallest.exclusiveM2 - 39.85) < 0.01);
+  assert.equal(smallest.mode, 'smallest');
 });
 
 test('데이터 품질 요약: 미수집 필드를 숨기지 않는다', () => {
   const q = I.dataQuality(DATA);
-  assert.equal(q.fields.find((f) => f.key === 'jeonseTrades').missingCount, 15);
+  assert.equal(q.fields.find((f) => f.key === 'jeonseTrades').missingCount, 12);
   assert.ok(q.missingRatePct > 0);
   assert.ok(q.sources.length >= 5);
   assert.ok(q.runLog.length >= 3);
+});
+
+test('3개년 35개월 시계열에서는 12·24개월 수익률이 실제로 산출된다', () => {
+  const rows = monthly([
+    ['2024-01', [100000]], ['2024-04', [104000]], ['2024-07', [108000]], ['2024-10', [112000]],
+    ['2025-01', [116000]], ['2025-04', [120000]], ['2025-07', [124000]], ['2025-10', [128000]],
+    ['2026-01', [132000]], ['2026-04', [136000]], ['2026-07', [140000]], ['2026-10', [144000]]
+  ]);
+  const b = I.backtestReturns(rows, {});
+  assert.equal(b.m12.status, 'ok', '12개월 산출');
+  assert.equal(b.m12.fromMonth, '2025-10');
+  assert.equal(b.m12.pct, 12.5);                   // 128,000 → 144,000
+  assert.equal(b.m24.status, 'ok', '24개월 산출');
+  assert.equal(b.m24.fromMonth, '2024-10');
+  assert.equal(b.m24.pct, 28.57);                  // 112,000 → 144,000
+});
+
+test('유사 평형 합산: 철산센트럴푸르지오는 81A·81B가 함께 집계된다', () => {
+  const c = DATA.complexes.find((x) => x.complexNo === '122487');
+  assert.equal(c.smallestType.householdsOfType, 443);      // 295 + 148
+  assert.equal(c.includedTypes.length, 2);
+  assert.ok(c.includedTypes.some((t) => t.indexOf('81A') === 0));
+  assert.ok(c.includedTypes.some((t) => t.indexOf('81B') === 0));
+  const y2026 = c.monthlyTrades.filter((m) => m.month.startsWith('2026')).reduce((s, m) => s + m.count, 0);
+  assert.ok(y2026 >= 9, `2026년 합산 거래 ${y2026}건`);
+  assert.equal(c.monthlyTrades.length, 35);
+  assert.equal(c.monthlyTrades[0].month, '2024-01');
+  assert.equal(c.monthlyTrades[34].month, '2026-11');
+});
+
+test('호가 분포: 최저·중위·최고 호가가 매물 목록과 일치한다', () => {
+  DATA.complexes.forEach((c) => {
+    const asks = c.listings.asks || [];
+    if (!asks.length) return;
+    assert.equal(c.listings.minAskMan, Math.min(...asks), `${c.name}: 최저`);
+    assert.equal(c.listings.maxAskMan, Math.max(...asks), `${c.name}: 최고`);
+    assert.ok(c.listings.medianAskMan >= c.listings.minAskMan && c.listings.medianAskMan <= c.listings.maxAskMan);
+  });
 });
 
 test('공개 저장소에 개인 호칭이 남아 있지 않다', () => {

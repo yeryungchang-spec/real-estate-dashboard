@@ -30,7 +30,7 @@
     insufficient_sample: '표본 부족',
     missing: '데이터 부족/산출 보류',
     pending: '미집계',
-    no_history: '데이터 부족(2025년 이전 이력 미수집)'
+    no_history: '데이터 부족(관측 시작 이전 이력 없음)'
   });
 
   // ---------------------------------------------------------------- 숫자 유틸
@@ -438,7 +438,7 @@
       var status = horizon >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING;
       return {
         pct: null, status: status, horizonMonths: horizon,
-        reason: horizon >= 12 ? '데이터 부족(2025년 이전 이력 미수집)'
+        reason: horizon >= 12 ? '데이터 부족(관측 시작 이전 이력 없음)'
           : ('관측 시작 ' + valid[0].month + ' 이후 ' + horizon + '개월 미확보')
       };
     }
@@ -480,7 +480,7 @@
     if (!prior) {
       return {
         status: m >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING,
-        reason: m >= 12 ? '데이터 부족(2025년 이전 이력 미수집)' : ('관측 시작 ' + valid[0].month + ' 이후 ' + m + '개월 미확보')
+        reason: m >= 12 ? '데이터 부족(관측 시작 이전 이력 없음)' : ('관측 시작 ' + valid[0].month + ' 이후 ' + m + '개월 미확보')
       };
     }
     var actual = monthDiff(prior.month, last.month);
@@ -841,7 +841,7 @@
       { key: 'undervaluation', label: '가격 저평가', weight: 25, subs: [
         { key: 'askGapPct', label: '호가-직전 실거래 괴리', unit: '%', direction: 'down=저평가',
           points: [[-8, 92], [-5, 85], [-2, 72], [0, 62], [2, 50], [5, 34], [10, 18]] },
-        { key: 'fromPeakPct', label: '5년 최고가 대비', unit: '%', direction: 'down=저평가',
+        { key: 'fromPeakPct', label: '3년 최고가 대비', unit: '%', direction: 'down=저평가',
           points: [[-20, 90], [-10, 75], [-5, 60], [0, 48], [3, 38]] }
       ] },
       { key: 'tradeRecovery', label: '거래 회복력', weight: 20, subs: [
@@ -959,13 +959,22 @@
         dealCount: toNum(listings.smallestDeal),
         jeonseCount: toNum(listings.smallestJeonse),
         minAskMan: toNum(listings.minAskMan),
+        medianAskMan: toNum(listings.medianAskMan),
+        maxAskMan: toNum(listings.maxAskMan),
+        asks: Array.isArray(listings.asks) ? listings.asks.slice() : [],
         minJeonseAskMan: toNum(listings.minJeonseAskMan),
-        askJeonseRateText: listings.askJeonseRate || null
+        askJeonseRateText: listings.askJeonseRate || null,
+        basis: listings.basis || null
       },
       valuation: (t ? t.valuation : complex.valuation) || {},
       recentTrade: (t ? t.recentTrade : complex.recentTrade) || null,
       peakTrade: (t ? t.peakTrade : complex.peakTrade) || null,
-      monthlyTrades2026: (t ? t.monthlyTrades2026 : complex.monthlyTrades2026) || [],
+      monthlyTrades: (t ? t.monthlyTrades : complex.monthlyTrades) || complex.monthlyTrades2026 || [],
+      tradeCount3y: (t ? t.tradeCount3y : complex.smallestType && complex.smallestType.tradeCount3y) == null
+        ? null : (t ? t.tradeCount3y : complex.smallestType.tradeCount3y),
+      includedTypes: (t ? t.includedTypes : complex.includedTypes) || [],
+      aggregationNote: (t ? t.aggregationNote : (complex.smallestType && complex.smallestType.aggregationNote)) || null,
+      outliers: (t ? t.outliers : (complex.smallestType && complex.smallestType.outliers)) || [],
       jeonseTrades: (t ? t.jeonseTrades : complex.jeonseTrades) || [],
       locationAttributes: complex.locationAttributes || null,
       note: (t && t.note) || complex.note || null
@@ -1043,11 +1052,11 @@
     var v = resolveView(complex, viewMode);
     var market = data.macro || {};
     var meta = data.meta || {};
-    var asOfMonth = o.asOfMonth || latestCompleteMonth(v.monthlyTrades2026);
-    var series = monthlySeries(v.monthlyTrades2026);
-    var avg3 = avgMonthlyVolume(v.monthlyTrades2026, { months: 3, asOfMonth: asOfMonth });
+    var asOfMonth = o.asOfMonth || latestCompleteMonth(v.monthlyTrades);
+    var series = monthlySeries(v.monthlyTrades);
+    var avg3 = avgMonthlyVolume(v.monthlyTrades, { months: 3, asOfMonth: asOfMonth });
     var last3Count = Math.round((avg3.avg || 0) * avg3.monthsUsed);
-    var recovery = volumeRecovery(v.monthlyTrades2026, { months: 3 });
+    var recovery = volumeRecovery(v.monthlyTrades, { months: 3 });
     var turnover = tradeTurnoverRate({
       months: 3, tradeCount: last3Count, typeTradeCount: last3Count,
       households: complex.households, householdsOfType: v.householdsOfType, window: avg3.window
@@ -1059,7 +1068,7 @@
       jeonseDeposits: (v.jeonseTrades || []).map(function (t) { return t.depositMan != null ? t.depositMan : t.priceMan; }),
       period: avg3.window
     });
-    var highLow = newHighLowShare({ monthly: v.monthlyTrades2026, minSample: 3 });
+    var highLow = newHighLowShare({ monthly: v.monthlyTrades, minSample: 3 });
     var recentMan = v.recentTrade ? toNum(v.recentTrade.priceMan) : null;
     var peakMan = v.peakTrade ? toNum(v.peakTrade.priceMan) : null;
     var askMan = v.listings.minAskMan;
@@ -1091,16 +1100,17 @@
       baseRatePct: marketInputs.baseRatePct,
       pir: marketInputs.pir
     };
-    var bt = backtestReturns(v.monthlyTrades2026, {});
-    var momentum = priceMomentum(v.monthlyTrades2026, { months: 3 });
-    var sig = signalBacktest(v.monthlyTrades2026, {});
-    var rel = volumePriceRelation(v.monthlyTrades2026, { lag: 3 });
+    var bt = backtestReturns(v.monthlyTrades, {});
+    var momentum = priceMomentum(v.monthlyTrades, { months: 3 });
+    var sig = signalBacktest(v.monthlyTrades, {});
+    var rel = volumePriceRelation(v.monthlyTrades, { lag: 3 });
     var pricing = pyeongPrice(askMan != null ? askMan : recentMan, v.exclusiveM2);
     var listingSharePct = (v.householdsOfType && v.listings.dealCount != null)
       ? round((v.listings.dealCount / v.householdsOfType) * 100, 1) : null;
 
     return {
       complexNo: String(complex.complexNo),
+      raw: complex,
       canonicalId: complex.canonicalId || ('naver:' + complex.complexNo),
       name: complex.name, region: complex.region, households: complex.households,
       approvedYear: complex.approvedYear, view: v,
@@ -1162,12 +1172,12 @@
     var missingJeonse = complexes.filter(function (c) { return !(c.jeonseTrades && c.jeonseTrades.length); }).length;
     var missingLocation = complexes.filter(function (c) { return !c.locationAttributes; }).length;
     var monthlyOk = complexes.filter(function (c) {
-      return (c.monthlyTrades2026 || []).every(function (m) { return (m.count || 0) === (m.pricesMan || []).length; });
+      return (c.monthlyTrades || []).every(function (m) { return (m.count || 0) === (m.pricesMan || []).length; });
     }).length;
     var fields = [
       { key: 'jeonseTrades', label: '전세 실거래', missingCount: missingJeonse, total: complexes.length },
       { key: 'locationAttributes', label: '입지 속성', missingCount: missingLocation, total: complexes.length },
-      { key: 'monthlyTrades2026', label: '월별 실거래 정합', missingCount: complexes.length - monthlyOk, total: complexes.length }
+      { key: 'monthlyTrades', label: '월별 실거래 정합', missingCount: complexes.length - monthlyOk, total: complexes.length }
     ];
     var totalChecks = 0, missingTotal = 0;
     fields.forEach(function (f) { totalChecks += f.total; missingTotal += f.missingCount; });

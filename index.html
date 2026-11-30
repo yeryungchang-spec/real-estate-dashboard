@@ -1,1957 +1,788 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>내 집 마련 7대 지표 · 15개 관심단지 실데이터 대시보드</title>
-  <script src="indicators.js?v=2.0.1"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #121824;
-      --surface-2: #182132;
-      --border: #232f45;
-      --text: #eef2f8;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.14);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
-      --purple: #a78bfa;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      font-variant-numeric: tabular-nums;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Layout */
-    .app { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: 300px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      z-index: 40;
-    }
-    .sidebar-header {
-      padding: 18px 16px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .brand h1 { font-size: 16px; margin: 0; font-weight: 700; }
-    .date-pill {
-      font-size: 11px;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .nav-home {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .nav-home.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .toggle-group {
-      display: flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 3px;
-      margin-bottom: 10px;
-    }
-    .toggle-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .toggle-btn.active {
-      background: var(--accent);
-      color: #06131f;
-    }
-    .region-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .region-btn {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .region-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-    .complex-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 10px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .complex-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.02);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .complex-item:hover { background: var(--surface-2); border-color: var(--border); }
-    .complex-item.active {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: var(--accent);
-    }
-    .ci-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .ci-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ci-price { font-size: 12.5px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
-    .ci-sub { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
-    .ci-sub span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-    /* Main Content */
-    .main { flex: 1; min-width: 0; padding: 22px 26px 60px; max-width: 1380px; }
-    .mobile-bar {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(11, 15, 23, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .menu-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Badges & Cards */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .badge.buyer { background: var(--green-bg); color: var(--green); }
-    .badge.neutral { background: var(--amber-bg); color: var(--amber); }
-    .badge.caution { background: var(--red-bg); color: var(--red); }
-    .badge.info { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #131d2e 0%, #172338 100%);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--amber);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 20px;
-    }
-    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .hero-title { font-size: 18px; font-weight: 800; margin: 0; }
-    .hero-desc { font-size: 13.5px; color: #cbd5e1; margin: 0; }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 26px 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .section-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
-
-    /* 7 Sectors Grid */
-    .sectors-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 14px;
-    }
-    .sector-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .sector-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sector-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
-    .sector-verdict {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      border-left: 3px solid var(--accent);
-    }
-    .sector-metrics { display: flex; flex-direction: column; gap: 7px; }
-    .sm-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
-    }
-    .sm-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .sm-label { font-size: 12px; color: var(--muted); }
-    .sm-sub { font-size: 11px; color: #64748b; }
-    .sm-val { font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; }
-    .source-tag {
-      font-size: 10.5px;
-      color: #64748b;
-      margin-top: auto;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    /* Combo Signals */
-    .combo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .combo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-      opacity: 0.58;
-    }
-    .combo-card.active {
-      opacity: 1;
-      border-color: var(--amber);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface));
-    }
-    .combo-pattern { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-    .combo-meaning { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
-    .combo-note { font-size: 11.5px; color: var(--muted); }
-
-    /* Charts Grid */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-    .chart-card.full { grid-column: 1 / -1; }
-    .chart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .chart-title { font-size: 14.5px; font-weight: 800; margin: 0; }
-    .chart-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .chart-box { position: relative; height: 290px; width: 100%; }
-    .chart-box.tall { height: 380px; }
-
-    /* Spectrum Gauge */
-    .gauge-wrap { margin-top: 10px; }
-    .gauge-bar {
-      height: 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #22c55e 0%, #eab308 50%, #ef4444 100%);
-      position: relative;
-      margin: 18px 0 8px;
-    }
-    .gauge-pin {
-      position: absolute;
-      top: -6px;
-      width: 4px;
-      height: 26px;
-      background: #fff;
-      border-radius: 2px;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
-      transform: translateX(-50%);
-    }
-    .gauge-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-
-    /* Table */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 920px; }
-    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); }
-    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
-    th {
-      background: var(--surface-2);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 11.5px;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-    th:hover { color: var(--text); }
-    tr.data-row { cursor: pointer; transition: background 0.12s; }
-    tr.data-row:hover { background: rgba(56, 189, 248, 0.08); }
-
-    /* Simulator & Checklist */
-    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
-    .field label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-    }
-    .sim-result {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .sr-label { font-size: 11px; color: var(--muted); }
-    .sr-val { font-size: 15px; font-weight: 800; color: var(--accent); margin-top: 2px; }
-
-    .check-list { display: flex; flex-direction: column; gap: 8px; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 12.5px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.02);
-      cursor: pointer;
-    }
-    .check-item input { margin-top: 3px; accent-color: var(--accent); }
-
-    /* Detail View */
-    .back-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .kpi-label { font-size: 11.5px; color: var(--muted); }
-    .kpi-val { font-size: 20px; font-weight: 800; margin: 4px 0 3px; }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); }
-
-    .pos { color: var(--red); }
-    .neg { color: var(--green); }
-    .warn-box {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 12.5px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 980px) {
-      .sidebar {
-        position: fixed;
-        left: -310px;
-        transition: left 0.2s ease;
-      }
-      .sidebar.open { left: 0; box-shadow: 10px 0 30px rgba(0, 0, 0, 0.6); }
-      .mobile-bar { display: flex; }
-      .main { padding: 14px 14px 50px; }
-      .charts-grid, .two-col, .sectors-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sim-result { grid-template-columns: 1fr; }
-    }
-    /* ===== v2 추가: 3단 탭 · 점수 패널 · 데이터 상태 ===== */
-    .muted { color: var(--muted); }
-    .tabbar {
-      display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 5px; margin-bottom: 16px; position: sticky; top: 8px; z-index: 25;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    }
-    .tab-btn {
-      flex: 1; padding: 10px 12px; border: none; border-radius: 9px; background: transparent;
-      color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all .15s;
-    }
-    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
-    .tab-btn.active { background: var(--accent); color: #06131f; }
-
-    .hero-foot {
-      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      margin-top: 10px; font-size: 11px; color: #64748b;
-      border-top: 1px dashed rgba(148,163,184,0.2); padding-top: 8px;
-    }
-
-    .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .score-card {
-      background: linear-gradient(160deg, #142033 0%, #111826 100%);
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .score-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .score-kicker { font-size: 12.5px; color: var(--muted); font-weight: 700; }
-    .exp {
-      display: inline-block; font-size: 10px; font-weight: 800; color: var(--amber);
-      background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.35);
-      border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px;
-    }
-    .score-main { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
-    .score-num { font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
-    .score-num.buyer { color: var(--green); }
-    .score-num.neutral { color: var(--amber); }
-    .score-num.caution { color: var(--red); }
-    .score-max { font-size: 13px; color: var(--muted); font-weight: 700; }
-    .score-meta { font-size: 11.5px; color: #cbd5e1; text-align: right; display: flex; flex-direction: column; gap: 3px; }
-    .rel-높음 { color: var(--green); }
-    .rel-보통 { color: var(--amber); }
-    .rel-낮음 { color: var(--red); }
-
-    .factor-list { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
-    .factor-row { display: grid; grid-template-columns: 96px 1fr 40px 44px; gap: 8px; align-items: center; font-size: 11.5px; }
-    .fr-label { color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fr-label i { font-style: normal; color: #64748b; font-size: 10px; margin-left: 3px; }
-    .factor-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
-    .factor-bar i { display: block; height: 100%; border-radius: 999px; transition: width .3s; }
-    .fr-score { text-align: right; font-weight: 700; }
-    .fr-sub { text-align: right; color: #64748b; font-size: 10px; }
-
-    .contrib { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
-    .contrib > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .contrib-title { color: var(--muted); font-weight: 700; margin-right: 4px; font-size: 11px; }
-    .chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .chip.pos { background: var(--green-bg); color: var(--green); }
-    .chip.neg { background: var(--red-bg); color: var(--red); }
-    .missing-note {
-      font-size: 11px; color: #fcd34d; background: rgba(245,158,11,0.08);
-      border: 1px dashed rgba(245,158,11,0.35); border-radius: 8px; padding: 7px 9px;
-    }
-    .formula { font-size: 10.5px; color: #64748b; border-top: 1px dashed rgba(148,163,184,0.18); padding-top: 7px; }
-    .mini-rank { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
-    .mini-rank > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .rank-item {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      border-radius: 7px; padding: 3px 8px; font-size: 11px; cursor: pointer;
-    }
-    .rank-item:hover { border-color: var(--accent); }
-    .rank-item b { color: var(--accent); }
-    .score-detail { margin-top: 10px; }
-    .score-detail summary { cursor: pointer; font-size: 12px; color: var(--accent); }
-    .score-detail-body { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 10px; }
-    .score-detail h4 { margin: 0 0 6px; font-size: 13px; }
-    .score-detail ul { margin: 0; padding-left: 16px; font-size: 11.5px; color: #cbd5e1; line-height: 1.7; }
-    .score-detail p { font-size: 11px; }
-
-    .quad-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; margin-top: 8px; color: #cbd5e1; }
-    .ql { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
-    .ql.green { color: var(--green); border-color: rgba(34,197,94,0.4); }
-    .ql.amber { color: var(--amber); border-color: rgba(245,158,11,0.4); }
-    .ql.blue { color: var(--accent); border-color: rgba(56,189,248,0.4); }
-    .ql.red { color: var(--red); border-color: rgba(239,68,68,0.4); }
-
-    .indicator-table { min-width: 900px; }
-    .indicator-table td { vertical-align: top; }
-    .indicator-table .val { font-weight: 800; color: var(--accent); white-space: nowrap; }
-    .sub-cell { font-size: 11px; color: var(--muted); text-align: left; line-height: 1.5; }
-    .table-foot { font-size: 10.5px; color: #64748b; margin-top: 6px; }
-
-    .compare-table { min-width: 1180px; }
-    .compare-table td { vertical-align: top; }
-    .backtest-table { min-width: 980px; }
-
-    .card-panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-    .panel-head h4 { margin: 0; font-size: 14px; }
-    .panel-head p { margin: 3px 0 0; font-size: 11px; }
-    .btn-ghost {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .param-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
-    .cost-note { font-size: 10.5px; color: #64748b; margin-top: 10px; }
-    .cost-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; margin-top: 8px; }
-    .cost-line b { margin-left: 4px; }
-
-    .mini-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-    .mini-panel h4 { margin: 0 0 6px; font-size: 13.5px; }
-    .mini-panel p { font-size: 11px; margin: 6px 0 0; }
-    .stat-line { font-size: 12px; margin: 4px 0; }
-    .mini-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 0; }
-    .mini-table th, .mini-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(35,47,69,0.8); }
-    .mini-table th { background: transparent; color: var(--muted); font-size: 10.5px; cursor: default; }
-    .mini-table td { text-align: left; }
-    .factor-table td:nth-child(2), .factor-table td:nth-child(3) { text-align: right; white-space: nowrap; }
-    .tag { font-size: 9.5px; color: var(--purple); border: 1px solid rgba(167,139,250,0.4); border-radius: 999px; padding: 0 5px; }
-
-    .status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; font-size: 11.5px; }
-    .status-grid b { display: block; font-size: 13px; color: var(--text); }
-    .status-block { margin-top: 14px; }
-    .status-block h4 { margin: 0 0 6px; font-size: 12.5px; color: #cbd5e1; }
-    .status-block p { font-size: 11px; }
-    .status-block code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; font-size: 10.5px; color: var(--accent); }
-
-    .detail-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
-    .region-tabs.big { margin-bottom: 4px; }
-    .region-tabs.big .region-btn { font-size: 12.5px; padding: 7px 14px; }
-
-    .st { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
-    .st.ok { background: var(--green-bg); color: var(--green); }
-    .st.warn { background: var(--amber-bg); color: var(--amber); }
-    .st.miss { background: var(--red-bg); color: var(--red); }
-
-    /* 단지별 매력도 점수판 & 지표 가이드 */
-    .scoreboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .sb-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 13px; cursor: pointer; transition: border-color .15s, transform .12s;
-      display: flex; flex-direction: column; gap: 7px;
-    }
-    .sb-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .sb-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .sb-rank { font-size: 11px; font-weight: 800; color: var(--accent); margin-right: 4px; }
-    .sb-name { font-size: 13px; font-weight: 700; line-height: 1.3; }
-    .sb-meta { font-size: 10.5px; color: var(--muted); }
-    .sb-score { font-size: 20px; font-weight: 800; line-height: 1; text-align: right; white-space: nowrap; }
-    .sb-score small { font-size: 10px; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
-    .sb-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
-    .sb-bar i { display: block; height: 100%; border-radius: 999px; }
-    .sb-factors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-    .sb-f { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 3px 5px; font-size: 10px; display: flex; justify-content: space-between; gap: 2px; }
-    .sb-f span { color: var(--muted); }
-    .sb-f b { color: var(--text); }
-    .sb-f.miss b { color: #64748b; }
-    .sb-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 6px; }
-
-    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-    .guide-card h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); display: flex; align-items: center; gap: 6px; }
-    .guide-card p { margin: 0 0 5px; font-size: 11.5px; color: #cbd5e1; line-height: 1.55; }
-    .guide-card p:last-child { margin-bottom: 0; }
-    .guide-rule { font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.03); border-radius: 6px; padding: 5px 8px; margin-top: 4px; }
-
-    @media (max-width: 1180px) { .scoreboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 980px) {
-      .score-grid, .score-detail-body, .scoreboard-grid, .guide-grid { grid-template-columns: 1fr; }
-      .tabbar { top: 0; }
-      .tab-btn { font-size: 12px; padding: 9px 6px; }
-      .score-meta { text-align: left; }
-      .fr-label { font-size: 10.5px; }
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관심단지 매수 대시보드 · 삼성동 꾀꼬리</title>
+<style>
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --line:#E5E8EB; --text:#191F28; --text2:#4E5968; --text3:#8B95A1;
+    --blue:#3182F6; --blue-soft:#E8F1FE; --green:#059669; --green-soft:#E6F7F1;
+    --amber:#D97706; --amber-soft:#FDF3E3; --red:#E11D48; --red-soft:#FDECF0;
+    --radius:16px; --radius-sm:10px;
+    --shadow:0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 20px 64px}
+  header.top{position:sticky; top:0; z-index:20; background:rgba(245,247,250,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .top-inner{max-width:1240px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .brand{font-size:19px; font-weight:800; letter-spacing:-.3px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .brand .sub{font-size:12.5px; font-weight:500; color:var(--text3)}
+  .spacer{flex:1}
+  .segbox{display:inline-flex; background:#EDF1F5; border-radius:999px; padding:3px; gap:2px}
+  .seg{border:0; background:transparent; color:var(--text2); font:inherit; font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; white-space:nowrap}
+  .seg.active{background:#fff; color:var(--blue); box-shadow:0 1px 3px rgba(17,24,39,.10)}
+  .stamp{font-size:12px; color:var(--text3)}
+  nav.tabs{max-width:1240px; margin:16px auto 0; padding:0 20px; display:flex; gap:6px; overflow-x:auto}
+  .tab{border:0; background:#fff; color:var(--text2); font:inherit; font-weight:700; font-size:14.5px; padding:11px 20px; border-radius:12px 12px 0 0; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap}
+  .tab.active{color:var(--blue); border-bottom-color:var(--blue); background:#fff}
+  .tab:hover{color:var(--text)}
+  .tabline{max-width:1240px; margin:0 auto; padding:0 20px}
+  .tabline hr{border:0; border-top:1px solid var(--line); margin:0}
+  main{padding-top:22px}
+  section.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 24px; margin-bottom:20px}
+  .card-h{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+  .card-h h2{font-size:17px; font-weight:800; margin:0; letter-spacing:-.2px}
+  .card-h .hint{font-size:12.5px; color:var(--text3); font-weight:600}
+  .lede{font-size:13.5px; color:var(--text2); margin:0 0 16px}
+  .guide{margin-top:14px; background:#F7F9FC; border:1px dashed var(--line); border-radius:var(--radius-sm); padding:11px 14px; font-size:12.8px; color:var(--text2)}
+  .guide b{color:var(--text)}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:12.5px; font-weight:700; color:var(--text3)}
+  .kpi .val{font-size:26px; font-weight:800; letter-spacing:-.6px; margin:6px 0 2px}
+  .kpi .sub{font-size:12.3px; color:var(--text2)}
+  .pill{display:inline-block; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px}
+  .pill.blue{background:var(--blue-soft); color:var(--blue)}
+  .pill.green{background:var(--green-soft); color:var(--green)}
+  .pill.amber{background:var(--amber-soft); color:var(--amber)}
+  .pill.red{background:var(--red-soft); color:var(--red)}
+  .pill.gray{background:#F1F3F6; color:var(--text2)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .sector{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px}
+  .sector h3{font-size:14.5px; margin:0 0 8px; font-weight:800}
+  .sector p{font-size:13px; color:var(--text2); margin:0 0 12px}
+  .metric{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid #F1F3F6; font-size:13px}
+  .metric:first-of-type{border-top:0}
+  .metric .m-l{color:var(--text2)}
+  .metric .m-v{font-weight:700; text-align:right}
+  .metric .m-v small{display:block; font-weight:500; color:var(--text3); font-size:11.5px}
+  .ccc{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .cc{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); cursor:pointer; transition:transform .12s ease, border-color .12s}
+  .cc:hover{transform:translateY(-2px); border-color:#CFE3FD}
+  .cc .n{font-size:14.5px; font-weight:800; letter-spacing:-.2px}
+  .cc .r{font-size:11.5px; color:var(--text3); font-weight:600; margin-bottom:10px}
+  .cc .s{display:flex; align-items:baseline; gap:6px}
+  .cc .s b{font-size:28px; letter-spacing:-1px}
+  .cc .s span{font-size:12px; color:var(--text3)}
+  .bars{margin:12px 0 10px; display:grid; gap:6px}
+  .bar{display:grid; grid-template-columns:74px 1fr 38px; align-items:center; gap:8px; font-size:11.5px; color:var(--text2)}
+  .bar .track{height:6px; background:#EEF1F5; border-radius:999px; overflow:hidden}
+  .bar .fill{height:100%; border-radius:999px; background:var(--blue)}
+  .cc .tag{font-size:11.5px; color:var(--text2); display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chip{font-size:12px; font-weight:700; color:var(--text2); background:#F1F3F6; border:1px solid var(--line); border-radius:999px; padding:5px 11px; cursor:pointer}
+  .chip.on{background:var(--blue-soft); color:var(--blue); border-color:#CFE3FD}
+  select.sel{font:inherit; font-size:14px; font-weight:700; color:var(--text); background:#fff; border:1px solid var(--line); border-radius:10px; padding:9px 12px; min-width:220px}
+  svg{display:block; width:100%; height:auto}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text2); margin-top:8px}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .sumrow{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px}
+  .sumcard{background:#F7F9FC; border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px}
+  .sumcard .l{font-size:12px; color:var(--text3); font-weight:700}
+  .sumcard .v{font-size:19px; font-weight:800; margin-top:3px}
+  .sumcard .s{font-size:12px; color:var(--text2)}
+  .stat-line{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--text2); margin:4px 0 0}
+  .stat-line b{color:var(--text)}
+  .note{font-size:12.3px; color:var(--text3); margin-top:12px}
+  .empty{font-size:13px; color:var(--text3); padding:16px 0}
+  .factors{display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; margin-top:6px}
+  .factor{display:grid; grid-template-columns:88px 1fr 52px; align-items:center; gap:10px; font-size:12.5px; color:var(--text2)}
+  .factor .track{height:7px; background:#EEF1F5; border-radius:999px; overflow:hidden}
+  .factor .fill{height:100%; border-radius:999px}
+  .bt{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .bt .b{background:#F7F9FC; border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 14px}
+  .bt .b .k{font-size:11.5px; font-weight:700; color:var(--text3)}
+  .bt .b .v{font-size:20px; font-weight:800; margin:2px 0}
+  .bt .b .s{font-size:11.5px; color:var(--text2)}
+  footer{max-width:1240px; margin:0 auto; padding:26px 20px 40px; font-size:12px; color:var(--text3); line-height:1.8}
+  @media(max-width:1080px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .ccc{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .sumrow,.bt{grid-template-columns:repeat(2,1fr)}
+    .factors{grid-template-columns:1fr}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 14px 48px}
+    .kpis{grid-template-columns:1fr}
+    .ccc{grid-template-columns:1fr}
+    .sumrow,.bt{grid-template-columns:1fr 1fr}
+    .brand{font-size:17px}
+    .brand .sub{display:none}
+    section.card{padding:18px 16px}
+    .kpi .val{font-size:23px}
+  }
+</style>
 </head>
 <body>
-  <div class="mobile-bar">
-    <button class="menu-btn" id="openMenuBtn">☰ 단지 목록 (15)</button>
-    <span class="date-pill" id="mobileDate">2026-11-30</span>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">🏠 관심단지 매수 대시보드
+      <span class="sub">삼성동 꾀꼬리 · 12개 단지 · 유사 평형 합산 · 2024.01~2026.11</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="segbox" id="modeBox">
+      <button class="seg active" data-mode="smallest">가장 작은 평형</button>
+      <button class="seg" data-mode="type59">전용 59㎡ 통일</button>
+    </div>
+    <div class="stamp" id="stamp"></div>
   </div>
+</header>
 
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div class="brand">
-          <h1>🏠 내 집 마련 대시보드</h1>
-          <span class="date-pill" id="sidebarDate">2026-11-30</span>
-        </div>
-        <button class="nav-home active" id="homeBtn">
-          <span>📊 7대 매수 판정 · 전체 비교</span>
-          <span>→</span>
-        </button>
-        <div class="toggle-group" title="신길센트럴자이·클래시안·래미안에스티움은 최소평형(39~52㎡)과 59㎡를 전환할 수 있습니다">
-          <button class="toggle-btn active" data-mode="smallest">가장 작은 평형</button>
-          <button class="toggle-btn" data-mode="type59">전용 59㎡ 통일</button>
-        </div>
-        <div class="region-tabs" id="regionTabs">
-          <button class="region-btn active" data-region="ALL">전체 15</button>
-          <button class="region-btn" data-region="철산">철산 3</button>
-          <button class="region-btn" data-region="우장산">우장산 4</button>
-          <button class="region-btn" data-region="신길·보라매">신길·보라매 8</button>
-        </div>
-      </div>
-      <div class="complex-list" id="complexList"></div>
-    </aside>
+<nav class="tabs" id="tabBar">
+  <button class="tab active" data-tab="overview">전체</button>
+  <button class="tab" data-tab="region">지역별</button>
+  <button class="tab" data-tab="complex">단지별</button>
+  <button class="tab" data-tab="trend">추세</button>
+</nav>
 
-    <main class="main" id="mainView">
-      <div class="tabbar" id="tabBar" role="tablist">
-        <button class="tab-btn active" data-tab="overview" role="tab">📊 전체</button>
-        <button class="tab-btn" data-tab="region" role="tab">🗺️ 지역별</button>
-        <button class="tab-btn" data-tab="complex" role="tab">🏢 단지별</button>
-      </div>
-      <div id="tabContent">
-        <div style="padding:40px; text-align:center; color:var(--muted);">실데이터(`data.json`) 불러오는 중...</div>
-      </div>
-    </main>
-  </div>
+<main class="wrap" id="main"><div class="empty">데이터를 불러오는 중…</div></main>
 
-  <script>
-  (function () {
-    'use strict';
-    const IND = window.Indicators;
-    if (!IND) { document.getElementById('tabContent').innerHTML = '<div style="padding:30px;color:var(--red)">indicators.js 로드 실패</div>'; return; }
-    const S = IND.STATUS, SL = IND.STATUS_LABEL;
+<footer>
+  출처: 네이버페이 부동산(핀.랜드) 단지·평형·실거래·매물 호가, 한국부동산원 시세, 국토교통부 실거래가 · 미분양(2026.10월 주택통계, 11.30 공표), 서울시 주택정책실.<br>
+  실거래는 계약해제 제외·최근 3개년(35개월)이며 직전 6개월 중위가의 70% 미만인 이상 저가 거래는 분포 왜곡을 막기 위해 제외했습니다(단지 상세에 건수 표시). 매물 수·호가는 Npay 매물 기준으로 중개사 중복을 묶은 값입니다.<br>
+  본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
+</footer>
 
-    let DATA = null, ANAL = null, QUAL = null;
-    const charts = {};
-    const state = {
-      tab: 'overview',
-      areaMode: 'smallest',
-      regionFilter: 'ALL',
-      regionTab: '신길·보라매',
-      selectedNo: null,
-      sortKey: 'score',
-      sortAsc: false,
-      districtChartKey: 'seoul',
-      costMonths: 6,
-      costParams: Object.assign({}, IND.DEFAULT_COST_PARAMS),
-      sim: { complexNo: null, loanEok: 3.0, ratePct: 5.11, parentEok: 4.0, incomeEok: 1.25 }
-    };
-    const INDICATOR_TITLES = { price: '가격', volume: '거래', jeonse: '전세', supply: '공급', finance: '금융' };
+<script src="indicators.js?v=3.0.0"></script>
+<script>
+(function () {
+  'use strict';
+  const I = window.Indicators;
+  const state = { tab: 'overview', mode: 'smallest', region: 'all', complexNo: null, trendMode: 'region', trendPick: [] };
+  let DATA = null, ANAL = null;
 
-    // ------------------------------------------------------------ 포맷 유틸
-    const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
-    const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
-    const eok = (man) => {
-      if (!isNum(man)) return '-';
-      const e = Math.floor(man / 10000), r = Math.round(man % 10000);
-      if (e === 0) return r.toLocaleString() + '만';
-      if (r === 0) return e + '억';
-      return e + '억 ' + r.toLocaleString();
-    };
-    const eokShort = (man) => isNum(man) ? (man / 10000).toFixed(2).replace(/\.00$/, '') + '억' : '-';
-    const num = (v, d) => isNum(v) ? v.toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d == null ? 2 : d }) : '-';
-    const pct = (v, d, sign) => isNum(v) ? ((sign === false || v <= 0) ? '' : '+') + v.toFixed(d == null ? 1 : d) + '%' : '-';
-    const stBadge = (st) => {
-      const cls = st === S.OK ? 'ok' : (st === S.INSUFFICIENT ? 'warn' : 'miss');
-      return '<span class="st ' + cls + '">' + (SL[st] || st || '미확인') + '</span>';
-    };
-    const scoreCls = (v) => v == null ? '' : (v >= 65 ? 'buyer' : (v >= 50 ? 'neutral' : 'caution'));
-    const trimNum = (v, d) => isNum(v) ? String(Number(v.toFixed(d == null ? 2 : d))) : String(v);
-    const metricVal = (v, unit) => {
-      if (!isNum(v)) return '미수집';
-      if (unit === '%') return trimNum(v, 2) + '%';
-      if (unit === '세대' || unit === '년' || unit === '명') return Math.round(v).toLocaleString() + ' ' + unit;
-      return trimNum(v, 2) + (unit || '');
-    };
-
-    // ------------------------------------------------------------ 데이터
-    function refresh() {
-      const days = DATA.meta ? IND.freshnessDays(DATA.meta.fetchedAt) : 0;
-      ANAL = IND.analyzeAll(DATA, state.areaMode, { freshnessDays: days });
-      QUAL = IND.dataQuality(DATA);
-    }
-    function viewLabel() { return state.areaMode === 'type59' ? '전용 59㎡ 통일' : '가장 작은 평형'; }
-    function selectedComplex() {
-      return ANAL.complexes.find((c) => String(c.complexNo) === String(state.selectedNo)) || ANAL.complexes[0];
-    }
-    function sortComplexes(list) {
-      const get = {
-        name: (c) => c.name,
-        exclusiveM2: (c) => c.view.exclusiveM2,
-        ask: (c) => c.askMan,
-        askGap: (c) => c.askGapPct,
-        peak: (c) => c.fromPeakPct,
-        jeonse: (c) => c.jeonseAsk.ratioPct,
-        turnover: (c) => c.turnover.rateHouseholdsPct,
-        score: (c) => c.scores.improved.score
-      }[state.sortKey] || ((c) => c.scores.improved.score);
-      return list.slice().sort((a, b) => {
-        const va = get(a), vb = get(b);
-        if (va == null && vb == null) return 0;
-        if (va == null) return 1;
-        if (vb == null) return -1;
-        if (typeof va === 'string') return state.sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
-        return state.sortAsc ? va - vb : vb - va;
-      });
-    }
-
-    // ------------------------------------------------------------ 공통 블록
-    function heroHtml() {
-      const ov = DATA.macro.overallVerdict;
-      return `
-        <div class="hero-banner">
-          <div class="hero-top">
-            <h2 class="hero-title">🧭 오늘의 종합 매수 판정: ${ov.signal}</h2>
-            <span class="badge neutral">기준일 ${DATA.updatedAt} · ${viewLabel()}</span>
-          </div>
-          <p class="hero-desc">${ov.summary}</p>
-          <div class="hero-foot">
-            <span>점수는 투자 권유가 아닙니다. 백테스트 전 <b>실험적 점수</b>이며 산식·가중치·커버리지를 함께 표시합니다.</span>
-            <span>데이터 ${DATA.meta ? DATA.meta.dataVersion : '-'} · 계산 v${IND.CALCULATION_VERSION}</span>
-          </div>
-        </div>`;
-    }
-
-    function sectorsHtml() {
-      return `
-        <div class="section-title">
-          <span>📌 7대 매수 판단 영역별 결론</span>
-          <span class="section-sub">기준일 ${DATA.updatedAt} 수집 스냅샷 · 자동 수집 파이프라인 미연결(수동 갱신)</span>
-        </div>
-        <div class="sectors-grid">
-          ${DATA.macro.sectors.map((s) => `
-            <div class="sector-card">
-              <div class="sector-head"><h3>${s.title}</h3><span class="badge ${s.status}">${s.badge}</span></div>
-              <div class="sector-verdict"><strong>오늘의 판정:</strong> ${s.verdict}</div>
-              <div class="sector-metrics">
-                ${s.metrics.map((mt) => `
-                  <div class="sm-row">
-                    <div><div class="sm-label">${mt.label}</div><div class="sm-sub">${mt.sub}</div></div>
-                    <div class="sm-val">${mt.value}</div>
-                  </div>`).join('')}
-              </div>
-              <div class="source-tag">출처·시차: ${s.sourceTag}</div>
-            </div>`).join('')}
-        </div>`;
-    }
-
-    function comboHtml() {
-      return `
-        <div class="section-title">
-          <span>🔍 가격 × 거래량 × 매물 조합 판독기</span>
-          <span class="section-sub">단일 지표가 아닌 조합으로 현재 국면을 판독합니다</span>
-        </div>
-        <div class="combo-grid">
-          ${DATA.macro.comboSignals.map((cb) => `
-            <div class="combo-card ${cb.active ? 'active' : ''}">
-              <div class="combo-pattern">${cb.active ? '🟢 ' : '⚪ '}${cb.pattern}</div>
-              <div class="combo-meaning">${cb.meaning}</div>
-              <div class="combo-note">${cb.note}</div>
-            </div>`).join('')}
-        </div>`;
-    }
-
-    // ------------------------------------------------------------ 점수 패널
-    function factorBarHtml(f, totalWeight) {
-      const w = Math.round(f.weight / totalWeight * 100);
-      const score = f.score;
-      return `
-        <div class="factor-row">
-          <span class="fr-label" title="가중치 ${f.weight}점">${f.label}<i>${f.weight}</i></span>
-          <span class="factor-bar"><i style="width:${score == null ? 0 : Math.max(2, score)}%;background:${score == null ? 'transparent' : score >= 50 ? 'var(--accent)' : 'var(--red)'}"></i></span>
-          <span class="fr-score">${score == null ? '—' : score.toFixed(1)}</span>
-          <span class="fr-sub">${f.subCoverage}</span>
-        </div>`;
-    }
-
-    function contribChips(list, kind) {
-      if (!list.length) return '<span class="muted">없음</span>';
-      return list.map((c) => `<span class="chip ${kind}">${c.label} ${c.points > 0 ? '+' : ''}${c.points}</span>`).join(' ');
-    }
-
-    function marketScoreCard() {
-      const m = ANAL.market;
-      return `
-        <div class="score-card">
-          <div class="score-head">
-            <div>
-              <div class="score-kicker">시장 매수 환경 점수 <span class="exp">실험</span></div>
-              <div class="score-main"><span class="score-num ${scoreCls(m.score)}">${m.score == null ? '-' : m.score.toFixed(1)}</span><span class="score-max">/ 100</span></div>
-            </div>
-            <div class="score-meta">
-              <div>커버리지 <b>${m.coverage.label}</b> <span class="muted">(가중 ${m.coverage.weightPresent}/${m.coverage.weightTotal})</span></div>
-              <div>신뢰도 <b class="rel-${m.reliability.label}">${m.reliability.label}</b> <span class="muted">${m.reliability.score}점</span></div>
-              <div class="muted" style="font-size:11px">${m.reliability.notes.join(' · ') || '결측 없음'}</div>
-            </div>
-          </div>
-          <div class="factor-list">${m.factors.map((f) => factorBarHtml(f, 100)).join('')}</div>
-          <div class="contrib">
-            <div><span class="contrib-title">기여 요인 Top 3</span>${contribChips(m.contributions.positive, 'pos')}</div>
-            <div><span class="contrib-title">감점 요인 Top 3</span>${contribChips(m.contributions.negative, 'neg')}</div>
-          </div>
-          ${m.missing.length ? `<div class="missing-note">⚠️ 산정 제외: ${m.missing.map((x) => `${x.label}(${x.weight}점) — ${x.reason}`).join(' · ')}</div>` : ''}
-          <div class="formula">가중치 가격 25 / 거래 20 / 전세 15 / 공급 25 / 금융 15 · ${m.formula}</div>
-        </div>`;
-    }
-
-    function averageFactorScores() {
-      return IND.COMPLEX_IMPROVED_MODEL.factors.map((f) => {
-        const vals = ANAL.complexes.map((c) => {
-          const ff = c.scores.improved.factors.find((x) => x.key === f.key);
-          return ff && ff.score != null ? ff.score : null;
-        }).filter(isNum);
-        return { key: f.key, label: f.label, weight: f.weight, score: vals.length ? mean(vals) : null, n: vals.length, total: ANAL.complexes.length };
-      });
-    }
-
-    function complexScoreCard() {
-      const ranked = ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score);
-      const best = ranked.slice(0, 3), worst = ranked.slice(-3).reverse();
-      const factors = averageFactorScores();
-      const first = ANAL.complexes[0].scores.improved;
-      const presentCounts = ANAL.complexes.map((c) => c.scores.improved.coverage.presentFactors);
-      const covLabel = Math.min.apply(null, presentCounts) === Math.max.apply(null, presentCounts)
-        ? Math.min.apply(null, presentCounts) + '/7'
-        : Math.min.apply(null, presentCounts) + '~' + Math.max.apply(null, presentCounts) + '/7';
-      return `
-        <div class="score-card">
-          <div class="score-head">
-            <div>
-              <div class="score-kicker">단지 매수 매력도 점수 <span class="exp">개선형·실험</span></div>
-              <div class="score-main"><span class="score-num ${scoreCls(ANAL.averageComplexScore)}">${ANAL.averageComplexScore == null ? '-' : ANAL.averageComplexScore.toFixed(1)}</span><span class="score-max">/ 100 <span class="muted" style="font-size:12px">15곳 평균</span></span></div>
-            </div>
-            <div class="score-meta">
-              <div>커버리지 <b>${covLabel}</b> <span class="muted">(단지별)</span></div>
-              <div>신뢰도 <b class="rel-${first.reliability.label}">${first.reliability.label}</b> <span class="muted">${first.reliability.score}점</span></div>
-              <div class="muted" style="font-size:11px">${first.reliability.notes.join(' · ') || '결측 없음'}</div>
-            </div>
-          </div>
-          <div class="factor-list">${factors.map((f) => factorBarHtml({ label: f.label, weight: f.weight, score: f.score, subCoverage: f.n + '/' + f.total + '곳' }, 100)).join('')}</div>
-          <div class="mini-rank">
-            <div><span class="contrib-title">상위 3곳</span>${best.map((c) => `<button class="rank-item" data-go-complex="${c.complexNo}">${c.name} <b>${c.scores.improved.score}</b></button>`).join(' ')}</div>
-            <div><span class="contrib-title">하위 3곳</span>${worst.map((c) => `<button class="rank-item" data-go-complex="${c.complexNo}">${c.name} <b>${c.scores.improved.score}</b></button>`).join(' ')}</div>
-          </div>
-          <div class="formula">가중치 가격 저평가 25 / 거래 회복력 20 / 전세 수요 15 / 공급 환경 15 / 지역 펀더멘털 10 / 단지 경쟁력 10 / 금융 환경 5 · ${IND.HELP_FORMULA || '결측은 제외 후 가용 가중치로 재정규화'}</div>
-        </div>`;
-    }
-
-    function scorePanelHtml() {
-      return `
-        <div class="section-title">
-          <span>🎯 매수 시그널: 시장 환경 vs 단지 매력도 (분리 산출)</span>
-          <span class="section-sub">백테스트 전 실험 점수 · 결측은 기본값 대체 없이 재정규화</span>
-        </div>
-        <div class="score-grid">
-          ${marketScoreCard()}
-          ${complexScoreCard()}
-        </div>
-        <div class="score-detail">
-          <details>
-            <summary>산식·가중치·방향 자세히 보기</summary>
-            <div class="score-detail-body">
-              <div>
-                <h4>시장 매수 환경 점수 (100점)</h4>
-                <ul>${ANAL.market.factors.map((f) => `<li><b>${f.label} ${f.weight}</b> — ${f.subs.map((s) => `${s.label}${s.direction ? '(' + s.direction + ')' : ''}`).join(', ')}</li>`).join('')}</ul>
-              </div>
-              <div>
-                <h4>단지 매수 매력도 점수 (100점)</h4>
-                <ul>${IND.COMPLEX_IMPROVED_MODEL.factors.map((f) => `<li><b>${f.label} ${f.weight}</b> — ${f.subs.map((s) => `${s.label}${s.direction ? '(' + s.direction + ')' : ''}`).join(', ')}</li>`).join('')}</ul>
-                <p class="muted">명세서 원안(가격 30·전세 15·유동성 15·입지 20·상품성 20) 점수는 단지 상세에서 참고용으로 함께 표시합니다.</p>
-              </div>
-            </div>
-          </details>
-        </div>`;
-    }
-
-    // ------------------------------------------------------------ 차트
-    function destroyCharts() { Object.keys(charts).forEach((k) => { if (charts[k]) { charts[k].destroy(); delete charts[k]; } }); }
-
-    function chartBaseOptions() {
-      return {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-        scales: {
-          x: { ticks: { color: '#94a3b8', font: { size: 10.5 } }, grid: { display: false } },
-          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
-        }
-      };
-    }
-
-    const quadrantPlugin = {
-      id: 'quadrantBands',
-      beforeDraw(chart) {
-        const ca = chart.chartArea, xs = chart.scales.x, ys = chart.scales.y;
-        if (!ca || !xs || !ys) return;
-        const x0 = xs.getPixelForValue(0), y0 = ys.getPixelForValue(0);
-        const ctx = chart.ctx;
-        ctx.save();
-        ctx.fillStyle = 'rgba(34,197,94,0.10)'; ctx.fillRect(x0, ca.top, ca.right - x0, y0 - ca.top);
-        ctx.fillStyle = 'rgba(245,158,11,0.10)'; ctx.fillRect(ca.left, ca.top, x0 - ca.left, y0 - ca.top);
-        ctx.fillStyle = 'rgba(56,189,248,0.08)'; ctx.fillRect(x0, y0, ca.right - x0, ca.bottom - y0);
-        ctx.fillStyle = 'rgba(239,68,68,0.10)'; ctx.fillRect(ca.left, y0, x0 - ca.left, ca.bottom - y0);
-        ctx.fillStyle = 'rgba(226,232,240,0.75)'; ctx.font = '11px sans-serif';
-        ctx.fillText('상승 신호 가능 (거래↑·가격↑)', Math.min(x0 + 6, ca.right - 150), ca.top + 14);
-        ctx.fillText('주의 (거래↓·가격↑)', ca.left + 6, ca.top + 14);
-        ctx.fillText('반전 관찰 (거래↑·가격↓)', Math.min(x0 + 6, ca.right - 150), ca.bottom - 8);
-        ctx.fillText('약세 경계 (거래↓·가격↓)', ca.left + 6, ca.bottom - 8);
-        ctx.restore();
-      }
-    };
-
-    function drawVolumeChart(id, key) {
-      const dv = DATA.macro.districtVolumes;
-      const values = dv[key] || [];
-      const base = dv.h1Avg[key];
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bar',
-        data: {
-          labels: dv.months,
-          datasets: [
-            { label: '월별 매매 거래량(건)', data: values, backgroundColor: dv.months.map((_, i) => i >= 6 ? 'rgba(56,189,248,0.75)' : 'rgba(148,163,184,0.35)'), borderRadius: 5 },
-            { type: 'line', label: '26 상반기 월평균 (' + base + '건)', data: dv.months.map(() => base), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0, borderWidth: 2 }
-          ]
-        },
-        options: chartBaseOptions()
-      });
-    }
-
-    function drawUnsoldChart(id) {
-      const u = DATA.macro.unsold;
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bar',
-        data: {
-          labels: ['전국 미분양 (' + u.baseDate + ')'],
-          datasets: [
-            { label: '일반 미분양 ' + num(u.normal) + '호', data: [u.normal], backgroundColor: '#38bdf8', borderRadius: 6 },
-            { label: '준공 후 미분양 ' + num(u.afterCompletion) + '호 (40.9%)', data: [u.afterCompletion], backgroundColor: '#ef4444', borderRadius: 6 }
-          ]
-        },
-        options: Object.assign(chartBaseOptions(), { indexAxis: 'y' })
-      });
-    }
-
-    function drawDumbbell(id, rows) {
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bar',
-        data: {
-          labels: rows.map((c) => c.name),
-          datasets: [
-            { label: '최저 매매 호가(억)', data: rows.map((c) => c.askMan ? +(c.askMan / 10000).toFixed(2) : null), backgroundColor: '#38bdf8', borderRadius: 4 },
-            { label: '직전 실거래가(억)', data: rows.map((c) => c.recentMan ? +(c.recentMan / 10000).toFixed(2) : null), backgroundColor: '#22c55e', borderRadius: 4 },
-            { label: '5년 최고가(억)', data: rows.map((c) => c.peakMan ? +(c.peakMan / 10000).toFixed(2) : null), backgroundColor: 'rgba(245,158,11,0.55)', borderRadius: 4 }
-          ]
-        },
-        options: Object.assign(chartBaseOptions(), { scales: { x: { ticks: { color: '#cbd5e1', font: { size: 10.5 } }, grid: { display: false } }, y: { min: 6, ticks: { color: '#94a3b8', callback: (v) => v + '억' }, grid: { color: 'rgba(255,255,255,0.06)' } } } })
-      });
-    }
-
-    function drawScatter(id, rows) {
-      const pts = rows.filter((c) => c.turnover.rateHouseholdsPct != null && c.askGapPct != null).map((c) => ({
-        x: +c.turnover.rateHouseholdsPct.toFixed(2), y: +c.askGapPct.toFixed(1),
-        r: Math.max(6, Math.min(18, Math.sqrt(c.households) / 2.6)), name: c.name, ask: eokShort(c.askMan)
-      }));
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bubble',
-        data: { datasets: [{ label: '관심단지 (X: 거래회전율 %, Y: 호가-실거래 괴리 %)', data: pts, backgroundColor: pts.map((p) => p.y <= 1 && p.x >= 0.5 ? 'rgba(34,197,94,0.72)' : (p.y > 5 ? 'rgba(239,68,68,0.65)' : 'rgba(56,189,248,0.68)')), borderColor: '#fff', borderWidth: 1 }] },
-        options: Object.assign(chartBaseOptions(), {
-          plugins: {
-            legend: { labels: { color: '#cbd5e1' } },
-            tooltip: { callbacks: { label: (ctx) => `${ctx.raw.name} (${ctx.raw.ask}): 회전율 ${ctx.raw.x}%, 호가괴리 ${ctx.raw.y > 0 ? '+' : ''}${ctx.raw.y}%` } }
-          },
-          scales: {
-            x: { title: { display: true, text: '거래회전율 (최근 3개월 거래 ÷ 세대수, %)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-            y: { title: { display: true, text: '최저 호가 vs 직전 실거래 괴리율 (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8', callback: (v) => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } }
-          }
-        })
-      });
-    }
-
-    function drawQuadrant(id, rows) {
-      const pts = rows.filter((c) => c.volumeRecovery.pct != null && c.price3mPct != null).map((c) => ({
-        x: Math.max(-100, Math.min(150, c.volumeRecovery.pct)), y: Math.max(-20, Math.min(20, c.price3mPct)),
-        r: Math.max(6, Math.min(16, Math.sqrt(c.households) / 2.8)), name: c.name, v: c.volumeRecovery.pct, p: c.price3mPct
-      }));
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bubble',
-        plugins: [quadrantPlugin],
-        data: { datasets: [{ label: '관심단지 (X: 3개월 거래량 변화율 %, Y: 3개월 가격 변화율 %)', data: pts, backgroundColor: pts.map((p) => p.x > 0 && p.y > 0 ? 'rgba(34,197,94,0.75)' : p.x > 0 ? 'rgba(56,189,248,0.72)' : p.y > 0 ? 'rgba(245,158,11,0.72)' : 'rgba(239,68,68,0.7)'), borderColor: '#fff', borderWidth: 1 }] },
-        options: Object.assign(chartBaseOptions(), {
-          plugins: {
-            legend: { labels: { color: '#cbd5e1' } },
-            tooltip: { callbacks: { label: (ctx) => `${ctx.raw.name}: 거래량 ${ctx.raw.v > 0 ? '+' : ''}${ctx.raw.v.toFixed(0)}%, 가격 ${ctx.raw.p > 0 ? '+' : ''}${ctx.raw.p.toFixed(1)}%` } }
-          },
-          scales: {
-            x: { title: { display: true, text: '최근 3개월 거래량 vs 직전 3개월 (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8', callback: (v) => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-            y: { title: { display: true, text: '최근 3개월 중위가 vs 직전 3개월 (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8', callback: (v) => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } }
-          }
-        })
-      });
-      return pts.length;
-    }
-
-    function chartsHtml(rows) {
-      const total = rows.length;
-      const excluded = total - rows.filter((c) => c.volumeRecovery.pct != null && c.price3mPct != null).length;
-      return `
-        <div class="section-title">
-          <span>📈 최적 지표 시각화</span>
-          <span class="section-sub">막대·기준선·스펙트럼·덤벨·사분면</span>
-        </div>
-        <div class="charts-grid">
-          <div class="chart-card">
-            <div class="chart-head">
-              <div><h4 class="chart-title">월별 아파트 거래량 vs 26 상반기 평균</h4><div class="chart-sub">국토부 계약일 기준 (11월은 30일 신고유예 잠정치)</div></div>
-              <div class="toggle-group" style="margin:0; width:auto;">
-                ${[['seoul', '서울'], ['yeongdeungpo', '영등포'], ['gangseo', '강서'], ['gwangmyeong', '광명']].map(([k, l]) => `<button class="toggle-btn ${state.districtChartKey === k ? 'active' : ''}" data-dist="${k}">${l}</button>`).join('')}
-              </div>
-            </div>
-            <div class="chart-box"><canvas id="chartVolume"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head"><div><h4 class="chart-title">매수심리 스펙트럼 & 미분양 질적 분해</h4><div class="chart-sub">KB 매수우위지수(11.29) · 국토부 미분양(10월말 확정, 월간 지연)</div></div></div>
-            <div class="gauge-wrap">
-              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
-                <span>KB 서울 매수우위지수</span><span style="color:var(--green)">${DATA.macro.sentiment.buyAdvantageIndex} (연중 최저 · 매수자 우위)</span>
-              </div>
-              <div class="gauge-bar"><div class="gauge-pin" style="left:${DATA.macro.sentiment.buyAdvantageIndex / 200 * 100}%"></div></div>
-              <div class="gauge-labels"><span>0 (매수우위)</span><span>100 (균형)</span><span>200 (매도우위)</span></div>
-            </div>
-            <div class="chart-box" style="height:210px;margin-top:8px;"><canvas id="chartUnsold"></canvas></div>
-          </div>
-          <div class="chart-card full">
-            <div class="chart-head">
-              <div><h4 class="chart-title">가격 × 거래량 4분면 (3개월 변화율)</h4>
-              <div class="chart-sub">X: 최근 3개월 거래량 vs 직전 3개월 / Y: 최근 3개월 중위가 vs 직전 3개월 · 버블 크기 = 세대수 · 산출 불가 ${excluded}곳 제외</div></div>
-            </div>
-            <div class="chart-box tall"><canvas id="chartQuadrant"></canvas></div>
-            <div class="quad-legend">
-              <span class="ql green">상승 신호 가능: 거래↑ 가격↑</span>
-              <span class="ql amber">주의: 거래↓ 가격↑ (고가 착시)</span>
-              <span class="ql blue">반전 관찰: 거래↑ 가격↓</span>
-              <span class="ql red">약세 경계: 거래↓ 가격↓</span>
-            </div>
-          </div>
-          <div class="chart-card full">
-            <div class="chart-head"><div><h4 class="chart-title">관심단지 최저 호가 vs 직전 실거래가 vs 5년 최고가 (억원)</h4><div class="chart-sub">호가 버티기 vs 급매 협상 가능 단지 비교</div></div></div>
-            <div class="chart-box tall"><canvas id="chartDumbbell"></canvas></div>
-          </div>
-          <div class="chart-card full">
-            <div class="chart-head"><div><h4 class="chart-title">매수 매력도 사분면: 거래회전율(X) vs 호가-실거래 괴리율(Y)</h4><div class="chart-sub">오른쪽 아래(회전율 높고 호가 괴리 낮음)가 실거래 잘 붙는 적정 매수 존 · 버블 = 세대수</div></div></div>
-            <div class="chart-box"><canvas id="chartScatter"></canvas></div>
-          </div>
-        </div>`;
-    }
-
-    // ------------------------------------------------------------ 10대 지표
-    function indicatorsTableHtml() {
-      const cs = ANAL.complexes;
-      const turnovers = cs.map((c) => c.turnover.rateHouseholdsPct).filter(isNum);
-      const hiPool = cs.reduce((a, c) => ({ n: a.n + (c.highLow.sample || 0), hi: a.hi + (c.highLow.newHighCount || 0), lo: a.lo + (c.highLow.newLowCount || 0) }), { n: 0, hi: 0, lo: 0 });
-      const jm = DATA.macro.jeonseMarket, sp = DATA.macro.supply, pop = DATA.macro.population, fin = DATA.macro.finance, vm = DATA.macro.volumeMarket, pi = DATA.macro.priceIndex;
-      const rows = [
-        { name: '전세가율 3개월 변화', value: jm.change3mPct == null ? '산출 보류' : pct(jm.change3mPct, 2), st: jm.change3mPct == null ? S.MISSING : S.OK, sub: '전세 실거래 시계열 미수집 · 권역 시세 전세가율만 존재', formula: '당월 전세가율 − 3개월 전 전세가율(%p)' },
-        { name: '매매 거래량 YoY', value: vm.yoyPct == null ? '산출 보류' : pct(vm.yoyPct), st: vm.yoyPct == null ? S.MISSING : S.OK, sub: `서울 10월 ${num(vm.seoul)}건 · 상반기 평균 ${num(vm.seoulH1Avg)}건 · 11월 잠정 ${num(vm.seoulNovProvisional)}건`, formula: '(당월 거래량 / 전년 동월 − 1) × 100' },
-        { name: '거래회전율 (세대수 기준)', value: turnovers.length ? pct(mean(turnovers), 2, false) : '산출 보류', st: turnovers.length ? S.OK : S.MISSING, sub: `관심단지 ${turnovers.length}곳 평균 · 최근 3개월 유효 거래 ÷ 세대수`, formula: '최근 3개월 거래 건수 / 세대수 × 100' },
-        { name: '신고가 비중', value: hiPool.n ? (hiPool.hi / hiPool.n * 100).toFixed(1) + '%' : '산출 보류', st: hiPool.n >= 3 ? S.OK : S.INSUFFICIENT, sub: `표본 n=${hiPool.n} (2026년 관측기간 · 첫 월 제외)`, formula: '신고가 거래 / 비교 가능 거래 × 100' },
-        { name: '신저가 비중', value: hiPool.n ? (hiPool.lo / hiPool.n * 100).toFixed(1) + '%' : '산출 보류', st: hiPool.n >= 3 ? S.OK : S.INSUFFICIENT, sub: `표본 n=${hiPool.n}`, formula: '신저가 거래 / 비교 가능 거래 × 100' },
-        { name: '매물 증감률', value: '산출 보류', st: S.MISSING, sub: `history 스냅샷 ${DATA.history.length}회 · 다음 수집부터 산출`, formula: '(현재 매물 / 이전 기준일 매물 − 1) × 100' },
-        { name: '입주 물량 (12/24/36개월)', value: '산출 보류', st: S.MISSING, sub: `서울 11월 입주 488가구 · 수도권 2027 상/하반기 5.0만/7.2만호(참고)`, formula: '기준일 이후 12·24·36개월 입주예정 세대수 합계' },
-        { name: '준공 후 미분양', value: num(sp.unsold.afterCompletion) + '호', st: S.OK, sub: `전국 · ${sp.unsold.baseDate} 기준 (${sp.unsold.publishedAt} 공표) · 일반 ${num(sp.unsold.normal)}호 중 ${sp.unsold.afterCompletionSharePct}%`, formula: '공식 통계 준공 후 미분양 세대수' },
-        { name: '순이동 인구', value: pop.byRegion['강서구'] == null ? '산출 보류' : num(pop.byRegion['강서구']) + '명', st: pop.byRegion['강서구'] == null ? S.MISSING : S.OK, sub: `강서구 ${pop.period} · 영등포·광명 미수집`, formula: '전입 − 전출' },
-        { name: '주택구입부담지수 (K-HAI)', value: isNum(fin.khaiSeoul) ? fin.khaiSeoul.toFixed(1) : '산출 보류', st: isNum(fin.khaiSeoul) ? S.OK : S.MISSING, sub: `서울 · PIR ${fin.pirRange ? fin.pirRange.join('~') + '배' : '-'} · 기준금리 ${fin.baseRatePct}% / 주담대 ${fin.mortgageRatePct}%`, formula: 'HF 공식 발표값(자체 재계산 없음)' }
-      ];
-      return `
-        <div class="section-title"><span>🔟 10대 핵심 지표 (값·표본·산식·상태)</span><span class="section-sub">값이 없으면 임의 기본값 대신 '산출 보류'로 표시</span></div>
-        <div class="table-wrap">
-          <table class="indicator-table">
-            <thead><tr><th>지표</th><th>값</th><th>표본·기준</th><th>산식</th><th>상태</th></tr></thead>
-            <tbody>
-              ${rows.map((r) => `<tr><td><b>${r.name}</b></td><td class="val">${r.value}</td><td class="sub-cell">${r.sub}</td><td class="sub-cell">${r.formula}</td><td>${stBadge(r.st)}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-    }
-
-    // ------------------------------------------------------------ 비교표
-    function compareTableHtml(list, opts) {
-      const o = opts || {};
-      return `
-        <div class="table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th data-sort="name">단지명</th>
-                <th data-sort="exclusiveM2">평형</th>
-                <th data-sort="ask">최저 호가</th>
-                <th>직전 실거래</th>
-                <th data-sort="askGap">호가 괴리</th>
-                <th data-sort="peak">5년고점비</th>
-                <th data-sort="jeonse">전세가율 (호가 / 실거래)</th>
-                <th data-sort="turnover">거래회전율(세대수) / 매물대비</th>
-                <th>신고가·신저가</th>
-                <th data-sort="score">매력도(실험)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${list.map((c) => {
-                const t = c.turnover, lt = c.listingToTrade, hl = c.highLow;
-                return `
-                <tr class="data-row" data-no="${c.complexNo}">
-                  <td><strong>${c.name}</strong><br><span class="muted">${c.region} · ${c.approvedYear}년 · ${num(c.households)}세대</span></td>
-                  <td>${c.view.exclusiveM2 || '-'}㎡</td>
-                  <td><b>${eok(c.askMan)}</b><br><span class="muted">평당 ${c.pyeongPriceMan ? num(c.pyeongPriceMan) + '만' : '-'}</span></td>
-                  <td>${eok(c.recentMan)}<br><span class="muted">${(c.view.recentTrade && c.view.recentTrade.date) || '-'}</span></td>
-                  <td class="${c.askGapPct != null ? (c.askGapPct > 2 ? 'pos' : c.askGapPct < 0 ? 'neg' : '') : ''}">${pct(c.askGapPct)}</td>
-                  <td>${pct(c.fromPeakPct)}</td>
-                  <td><b class="${c.jeonseAsk.ratioPct == null ? 'muted' : ''}">호가 ${c.jeonseAsk.ratioPct == null ? '보류' : c.jeonseAsk.ratioPct.toFixed(1) + '%'}</b><br>
-                      <span class="muted">실거래 ${c.jeonseActual.ratioPct == null ? '산출 보류' : c.jeonseActual.ratioPct.toFixed(1) + '%'} · 갭(호가) ${eokShort(c.jeonseAsk.gapMan)}</span></td>
-                  <td><b>${t.rateHouseholdsPct == null ? '-' : t.rateHouseholdsPct.toFixed(2) + '%'}</b>${t.status === S.INSUFFICIENT ? ' <span class="st warn">표본부족</span>' : ''}
-                      <br><span class="muted">${t.tradeCount == null ? '-' : t.tradeCount + '건/' + num(t.denominator.households) + '세대 · 매물대비 ' + (lt.ratioPct == null ? '-' : lt.ratioPct.toFixed(1) + '%')}</span></td>
-                  <td>${hl.newHighSharePct == null ? '<span class="muted">표본 없음</span>' : hl.newHighSharePct.toFixed(0) + '% / ' + hl.newLowSharePct.toFixed(0) + '%'}<br><span class="muted">n=${hl.sample}${hl.status === S.INSUFFICIENT ? ' · 표본부족' : ''}</span></td>
-                  <td><span class="badge ${scoreCls(c.scores.improved.score)}">${c.scores.improved.score == null ? '-' : c.scores.improved.score.toFixed(1)}점</span><br><span class="muted">커버리지 ${c.scores.improved.coverage.label} · 신뢰도 ${c.scores.improved.reliability.label}</span></td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-        <div class="table-foot">열 제목 클릭 정렬 · 행 클릭 시 단지별 상세로 이동${o.note ? ' · ' + o.note : ''}</div>`;
-    }
-
-    // ------------------------------------------------------------ 백테스트
-    function returnCell(r, opts) {
-      if (!r || r.pct == null) {
-        if (r && r.status === S.NO_HISTORY) {
-          return `<span class="muted" style="font-size:10.5px" title="${r.reason || ''}">데이터 부족<br>(2025년 이전 이력 미수집)</span>`;
-        }
-        return `<span class="muted" title="${(r && r.reason) || ''}">산출 보류</span>`;
-      }
-      return `<span style="color:${r.pct >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:700">${pct(r.pct, 1)}</span>${r.status === 'approx' ? '<br><span class="muted">' + r.actualMonths + '개월</span>' : ''}`;
-    }
-
-    function backtestRowsHtml(list) {
-      return list.map((c) => {
-        const b = c.backtest;
-        const net = IND.netReturnFromSeries(c.series, state.costMonths, state.costParams);
-        return `
-          <tr class="data-row" data-no="${c.complexNo}">
-            <td><strong>${c.name}</strong><br><span class="muted">${c.view.exclusiveM2}㎡ · 표본 ${b.sample}개월</span></td>
-            <td>${returnCell(b.m3)}</td>
-            <td>${returnCell(b.m6)}</td>
-            <td>${returnCell(b.m12)}</td>
-            <td>${returnCell(b.m24)}</td>
-            <td style="color:${(b.mddPct || 0) < -5 ? 'var(--red)' : 'var(--muted)'};font-weight:700">${b.mddPct == null ? '-' : b.mddPct.toFixed(1) + '%'}</td>
-            <td>${net.status === S.OK ? `<b style="color:${net.netPct >= 0 ? 'var(--green)' : 'var(--red)'}">${pct(net.netPct, 2)}</b><br><span class="muted">단순 ${pct(net.grossPct, 2)} · 비용 ${net.costTotalPct.toFixed(2)}%</span>` : `<span class="muted" title="${net.reason || ''}">${net.status === S.NO_HISTORY ? '이력 부족' : '산출 보류'}</span>`}</td>
-          </tr>`;
-      }).join('');
-    }
-
-    function costParamInputs() {
-      const p = state.costParams;
-      const f = (id, label, val, step, unit) => `<div class="field"><label>${label}${unit ? ' (' + unit + ')' : ''}</label><input type="number" id="${id}" value="${val}" step="${step}" /></div>`;
-      return `
-        <div class="param-grid">
-          <div class="field"><label>보유기간 (개월)</label>
-            <select id="costMonths">${[3, 6, 9, 12, 24].map((m) => `<option value="${m}" ${state.costMonths === m ? 'selected' : ''}>${m}개월</option>`).join('')}</select>
-          </div>
-          ${f('costAcq', '취득세율', p.acquisitionTaxPct, 0.1, '%')}
-          ${f('costBrokerBuy', '매수 중개보수', p.brokerageBuyPct, 0.1, '%')}
-          ${f('costBrokerSell', '매도 중개보수', p.brokerageSellPct, 0.1, '%')}
-          ${f('costHold', '보유세율', p.holdingTaxPctPerYear, 0.05, '%/년')}
-          ${f('costLoanRatio', '대출 비중(LTV)', p.loanRatioPct, 5, '%')}
-          ${f('costRate', '대출 금리', p.loanRatePct, 0.05, '%')}
-          ${f('costMaint', '관리·수선비', p.maintenanceManPerMonth, 5, '만원/월')}
-        </div>`;
-    }
-
-    function signalSummaryHtml() {
-      const agg = IND.aggregateSignals(ANAL.complexes.map((c) => c.signals));
-      const cell = (h) => {
-        const x = agg.byHorizon[h];
-        return `<td><b>${x.n}건</b> ${x.n ? '· 평균 ' + pct(x.avgPct, 2) + ' · 적중 ' + (x.hitRatePct == null ? '-' : x.hitRatePct.toFixed(0) + '%') : ''}<br><span class="muted">${SL[x.status] || x.status}</span></td>`;
-      };
-      return `
-        <div class="mini-panel">
-          <h4>매수 신호 백테스트 <span class="exp">as-of</span></h4>
-          <p class="muted">규칙: ${agg.rule || '직전 3개월 대비 3개월 거래량 증가 + 당월 중위가 ≤ 직전 3개월 평균'} · 신호 시점까지의 정보만 사용(미래 정보 누수 방지)</p>
-          <table class="mini-table">
-            <thead><tr><th>전체 신호</th><th>3개월 후</th><th>6개월 후</th><th>12개월 후</th></tr></thead>
-            <tbody><tr><td><b>${agg.signalCount}회</b></td>${cell(3)}${cell(6)}${cell(12)}</tr></tbody>
-          </table>
-          <table class="mini-table" style="margin-top:8px">
-            <thead><tr><th>국면</th><th>신호 수</th><th>3개월 평균</th><th>적중률</th></tr></thead>
-            <tbody>
-              ${['상승장', '하락장'].map((rg) => `<tr><td>${rg}</td><td>${agg.regimes[rg].count}</td><td>${agg.regimes[rg][3].avgPct == null ? '-' : pct(agg.regimes[rg][3].avgPct, 2)}</td><td>${agg.regimes[rg][3].hitRatePct == null ? '-' : agg.regimes[rg][3].hitRatePct.toFixed(0) + '%'}</td></tr>`).join('')}
-            </tbody>
-          </table>
-          ${agg.note ? `<div class="missing-note">⚠️ ${agg.note} → 적중률은 참고만 하세요.</div>` : ''}
-        </div>`;
-    }
-
-    function volumePriceSummaryHtml() {
-      const pairs = ANAL.complexes.reduce((a, c) => a.concat(c.volumePriceRelation.pairs), []);
-      const corr = pairs.length >= 4 ? IND.pearson(pairs.map((p) => p.volumeChangePct), pairs.map((p) => p.forwardPriceChangePct)) : null;
-      const status = pairs.length === 0 ? S.MISSING : (pairs.length < 4 ? S.INSUFFICIENT : S.OK);
-      const direct = corr == null ? '산출 보류' : corr > 0 ? '거래량 증가 뒤 가격 상승 경향' : '거래량 증가 뒤 가격 하락/보합 경향';
-      return `
-        <div class="mini-panel">
-          <h4>거래량 변화 → 이후 3개월 가격 변화</h4>
-          <div class="stat-line"><b>상관계수 ${corr == null ? '-' : corr.toFixed(2)}</b> · 표본 ${pairs.length}쌍 ${stBadge(status)}</div>
-          <p class="muted">${direct}${status !== S.OK ? ' · 표본이 적어 해석 보류' : ''}</p>
-          <p class="muted">거래량이 먼저 움직이고 가격이 따라오는지 보는 선행성 점검입니다. 단지별 상세에서 개별 쌍을 확인할 수 있습니다.</p>
-        </div>`;
-    }
-
-    function backtestSectionHtml(list) {
-      return `
-        <div class="section-title"><span>📉 실거래 기반 백테스트 (3·6·12·24개월 · 비용 전/후)</span><span class="section-sub">2026년 1~10월 실거래 중위가 기준 · 11월은 잠정 제외</span></div>
-        <div class="card-panel">
-          <div class="panel-head">
-            <div><h4>거래비용 파라미터</h4><p class="muted">일괄 −4.2% 대신 항목별로 계산합니다. 대출은 이자만 반영(원금상환 제외).</p></div>
-            <div class="panel-actions"><button class="btn-ghost" id="resetCost">기본값 복원</button></div>
-          </div>
-          ${costParamInputs()}
-          <div class="cost-note">취득세 기본 3.3%는 9억 초과 1주택(3.0%+지방교육세 0.3%) 가정입니다. 생애최초 감면·주택 수·법령에 따라 달라지므로 계약 전 확인이 필요합니다.</div>
-        </div>
-        <div class="two-col" style="margin-top:14px;">
-          ${signalSummaryHtml()}
-          ${volumePriceSummaryHtml()}
-        </div>
-        <div class="table-wrap" style="margin-top:14px;">
-          <table class="backtest-table">
-            <thead><tr><th>단지명</th><th>3개월</th><th>6개월</th><th>12개월</th><th>24개월</th><th>MDD</th><th>${state.costMonths}개월 순수익(비용차감)</th></tr></thead>
-            <tbody id="backtestBody">${backtestRowsHtml(list)}</tbody>
-          </table>
-        </div>
-        <div class="table-foot">12·24개월은 2025년 이전 이력이 없어 '데이터 부족(2025년 이전 이력 미수집)'으로 표시합니다(임의 추정 금지). 행 클릭 시 단지 상세로 이동.</div>`;
-    }
-
-    // ------------------------------------------------------------ 시뮬레이터·체크리스트
-    function simSectionHtml() {
-      const options = ANAL.complexes.map((c) => `<option value="${c.complexNo}" ${String(state.sim.complexNo) === String(c.complexNo) ? 'selected' : ''}>${c.name} (${c.view.exclusiveM2}㎡ · 호가 ${eokShort(c.askMan)})</option>`).join('');
-      const checklists = [
-        '등기부등본 갑구·을구 확인 (근저당·가압류·신탁 여부 및 잠금일 말소 특약)',
-        '직전 거래가 이상 저가(급매·직거래·저층) 착시 여부 국토부 상세 확인',
-        '해당 동·층·향 일조권 및 장기수선충당금·월 관리비 수준 확인',
-        '전세 승계 시 임대보증금 반환 여력 및 역전세 리스크(전세가율) 점검',
-        '스트레스 DSR 3단계(5년 주기형 +1.2%p) 기준 은행 사전 한도 심사'
-      ];
-      return `
-        <div class="section-title"><span>🏦 삼성동 꾀꼬리 맞춤 대출·자금 시뮬레이터 & 계약 전 체크리스트</span><span class="section-sub">⑥ 금융·거시 + ⑦ 투자위험 실전 점검</span></div>
-        <div class="two-col">
-          <div class="sector-card">
-            <h3 style="margin:0;font-size:15px;">💳 스트레스 DSR 3단계 자금 계산기</h3>
-            <div class="sim-grid">
-              <div class="field" style="grid-column:1/-1;"><label>대상 단지 선택</label><select id="simComplex">${options}</select></div>
-              <div class="field"><label>주담대 금액 (억 원)</label><input type="number" id="simLoan" value="${state.sim.loanEok}" step="0.5" min="0" max="6" /></div>
-              <div class="field"><label>금리 (연 %, 5년 주기형)</label><input type="number" id="simRate" value="${state.sim.ratePct}" step="0.1" min="2" max="9" /></div>
-              <div class="field"><label>부모님 지원금 (억 원)</label><input type="number" id="simParent" value="${state.sim.parentEok}" step="0.5" min="0" max="10" /></div>
-              <div class="field"><label>부부 합산 연소득 (억 원)</label><input type="number" id="simIncome" value="${state.sim.incomeEok}" step="0.05" min="0.4" max="5" /></div>
-            </div>
-            <div class="sim-result" id="simResult"></div>
-          </div>
-          <div class="sector-card">
-            <h3 style="margin:0;font-size:15px;">🛡️ ⑦ 계약 전 투자 위험 체크리스트</h3>
-            <div class="check-list" id="checkList">
-              ${checklists.map((txt, idx) => {
-                const checked = localStorage.getItem('chk_' + idx) === '1' ? 'checked' : '';
-                return `<label class="check-item"><input type="checkbox" data-idx="${idx}" ${checked} /><span>${txt}</span></label>`;
-              }).join('')}
-            </div>
-          </div>
-        </div>`;
-    }
-
-    function updateSim() {
-      const el = document.getElementById('simResult');
-      if (!el) return;
-      const cno = document.getElementById('simComplex').value;
-      const c = ANAL.complexes.find((x) => String(x.complexNo) === String(cno)) || ANAL.complexes[0];
-      const askEok = (c.askMan || 0) / 10000;
-      const loanEok = parseFloat(document.getElementById('simLoan').value) || 0;
-      const rate = parseFloat(document.getElementById('simRate').value) || 5.1;
-      const parentEok = parseFloat(document.getElementById('simParent').value) || 0;
-      const incEok = parseFloat(document.getElementById('simIncome').value) || 1.25;
-      const needCash = Math.max(0, askEok - loanEok - parentEok);
-      const r = rate / 100 / 12, n = 360;
-      const pmt = (principal, rr) => principal > 0 ? Math.round(principal * 10000 * (rr * Math.pow(1 + rr, n)) / (Math.pow(1 + rr, n) - 1)) : 0;
-      const pmtMan = pmt(loanEok, r);
-      const stressPmt = pmt(loanEok, (rate + 1.2) / 100 / 12);
-      const dsrPct = (stressPmt * 12) / (incEok * 10000) * 100;
-      el.innerHTML = `
-        <div><div class="sr-label">필요 자기자본(현금)</div><div class="sr-val">${askEok > 0 ? needCash.toFixed(2) + '억' : '-'}</div></div>
-        <div><div class="sr-label">월 원리금 (30년)</div><div class="sr-val">${pmtMan.toLocaleString()}만 원</div></div>
-        <div><div class="sr-label">스트레스 DSR (한도 40%)</div><div class="sr-val" style="color:${dsrPct <= 40 ? 'var(--green)' : 'var(--red)'}">${dsrPct.toFixed(1)}%</div></div>`;
-    }
-
-    // ------------------------------------------------------------ 데이터 상태
-    function dataStatusHtml() {
-      const meta = DATA.meta || {}, v = meta.validation || {}, rp = meta.refreshPolicy || {};
-      return `
-        <div class="section-title" id="dataStatus"><span>🗂️ 데이터 상태 · 산식 · 출처</span><span class="section-sub">원천 출처, 마지막 성공 수집, 기준월, 표본, 결측률, 검증 로그</span></div>
-        <div class="card-panel">
-          <div class="status-grid">
-            <div><span class="muted">마지막 성공 수집</span><b>${QUAL.lastSuccessAt || '-'}</b></div>
-            <div><span class="muted">데이터 버전</span><b>${QUAL.dataVersion || '-'}</b></div>
-            <div><span class="muted">계산 버전</span><b>v${QUAL.calculationVersion}</b></div>
-            <div><span class="muted">기준월</span><b>${meta.referenceMonth || '-'}</b></div>
-            <div><span class="muted">갱신 방식</span><b>${rp.mode === 'manual_snapshot' ? '수동 스냅샷' : (rp.mode || '-')}</b></div>
-            <div><span class="muted">검증</span><b>${v.status === 'passed' ? '통과' : (v.status || '-')}</b> <span class="muted">${v.checkedAt || ''}</span></div>
-            <div><span class="muted">공표 지연</span><b>미분양 2026-10분 → 11-30 공표</b> <span class="muted">월간 지연</span></div>
-            <div><span class="muted">표본 기준</span><b>최근 3개월</b> <span class="muted">3건 미만 표본부족</span></div>
-          </div>
-          <p class="muted" style="margin:10px 0 0">${rp.note}</p>
-          <p class="muted" style="margin:4px 0 0">${rp.planned || ''}</p>
-          <div class="status-block">
-            <h4>출처 (${QUAL.sources.length})</h4>
-            <table class="mini-table">
-              <thead><tr><th>출처</th><th>항목</th><th>기준일</th><th>상태·비고</th></tr></thead>
-              <tbody>
-                ${QUAL.sources.map((s) => `<tr><td>${s.name}</td><td>${(s.fields || []).join(', ') || '-'}</td><td>${s.referenceDate || s.fetchedAt || '-'}</td><td class="muted">${s.status === 'not_collected' ? '미수집' : s.status === 'not_connected' ? '미연결' : (s.note || '수집')}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-          <div class="status-block">
-            <h4>실행 로그 (${QUAL.runLog.length})</h4>
-            <table class="mini-table">
-              <thead><tr><th>시각</th><th>소스</th><th>상태</th><th>메모</th></tr></thead>
-              <tbody>
-                ${QUAL.runLog.map((r) => `<tr><td>${r.runAt}</td><td>${r.source}</td><td>${r.status}</td><td class="muted">${r.note || ''}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-          <div class="status-block">
-            <h4>결측률 ${QUAL.missingRatePct == null ? '-' : QUAL.missingRatePct.toFixed(1) + '%'} <span class="muted" style="font-weight:400">(주요 3개 필드 · 단지 단위)</span></h4>
-            <table class="mini-table">
-              <thead><tr><th>필드</th><th>미수집 단지</th><th>비고</th></tr></thead>
-              <tbody>
-                ${QUAL.fields.map((f) => `<tr><td>${f.label}</td><td>${f.missingCount} / ${f.total}</td><td class="muted">${f.key === 'jeonseTrades' ? '전세 실거래 미수집 → 실거래 전세가율 산출 보류' : f.key === 'locationAttributes' ? '입지 속성 미수집 → 입지 점수 산출 보류' : '월별 건수·가격배열 정합'}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-          <div class="status-block">
-            <h4>검증·배포 게이트</h4>
-            <p class="muted">${v.note || ''} · <code>node scripts/validate_data.mjs</code>, <code>node --test tests/test_indicators.mjs</code>가 모두 통과해야 배포합니다. CI 워크플로는 <code>ci/validate-and-deploy.yml</code>에 준비되어 있으며(권한 승인 후 활성화), 활성화 전에는 두 명령을 수동 실행합니다. 지표 산식이 바뀌면 <code>meta.calculationVersion</code>을 올립니다.</p>
-          </div>
-        </div>`;
-    }
-
-    function complexScoreboardHtml(list, titleText) {
-      const sorted = list.slice().sort((a, b) => (b.scores.improved.score ?? -1) - (a.scores.improved.score ?? -1));
-      const shortNames = {
-        priceValue: '가격',
-        tradeRecovery: '거래',
-        jeonseDemand: '전세',
-        supplyEnv: '공급',
-        regionFund: '지역',
-        complexQuality: '단지',
-        financeEnv: '금융'
-      };
-      return `
-        <div class="section-title">
-          <span>🏆 ${titleText || '15개 아파트 단지별 매력도 점수판 (실험)'}</span>
-          <span class="section-sub">개선형 7개 항목(25·20·15·15·10·10·5) · 결측 제외 후 재정규화 · 카드 클릭 시 단지 상세 이동</span>
-        </div>
-        <div class="scoreboard-grid">
-          ${sorted.map((c, idx) => {
-            const s = c.scores.improved;
-            const sc = s.score;
-            const barColor = sc >= 65 ? 'var(--green)' : sc >= 50 ? 'var(--amber)' : 'var(--red)';
-            const pos1 = s.contributions.positive[0];
-            const neg1 = s.contributions.negative[0];
-            return `
-              <div class="sb-card" data-go-complex="${c.complexNo}">
-                <div class="sb-top">
-                  <div>
-                    <div class="sb-name"><span class="sb-rank">#${idx + 1}</span>${c.name}</div>
-                    <div class="sb-meta">${c.region} · ${c.approvedYear}년 · ${c.view.typeLabel.split(' ')[0]} · 호가 ${eokShort(c.askMan)}</div>
-                  </div>
-                  <div class="sb-score ${scoreCls(sc)}">${sc == null ? '-' : sc.toFixed(1)}<small>${s.coverage.label} · ${s.reliability.label}</small></div>
-                </div>
-                <div class="sb-bar"><i style="width:${sc == null ? 0 : Math.min(100, sc)}%;background:${barColor}"></i></div>
-                <div class="sb-factors">
-                  ${s.factors.map((f) => `<div class="sb-f ${f.score == null ? 'miss' : ''}"><span>${shortNames[f.key] || f.label}</span><b>${f.score == null ? '—' : Math.round(f.score)}</b></div>`).join('')}
-                </div>
-                <div class="sb-foot">
-                  <span>${pos1 ? `<b style="color:var(--green)">+${pos1.label}</b>` : ''} ${neg1 ? `<b style="color:var(--red)">-${neg1.label}</b>` : ''}</span>
-                  <span>상세 →</span>
-                </div>
-              </div>`;
-          }).join('')}
-        </div>`;
-    }
-
-    function guideSectionHtml() {
-      return `
-        <div class="section-title">
-          <span>📖 지표 · 점수 읽는 법 가이드</span>
-          <span class="section-sub">숫자 하나만 보고 오판하지 않도록 핵심 해석 기준을 정리했습니다</span>
-        </div>
-        <details open style="margin-bottom:18px;">
-          <summary style="cursor:pointer;font-size:12px;color:var(--accent);margin-bottom:10px;">가이드 접기 / 펼치기</summary>
-          <div class="guide-grid">
-            <div class="guide-card">
-              <h4>1. 거래회전율 vs 매물 대비 거래 비율</h4>
-              <p><b>거래회전율(세대수 기준)</b>은 최근 3개월 거래 ÷ 전체(또는 해당 평형) 세대수로, 단지 자체가 얼마나 잘 팔리는지(환금성)를 봅니다.</p>
-              <p><b>매물 대비 거래 비율</b>은 월평균 거래 ÷ 현재 매물 수로, 시장에 나온 매물이 몇 달 만에 소화되는지 봅니다.</p>
-              <div class="guide-rule">💡 해석: 회전율이 높고 매물 대비 거래 비율도 5% 이상이면 거래가 잘 붙는 단지, 매물만 많고 최근 3개월 거래가 3건 미만(<b>표본 부족</b>)이면 급매 외엔 관망이 안전해요.</div>
-            </div>
-            <div class="guide-card">
-              <h4>2. 호가 전세가율·갭 vs 실거래 전세가율·갭</h4>
-              <p><b>호가 기준</b>은 지금 시장에 나온 매매 최저 호가와 전세 최저 호가의 비율·차액(필요 현금)입니다.</p>
-              <p><b>실거래 기준</b>은 실제 계약된 매매·전세 중앙값 비율입니다. 현재 단지별 전세 실거래 원천은 미연결이라 <b>산출 보류</b>로 비워 두었습니다.</p>
-              <div class="guide-rule">💡 해석: 전세가율이 50% 안팎으로 높고 전세수급지수가 100 이상(현재 173.2)이면 전세가 집값 하방을 받쳐 주는 편이에요.</div>
-            </div>
-            <div class="guide-card">
-              <h4>3. 신고가·신저가 비중 &amp; 표본 부족</h4>
-              <p>최근 3개월 유효 거래 중 최고가/최저가 구간 거래 비중입니다. <b>표본 수(n)</b>가 3건 미만이면 1건의 특수·저층 거래로 비율이 100%처럼 튈 수 있습니다.</p>
-              <div class="guide-rule">💡 해석: 거래가 1~2건뿐인데 호가 괴리가 +10% 이상 벌어졌다면 '고가 착시' 가능성이 크니 직전 거래 동·층을 확인하세요.</div>
-            </div>
-            <div class="guide-card">
-              <h4>4. 가격 × 거래량 4분면 그래프</h4>
-              <p><b>오른쪽 위(가격↑·거래↑)</b>: 매수세 확산 · <b>왼쪽 위(가격↑·거래↓)</b>: 고가 착시 주의 · <b>오른쪽 아래(가격↓·거래↑)</b>: 저가 매수 유입(반전 관찰) · <b>왼쪽 아래(가격↓·거래↓)</b>: 수요 위축(약세 경계).</p>
-              <div class="guide-rule">💡 해석: 내 집 마련 실수요자는 '왼쪽 아래→오른쪽 아래'로 거래가 살아나기 시작하는 단지를 노리는 게 유리해요.</div>
-            </div>
-            <div class="guide-card">
-              <h4>5. 시장 점수 vs 단지 점수(실험) &amp; 신뢰도</h4>
-              <p><b>시장 매수 환경(25·20·15·25·15)</b>은 지금 시장 타이밍을, <b>단지 매력도(25·20·15·15·10·10·5)</b>는 어느 단지가 더 나은지 비교합니다.</p>
-              <p>미수집 항목은 임의 기본값을 넣지 않고 제외 뒤 가용 항목만으로 100점 환산(재정규화)하며, 그 정도를 <b>커버리지(예: 5/7)와 신뢰도</b>로 표시합니다.</p>
-              <div class="guide-rule">💡 해석: 점수는 백테스트 전 참고용(실험)입니다. 총점보다 <b>기여 Top 3 / 감점 Top 3</b>를 보고 내 조건에 맞는지 판단하세요.</div>
-            </div>
-            <div class="guide-card">
-              <h4>6. 백테스트 (단순 vs 비용차감 순수익 &amp; MDD)</h4>
-              <p><b>단순 수익률</b>은 매매가 변동폭만 본 값이고, <b>순수익률</b>은 취득세·중개보수·보유세·대출이자·관리비를 모두 뺀 실제 손익입니다.</p>
-              <p><b>MDD(최대 하락폭)</b>는 기간 중 고점 대비 가장 크게 빠졌던 폭입니다. 12·24개월은 2025년 이전 이력이 모여야 계산됩니다.</p>
-              <div class="guide-rule">💡 해석: 보유기간(예: 24개월)과 내 대출 조건을 시뮬레이터에 넣어 <b>비용 차감 후에도 플러스(+)</b>인지 꼭 확인하세요.</div>
-            </div>
-          </div>
-        </details>`;
-    }
-
-    // ------------------------------------------------------------ 전체 탭
-    function renderOverview(root) {
-      destroyCharts();
-      const rows = sortComplexes(ANAL.complexes);
-      root.innerHTML = heroHtml() + scorePanelHtml() + complexScoreboardHtml(rows, '15개 아파트 단지별 매력도 점수판 (실험)') + sectorsHtml() + comboHtml() + chartsHtml(rows) +
-        indicatorsTableHtml() +
-        `<div class="section-title"><span>🏘️ 관심단지 비교표 (${rows.length}곳 · ${viewLabel()})</span><span class="section-sub">회전율·전세가율·신고가 표본을 지표별로 분리 표기</span></div>` +
-        compareTableHtml(rows) +
-        backtestSectionHtml(rows) + simSectionHtml() + guideSectionHtml() + dataStatusHtml();
-
-      bindOverview();
-      drawVolumeChart('chartVolume', state.districtChartKey);
-      drawUnsoldChart('chartUnsold');
-      drawQuadrant('chartQuadrant', rows);
-      drawDumbbell('chartDumbbell', rows);
-      drawScatter('chartScatter', rows);
-      updateSim();
-    }
-
-    function bindOverview() {
-      const root = document.getElementById('tabContent');
-      root.querySelectorAll('[data-dist]').forEach((btn) => {
-        btn.onclick = () => { state.districtChartKey = btn.dataset.dist; drawVolumeChart('chartVolume', state.districtChartKey); root.querySelectorAll('[data-dist]').forEach((b) => b.classList.toggle('active', b === btn)); };
-      });
-      root.querySelectorAll('th[data-sort]').forEach((th) => {
-        th.onclick = () => {
-          const k = th.dataset.sort;
-          if (state.sortKey === k) state.sortAsc = !state.sortAsc; else { state.sortKey = k; state.sortAsc = true; }
-          renderOverview(root);
-        };
-      });
-      root.querySelectorAll('[data-go-complex]').forEach((el) => {
-        el.onclick = (e) => { e.stopPropagation(); state.tab = 'complex'; state.selectedNo = el.dataset.goComplex; render(); };
-      });
-      root.querySelectorAll('tr.data-row').forEach((tr) => {
-        tr.onclick = () => { state.tab = 'complex'; state.selectedNo = tr.dataset.no; render(); };
-      });
-      root.querySelectorAll('#checkList input').forEach((cb) => {
-        cb.onchange = () => localStorage.setItem('chk_' + cb.dataset.idx, cb.checked ? '1' : '0');
-      });
-      const costInputs = { costAcq: 'acquisitionTaxPct', costBrokerBuy: 'brokerageBuyPct', costBrokerSell: 'brokerageSellPct', costHold: 'holdingTaxPctPerYear', costLoanRatio: 'loanRatioPct', costRate: 'loanRatePct', costMaint: 'maintenanceManPerMonth' };
-      Object.keys(costInputs).forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.oninput = () => {
-          const val = parseFloat(el.value);
-          if (Number.isFinite(val)) state.costParams[costInputs[id]] = val;
-          const body = document.getElementById('backtestBody');
-          if (body) body.innerHTML = backtestRowsHtml(sortComplexes(ANAL.complexes));
-        };
-      });
-      const cm = document.getElementById('costMonths');
-      if (cm) cm.onchange = () => {
-        state.costMonths = parseInt(cm.value, 10);
-        const body = document.getElementById('backtestBody');
-        if (body) body.innerHTML = backtestRowsHtml(sortComplexes(ANAL.complexes));
-        const th = document.querySelector('.backtest-table thead th:last-child');
-        if (th) th.textContent = state.costMonths + '개월 순수익(비용차감)';
-      };
-      const reset = document.getElementById('resetCost');
-      if (reset) reset.onclick = () => { state.costParams = Object.assign({}, IND.DEFAULT_COST_PARAMS); renderOverview(root); };
-      ['simComplex', 'simLoan', 'simRate', 'simParent', 'simIncome'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateSim);
-      });
-      const sc = document.getElementById('simComplex');
-      if (sc) sc.onchange = () => { state.sim.complexNo = sc.value; updateSim(); };
-    }
-
-    // ------------------------------------------------------------ 지역 탭
-    function renderRegionTab(root) {
-      destroyCharts();
-      const region = state.regionTab;
-      const info = IND.buildRegionInputs(DATA, region);
-      const list = sortComplexes(ANAL.complexes.filter((c) => c.region === region));
-      const totalHH = list.reduce((a, c) => a + c.households, 0);
-      const totalDeal = list.reduce((a, c) => a + (c.view.listings.totalDeal || 0), 0);
-      const jeonseVals = list.map((c) => c.jeonseAsk.ratioPct).filter(isNum);
-      const turnVals = list.map((c) => c.turnover.rateHouseholdsPct).filter(isNum);
-      root.innerHTML = `
-        <div class="section-title"><span>🗺️ 지역별 요약 · 단지 비교</span><span class="section-sub">권역을 선택하면 요약 지표와 비교표가 바뀝니다</span></div>
-        <div class="region-tabs big">
-          ${['철산', '우장산', '신길·보라매'].map((r) => `<button class="region-btn ${r === region ? 'active' : ''}" data-region-tab="${r}">${r} (${ANAL.complexes.filter((c) => c.region === r).length})</button>`).join('')}
-        </div>
-        <div class="kpi-grid" style="margin-top:14px;">
-          <div class="kpi-card"><div class="kpi-label">최근 완료월 거래량</div><div class="kpi-val">${num(info.volumeLastMonth)}건</div><div class="kpi-sub">${info.districtLabel} · 상반기 평균 ${num(info.volumeBaselineH1)}건</div></div>
-          <div class="kpi-card"><div class="kpi-label">상반기 평균 대비</div><div class="kpi-val" style="color:${(info.volumeRecoveryPct || 0) < 0 ? 'var(--red)' : 'var(--green)'}">${pct(info.volumeRecoveryPct)}</div><div class="kpi-sub">최근 3개월 평균 ${num(info.volume3mAvg)}건</div></div>
-          <div class="kpi-card"><div class="kpi-label">관심단지 · 세대수</div><div class="kpi-val">${list.length}곳</div><div class="kpi-sub">${num(totalHH)}세대 · 매매 매물 ${num(totalDeal)}건</div></div>
-          <div class="kpi-card"><div class="kpi-label">호가 전세가율 평균</div><div class="kpi-val">${jeonseVals.length ? (mean(jeonseVals)).toFixed(1) + '%' : '산출 보류'}</div><div class="kpi-sub">실거래 전세가율: 전세 실거래 미수집</div></div>
-          <div class="kpi-card"><div class="kpi-label">거래회전율 평균</div><div class="kpi-val">${turnVals.length ? mean(turnVals).toFixed(2) + '%' : '-'}</div><div class="kpi-sub">최근 3개월 거래 ÷ 세대수 (표본 부족 단지 포함)</div></div>
-          <div class="kpi-card"><div class="kpi-label">공급 환경</div><div class="kpi-val">산출 보류</div><div class="kpi-sub">권역 입주예정물량·미분양 미수집</div></div>
-          <div class="kpi-card"><div class="kpi-label">순이동 인구 (최근 1년)</div><div class="kpi-val">${info.netMigration12m == null ? '산출 보류' : num(info.netMigration12m) + '명'}</div><div class="kpi-sub">${info.districtLabel} · 미수집 권역은 보류</div></div>
-        </div>
-        <div class="charts-grid" style="margin-top:16px;">
-          <div class="chart-card">
-            <div class="chart-head"><div><h4 class="chart-title">${info.districtLabel} 월별 매매 거래량</h4><div class="chart-sub">국토부 계약일 기준 · 점선은 26 상반기 평균</div></div></div>
-            <div class="chart-box"><canvas id="regionVolumeChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head"><div><h4 class="chart-title">단지별 거래회전율 (세대수 기준)</h4><div class="chart-sub">최근 3개월 유효 거래 ÷ 세대수 · 표본 3건 미만은 표본부족</div></div></div>
-            <div class="chart-box"><canvas id="regionTurnoverChart"></canvas></div>
-          </div>
-        </div>
-        ${complexScoreboardHtml(list, region + ' 권역 단지별 매력도 점수판 (실험)')}
-        <div class="section-title"><span>🏘️ ${region} 단지 비교 (${list.length}곳)</span><span class="section-sub">행 클릭 시 단지 상세로 이동</span></div>
-        ${compareTableHtml(list, { note: '권역 요약은 시세 기반 전세가율과 실거래 기준을 섞지 않습니다' })}
-        <div class="card-panel" style="margin-top:14px;">
-          <h4 style="margin:0 0 6px;">권역 메모</h4>
-          <p class="muted" style="margin:0">${DATA.macro.jeonseMarket.regionRatioPct[region === '신길·보라매' ? '영등포' : region === '우장산' ? '강서' : '광명'] != null ? `권역 시세 전세가율 ${DATA.macro.jeonseMarket.regionRatioPct[region === '신길·보라매' ? '영등포' : region === '우장산' ? '강서' : '광명']}% (${DATA.macro.jeonseMarket.ratioBasis})` : '권역 전세가율 미수집'} · 단지별 호가 전세가율은 비교표 참조. 공급(입주예정·미분양)과 인구 순이동은 권역 단위 데이터가 없어 점수에서 제외됩니다.</p>
-        </div>`;
-      bindRegion(root, list, info);
-      drawVolumeChart('regionVolumeChart', info.districtKey || 'seoul');
-      drawRegionTurnover('regionTurnoverChart', list);
-    }
-
-    function drawRegionTurnover(id, list) {
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bar',
-        data: {
-          labels: list.map((c) => c.name),
-          datasets: [{
-            label: '거래회전율(3개월·%)', data: list.map((c) => c.turnover.rateHouseholdsPct),
-            backgroundColor: list.map((c) => c.turnover.status === S.INSUFFICIENT ? 'rgba(245,158,11,0.7)' : 'rgba(56,189,248,0.75)'), borderRadius: 5
-          }]
-        },
-        options: Object.assign(chartBaseOptions(), {
-          indexAxis: 'y',
-          plugins: { legend: { labels: { color: '#cbd5e1' } }, tooltip: { callbacks: { label: (ctx) => `${ctx.raw}% (${list[ctx.dataIndex].turnover.tradeCount}건/${num(list[ctx.dataIndex].turnover.denominator.households)}세대)` } } },
-          scales: { x: { ticks: { color: '#94a3b8', callback: (v) => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } }, y: { ticks: { color: '#cbd5e1', font: { size: 10.5 } }, grid: { display: false } } }
-        })
-      });
-    }
-
-    function bindRegion(root, list, info) {
-      root.querySelectorAll('[data-region-tab]').forEach((b) => {
-        b.onclick = () => { state.regionTab = b.dataset.regionTab; state.regionFilter = b.dataset.regionTab; renderRegionTab(root); };
-      });
-      root.querySelectorAll('th[data-sort]').forEach((th) => {
-        th.onclick = () => {
-          const k = th.dataset.sort;
-          if (state.sortKey === k) state.sortAsc = !state.sortAsc; else { state.sortKey = k; state.sortAsc = true; }
-          renderRegionTab(root);
-        };
-      });
-      root.querySelectorAll('tr.data-row, [data-go-complex]').forEach((el) => {
-        el.onclick = () => { state.tab = 'complex'; state.selectedNo = el.dataset.no || el.dataset.goComplex; render(); };
-      });
-    }
-
-    // ------------------------------------------------------------ 단지 탭
-    function verdictText(c) {
-      const s = c.scores.improved;
-      const pos = s.contributions.positive.map((x) => `${x.label} +${x.points}`).join(', ');
-      const neg = s.contributions.negative.map((x) => `${x.label} ${x.points}`).join(', ');
-      let msg;
-      if (c.turnover.status === S.INSUFFICIENT && (c.listingSharePct || 0) >= 8) {
-        msg = `최근 3개월 유효 거래가 ${c.turnover.tradeCount}건(표본 부족)인데 기준평형 매물은 ${c.view.listings.dealCount}건(${c.listingSharePct}%)입니다. 환금성·출구를 먼저 확인하세요.`;
-      } else if (c.askGapPct != null && c.askGapPct <= 0) {
-        msg = `최저 호가가 직전 실거래 이하(${pct(c.askGapPct)})로 급매 협상 여지가 있습니다. 호가 전세가율 ${c.jeonseAsk.ratioPct == null ? '산출 보류' : c.jeonseAsk.ratioPct.toFixed(1) + '%'}.`;
-      } else if (c.askGapPct != null && c.askGapPct > 3) {
-        msg = `최저 호가가 직전 실거래보다 ${pct(c.askGapPct)} 높은 호가 버티기 구간입니다. 실거래가 수준 조정을 확인한 뒤 접근하세요.`;
-      } else {
-        msg = `가격 위치는 5년 고점 대비 ${pct(c.fromPeakPct)}, 호가 전세가율 ${c.jeonseAsk.ratioPct == null ? '산출 보류' : c.jeonseAsk.ratioPct.toFixed(1) + '%'} 구간입니다.`;
-      }
-      return `${msg} <span class="muted">(기여: ${pos || '없음'} / 감점: ${neg || '없음'})</span>`;
-    }
-
-    function factorTableHtml(scoreObj) {
-      return `
-        <table class="mini-table factor-table">
-          <thead><tr><th>요인</th><th>가중치</th><th>점수</th><th>세부 지표(값)</th><th>상태</th></tr></thead>
-          <tbody>
-            ${scoreObj.factors.map((f) => `
-              <tr>
-                <td><b>${f.label}</b>${f.proxy ? ' <span class="tag">대리</span>' : ''}</td>
-                <td>${f.weight}</td>
-                <td><b>${f.score == null ? '—' : f.score.toFixed(1)}</b></td>
-                <td class="sub-cell">${f.subs.map((s) => `${s.label}: ${s.value == null ? '<span class="muted">미수집</span>' : metricVal(s.value, s.unit)}${s.score == null ? '' : ' (' + s.score.toFixed(0) + ')'}`).join('<br>')}</td>
-                <td>${stBadge(f.status)}</td>
-              </tr>`).join('')}
-          </tbody>
-        </table>`;
-    }
-
-    function detailBacktestHtml(c) {
-      const b = c.backtest;
-      const net = IND.netReturnFromSeries(c.series, state.costMonths, state.costParams);
-      const horizonRow = (label, r) => `<tr><td>${label}</td><td>${returnCell(r)}</td><td class="muted">${r.fromMonth ? r.fromMonth + ' → ' + r.toMonth : (r.reason || '-')}</td></tr>`;
-      return `
-        <div class="card-panel">
-          <div class="panel-head"><div><h4>백테스트 (${c.view.exclusiveM2}㎡ 중위가)</h4><p class="muted">2026년 1~10월 실거래 · 11월 잠정 제외 · MDD ${b.mddPct == null ? '-' : b.mddPct.toFixed(1) + '%'}</p></div></div>
-          <table class="mini-table">
-            <thead><tr><th>기간</th><th>단순 수익률</th><th>구간</th></tr></thead>
-            <tbody>
-              ${horizonRow('3개월', b.m3)}${horizonRow('6개월', b.m6)}${horizonRow('12개월', b.m12)}${horizonRow('24개월', b.m24)}
-            </tbody>
-          </table>
-          <div class="cost-line">
-            <div><span class="muted">${state.costMonths}개월 순수익(비용차감)</span><b style="color:${(net.netPct || 0) >= 0 ? 'var(--green)' : 'var(--red)'}">${net.status === S.OK ? pct(net.netPct, 2) : '산출 보류'}</b></div>
-            ${net.status === S.OK ? `<div class="muted">단순 ${pct(net.grossPct, 2)} − 비용 ${net.costTotalPct.toFixed(2)}% (취득세 ${num(net.costs.acquisitionTaxMan)}만·중개 ${num(net.costs.brokerageBuyMan + net.costs.brokerageSellMan)}만·보유세 ${num(net.costs.holdingTaxMan)}만·이자 ${num(net.costs.loanInterestMan)}만·관리 ${num(net.costs.maintenanceMan)}만)</div>` : `<div class="muted">${net.reason || ''}</div>`}
-          </div>
-          <div class="cost-line">
-            <div><span class="muted">신호 발생</span><b>${c.signals.signals.length}회</b> <span class="muted">(규칙: 거래 회복 + 가격 조정)</span></div>
-            <div><span class="muted">거래량→가격 상관</span><b>${c.volumePriceRelation.correlation == null ? '산출 보류' : c.volumePriceRelation.correlation.toFixed(2)}</b> <span class="muted">n=${c.volumePriceRelation.n}</span></div>
-          </div>
-        </div>`;
-    }
-
-    function renderComplexTab(root) {
-      destroyCharts();
-      const c = selectedComplex();
-      state.selectedNo = c.complexNo;
-      const s = c.scores.improved, spec = c.scores.spec;
-      root.innerHTML = `
-        <div class="detail-top">
-          <div class="field" style="max-width:420px;"><label>관심단지 선택 (15곳)</label>
-            <select id="complexSelect">${ANAL.complexes.map((x) => `<option value="${x.complexNo}" ${String(x.complexNo) === String(c.complexNo) ? 'selected' : ''}>${x.name} · ${x.region}</option>`).join('')}</select>
-          </div>
-          <span class="muted">사이드바·비교표에서 단지를 클릭해도 이 화면으로 이동합니다.</span>
-        </div>
-        <div class="hero-banner" style="border-left-color:var(--${s.score >= 65 ? 'green' : s.score >= 50 ? 'amber' : 'red'});">
-          <div class="hero-top">
-            <h2 class="hero-title">${c.name} <span style="font-size:13px;font-weight:500;color:var(--muted)">(${c.region} · ${c.approvedYear}년식 · ${num(c.households)}세대)</span></h2>
-            <div>
-              <span class="badge ${scoreCls(s.score)}">단지 매력도 ${s.score == null ? '-' : s.score.toFixed(1)}점/100 (실험)</span>
-              <span class="badge info" style="margin-left:4px;">${c.view.typeLabel}</span>
-              <a href="https://new.land.naver.com/complexes/${c.complexNo}" target="_blank" rel="noopener" class="badge neutral" style="margin-left:6px;">네이버부동산 ↗</a>
-            </div>
-          </div>
-          <p class="hero-desc"><strong>그래서 이 단지는:</strong> ${verdictText(c)}</p>
-          <div class="hero-foot">
-            <span>커버리지 ${s.coverage.label} · 신뢰도 ${s.reliability.label}(${s.reliability.score}) · 명세서 원안 모델 ${spec.score == null ? '-' : spec.score.toFixed(1)}점(커버리지 ${spec.coverage.label})</span>
-            <span>기준 ${DATA.updatedAt} · 계산 v${IND.CALCULATION_VERSION}</span>
-          </div>
-        </div>
-        ${c.view.note ? `<div class="warn-box">⚠️ <strong>특이사항 메모:</strong> ${c.view.note}</div>` : ''}
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">최저 매매 호가</div><div class="kpi-val" style="color:var(--accent)">${eok(c.askMan)}</div><div class="kpi-sub">직전 실거래 대비 ${pct(c.askGapPct)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">직전 실거래가</div><div class="kpi-val">${eok(c.recentMan)}</div><div class="kpi-sub">${(c.view.recentTrade && c.view.recentTrade.date) || '-'} · ${(c.view.recentTrade && c.view.recentTrade.floor) || ''}</div></div>
-          <div class="kpi-card"><div class="kpi-label">5년 최고가 대비</div><div class="kpi-val">${pct(c.fromPeakPct)}</div><div class="kpi-sub">최고 ${eok(c.peakMan)} (${(c.view.peakTrade && c.view.peakTrade.date) || '-'})</div></div>
-          <div class="kpi-card"><div class="kpi-label">호가 전세가율 · 갭</div><div class="kpi-val">${c.jeonseAsk.ratioPct == null ? '보류' : c.jeonseAsk.ratioPct.toFixed(1) + '%'}</div><div class="kpi-sub">전세 ${eok(c.jeonseAsk.jeonseAskMan)} · 갭 ${eokShort(c.jeonseAsk.gapMan)} (호가 기준)</div></div>
-          <div class="kpi-card"><div class="kpi-label">실거래 전세가율 · 갭</div><div class="kpi-val muted">산출 보류</div><div class="kpi-sub">전세 실거래 ${c.jeonseActual.jeonseSample}건 · ${c.jeonseActual.reason}</div></div>
-          <div class="kpi-card"><div class="kpi-label">거래회전율 (세대수)</div><div class="kpi-val">${c.turnover.rateHouseholdsPct == null ? '-' : c.turnover.rateHouseholdsPct.toFixed(2) + '%'}</div><div class="kpi-sub">${c.turnover.tradeCount}건/${num(c.turnover.denominator.households)}세대 · 평형 ${c.turnover.rateTypePct == null ? '-' : c.turnover.rateTypePct.toFixed(2) + '%'}(${num(c.turnover.denominator.householdsOfType)}세대) ${stBadge(c.turnover.status)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">매물 대비 거래 비율</div><div class="kpi-val">${c.listingToTrade.ratioPct == null ? '-' : c.listingToTrade.ratioPct.toFixed(1) + '%'}</div><div class="kpi-sub">월평균 ${num(c.listingToTrade.avgMonthlyTrades, 2)}건 ÷ 매물 ${c.listingToTrade.avgListingCount}건</div></div>
-          <div class="kpi-card"><div class="kpi-label">신고가 · 신저가 비중</div><div class="kpi-val">${c.highLow.newHighSharePct == null ? '표본 없음' : c.highLow.newHighSharePct.toFixed(0) + '% / ' + c.highLow.newLowSharePct.toFixed(0) + '%'}</div><div class="kpi-sub">표본 n=${c.highLow.sample} ${stBadge(c.highLow.status)}</div></div>
-        </div>
-
-        <div class="section-title"><span>🎯 단지 매력도 구성 (개선형·실험)</span><span class="section-sub">가격 저평가 25 / 거래 회복력 20 / 전세 수요 15 / 공급 환경 15 / 지역 펀더멘털 10 / 단지 경쟁력 10 / 금융 환경 5</span></div>
-        <div class="card-panel">
-          ${factorTableHtml(s)}
-          <div class="contrib" style="margin-top:10px;">
-            <div><span class="contrib-title">기여 Top 3</span>${contribChips(s.contributions.positive, 'pos')}</div>
-            <div><span class="contrib-title">감점 Top 3</span>${contribChips(s.contributions.negative, 'neg')}</div>
-          </div>
-          ${s.missing.length ? `<div class="missing-note">⚠️ 산정 제외: ${s.missing.map((x) => `${x.label}(${x.weight}점) — ${x.reason}`).join(' · ')}</div>` : ''}
-          <div class="formula">${s.formula} · 신뢰도 ${s.reliability.label} (${s.reliability.notes.join(' · ') || '결측 없음'})</div>
-        </div>
-
-        <div class="section-title"><span>📈 실거래 추이와 가격 위치</span><span class="section-sub">국토부 실거래(계약 해제 제외) · 11월은 신고 진행 중</span></div>
-        <div class="charts-grid">
-          <div class="chart-card full">
-            <div class="chart-head"><div><h4 class="chart-title">2026년 월별 실거래가(꺾은선) & 거래량(막대)</h4><div class="chart-sub">${c.view.typeLabel} 기준 · 중위가 우선</div></div></div>
-            <div class="chart-box tall"><canvas id="detailPriceVolChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head"><div><h4 class="chart-title">가격 위치 비교</h4><div class="chart-sub">시세 범위 vs 호가 vs 실거래</div></div></div>
-            <div class="chart-box"><canvas id="detailRangeChart"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head"><div><h4 class="chart-title">매물 수 이력</h4><div class="chart-sub">스냅샷 ${DATA.history.length}회 · 다음 수집부터 추이 확장</div></div></div>
-            <div class="chart-box" style="height:260px;"><canvas id="detailListingHistChart"></canvas></div>
-          </div>
-        </div>
-
-        <div class="section-title"><span>📉 이 단지 백테스트</span><span class="section-sub">단순 vs 항목별 비용 차감 · 12·24개월은 이력 부족</span></div>
-        ${detailBacktestHtml(c)}
-
-        <div class="section-title"><span>🏦 이 단지 기준 자금 시뮬레이터</span><span class="section-sub">스트레스 DSR 3단계 · 5년 주기형 +1.2%p</span></div>
-        <div class="card-panel">
-          <div class="sim-grid">
-            <div class="field"><label>주담대 (억 원)</label><input type="number" id="dLoan" value="${state.sim.loanEok}" step="0.5" min="0" max="6" /></div>
-            <div class="field"><label>금리 (연 %)</label><input type="number" id="dRate" value="${state.sim.ratePct}" step="0.1" min="2" max="9" /></div>
-            <div class="field"><label>부모님 지원 (억 원)</label><input type="number" id="dParent" value="${state.sim.parentEok}" step="0.5" min="0" max="10" /></div>
-            <div class="field"><label>부부 합산 연소득 (억 원)</label><input type="number" id="dIncome" value="${state.sim.incomeEok}" step="0.05" min="0.4" max="5" /></div>
-          </div>
-          <div class="sim-result" id="detailSimResult"></div>
-        </div>
-
-        <div class="card-panel" style="margin-top:14px;">
-          <h4 style="margin:0 0 6px;">이 단지 데이터 기준</h4>
-          <p class="muted" style="margin:0">${c.view.typeLabel} · 세대수 ${num(c.households)} (기준평형 ${c.view.householdsOfType == null ? '미수집' : num(c.view.householdsOfType) + '세대'}) · 최근 3개월 창 ${c.avg3mWindow ? c.avg3mWindow.fromMonth + '~' + c.avg3mWindow.toMonth : '-'} · 매매 실거래 2026년 ${c.trades2026}건 · 전세 실거래 ${c.jeonseActual.jeonseSample}건(미수집) · 가격 기준 중위값</p>
-        </div>`;
-      bindComplex(root, c);
-      drawDetailCharts(c);
-    }
-
-    function updateDetailSim(c) {
-      const el = document.getElementById('detailSimResult');
-      if (!el) return;
-      const askEok = (c.askMan || 0) / 10000;
-      const loanEok = parseFloat(document.getElementById('dLoan').value) || 0;
-      const rate = parseFloat(document.getElementById('dRate').value) || 5.1;
-      const parentEok = parseFloat(document.getElementById('dParent').value) || 0;
-      const incEok = parseFloat(document.getElementById('dIncome').value) || 1.25;
-      const needCash = Math.max(0, askEok - loanEok - parentEok);
-      const n = 360;
-      const pmt = (principal, rr) => principal > 0 ? Math.round(principal * 10000 * (rr * Math.pow(1 + rr, n)) / (Math.pow(1 + rr, n) - 1)) : 0;
-      const r = rate / 100 / 12;
-      const pmtMan = pmt(loanEok, r);
-      const dsrPct = (pmt(loanEok, (rate + 1.2) / 100 / 12) * 12) / (incEok * 10000) * 100;
-      el.innerHTML = `
-        <div><div class="sr-label">필요 자기자본</div><div class="sr-val">${askEok > 0 ? needCash.toFixed(2) + '억' : '-'}</div></div>
-        <div><div class="sr-label">월 원리금 (30년)</div><div class="sr-val">${pmtMan.toLocaleString()}만</div></div>
-        <div><div class="sr-label">스트레스 DSR</div><div class="sr-val" style="color:${dsrPct <= 40 ? 'var(--green)' : 'var(--red)'}">${dsrPct.toFixed(1)}%</div></div>`;
-    }
-
-    function bindComplex(root, c) {
-      const sel = document.getElementById('complexSelect');
-      if (sel) sel.onchange = () => { state.selectedNo = sel.value; renderComplexTab(root); };
-      ['dLoan', 'dRate', 'dParent', 'dIncome'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', () => updateDetailSim(c));
-      });
-      updateDetailSim(c);
-    }
-
-    function drawDetailCharts(c) {
-      const months = c.series.map((m) => m.month.slice(2));
-      const counts = c.series.map((m) => m.isPartial ? null : m.count);
-      const prices = c.series.map((m) => m.medianMan ? +(m.medianMan / 10000).toFixed(2) : null);
-      const peakEok = c.peakMan ? +(c.peakMan / 10000).toFixed(2) : null;
-      charts.d1 = new Chart(document.getElementById('detailPriceVolChart'), {
-        data: {
-          labels: months,
-          datasets: [
-            { type: 'line', label: '월 중위 실거래가(억)', data: prices, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.15)', tension: 0.25, spanGaps: true, yAxisID: 'y', pointRadius: 5, borderWidth: 2.5 },
-            ...(peakEok ? [{ type: 'line', label: '5년 최고가 (' + peakEok + '억)', data: months.map(() => peakEok), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0, yAxisID: 'y', borderWidth: 1.8 }] : []),
-            { type: 'bar', label: '월 거래 건수(건)', data: counts, backgroundColor: 'rgba(34,197,94,0.35)', borderRadius: 4, yAxisID: 'y1' }
-          ]
-        },
-        options: Object.assign(chartBaseOptions(), {
-          scales: {
-            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
-            y: { position: 'left', ticks: { color: '#38bdf8', callback: (v) => v + '억' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-            y1: { position: 'right', beginAtZero: true, ticks: { color: '#22c55e', stepSize: 1 }, grid: { display: false } }
-          }
-        })
-      });
-      charts.d2 = new Chart(document.getElementById('detailRangeChart'), {
-        type: 'bar',
-        data: {
-          labels: ['전세 최저 호가', '시세 하한', '직전 실거래', '시세 상한', '최저 매매호가', '5년 최고가'],
-          datasets: [{
-            label: '금액(억 원)',
-            data: [c.jeonseAsk.jeonseAskMan ? +(c.jeonseAsk.jeonseAskMan / 10000).toFixed(2) : null,
-              c.view.valuation.rebLowMan ? +(c.view.valuation.rebLowMan / 10000).toFixed(2) : null,
-              c.recentMan ? +(c.recentMan / 10000).toFixed(2) : null,
-              c.view.valuation.rebHighMan ? +(c.view.valuation.rebHighMan / 10000).toFixed(2) : null,
-              c.askMan ? +(c.askMan / 10000).toFixed(2) : null, peakEok],
-            backgroundColor: ['#64748b', '#94a3b8', '#22c55e', '#cbd5e1', '#38bdf8', '#f59e0b'], borderRadius: 6
-          }]
-        },
-        options: Object.assign(chartBaseOptions(), { indexAxis: 'y', plugins: { legend: { display: false } } })
-      });
-      const histLabels = (DATA.history || []).map((h) => h.date);
-      const histDeals = (DATA.history || []).map((h) => h.complexes[String(c.complexNo)] ? h.complexes[String(c.complexNo)].smallestDeal : null);
-      charts.d3 = new Chart(document.getElementById('detailListingHistChart'), {
-        type: 'line',
-        data: { labels: histLabels, datasets: [{ label: '기준평형 매매 매물 수(건)', data: histDeals, borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.2)', fill: true, pointRadius: 5 }] },
-        options: Object.assign(chartBaseOptions(), { scales: { x: { ticks: { color: '#94a3b8' }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.06)' } } } })
-      });
-    }
-
-    // ------------------------------------------------------------ 사이드바·렌더
-    function renderSidebar() {
-      const listEl = document.getElementById('complexList');
-      const list = ANAL.complexes.filter((c) => state.regionFilter === 'ALL' || c.region === state.regionFilter);
-      listEl.innerHTML = list.map((c) => {
-        const active = (state.tab === 'complex' && String(state.selectedNo) === String(c.complexNo)) ? 'active' : '';
-        return `
-          <div class="complex-item ${active}" data-no="${c.complexNo}">
-            <div class="ci-top">
-              <div class="ci-name">${c.name}</div>
-              <div class="ci-price">${c.askMan ? eokShort(c.askMan) : '호가없음'}</div>
-            </div>
-            <div class="ci-sub">
-              <span>${c.region} · ${c.view.exclusiveM2 || '-'}㎡</span>
-              <span>매물 ${c.view.listings.dealCount == null ? '-' : c.view.listings.dealCount} · <b>${c.scores.improved.score}</b>점</span>
-            </div>
-          </div>`;
-      }).join('');
-      listEl.querySelectorAll('.complex-item').forEach((el) => {
-        el.onclick = () => {
-          state.tab = 'complex';
-          state.selectedNo = el.dataset.no;
-          document.getElementById('sidebar').classList.remove('open');
-          render();
-        };
-      });
-      document.getElementById('homeBtn').classList.toggle('active', state.tab === 'overview');
-    }
-
-    function render() {
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
-      renderSidebar();
-      const root = document.getElementById('tabContent');
-      if (state.tab === 'overview') renderOverview(root);
-      else if (state.tab === 'region') renderRegionTab(root);
-      else renderComplexTab(root);
-    }
-
-    function bindStatic() {
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        b.onclick = () => {
-          state.tab = b.dataset.tab;
-          render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-      });
-      document.getElementById('homeBtn').onclick = () => { state.tab = 'overview'; document.getElementById('sidebar').classList.remove('open'); render(); };
-      document.getElementById('openMenuBtn').onclick = () => document.getElementById('sidebar').classList.toggle('open');
-      document.querySelectorAll('.toggle-btn[data-mode]').forEach((btn) => {
-        btn.onclick = () => {
-          state.areaMode = btn.dataset.mode;
-          document.querySelectorAll('.toggle-btn[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
-          refresh();
-          render();
-        };
-      });
-      document.querySelectorAll('.region-btn').forEach((btn) => {
-        btn.onclick = () => {
-          state.regionFilter = btn.dataset.region;
-          if (btn.dataset.region !== 'ALL') state.regionTab = btn.dataset.region;
-          document.querySelectorAll('.region-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          render();
-        };
-      });
-      document.getElementById('sidebarDate').textContent = DATA.updatedAt;
-      document.getElementById('mobileDate').textContent = DATA.updatedAt;
-    }
-
-    async function init() {
-      const res = await fetch('data.json?t=' + Date.now());
-      DATA = await res.json();
-      refresh();
-      bindStatic();
-      render();
-    }
-
-    init().catch((err) => {
-      document.getElementById('tabContent').innerHTML = `<div style="padding:30px;color:var(--red)">데이터 로드 실패: ${err.message}</div>`;
-    });
+  const REGIONS = ['신길·보라매', '우장산', '철산'];
+  const COLORS = { '신길·보라매': '#3182F6', '우장산': '#059669', '철산': '#D97706' };
+  const SERIES_COLORS = ['#3182F6', '#059669', '#D97706', '#E11D48'];
+  const MONTHS = (function () {
+    const out = []; let y = 2024, m = 1;
+    while (y < 2027) { if (y === 2026 && m > 11) break; out.push(y + '-' + String(m).padStart(2, '0')); m++; if (m > 12) { m = 1; y++; } }
+    return out;
   })();
-  </script>
+
+  // ---------------------------------------------------------------- 포맷
+  function n(v) { return v == null || !isFinite(v) ? null : Number(v); }
+  function eok(man) { if (man == null) return '–'; const v = man / 10000; return (Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(3)) + '억'; }
+  function eok0(man) { if (man == null) return '–'; return (man / 10000).toFixed(2) + '억'; }
+  function pct(v, digits) { if (v == null || !isFinite(v)) return '–'; const d = digits == null ? 1 : digits; return (v > 0 ? '+' : '') + v.toFixed(d) + '%'; }
+  function num(v) { return v == null ? '–' : Number(v).toLocaleString('ko-KR'); }
+  function cls(v) { if (v == null) return 'gray'; return v > 0.05 ? 'red' : v < -0.05 ? 'blue' : 'gray'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function median(a) { const b = (a || []).filter(x => x != null).sort((x, y) => x - y); if (!b.length) return null; const m = Math.floor(b.length / 2); return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+
+  // ---------------------------------------------------------------- 보기(view)
+  function view(c) {
+    if (state.mode === 'type59' && c.type59) return c.type59;
+    return c.smallestType;
+  }
+  function seriesOf(v) {
+    return (v.monthlyTrades || []).map(m => ({ month: m.month, price: m.medianPriceMan, count: m.count || 0 }));
+  }
+  function monthSpan() { return MONTHS; }
+
+  // ---------------------------------------------------------------- SVG 헬퍼
+  function svgLine(opts) {
+    const W = 1000, H = opts.height || 300, padL = 62, padR = 18, padT = 16, padB = 30;
+    const series = (opts.series || []).filter(s => s && s.points && s.points.some(p => p.v != null));
+    const allV = series.flatMap(s => s.points.map(p => p.v)).filter(v => v != null);
+    if (!allV.length) return '<div class="empty">표시할 값이 없습니다.</div>';
+    let min = opts.min != null ? opts.min : Math.min(...allV);
+    let max = opts.max != null ? opts.max : Math.max(...allV);
+    if (min === max) { min -= 1; max += 1; }
+    const pad = (max - min) * 0.12; min -= pad; max += pad;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const x = i => padL + (opts.n <= 1 ? iw / 2 : (i * iw) / (opts.n - 1));
+    const y = v => padT + ih - ((v - min) / (max - min)) * ih;
+    let g = '';
+    const ticks = 4;
+    for (let k = 0; k <= ticks; k++) {
+      const v = min + ((max - min) * k) / ticks, yy = y(v);
+      g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#EEF1F5"/>`;
+      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#8B95A1">${opts.fmtAxis ? opts.fmtAxis(v) : Math.round(v)}</text>`;
+    }
+    const step = Math.max(1, Math.ceil(opts.n / 8));
+    (opts.labels || []).forEach((lb, i) => {
+      if (i % step !== 0 && i !== opts.n - 1) return;
+      g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">${esc(lb)}</text>`;
+    });
+    if (opts.refValue != null && opts.refValue >= min && opts.refValue <= max) {
+      g += `<line x1="${padL}" y1="${y(opts.refValue).toFixed(1)}" x2="${W - padR}" y2="${y(opts.refValue).toFixed(1)}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
+      if (opts.refLabel) g += `<text x="${W - padR}" y="${(y(opts.refValue) - 6).toFixed(1)}" text-anchor="end" font-size="11" fill="#8B95A1">${esc(opts.refLabel)}</text>`;
+    }
+    series.forEach(s => {
+      let d = '', pen = false;
+      s.points.forEach((p, i) => {
+        if (p.v == null) { pen = false; return; }
+        const X = x(i).toFixed(1), Y = y(p.v).toFixed(1);
+        d += (pen ? 'L' : 'M') + X + ' ' + Y + ' ';
+        pen = true;
+      });
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      s.points.forEach((p, i) => {
+        if (p.v == null) return;
+        g += `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${s.dot || 2.6}" fill="#fff" stroke="${s.color}" stroke-width="1.8"><title>${esc(s.name)} · ${esc(opts.labels[i] || '')} · ${esc(s.tip ? s.tip(p) : p.v)}</title></circle>`;
+      });
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+  }
+
+  function svgBars(opts) {
+    const W = 1000, H = opts.height || 220, padL = 54, padR = 14, padT = 12, padB = 28;
+    const series = opts.series || [];
+    const allV = series.flatMap(s => s.points.map(p => p.v)).filter(v => v != null);
+    if (!allV.length) return '<div class="empty">표시할 값이 없습니다.</div>';
+    const max = Math.max(1, ...allV);
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const groupW = iw / opts.n, barW = Math.max(2, (groupW * 0.72) / series.length);
+    let g = '';
+    for (let k = 0; k <= 4; k++) {
+      const v = (max * k) / 4, yy = padT + ih - (ih * k) / 4;
+      g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#EEF1F5"/>`;
+      g += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#8B95A1">${Math.round(v)}</text>`;
+    }
+    const step = Math.max(1, Math.ceil(opts.n / 8));
+    (opts.labels || []).forEach((lb, i) => {
+      if (i % step !== 0 && i !== opts.n - 1) return;
+      g += `<text x="${(padL + groupW * (i + 0.5)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">${esc(lb)}</text>`;
+    });
+    series.forEach((s, si) => {
+      s.points.forEach((p, i) => {
+        if (!p.v) return;
+        const h = (ih * p.v) / max;
+        const X = padL + groupW * i + groupW * 0.14 + si * barW;
+        g += `<rect x="${X.toFixed(1)}" y="${(padT + ih - h).toFixed(1)}" width="${(barW - 1).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${s.color}" opacity=".9"><title>${esc(s.name)} · ${esc(opts.labels[i] || '')} · ${p.v}건</title></rect>`;
+      });
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+  }
+
+  /** 호가 분포 가로 스캐터: x=직전 실거래 대비 괴리율(%), y=행(단지 또는 매물) */
+  function svgGapRows(rows, opts) {
+    const o = opts || {};
+    const W = 1000, rowH = o.rowH || 34, padL = 148, padR = 54, padT = 26;
+    const H = padT + rows.length * rowH + 24;
+    let lo = -10, hi = 10;
+    rows.forEach(r => [r.min, r.med, r.max].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+    const span = Math.max(6, hi - lo);
+    const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
+    let g = '';
+    const tickStep = span > 40 ? 20 : span > 20 ? 10 : 5;
+    for (let t = Math.ceil(lo / tickStep) * tickStep; t <= hi; t += tickStep) {
+      g += `<line x1="${x(t).toFixed(1)}" y1="${padT - 10}" x2="${x(t).toFixed(1)}" y2="${H - 22}" stroke="#F1F3F6"/>`;
+      g += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
+    }
+    g += `<line x1="${x(0).toFixed(1)}" y1="${padT - 10}" x2="${x(0).toFixed(1)}" y2="${H - 22}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
+    g += `<text x="${x(0).toFixed(1)}" y="${patTop(padT)}" text-anchor="middle" font-size="11" fill="#8B95A1">직전 실거래 = 0%</text>`;
+    rows.forEach((r, i) => {
+      const cy = padT + i * rowH + rowH / 2;
+      g += `<text x="${padL - 14}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="#4E5968">${esc(r.label)}</text>`;
+      if (r.min != null && r.max != null) {
+        g += `<line x1="${x(r.min).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x(r.max).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${r.color || '#CBD5E1'}" stroke-width="7" stroke-linecap="round" opacity=".35"/>`;
+      }
+      if (r.med != null) g += `<circle cx="${x(r.med).toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${r.color || '#3182F6'}"><title>${esc(r.label)} · 중위 호가 ${eok0(r.medMan)} · ${pct(r.med)}</title></circle>`;
+      if (r.min != null) g += `<rect x="${(x(r.min) - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" rx="1.5" fill="#fff" stroke="${r.color || '#3182F6'}" stroke-width="2"><title>${esc(r.label)} · 최저 호가 ${eok0(r.minMan)} · ${pct(r.min)}</title></rect>`;
+      if (r.max != null) g += `<rect x="${(x(r.max) - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" rx="1.5" fill="${r.color || '#3182F6'}"><title>${esc(r.label)} · 최고 호가 ${eok0(r.maxMan)} · ${pct(r.max)}</title></rect>`;
+    });
+    function patTop(t) { return (t - 12).toFixed(1); }
+    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+  }
+
+  /** 개별 매물 스캐터: x=괴리율(%), y=매물(호가 순) */
+  function svgAskScatter(asks, base, color) {
+    if (!asks || !asks.length || !base) return '<div class="empty">매물 호가 또는 직전 실거래가가 없어 표시할 수 없습니다.</div>';
+    const vals = asks.map(p => ((p - base) / base) * 100).sort((a, b) => a - b);
+    const W = 1000, H = 260, padL = 52, padR = 20, padT = 18, padB = 34;
+    const lo = Math.min(-6, vals[0] - 2), hi = Math.max(6, vals[vals.length - 1] + 2);
+    const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
+    const y = i => padT + (asks.length === 1 ? (H - padT - padB) / 2 : (i * (H - padT - padB)) / (asks.length - 1));
+    let g = '';
+    for (let t = Math.ceil(lo / 5) * 5; t <= hi; t += 5) {
+      g += `<line x1="${x(t).toFixed(1)}" y1="${padT}" x2="${x(t).toFixed(1)}" y2="${H - padB}" stroke="#F1F3F6"/>`;
+      g += `<text x="${x(t).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
+    }
+    g += `<line x1="${x(0).toFixed(1)}" y1="${padT - 6}" x2="${x(0).toFixed(1)}" y2="${H - padB}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
+    g += `<text x="${x(0).toFixed(1)}" y="${padT - 8}" text-anchor="middle" font-size="11" fill="#8B95A1">직전 실거래 ${eok0(base)}</text>`;
+    asks.forEach((p, i) => {
+      const d = ((p - base) / base) * 100;
+      g += `<circle cx="${x(d).toFixed(1)}" cy="${y(i).toFixed(1)}" r="6" fill="${color}" opacity=".85"><title>호가 ${eok0(p)} (${pct(d)}) · 직전 실거래 대비</title></circle>`;
+    });
+    g += `<text x="${padL}" y="${padT - 8}" font-size="11" fill="#8B95A1">높은 호가 ↑</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+  }
+
+  // ---------------------------------------------------------------- 점수/등급
+  function gradeOf(score) {
+    if (score == null) return { label: '산출 불가', cls: 'gray' };
+    if (score >= 60) return { label: '매수 우위', cls: 'green' };
+    if (score >= 52) return { label: '중립', cls: 'blue' };
+    if (score >= 45) return { label: '관망', cls: 'amber' };
+    return { label: '주의', cls: 'red' };
+  }
+  function scoreColor(score) {
+    if (score == null) return '#CBD5E1';
+    if (score >= 60) return '#059669';
+    if (score >= 52) return '#3182F6';
+    if (score >= 45) return '#D97706';
+    return '#E11D48';
+  }
+  const FACTOR_KO = {
+    undervaluation: '가격 저평가', liquidity: '유동성', priceTrend: '가격 흐름',
+    region: '권역 여건', finance: '금융 여건', product: '단지 상품성', location: '입지', risk: '위험'
+  };
+
+  // ---------------------------------------------------------------- 공통 조각
+  function complexCard(a) {
+    const sc = a.scores.improved;
+    const g = gradeOf(sc.score);
+    const fs = (sc.factors || []).filter(f => f.weight > 0).slice(0, 7);
+    const bars = fs.map(f => {
+      const s = f.score == null ? null : Math.round(f.score);
+      return `<div class="bar" title="${esc(f.label)} · 점수 ${s == null ? '–' : s}/100 · 가중치 ${f.weight}%">
+        <span>${esc(FACTOR_KO[f.key] || f.label)}</span>
+        <span class="track"><span class="fill" style="width:${s == null ? 0 : s}%;background:${scoreColor(s)}"></span></span>
+        <span class="num" style="text-align:right;color:#8B95A1">${s == null ? '–' : s}</span></div>`;
+    }).join('');
+    const v = view(a.raw || {});
+    const t = a.view;
+    return `<article class="cc" data-goto="${a.complexNo}">
+      <div class="n">${esc(a.name)}</div>
+      <div class="r">${esc(a.region)} · ${num(a.households)}세대 · ${esc(t.typeLabel || '')}</div>
+      <div class="s"><b class="num" style="color:${scoreColor(sc.score)}">${sc.score == null ? '–' : sc.score}</b><span>/ 100</span>
+        <span class="pill ${g.cls}" style="margin-left:auto">${g.label}</span></div>
+      <div class="bars">${bars}</div>
+      <div class="tag">
+        <span class="pill gray">최저 ${eok0(a.askMan)}</span>
+        <span class="pill ${cls(t.price3mPct)}">3M ${pct(t.price3mPct)}</span>
+        <span class="pill gray">3년 ${num(t.tradeCount3y || 0)}건</span>
+      </div>
+    </article>`;
+  }
+
+  function kpi(lbl, val, sub, tone) {
+    return `<div class="kpi"><div class="lbl">${lbl}</div><div class="val num" ${tone ? `style="color:${tone}"` : ''}>${val}</div><div class="sub">${sub}</div></div>`;
+  }
+
+  // ---------------------------------------------------------------- 탭: 전체
+  function renderOverview() {
+    const m = ANAL.market, mUnsold = DATA.macro.unsold;
+    const avg = ANAL.averageComplexScore;
+    const tot3y = ANAL.complexes.reduce((s, c) => s + (c.view.trades3y || 0), 0);
+    const last3 = ANAL.complexes.reduce((s, c) => s + (c.avg3m || 0), 0);
+    const g = gradeOf(m.score);
+    const rows = ANAL.complexes.map(c => {
+      const base = c.recentMan;
+      const L = c.view.listings || {};
+      if (!base) return null;
+      return {
+        label: c.name, color: COLORS[c.region],
+        minMan: L.minAskMan, medMan: L.medianAskMan, maxMan: L.maxAskMan,
+        min: L.minAskMan != null ? ((L.minAskMan - base) / base) * 100 : null,
+        med: L.medianAskMan != null ? ((L.medianAskMan - base) / base) * 100 : null,
+        max: L.maxAskMan != null ? ((L.maxAskMan - base) / base) * 100 : null
+      };
+    }).filter(Boolean).sort((a, b) => (a.med == null ? 999 : a.med) - (b.med == null ? 999 : b.med));
+
+    const sectors = (DATA.macro.sectors || []).map(s => {
+      const st = { good: ['green', '양호'], buyer: ['blue', '매수자 우위'], caution: ['amber', '주의'], neutral: ['gray', '중립'], bad: ['red', '위험'] }[s.status] || ['gray', s.status || ''];
+      return `<div class="sector">
+        <h3>${esc(s.title)} <span class="pill ${st[0]}">${esc(st[1])}</span></h3>
+        <p>${esc(s.verdict)}</p>
+        ${(s.metrics || []).slice(0, 3).map(mm => `<div class="metric"><span class="m-l">${esc(mm.label)}</span><span class="m-v num">${esc(mm.value)}<small>${esc(mm.sub || '')}</small></span></div>`).join('')}
+      </div>`;
+    }).join('');
+
+    const unsoldRows = [
+      ['서울 전체', num(mUnsold.seoul.total) + '호', pct(mUnsold.seoul.changeMoMPct) + ' · 전월 ' + num(mUnsold.seoul.prevTotal) + '호', mUnsold.seoul.changeMoMPct < 0 ? 'green' : 'red'],
+      ['영등포구(신길)', '0호', '미분양 없음', 'green'],
+      ['동작구(보라매)', '0호', '미분양 없음', 'green'],
+      ['강서구(우장산)', num(mUnsold.districts['강서구'].total) + '호', '전월 107호 → ' + pct(-52.3) + ' · 전부 준공 후', 'green'],
+      ['광명시(철산 인접)', num(mUnsold.districts['광명시'].total) + '호', '국토부 9월 말 기준', 'green'],
+      ['수도권 전체', num(mUnsold.metro.total) + '호', pct(mUnsold.metro.changeMoMPct) + ' · 3개월 연속 감소', 'green']
+    ].map(r => `<div class="metric"><span class="m-l">${r[0]}</span><span class="m-v num"><span class="pill ${r[3]}">${r[1]}</span><small>${r[2]}</small></span></div>`).join('');
+
+    return `
+    <div class="kpis">
+      ${kpi('시장 매수 매력도', (m.score == null ? '–' : m.score), `<span class="pill ${g.cls}">${g.label}</span> · 7대 영역 가중 합산`)}
+      ${kpi('12개 단지 평균 점수', (avg == null ? '–' : avg), `최고 ${esc(ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score)[0].name)}`)}
+      ${kpi('최근 3개년 실거래', num(tot3y) + '건', `최근 3개월 월평균 ${last3.toFixed(1)}건 (12개 단지 합)`)}
+      ${kpi('서울 미분양', num(mUnsold.seoul.total) + '호', `전월 대비 ${pct(mUnsold.seoul.changeMoMPct)} · 관심권역 0호`, '#059669')}
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <div class="card-h"><h2>호가 분포 — 직전 실거래 대비 얼마나 높은가</h2><span class="hint">최저 · 중위 · 최고 호가</span></div>
+      <p class="lede">막대는 매물 호가 범위, 점은 중위, 사각형은 최저·최고입니다. 0% 선이 직전 실거래가이므로 <b>점이 0%보다 왼쪽이면 시세보다 싼 매물</b>입니다.</p>
+      ${svgGapRows(rows, { rowH: 32 })}
+      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span>□ 최저 호가 · ● 중위 호가 · ■ 최고 호가</span></div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 최저 호가가 0% 아래(파란 영역)면 직전 실거래보다 싼 급매가 있다는 뜻이고, 중위와 최고가 모두 0% 위에 몰려 있으면 호가가 실거래를 앞서 올라간 상태입니다. 최저와 최고의 폭이 넓을수록 <b>저층·세안고·올수리</b>처럼 조건 차이가 큰 매물이 섞여 있다는 신호입니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>7대 영역 판정</h2><span class="hint">시장 · 공급 · 전세 · 가격 · 입지 · 금융 · 위험</span></div>
+      <div class="grid3">${sectors}</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>단지별 매수 매력도</h2><span class="hint">클릭하면 단지 상세로 이동</span></div>
+      <p class="lede">100점 만점. <b>60점 이상 매수 우위 · 52~60 중립 · 45~52 관망 · 45 미만 주의</b>로 읽습니다. 막대 7개는 가격·유동성·추세·권역·금융·상품성·입지 기여도입니다.</p>
+      <div class="ccc">${ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score).map(complexCard).join('')}</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>공급·미분양 (서울·관심권역 중심)</h2><span class="hint">2026-10-31 기준</span></div>
+      ${unsoldRows}
+      <div class="guide"><b>지금 수치가 뜻하는 바</b> · 서울 미분양은 796호로 한 달 새 20% 줄었고, 관심권역(영등포·동작)은 0호, 강서구도 107→51호로 절반이 됐습니다. <b>미분양 때문에 가격이 눌리는 구간은 사실상 지나갔고</b>, 서울 입주 물량(11월 488가구)이 적어 공급 부족이 하방을 받칩니다. 전국 6.7만 호는 참고용이며 이 지역 판단에는 쓰지 않습니다.</div>
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 탭: 지역별
+  function regionSeries(region) {
+    const list = ANAL.complexes.filter(a => region === 'all' || a.region === region);
+    return MONTHS.map(mo => {
+      let sum = 0, cnt = 0, vol = 0;
+      list.forEach(a => {
+        const row = (view(a.raw).monthlyTrades || []).find(r => r.month === mo);
+        if (row) { vol += row.count || 0; if (row.medianPriceMan != null) { sum += row.medianPriceMan; cnt++; } }
+      });
+      return { month: mo, price: cnt ? sum / cnt : null, count: vol };
+    });
+  }
+
+  function renderRegion() {
+    const regions = REGIONS.map(r => {
+      const list = ANAL.complexes.filter(a => a.region === r);
+      const ser = regionSeries(r);
+      const tot3y = ser.reduce((s, x) => s + x.count, 0);
+      const last3 = ser.slice(-3).reduce((s, x) => s + x.count, 0);
+      const avgScore = list.length ? list.reduce((s, a) => s + a.scores.improved.score, 0) / list.length : null;
+      const priced = ser.filter(x => x.price != null);
+      const first = priced[0] ? priced[0].price : null, last = priced[priced.length - 1] ? priced[priced.length - 1].price : null;
+      const chg = first && last ? ((last - first) / first) * 100 : null;
+      const unsold = DATA.macro.unsold.districts[r === '신길·보라매' ? '영등포구' : r === '우장산' ? '강서구' : '광명시'];
+      return { r, list, ser, tot3y, last3, avgScore, chg, unsold, last };
+    });
+
+    const priceSeries = regions.map((x, i) => ({
+      name: x.r, color: COLORS[x.r],
+      points: x.ser.map(p => ({ v: p.price })), tip: p => eok0(p.v)
+    }));
+    const barSeries = regions.map(x => ({ name: x.r, color: COLORS[x.r], points: x.ser.map(p => ({ v: p.count })) }));
+    const idxSeries = regions.map(x => {
+      const base = (x.ser.find(p => p.price != null) || {}).price;
+      return { name: x.r, color: COLORS[x.r], points: x.ser.map(p => ({ v: base && p.price != null ? (p.price / base) * 100 : null })), tip: p => p.v == null ? '' : (p.v - 100).toFixed(1) + '%' };
+    });
+
+    const rows = ANAL.complexes.map(c => {
+      const L = c.view.listings || {}, base = c.recentMan;
+      if (!base) return null;
+      return { label: c.name, color: COLORS[c.region],
+        minMan: L.minAskMan, medMan: L.medianAskMan, maxMan: L.maxAskMan,
+        min: L.minAskMan != null ? ((L.minAskMan - base) / base) * 100 : null,
+        med: L.medianAskMan != null ? ((L.medianAskMan - base) / base) * 100 : null,
+        max: L.maxAskMan != null ? ((L.maxAskMan - base) / base) * 100 : null };
+    }).filter(Boolean).sort((a, b) => (a.med == null ? 999 : a.med) - (b.med == null ? 999 : b.med));
+
+    return `
+    <div class="kpis">
+      ${regions.map(x => `<div class="kpi">
+        <div class="lbl">${x.r}</div>
+        <div class="val num">${x.avgScore == null ? '–' : x.avgScore.toFixed(1)}<span style="font-size:13px;color:#8B95A1"> 점</span></div>
+        <div class="sub">${x.list.length}개 단지 · 3년 ${num(x.tot3y)}건 · 최근 3개월 ${x.last3}건</div>
+        <div class="sub" style="margin-top:6px"><span class="pill ${cls(x.chg)}">3년 ${pct(x.chg)}</span> <span class="pill ${(x.unsold && x.unsold.total > 30) ? 'amber' : 'green'}">미분양 ${x.unsold ? x.unsold.total : '–'}호</span></div>
+      </div>`).join('')}
+      <div class="kpi">
+        <div class="lbl">읽는 법</div>
+        <div class="val num" style="font-size:17px;line-height:1.45;letter-spacing:0">권역 점수는 소속 단지 평균</div>
+        <div class="sub">점수가 높고 3년 상승률이 완만하면 실수요 안정권, 점수는 낮은데 상승률만 높으면 추격 위험 구간입니다.</div>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <div class="card-h"><h2>권역별 월별 실거래가 (유사 평형 합산 중위가)</h2><span class="hint">2024.01~2026.11</span></div>
+      ${svgLine({ series: priceSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 300, fmtAxis: v => (v / 10000).toFixed(1) })}
+      <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${x.r}</span>`).join('')}</div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 선이 우상향이면 그 권역 59㎡대 실거래 중위가가 오르는 중입니다. 세 선의 간격이 벌어지면 권역 간 가격 차가 커진 것이고, 최근 구간이 평평해지면 거래가 멈춘 '보합'으로 봅니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>권역별 월별 거래량</h2><span class="hint">유사 평형 합산 건수</span></div>
+      ${svgBars({ series: barSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 200 })}
+      <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${x.r}</span>`).join('')}</div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 막대가 길수록 그 달 계약이 많았다는 뜻입니다. 최근 3개월 막대가 2025년 같은 달보다 짧으면 거래가 식은 것이고, 길면 회복 국면입니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>권역별 3년 가격 흐름 (2024.01 = 100)</h2><span class="hint">상승률 비교</span></div>
+      ${svgLine({ series: idxSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 260, refValue: 100, refLabel: '2024.01 = 100' })}
+      <div class="guide"><b>이 그래프 보는 법</b> · 100 위로 올라간 폭이 3년 상승률입니다. 120이면 3년간 +20%. 상승폭이 큰 권역은 이미 선반영됐을 수 있으니 <b>호가 괴리</b>와 함께 보세요.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>단지별 호가 괴리 비교</h2><span class="hint">직전 실거래 대비 %</span></div>
+      ${svgGapRows(rows, { rowH: 30 })}
+      <div class="guide"><b>이 그래프 보는 법</b> · 0% 왼쪽은 실거래보다 싼 호가, 오른쪽은 비싼 호가입니다. 중위가 0% 근처면 호가가 시세에 붙어 있어 협상 여지가 적고, 최저만 크게 왼쪽이면 급매 1~2건이 섞인 상태입니다.</div>
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 탭: 단지별
+  function renderComplexTab() {
+    if (!state.complexNo) state.complexNo = ANAL.complexes[0].complexNo;
+    const a = ANAL.complexes.find(x => String(x.complexNo) === String(state.complexNo)) || ANAL.complexes[0];
+    const c = a.raw;
+    const v = view(c);
+    const ser = seriesOf(v);
+    const pricePts = ser.map(s => ({ v: s.price }));
+    const volPts = ser.map(s => ({ v: s.count }));
+    const L = v.listings || {};
+    const base = a.recentMan;
+    const asks = (L.asks || []).slice(0, 40);
+    const bt = a.backtest;
+    const factors = (a.scores.improved.factors || []).filter(f => f.weight > 0);
+
+    const opts = REGIONS.map(r => `<optgroup label="${r}">${ANAL.complexes.filter(x => x.region === r).map(x => `<option value="${x.complexNo}" ${String(x.complexNo) === String(a.complexNo) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+
+    const factorRows = factors.map(f => {
+      const s = f.score == null ? null : Math.round(f.score);
+      return `<div class="factor" title="${esc(f.label)} · 가중치 ${f.weight}%">
+        <span>${esc(FACTOR_KO[f.key] || f.label)}</span>
+        <span class="track"><span class="fill" style="width:${s == null ? 0 : s}%;background:${scoreColor(s)}"></span></span>
+        <span class="num" style="text-align:right;color:#4E5968">${s == null ? '–' : s}</span></div>`;
+    }).join('');
+
+    const btCard = (label, r) => {
+      const ok = r && r.pct != null;
+      return `<div class="b"><div class="k">${label}</div>
+        <div class="v num" style="color:${ok ? (r.pct >= 0 ? '#E11D48' : '#3182F6') : '#8B95A1'}">${ok ? pct(r.pct) : '데이터 부족'}</div>
+        <div class="s">${ok ? `${r.fromMonth} → ${r.toMonth}${r.actualMonths && r.actualMonths !== r.horizonMonths ? ' (실제 ' + r.actualMonths + '개월)' : ''}` : (r && r.reason ? esc(r.reason) : '–')}</div></div>`;
+    };
+
+    const incl = (v.includedTypes || []).map(t => `<span class="chip on">${esc(t)}</span>`).join('');
+    const outliers = (v.outliers || []);
+
+    return `
+    <section class="card">
+      <div class="card-h" style="align-items:center">
+        <h2>${esc(a.name)}</h2>
+        <span class="pill gray">${esc(a.region)}</span>
+        <span class="pill gray">${num(a.households)}세대</span>
+        <span class="pill gray">${esc(v.label || '')}</span>
+        <span style="flex:1"></span>
+        <select class="sel" id="complexPick">${opts}</select>
+      </div>
+      <p class="lede">합산 대상 평형 · ${esc(v.aggregationNote || '')} (합산 세대수 ${num(v.householdsOfType)}세대)</p>
+      <div class="chips">${incl}</div>
+    </section>
+
+    <div class="kpis">
+      ${kpi('최저 매매 호가', eok0(L.minAskMan), `중위 ${eok0(L.medianAskMan)} · 최고 ${eok0(L.maxAskMan)}`, '#3182F6')}
+      ${kpi('직전 실거래', eok0(base), `${esc((v.recentTrade && v.recentTrade.date) || '–')} 기준 중위가`)}
+      ${kpi('최저 호가 괴리', pct(a.askGapPct), `최저 호가가 실거래 대비 ${a.askGapPct == null ? '–' : (a.askGapPct > 0 ? '높음' : '낮음')}`, a.askGapPct > 0 ? '#E11D48' : '#3182F6')}
+      ${kpi('매물 / 3년 거래', `${num(L.smallestDeal)}건 / ${num(v.tradeCount3y)}건`, `거래회전율 ${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'} (3개월/세대수)`)}
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <div class="card-h"><h2>월별 실거래 중위가</h2><span class="hint">2024.01~2026.11 · 유사 평형 합산</span></div>
+      ${svgLine({ series: [{ name: '중위 실거래가', color: '#3182F6', points: pricePts, tip: p => eok0(p.v) }], labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 300, fmtAxis: v2 => (v2 / 10000).toFixed(1) })}
+      <div class="guide"><b>이 그래프 보는 법</b> · 선은 그 달 실거래의 중위가입니다. 점이 없는 달은 거래가 없었다는 뜻(0건)이고, 선이 계단처럼 뛰면 저층·고층이 섞여 생긴 착시일 수 있으니 거래량 그래프와 함께 보세요.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>월별 거래량</h2><span class="hint">합산 평형 기준</span></div>
+      ${svgBars({ series: [{ name: '거래', color: '#059669', points: volPts }], labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 190 })}
+      <div class="guide"><b>이 그래프 보는 법</b> · 최근 3개월 막대 합계를 직전 3개월과 비교하면 거래 회복/위축을 바로 알 수 있습니다. 지금은 ${a.volumeRecovery && a.volumeRecovery.pct != null ? pct(a.volumeRecovery.pct) : '비교 불가'}입니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>매물 호가 분포</h2><span class="hint">${num(asks.length)}건 · 직전 실거래 대비</span></div>
+      <p class="lede">각 점이 매물 1건입니다. 오른쪽일수록 직전 실거래보다 비싼 호가이고, 위쪽은 높은 호가입니다. 0% 선 왼쪽에 점이 있으면 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
+      ${svgAskScatter(asks, base, '#3182F6')}
+      <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span></div>
+      <div class="guide"><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>백테스트 — 그때 샀다면</h2><span class="hint">실거래 중위가 기준</span></div>
+      <div class="bt">
+        ${btCard('3개월', bt.m3)}${btCard('6개월', bt.m6)}${btCard('12개월', bt.m12)}${btCard('24개월', bt.m24)}
+      </div>
+      <div class="guide"><b>이 숫자 보는 법</b> · 각 시점의 실거래 중위가로 사서 오늘 중위가로 팔았다고 가정한 단순 수익률입니다(세금·수수료 제외). <b>표본이 얇은 단지는 한 건에 크게 흔들리므로</b> 거래량과 함께 판단하세요.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>매수 매력도 구성</h2><span class="hint">총점 ${a.scores.improved.score == null ? '–' : a.scores.improved.score} / 100 · 신뢰도 ${a.scores.improved.reliability ? a.scores.improved.reliability.label : '–'}</span></div>
+      <div class="factors">${factorRows}</div>
+      <div class="guide"><b>계산 방법</b> · 항목별 점수(0~100)에 가중치를 곱해 합산합니다. 가격 저평가 25% · 유동성 15% · 가격 흐름 15% · 권역 15% · 금융 10% · 상품성 10% · 입지 10%. <b>60점 이상 매수 우위, 52~60 중립, 45~52 관망, 45 미만 주의</b>이며 입지 항목은 속성 미수집으로 비어 있습니다.</div>
+      ${outliers.length ? `<div class="note">이상 저가 제외 ${outliers.length}건: ${outliers.map(o => `${esc(o.month)} ${eok0(o.priceMan)}`).join(' · ')}</div>` : ''}
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 탭: 추세
+  function renderTrend() {
+    const isRegion = state.trendMode === 'region';
+    const picks = state.trendPick.length ? state.trendPick : [];
+    let seriesSet = [], labels = MONTHS.map(m => m.slice(2).replace('-', '.'));
+    let title, sub;
+
+    if (isRegion) {
+      title = '권역별 3개년 추세';
+      sub = '강서/우장산 · 철산 · 신길·보라매';
+      seriesSet = REGIONS.map(r => {
+        const ser = regionSeries(r);
+        return { name: r, color: COLORS[r], points: ser.map(p => ({ v: p.price })), counts: ser.map(p => p.count), tip: p => eok0(p.v) };
+      });
+    } else {
+      title = '단지별 3개년 추세';
+      sub = '선택한 단지 비교 (최대 4개)';
+      const chosen = (picks.length ? picks : [state.complexNo || ANAL.complexes[0].complexNo]).slice(0, 4);
+      state.trendPick = chosen;
+      seriesSet = chosen.map((no, i) => {
+        const a = ANAL.complexes.find(x => String(x.complexNo) === String(no));
+        const ser = seriesOf(view(a.raw));
+        return { name: a.name, color: SERIES_COLORS[i % 4], points: ser.map(p => ({ v: p.price })), counts: ser.map(p => p.count), tip: p => eok0(p.v) };
+      });
+    }
+
+    // 연도 요약
+    const yearStats = seriesSet.map(s => {
+      const byYear = { 2024: [], 2025: [], 2026: [] };
+      s.points.forEach((p, i) => { if (p.v != null) byYear[MONTHS[i].slice(0, 4)].push(p.v); });
+      const avg = y => byYear[y].length ? byYear[y].reduce((x, y2) => x + y2, 0) / byYear[y].length : null;
+      const all = s.points.filter(p => p.v != null).map(p => p.v);
+      const lo = all.length ? Math.min(...all) : null, hi = all.length ? Math.max(...all) : null;
+      const cur = all.length ? all[all.length - 1] : null;
+      const v3 = s.counts ? s.counts.slice(-3).reduce((x, y) => x + y, 0) : 0;
+      const p3 = s.counts ? s.counts.slice(-6, -3).reduce((x, y) => x + y, 0) : 0;
+      return { s, avg24: avg(2024), avg25: avg(2025), avg26: avg(2026), lo, hi, cur, v3, p3, chg: p3 ? ((v3 - p3) / p3) * 100 : null };
+    });
+
+    const yearCards = yearStats.map(y => `
+      <div class="sumcard">
+        <div class="l" style="color:${y.s.color}">${esc(y.s.name)}</div>
+        <div class="v num">${eok0(y.cur)}</div>
+        <div class="s">2024 ${eok0(y.avg24)} → 2025 ${eok0(y.avg25)} → 2026 ${eok0(y.avg26)}</div>
+        <div class="s" style="margin-top:4px">
+          <span class="pill ${y.cur != null && y.hi ? (y.cur >= y.hi * 0.98 ? 'red' : y.cur <= y.lo * 1.02 ? 'blue' : 'gray') : 'gray'}">3년 ${eok0(y.lo)}~${eok0(y.hi)} 대비 ${y.cur != null && y.hi ? (((y.cur - y.hi) / y.hi) * 100).toFixed(1) + '%' : '–'}</span>
+          <span class="pill ${y.chg == null ? 'gray' : y.chg >= 0 ? 'red' : 'blue'}">3개월 거래 ${y.v3}건 (${y.chg == null ? '–' : pct(y.chg)})</span>
+        </div>
+      </div>`).join('');
+
+    const volSeries = seriesSet.map(s => ({ name: s.name, color: s.color, points: s.counts.map(v => ({ v })) }));
+
+    const picker = isRegion ? '' : `<div class="chips" style="margin:6px 0 2px">${ANAL.complexes.map(a => `<span class="chip ${state.trendPick.includes(a.complexNo) ? 'on' : ''}" data-pick="${a.complexNo}">${esc(a.name)}</span>`).join('')}</div>`;
+
+    return `
+    <section class="card">
+      <div class="card-h" style="align-items:center">
+        <h2>${title}</h2><span class="hint">${sub}</span>
+        <span style="flex:1"></span>
+        <div class="segbox" id="trendModeBox">
+          <button class="seg ${isRegion ? 'active' : ''}" data-tm="region">지역별</button>
+          <button class="seg ${!isRegion ? 'active' : ''}" data-tm="complex">단지별</button>
+        </div>
+      </div>
+      ${picker}
+      <p class="lede">2024년 1월부터 2026년 11월까지 35개월. 값은 그 달 실거래의 중위가이며, 거래가 없는 달은 선이 끊깁니다.</p>
+      ${svgLine({ series: seriesSet, labels, n: MONTHS.length, height: 320, fmtAxis: v => (v / 10000).toFixed(1) })}
+      <div class="legend">${seriesSet.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 오른쪽 끝이 지금입니다. 2024년 대비 얼마나 올라왔는지, 그리고 <b>최근 6개월이 우상향인지 평평한지</b>를 봅니다. 평평한데 호가만 높다면 매수세가 따라오지 않는 상태입니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>연도별 요약 · 지금 위치</h2><span class="hint">2024 평균 → 2025 평균 → 2026 평균</span></div>
+      <div class="sumrow">${yearCards}</div>
+      <div class="guide"><b>이 숫자 보는 법</b> · 2024→2025→2026 평균이 계단처럼 오르면 꾸준한 상승, 2026이 꺾이면 조정 초입입니다. '3년 저점~고점 대비'가 고점의 98% 이상이면 신고가 부근(추격 주의), 저점의 102% 이내면 바닥 부근입니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>월별 거래량 추이</h2><span class="hint">유사 평형 합산</span></div>
+      ${svgBars({ series: volSeries, labels, n: MONTHS.length, height: 210 })}
+      <div class="legend">${seriesSet.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 거래량은 가격보다 먼저 움직입니다. 최근 3개월 합계가 직전 3개월보다 늘면 회복 신호, 줄면 관망 신호로 읽습니다(위 카드의 3개월 거래 참고).</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>3개년 가격 흐름 (첫 값 = 100)</h2><span class="hint">상대 비교</span></div>
+      ${(() => {
+        const idx = seriesSet.map(s => {
+          const base = (s.points.find(p => p.v != null) || {}).v;
+          return { name: s.name, color: s.color, points: s.points.map(p => ({ v: base && p.v != null ? (p.v / base) * 100 : null })), tip: p => p.v == null ? '' : (p.v - 100).toFixed(1) + '%' };
+        });
+        return svgLine({ series: idx, labels, n: MONTHS.length, height: 260, refValue: 100, refLabel: '출발점 = 100' });
+      })()}
+      <div class="guide"><b>이 그래프 보는 법</b> · 출발점을 100으로 맞춰 비교한 그림입니다. 130이면 3년간 +30%. 상승률이 큰 쪽이 더 비싸진 것이니, 점수(가격 저평가 항목)와 함께 보면 추격 매수 여부를 판단할 수 있습니다.</div>
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 렌더
+  function render() {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+    const root = document.getElementById('main');
+    const scrollY = window.scrollY;
+    if (state.tab === 'overview') root.innerHTML = renderOverview();
+    else if (state.tab === 'region') root.innerHTML = renderRegion();
+    else if (state.tab === 'complex') root.innerHTML = renderComplexTab();
+    else root.innerHTML = renderTrend();
+    bind();
+    if (scrollY > 0 && state.tab !== 'overview') window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function bind() {
+    document.querySelectorAll('[data-goto]').forEach(el => {
+      el.onclick = () => { state.complexNo = el.getAttribute('data-goto'); state.tab = 'complex'; render(); };
+    });
+    const pick = document.getElementById('complexPick');
+    if (pick) pick.onchange = e => { state.complexNo = e.target.value; render(); };
+    const tm = document.getElementById('trendModeBox');
+    if (tm) tm.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { state.trendMode = b.dataset.tm; render(); });
+    document.querySelectorAll('[data-pick]').forEach(ch => ch.onclick = () => {
+      const no = ch.getAttribute('data-pick');
+      const i = state.trendPick.indexOf(no);
+      if (i >= 0) state.trendPick.splice(i, 1);
+      else { state.trendPick.push(no); if (state.trendPick.length > 4) state.trendPick.shift(); }
+      render();
+    });
+  }
+
+  function bindChrome() {
+    document.getElementById('tabBar').addEventListener('click', e => {
+      const b = e.target.closest('.tab'); if (!b) return;
+      state.tab = b.dataset.tab; render();
+    });
+    document.getElementById('modeBox').addEventListener('click', e => {
+      const b = e.target.closest('.seg'); if (!b) return;
+      state.mode = b.dataset.mode;
+      document.querySelectorAll('#modeBox .seg').forEach(x => x.classList.toggle('active', x.dataset.mode === state.mode));
+      ANAL = I.analyzeAll(DATA, state.mode);
+      render();
+    });
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('data.json?v=3.0.0', { cache: 'no-store' });
+      DATA = await res.json();
+      ANAL = I.analyzeAll(DATA, state.mode);
+      const meta = DATA.meta || {};
+      const stamp = document.getElementById('stamp');
+      if (stamp) stamp.textContent = `기준 ${DATA.updatedAt || '–'} · 3개년 ${meta.coverage ? meta.coverage.monthCount : 35}개월 · v${meta.schemaVersion || '3.0'}`;
+      bindChrome();
+      render();
+    } catch (err) {
+      document.getElementById('main').innerHTML = `<div class="card"><b>데이터를 불러오지 못했습니다.</b><div class="note">${esc(err.message)}</div></div>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
 </body>
 </html>
