@@ -1,0 +1,52 @@
+name: validate-and-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-test:
+    name: 데이터 검증 · 단위 테스트
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 데이터 스키마·결측 규칙 검증
+        run: node scripts/validate_data.mjs
+      - name: 지표·점수·백테스트 단위 테스트
+        run: node --test tests/test_indicators.mjs
+
+  deploy-check:
+    name: 배포 결과 확인
+    needs: validate-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pages 응답 확인
+        run: |
+          set -e
+          URL="https://yeryungchang-spec.github.io/real-estate-dashboard/"
+          for i in 1 2 3 4 5; do
+            if curl -fsS "$URL" | grep -q "관심단지 매수 대시보드"; then
+              echo "Pages OK: $URL"
+              exit 0
+            fi
+            echo "대기 중... ($i/5)"
+            sleep 20
+          done
+          echo "::error::Pages 응답을 확인하지 못했습니다: $URL"
+          exit 1
