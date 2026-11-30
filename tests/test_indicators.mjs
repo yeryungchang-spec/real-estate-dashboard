@@ -439,7 +439,9 @@ test('전용 59㎡ 통일 뷰가 유사 타입 합산 type59 데이터를 사용
 
 test('데이터 품질 요약: 미수집 필드를 숨기지 않는다', () => {
   const q = I.dataQuality(DATA);
-  assert.equal(q.fields.find((f) => f.key === 'jeonseTrades').missingCount, 12);
+  // 전세 실거래는 2026-11-30 수집으로 12개 단지 모두 채워졌고, 입지 속성은 여전히 미수집이다.
+  assert.equal(q.fields.find((f) => f.key === 'jeonseTrades').missingCount, 0);
+  assert.equal(q.fields.find((f) => f.key === 'locationAttributes').missingCount, 12);
   assert.ok(q.missingRatePct > 0);
   assert.ok(q.sources.length >= 5);
   assert.ok(q.runLog.length >= 3);
@@ -490,4 +492,180 @@ test('공개 저장소에 개인 호칭이 남아 있지 않다', () => {
   assert.equal(text.includes('yol' + 'yeong'), false);
   const raw = fs.readFileSync(path.join(__dirname, '..', 'raw', 'data-2026-11-30-initial.json'), 'utf8');
   assert.equal(raw.includes(personalName), false);
+});
+
+// ======================================================================
+// 2026-11-30 추가 — 13억 매수 판단 기능(적정가·하락·공급·환금성·금융·5질문) QA
+// 각 테스트는 예상값과 실제값을 함께 단언한다.
+// ======================================================================
+import { spawnSync } from 'node:child_process';
+
+const ALL = I.analyzeAll(DATA, 'smallest', { freshnessDays: 0 });
+const C120522 = ALL.complexes.find((c) => c.complexNo === '120522');
+
+function rowsFrom(pairs) {
+  return pairs.map(([month, prices]) => ({
+    month, count: prices.length,
+    avgPriceMan: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : null,
+    pricesMan: prices.slice(), medianPriceMan: prices.length ? prices.slice().sort((a, b) => a - b)[Math.floor(prices.length / 2)] : null
+  }));
+}
+
+test('① 정상 입력 — 적정 매수가는 3·6·12개월 중앙값 사이에서 가중 평균된다', () => {
+  const r = I.calcFairPrice({
+    monthly: rowsFrom([['2026-09', [100000, 104000]], ['2026-10', [102000]], ['2026-11', [106000]],
+      ['2026-06', [96000, 98000]], ['2026-03', [94000]], ['2025-12', [92000, 94000]]]),
+    minAskMan: 110000, medianAskMan: 112000, recentTradeMan: 106000
+  });
+  const expected = Math.round((102000 * 0.4 + 99000 * 0.35 + 95000 * 0.25) / 1);
+  assert.equal(r.m3.medianMan, 103000);            // 예상 103,000 (100,102,104,106의 중앙값) / 실제
+  assert.equal(r.m6.medianMan, 101000);            // 2026-06~11 중앙값 101,000
+  assert.equal(r.fairPriceMan > 95000 && r.fairPriceMan < 102000, true, `적정가 ${r.fairPriceMan}는 6·12개월 중앙값 사이`);
+  assert.equal(r.negotiationTargetMan, Math.round(r.fairPriceMan * 0.97));
+  assert.equal(r.gaps.fairVsMinAskPct, Math.round((r.fairPriceMan - 110000) / 110000 * 1000) / 10);
+  assert.ok(Math.abs(expected - r.fairPriceMan) < 4000);
+});
+
+test('② 결측 데이터 — 전세가율·공급부담률은 임의 기본값 없이 null/산출 불가', () => {
+  const j = I.jeonseRatioActual({ salePrices: [100000, 101000, 102000], jeonseDeposits: [] });
+  assert.equal(j.ratioPct, null);                   // 45% 같은 기본값 금지
+  assert.equal(j.status, 'missing');
+  assert.equal(j.usableForScore, false);
+  const s = I.supplyBurdenRate(null, 193191);
+  assert.equal(s.pct, null);
+  const f = I.calcFairPrice({ monthly: [], minAskMan: null });
+  assert.equal(f.fairPriceMan, null);
+  assert.equal(f.status, 'missing');
+  const d = I.simulateDownside({ buyPriceMan: null });
+  assert.equal(d.status, 'missing');
+});
+
+test('③ 데이터 0건 — 거래가 없으면 건수 0·무거래 기간을 표시하고 비율은 내지 않는다', () => {
+  const zero = rowsFrom([['2026-11', []], ['2026-10', []], ['2026-09', []]]);
+  const l = I.analyzeLiquidity({ monthly: zero, asOfMonth: '2026-11', households: 500, householdsOfType: 100, listingCount: 5 });
+  assert.equal(l.count3m, 0);
+  assert.equal(l.count12m, 0);
+  assert.equal(l.turnover.rateHouseholdsPct, 0);
+  assert.equal(l.listingToTrade.ratioPct, 0);
+  assert.equal(l.status, 'missing');
+  const b = I.backtestReturns(zero, {});
+  assert.equal(b.m3.status, 'missing');
+  assert.equal(b.sample, 0);
+});
+
+test('④ 중복 거래 — 같은 계약이 두 번 들어오면 1건만 남는다', () => {
+  const raw = [
+    { date: '2026-05-01', priceMan: 100000, floor: 5, areaM2: 59.9 },
+    { date: '2026-05-01', priceMan: 100000, floor: 5, areaM2: 59.9 },
+    { date: '2026-05-02', priceMan: 101000, floor: 6, areaM2: 59.9 }
+  ];
+  const n = I.normalizeTrades(raw);
+  assert.equal(n.total, 3);
+  assert.equal(n.duplicates, 1);     // 예상 1 / 실제
+  assert.equal(n.trades.length, 2);  // 예상 2 / 실제
+});
+
+test('⑤ 해제 거래 — 계약해제·취소 표기는 분포에서 빠진다', () => {
+  const raw = [
+    { date: '2026-05-01', priceMan: 100000, status: '계약해제' },
+    { date: '2026-05-02', priceMan: 101000, isCancelled: true },
+    { date: '2026-05-03', priceMan: 102000 },
+    { date: '2026-05-04', priceMan: 103000, cancelReason: '취소' }
+  ];
+  const n = I.normalizeTrades(raw);
+  assert.equal(n.cancelled, 3);      // 예상 3 / 실제
+  assert.equal(n.trades.length, 1);
+  assert.equal(n.trades[0].priceMan, 102000);
+});
+
+test('⑥ 잘못된 단지·면적 — 면적 허용범위를 벗어난 거래는 창 집계에서 제외된다', () => {
+  const trades = [
+    { date: '2026-05-01', priceMan: 100000, areaM2: 59.9 },
+    { date: '2026-05-02', priceMan: 150000, areaM2: 84.9 },   // 다른 평형
+    { date: '2026-05-03', priceMan: 101000, areaM2: 60.2 }
+  ];
+  const w = I.countTradesInWindow(trades, { asOfMonth: '2026-05', months: 1, areaM2: 59.9, areaTolerance: 3 });
+  assert.equal(w.count, 2);          // 예상 2 / 실제
+  const bad = I.normalizeTrades([{ date: '2026-13-40', priceMan: 100000 }, { date: '2026-05-01', priceMan: 'abc' }]);
+  assert.equal(bad.invalid, 2);      // 예상 2 / 실제
+});
+
+test('⑦ 금리 변화 — 4·5·6·7% 상환액과 +1/+2%p 스트레스가 단조 증가한다', () => {
+  const f = I.simulateFinanceTax({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYears: 2 });
+  const p = f.paymentTable.map((r) => r.equalPaymentMan);
+  assert.equal(p.length, 4);
+  assert.equal(p[0] < p[1] && p[1] < p[2] && p[2] < p[3], true, `상환액 ${p.join(' < ')}`);
+  assert.equal(f.stress.length, 2);
+  assert.equal(f.stress[0].addPp, 1);
+  assert.equal(f.stress[1].monthlyMan > f.stress[0].monthlyMan, true);
+  const ep = f.paymentTable[0];
+  assert.equal(ep.equalPrincipalFirstMan > ep.equalPaymentMan, true, '원금균등 첫 달이 원리금균등보다 큼');
+  assert.equal(ep.equalPrincipalInterestMan < ep.equalPaymentInterestMan, true, '원금균등 총이자가 더 적음');
+});
+
+test('⑧ 가격 하락 시나리오 — -5·-10·-15·-20·-30% 손익이 단조 감소하고 손익분기 매도가가 매수가 위', () => {
+  const d = I.simulateDownside({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11, holdingYears: 2 });
+  const pnl = d.scenarios.map((s) => s.equityPnlMan);
+  assert.equal(d.scenarios.length, 5);
+  assert.equal(pnl[0] > pnl[1] && pnl[1] > pnl[2] && pnl[2] > pnl[3] && pnl[3] > pnl[4], true, `손익 ${pnl.join(' > ')}`);
+  assert.equal(d.breakevenSellPriceMan > 130000, true, '취득·보유비용 때문에 본전 매도가는 매수가보다 높다');
+  const s10 = d.scenarios[1];
+  const manual = (s10.sellPriceMan - s10.remainingLoanMan - s10.sellCostMan) - d.equityInMan - s10.holdingOutflowMan - (d.loanAmountMan - s10.remainingLoanMan);
+  assert.ok(Math.abs(manual - s10.equityPnlMan) <= 2, `자기자본 손익 ${s10.equityPnlMan} ≈ 계산 ${Math.round(manual)}`);
+});
+
+test('⑨ 모바일 레이아웃 — 뷰포트 메타·가로 스크롤 차트·시뮬레이터 그리드가 있다', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(html.includes('name="viewport"'));
+  assert.ok(html.includes('chart-scroll'));
+  assert.ok(html.includes('.sim-grid'));
+  assert.ok(html.includes('data-tab="sim"'));
+  assert.ok(html.includes('@media(max-width:620px)'));
+});
+
+test('⑩ 수집 검증 스크립트 — 정상 데이터는 통과(exit 0), 깨진 데이터는 경고·오류로 실패(exit 1)', () => {
+  const ok = spawnSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'validate_data.mjs')], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stdout);
+  const badPath = path.join(__dirname, 'tmp-broken.json');
+  const broken = JSON.parse(JSON.stringify(DATA));
+  broken.complexes[0].monthlyTrades[0].count = 99;  // 건수 ≠ 가격 배열 길이
+  delete broken.meta.fetchedAt;
+  fs.writeFileSync(badPath, JSON.stringify(broken));
+  const bad = spawnSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'validate_data.mjs'), '--data', badPath], { encoding: 'utf8' });
+  assert.equal(bad.status, 1);
+  assert.ok((bad.stdout + bad.stderr).length > 0);
+  fs.unlinkSync(badPath);
+});
+
+test('⑪ 5가지 질문 — 12개 단지·선택 단지 모두 5문항과 판정을 돌려주고, 결측은 산출 불가로 남긴다', () => {
+  const q = ALL.fiveQuestions;
+  assert.equal(q.aggregate.questions.length, 5);
+  assert.equal(Object.keys(q.byComplex).length, 12);
+  const missing = I.evaluateFiveQuestions({});
+  assert.equal(missing.questions.length, 5);
+  assert.equal(missing.questions.every((x) => x.level === 'unknown' && x.status === 'missing'), true);
+  assert.equal(missing.summary.answered, 0);
+});
+
+test('전세 실거래 — 12개 단지 3개년 시계열이 있고 중앙값이 보증금 범위 안에 있다', () => {
+  DATA.complexes.forEach((c) => {
+    assert.equal(c.jeonseTrades.length, 35, c.name);
+    const s = c.jeonseSummary;
+    assert.ok(s.rawCount > 0, `${c.name} 전세 원천 ${s.rawCount}건`);
+    c.jeonseTrades.forEach((m) => {
+      if (m.count > 0) {
+        assert.ok(m.medianDepositMan >= Math.min(...m.depositsMan));
+        assert.ok(m.medianDepositMan <= Math.max(...m.depositsMan));
+      }
+    });
+  });
+  const c = DATA.complexes.find((x) => x.complexNo === '122487');
+  assert.ok(c.jeonseSummary.tradeCount3y >= 100, `철산센트럴 전세 ${c.jeonseSummary.tradeCount3y}건`);
+});
+
+test('보유기간별 세후 수익률 — 가격 보합이면 비용 때문에 3년 > 5년 > 10년 순으로 나빠진다', () => {
+  const f = I.simulateFinanceTax({ buyPriceMan: 130000, loanAmountMan: 78000, ratePct: 5.11 });
+  const n = f.holding.map((h) => h.netPct);
+  assert.equal(n[0] > n[1] && n[1] > n[2], true, `세후 ${n.join(' > ')}`);
+  assert.equal(f.holding[0].remainingLoanMan > f.holding[2].remainingLoanMan, true, '오래 보유할수록 대출잔액이 줄어든다');
 });

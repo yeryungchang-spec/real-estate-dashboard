@@ -303,6 +303,44 @@ const walk = (node, pathStr) => {
 };
 walk(data, 'data');
 
+
+// ---------------------------------------------------------------- 6) 전세·공급 블록 검증(2026-11-30 추가)
+(function validateJeonseAndSupply() {
+  (complexes || []).forEach((c) => {
+    const j = c.jeonseTrades;
+    if (!Array.isArray(j)) { err(`complexes[${c.complexNo}].jeonseTrades 누락`); return; }
+    if (j.length && j.length !== 35) warn(`complexes[${c.complexNo}].jeonseTrades ${j.length}개월(35개월 기대)`);
+    j.forEach((m) => {
+      if (!isMonth(m.month)) err(`전세 month 형식 오류 ${c.complexNo}:${m.month}`);
+      if (isNum(m.count) && isNum(m.medianDepositMan)) {
+        if (m.count === 0 && m.medianDepositMan != null) err(`전세 0건인데 중앙값 존재 ${c.complexNo}:${m.month}`);
+        if (m.count > 0 && (!m.depositsMan || m.depositsMan.length !== m.count)) err(`전세 건수·보증금 배열 불일치 ${c.complexNo}:${m.month}`);
+        if (m.medianDepositMan != null && m.count > 0 && (m.medianDepositMan < 1000 || m.medianDepositMan > 500000)) err(`전세 보증금 범위 이상 ${c.complexNo}:${m.month}=${m.medianDepositMan}`);
+      }
+    });
+    if (c.jeonseTrades.length && !(c.jeonseSummary && c.jeonseSummary.source)) err(`complexes[${c.complexNo}].jeonseSummary.source 누락(출처 표시 의무)`);
+  });
+  const sp = (macro && macro.supply) || {};
+  const up = sp.upcomingSupply;
+  if (!up) warn('macro.supply.upcomingSupply 미수집');
+  else {
+    Object.entries(up.byRegion || {}).forEach(([k, v]) => {
+      ['unitsNext12m', 'unitsNext24m', 'unitsNext36m'].forEach((f) => {
+        if (v[f] != null && !isNum(v[f])) err(`upcomingSupply.${k}.${f} 숫자 아님`);
+      });
+      if (v.unitsNext12m != null && v.unitsNext36m != null && v.unitsNext12m > v.unitsNext36m) err(`upcomingSupply.${k} 12개월 물량이 36개월보다 많음`);
+      if (!v.source) warn(`upcomingSupply.${k}.source 누락`);
+    });
+  }
+  Object.entries(sp.byRegion || {}).forEach(([k, v]) => {
+    if (v.burdenRatePct != null && v.stockHouseholds) {
+      const calc = Math.round((v.unitsNext36m / v.stockHouseholds) * 10000) / 100;
+      if (Math.abs(calc - v.burdenRatePct) > 0.02) err(`공급부담률 산식 불일치 ${k}: 저장 ${v.burdenRatePct} vs 계산 ${calc}`);
+    }
+  });
+  if (!(macro && macro.population && macro.population.details)) warn('macro.population.details 미수집(세대수·인구)');
+})();
+
 // ---------------------------------------------------------------- 결과
 const cCount = (complexes || []).length;
 const monthCount = (complexes || []).reduce((s, c) => s + ((c.monthlyTrades || c.monthlyTrades2026 || []).length), 0);
