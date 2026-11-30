@@ -31,7 +31,8 @@
         "rebLowMan": 120000,
         "rebHighMan": 139000,
         "jeonseRatioText": "46~50%",
-        "jeonseRatioPct": 48
+        "jeonseRatioPct": 48,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 139000,
@@ -47,13 +48,15 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
@@ -62,7 +65,8 @@
           "pricesMan": [
             118000,
             120000
-          ]
+          ],
+          "medianPriceMan": 119000
         },
         {
           "month": "2026-04",
@@ -70,13 +74,15 @@
           "avgPriceMan": 129500,
           "pricesMan": [
             129500
-          ]
+          ],
+          "medianPriceMan": 129500
         },
         {
           "month": "2026-05",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-06",
@@ -84,19 +90,22 @@
           "avgPriceMan": 130000,
           "pricesMan": [
             130000
-          ]
+          ],
+          "medianPriceMan": 130000
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
@@ -104,7 +113,8 @@
           "avgPriceMan": 126500,
           "pricesMan": [
             126500
-          ]
+          ],
+          "medianPriceMan": 126500
         },
         {
           "month": "2026-10",
@@ -112,16 +122,22 @@
           "avgPriceMan": 139000,
           "pricesMan": [
             139000
-          ]
+          ],
+          "medianPriceMan": 139000
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "시세탭 85㎡(전용59) 선택. 단지 전체 최근 실거래는 13억9,000(10/22,9층,85/59). 매물수는 단지 마커 요약(매매9/전세3/월세3), 최소평형 매물은 면적필터 후 목록 4건(매매1·전세2·월세1) 확인."
+      "note": "시세탭 85㎡(전용59) 선택. 단지 전체 최근 실거래는 13억9,000(10/22,9층,85/59). 매물수는 단지 마커 요약(매매9/전세3/월세3), 최소평형 매물은 면적필터 후 목록 4건(매매1·전세2·월세1) 확인.",
+      "canonicalId": "naver:27576",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "12473",
@@ -151,7 +167,8 @@
         "rebLowMan": 114000,
         "rebHighMan": 127000,
         "jeonseRatioText": "44%",
-        "jeonseRatioPct": 44
+        "jeonseRatioPct": 44,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 126500,
@@ -169,31 +186,36 @@
           "avgPriceMan": 113000,
           "pricesMan": [
             113000
-          ]
+          ],
+          "medianPriceMan": 113000
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-05",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-06",
@@ -201,7 +223,8 @@
           "avgPriceMan": 127000,
           "pricesMan": [
             127000
-          ]
+          ],
+          "medianPriceMan": 127000
         },
         {
           "month": "2026-07",
@@ -209,34 +232,43 @@
           "avgPriceMan": 126500,
           "pricesMan": [
             126500
-          ]
+          ],
+          "medianPriceMan": 126500
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "단지정보 탭 78㎡: 공급78.82/전용59.78(76%), 92세대, 매물 매매22/전세0/월세0, 호가 13억~13억5,000. 2025.02 8억6,500 1건 계약취소 있어 제외. 단지 전체 최근 실거래 13억4,000(10/17,11층,106㎡)."
+      "note": "단지정보 탭 78㎡: 공급78.82/전용59.78(76%), 92세대, 매물 매매22/전세0/월세0, 호가 13억~13억5,000. 2025.02 8억6,500 1건 계약취소 있어 제외. 단지 전체 최근 실거래 13억4,000(10/17,11층,106㎡).",
+      "canonicalId": "naver:12473",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "120522",
@@ -266,7 +298,8 @@
         "rebLowMan": 133000,
         "rebHighMan": 147000,
         "jeonseRatioText": "48~49%",
-        "jeonseRatioPct": 48.5
+        "jeonseRatioPct": 48.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 149800,
@@ -284,7 +317,8 @@
           "avgPriceMan": 140000,
           "pricesMan": [
             140000
-          ]
+          ],
+          "medianPriceMan": 140000
         },
         {
           "month": "2026-02",
@@ -292,13 +326,15 @@
           "avgPriceMan": 137000,
           "pricesMan": [
             137000
-          ]
+          ],
+          "medianPriceMan": 137000
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
@@ -306,7 +342,8 @@
           "avgPriceMan": 136000,
           "pricesMan": [
             136000
-          ]
+          ],
+          "medianPriceMan": 136000
         },
         {
           "month": "2026-05",
@@ -314,7 +351,8 @@
           "avgPriceMan": 140000,
           "pricesMan": [
             140000
-          ]
+          ],
+          "medianPriceMan": 140000
         },
         {
           "month": "2026-06",
@@ -323,7 +361,8 @@
           "pricesMan": [
             145000,
             145000
-          ]
+          ],
+          "medianPriceMan": 145000
         },
         {
           "month": "2026-07",
@@ -332,7 +371,8 @@
           "pricesMan": [
             146000,
             146500
-          ]
+          ],
+          "medianPriceMan": 146250
         },
         {
           "month": "2026-08",
@@ -340,7 +380,8 @@
           "avgPriceMan": 144500,
           "pricesMan": [
             144500
-          ]
+          ],
+          "medianPriceMan": 144500
         },
         {
           "month": "2026-09",
@@ -348,7 +389,8 @@
           "avgPriceMan": 149000,
           "pricesMan": [
             149000
-          ]
+          ],
+          "medianPriceMan": 149000
         },
         {
           "month": "2026-10",
@@ -356,16 +398,22 @@
           "avgPriceMan": 149800,
           "pricesMan": [
             149800
-          ]
+          ],
+          "medianPriceMan": 149800
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "단지정보 82A: 매매24/전세7/월세0, 호가 매매 14억7,000~17억, 전세 6억4,000, 전세가율(호가기준) 38~44%. 시세탭 전세가율 48~49% 사용. 차트상 2021~22년 수준(11~12억)이 현재보다 낮아 5년 최고가는 2026년. 단지 전체 최근 실거래 15억7,500(10/30,5층,110㎡)."
+      "note": "단지정보 82A: 매매24/전세7/월세0, 호가 매매 14억7,000~17억, 전세 6억4,000, 전세가율(호가기준) 38~44%. 시세탭 전세가율 48~49% 사용. 차트상 2021~22년 수준(11~12억)이 현재보다 낮아 5년 최고가는 2026년. 단지 전체 최근 실거래 15억7,500(10/30,5층,110㎡).",
+      "canonicalId": "naver:120522",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "117792",
@@ -395,7 +443,8 @@
         "rebLowMan": 155000,
         "rebHighMan": 169000,
         "jeonseRatioText": "38~39%",
-        "jeonseRatioPct": 38.5
+        "jeonseRatioPct": 38.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 169000,
@@ -411,31 +460,36 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-05",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-06",
@@ -443,37 +497,44 @@
           "avgPriceMan": 169000,
           "pricesMan": [
             169000
-          ]
+          ],
+          "medianPriceMan": 169000
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
       "note": "79㎡는 전용 52.95㎡로 59㎡ 미만 소형(18세대). 실거래 목록 전체 5건뿐(더보기 없음): 2026.06 16억9,000 / 2025.09 13억7,000 / 2025.05 12억6,250 / 2024.06 11억500 / 2021.05 10억5,000 → 5년 최고 16억9,000. 단지 전체 최근 실거래 18억(09/19,28층,85㎡). 59㎡대(83A/85B/85C)는 별도 평형이며 시세 별도.",
@@ -485,7 +546,8 @@
           "rebLowMan": 167000,
           "rebHighMan": 179000,
           "jeonseRatioText": "43~44%",
-          "jeonseRatioPct": 43.5
+          "jeonseRatioPct": 43.5,
+          "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
         },
         "recentTrade": {
           "priceMan": 180000,
@@ -510,7 +572,8 @@
             "avgPriceMan": 169000,
             "pricesMan": [
               169000
-            ]
+            ],
+            "medianPriceMan": 169000
           },
           {
             "month": "2026-02",
@@ -520,7 +583,8 @@
               171500,
               169000,
               131000
-            ]
+            ],
+            "medianPriceMan": 169000
           },
           {
             "month": "2026-03",
@@ -528,7 +592,8 @@
             "avgPriceMan": 169000,
             "pricesMan": [
               169000
-            ]
+            ],
+            "medianPriceMan": 169000
           },
           {
             "month": "2026-04",
@@ -539,7 +604,8 @@
               168000,
               171000,
               169000
-            ]
+            ],
+            "medianPriceMan": 168500
           },
           {
             "month": "2026-05",
@@ -547,19 +613,22 @@
             "avgPriceMan": 166500,
             "pricesMan": [
               166500
-            ]
+            ],
+            "medianPriceMan": 166500
           },
           {
             "month": "2026-06",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-07",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-08",
@@ -567,7 +636,8 @@
             "avgPriceMan": 179000,
             "pricesMan": [
               179000
-            ]
+            ],
+            "medianPriceMan": 179000
           },
           {
             "month": "2026-09",
@@ -577,23 +647,31 @@
               180000,
               177700,
               178000
-            ]
+            ],
+            "medianPriceMan": 178000
           },
           {
             "month": "2026-10",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-11",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null,
+            "isPartial": true
           }
         ],
-        "note": "전용 59.98㎡ 319세대(방3/욕2). 2026.02 13억1,000 특이 저가 1건 포함."
-      }
+        "note": "전용 59.98㎡ 319세대(방3/욕2). 2026.02 13억1,000 특이 저가 1건 포함.",
+        "jeonseTrades": []
+      },
+      "canonicalId": "naver:117792",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "119377",
@@ -623,7 +701,8 @@
         "rebLowMan": 99000,
         "rebHighMan": 112000,
         "jeonseRatioText": "50~51%",
-        "jeonseRatioPct": 50.5
+        "jeonseRatioPct": 50.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 114500,
@@ -639,37 +718,43 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-05",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-06",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-07",
@@ -679,7 +764,8 @@
             107500,
             100000,
             112500
-          ]
+          ],
+          "medianPriceMan": 107500
         },
         {
           "month": "2026-08",
@@ -687,13 +773,15 @@
           "avgPriceMan": 110000,
           "pricesMan": [
             110000
-          ]
+          ],
+          "medianPriceMan": 110000
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
@@ -701,13 +789,16 @@
           "avgPriceMan": 114500,
           "pricesMan": [
             114500
-          ]
+          ],
+          "medianPriceMan": 114500
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
       "note": "62㎡ 매물 매매32/전세0/월세12, 매매 호가 12억5,000~13억. 실거래 목록 2023.02부터(62㎡ 신축 초기). 단지 전체 최근 실거래 13억5,000(11/06,2층,85㎡)은 85A 특이거래와 일치.",
@@ -719,7 +810,8 @@
           "rebLowMan": 158000,
           "rebHighMan": 178000,
           "jeonseRatioText": "45~46%",
-          "jeonseRatioPct": 45.5
+          "jeonseRatioPct": 45.5,
+          "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
         },
         "recentTrade": {
           "priceMan": 178000,
@@ -744,19 +836,22 @@
             "avgPriceMan": 161000,
             "pricesMan": [
               161000
-            ]
+            ],
+            "medianPriceMan": 161000
           },
           {
             "month": "2026-02",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-03",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-04",
@@ -768,7 +863,8 @@
               160080,
               168500,
               170000
-            ]
+            ],
+            "medianPriceMan": 165000
           },
           {
             "month": "2026-05",
@@ -779,7 +875,8 @@
               145000,
               163000,
               169000
-            ]
+            ],
+            "medianPriceMan": 165000
           },
           {
             "month": "2026-06",
@@ -790,7 +887,8 @@
               168500,
               169250,
               173000
-            ]
+            ],
+            "medianPriceMan": 171125
           },
           {
             "month": "2026-07",
@@ -798,7 +896,8 @@
             "avgPriceMan": 174500,
             "pricesMan": [
               174500
-            ]
+            ],
+            "medianPriceMan": 174500
           },
           {
             "month": "2026-08",
@@ -806,7 +905,8 @@
             "avgPriceMan": 180000,
             "pricesMan": [
               180000
-            ]
+            ],
+            "medianPriceMan": 180000
           },
           {
             "month": "2026-09",
@@ -814,7 +914,8 @@
             "avgPriceMan": 178000,
             "pricesMan": [
               178000
-            ]
+            ],
+            "medianPriceMan": 178000
           },
           {
             "month": "2026-10",
@@ -822,7 +923,8 @@
             "avgPriceMan": 178000,
             "pricesMan": [
               178000
-            ]
+            ],
+            "medianPriceMan": 178000
           },
           {
             "month": "2026-11",
@@ -831,12 +933,18 @@
             "pricesMan": [
               135000,
               173000
-            ]
+            ],
+            "medianPriceMan": 154000,
+            "isPartial": true
           }
         ],
         "nov2026": "2026.11 13억5,000(2층,06일)은 시세 대비 이례적 저가(직전 대시보드에서도 제외 처리)",
-        "note": "전용 59㎡(319세대). 2026.04 12억8,000 1건 계약취소로 제외"
-      }
+        "note": "전용 59㎡(319세대). 2026.04 12억8,000 1건 계약취소로 제외",
+        "jeonseTrades": []
+      },
+      "canonicalId": "naver:119377",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "109434",
@@ -867,7 +975,8 @@
         "rebHighMan": 107500,
         "jeonseRatioText": "47~51%",
         "jeonseRatioPct": 49,
-        "source": "KB부동산(하위평균/상위평균)"
+        "source": "KB부동산(하위평균/상위평균)",
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 83500,
@@ -883,67 +992,79 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-05",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-06",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
       "note": "60㎡는 8세대뿐이고 2026년 거래 0건(최근 2024.10 8억3,500). 2021.04 9억2,700은 5년 창 밖. 59㎡대(85B)는 54세대로 훨씬 많아 type59 함께 수집. 단지 전체 최근 실거래 22억(11/20,13층,145㎡).",
@@ -955,7 +1076,8 @@
           "rebLowMan": 155000,
           "rebHighMan": 170000,
           "jeonseRatioText": "45~47%",
-          "jeonseRatioPct": 46
+          "jeonseRatioPct": 46,
+          "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
         },
         "recentTrade": {
           "priceMan": 170000,
@@ -980,13 +1102,15 @@
             "avgPriceMan": 168300,
             "pricesMan": [
               168300
-            ]
+            ],
+            "medianPriceMan": 168300
           },
           {
             "month": "2026-02",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-03",
@@ -994,7 +1118,8 @@
             "avgPriceMan": 164500,
             "pricesMan": [
               164500
-            ]
+            ],
+            "medianPriceMan": 164500
           },
           {
             "month": "2026-04",
@@ -1002,7 +1127,8 @@
             "avgPriceMan": 167000,
             "pricesMan": [
               167000
-            ]
+            ],
+            "medianPriceMan": 167000
           },
           {
             "month": "2026-05",
@@ -1010,46 +1136,58 @@
             "avgPriceMan": 170000,
             "pricesMan": [
               170000
-            ]
+            ],
+            "medianPriceMan": 170000
           },
           {
             "month": "2026-06",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-07",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-08",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-09",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-10",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null
           },
           {
             "month": "2026-11",
             "count": 0,
             "avgPriceMan": null,
-            "pricesMan": []
+            "pricesMan": [],
+            "medianPriceMan": null,
+            "isPartial": true
           }
-        ]
-      }
+        ],
+        "jeonseTrades": []
+      },
+      "canonicalId": "naver:109434",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "121788",
@@ -1079,7 +1217,8 @@
         "rebLowMan": 155000,
         "rebHighMan": 170000,
         "jeonseRatioText": "45~47%",
-        "jeonseRatioPct": 46
+        "jeonseRatioPct": 46,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 161000,
@@ -1095,13 +1234,15 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
@@ -1109,7 +1250,8 @@
           "avgPriceMan": 166000,
           "pricesMan": [
             166000
-          ]
+          ],
+          "medianPriceMan": 166000
         },
         {
           "month": "2026-04",
@@ -1117,7 +1259,8 @@
           "avgPriceMan": 171000,
           "pricesMan": [
             171000
-          ]
+          ],
+          "medianPriceMan": 171000
         },
         {
           "month": "2026-05",
@@ -1126,46 +1269,57 @@
           "pricesMan": [
             161000,
             164000
-          ]
+          ],
+          "medianPriceMan": 162500
         },
         {
           "month": "2026-06",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "80A 매물 매매14/전세4/월세2, 매매호가 18억(단일), 전세 7억8,000. 2025.06 계약취소 2건 제외. 단지 전체 최근 실거래 11억(2026.08.25,3층,82B㎡)은 동일면적 시세(15.5~17억)와 크게 벌어진 이례 거래로 확인 필요."
+      "note": "80A 매물 매매14/전세4/월세2, 매매호가 18억(단일), 전세 7억8,000. 2025.06 계약취소 2건 제외. 단지 전체 최근 실거래 11억(2026.08.25,3층,82B㎡)은 동일면적 시세(15.5~17억)와 크게 벌어진 이례 거래로 확인 필요.",
+      "canonicalId": "naver:121788",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "117254",
@@ -1195,7 +1349,8 @@
         "rebLowMan": 155000,
         "rebHighMan": 174000,
         "jeonseRatioText": "43~44%",
-        "jeonseRatioPct": 43.5
+        "jeonseRatioPct": 43.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 171000,
@@ -1213,19 +1368,22 @@
           "avgPriceMan": 169200,
           "pricesMan": [
             169200
-          ]
+          ],
+          "medianPriceMan": 169200
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
@@ -1233,7 +1391,8 @@
           "avgPriceMan": 170500,
           "pricesMan": [
             170500
-          ]
+          ],
+          "medianPriceMan": 170500
         },
         {
           "month": "2026-05",
@@ -1243,7 +1402,8 @@
             170500,
             174500,
             168300
-          ]
+          ],
+          "medianPriceMan": 170500
         },
         {
           "month": "2026-06",
@@ -1252,7 +1412,8 @@
           "pricesMan": [
             169000,
             165000
-          ]
+          ],
+          "medianPriceMan": 167000
         },
         {
           "month": "2026-07",
@@ -1260,34 +1421,43 @@
           "avgPriceMan": 171000,
           "pricesMan": [
             171000
-          ]
+          ],
+          "medianPriceMan": 171000
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "83A 매물 매매4/전세0/월세0, 호가 17억3,000~18억5,000. 5년 최고 17억4,500(2026.05.24,24층). 전세 매물은 단지 전체 4건뿐이며 59㎡엔 없음. 단지 전체 최근 실거래 20억9,500(10/14,14층,112㎡)."
+      "note": "83A 매물 매매4/전세0/월세0, 호가 17억3,000~18억5,000. 5년 최고 17억4,500(2026.05.24,24층). 전세 매물은 단지 전체 4건뿐이며 59㎡엔 없음. 단지 전체 최근 실거래 20억9,500(10/14,14층,112㎡).",
+      "canonicalId": "naver:117254",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "22555",
@@ -1317,7 +1487,8 @@
         "rebLowMan": 133000,
         "rebHighMan": 143000,
         "jeonseRatioText": "48%",
-        "jeonseRatioPct": 48
+        "jeonseRatioPct": 48,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 145000,
@@ -1336,7 +1507,8 @@
           "pricesMan": [
             129900,
             137500
-          ]
+          ],
+          "medianPriceMan": 133700
         },
         {
           "month": "2026-02",
@@ -1345,7 +1517,8 @@
           "pricesMan": [
             134900,
             134000
-          ]
+          ],
+          "medianPriceMan": 134450
         },
         {
           "month": "2026-03",
@@ -1353,7 +1526,8 @@
           "avgPriceMan": 141500,
           "pricesMan": [
             141500
-          ]
+          ],
+          "medianPriceMan": 141500
         },
         {
           "month": "2026-04",
@@ -1364,7 +1538,8 @@
             136000,
             137000,
             142750
-          ]
+          ],
+          "medianPriceMan": 138250
         },
         {
           "month": "2026-05",
@@ -1374,7 +1549,8 @@
             132000,
             135500,
             139000
-          ]
+          ],
+          "medianPriceMan": 135500
         },
         {
           "month": "2026-06",
@@ -1382,7 +1558,8 @@
           "avgPriceMan": 143000,
           "pricesMan": [
             143000
-          ]
+          ],
+          "medianPriceMan": 143000
         },
         {
           "month": "2026-07",
@@ -1394,7 +1571,8 @@
             145000,
             141000,
             136700
-          ]
+          ],
+          "medianPriceMan": 141000
         },
         {
           "month": "2026-08",
@@ -1405,7 +1583,8 @@
             143000,
             142000,
             145500
-          ]
+          ],
+          "medianPriceMan": 142500
         },
         {
           "month": "2026-09",
@@ -1414,7 +1593,8 @@
           "pricesMan": [
             141000,
             143500
-          ]
+          ],
+          "medianPriceMan": 142250
         },
         {
           "month": "2026-10",
@@ -1424,7 +1604,8 @@
             138000,
             149000,
             140000
-          ]
+          ],
+          "medianPriceMan": 140000
         },
         {
           "month": "2026-11",
@@ -1432,10 +1613,15 @@
           "avgPriceMan": 145000,
           "pricesMan": [
             145000
-          ]
+          ],
+          "medianPriceMan": 145000,
+          "isPartial": true
         }
       ],
-      "note": "79D 매물 매매15/전세10/월세5, 매매 호가 13억9,000~15억, 전세 7억3,000~8억(전세가율 49~58%). 2026.05 13억3,000 1건 계약취소 제외. 5년 차트상 2021.12(약 12억)보다 현재가 높아 최고가는 2026.10 14억9,000."
+      "note": "79D 매물 매매15/전세10/월세5, 매매 호가 13억9,000~15억, 전세 7억3,000~8억(전세가율 49~58%). 2026.05 13억3,000 1건 계약취소 제외. 5년 차트상 2021.12(약 12억)보다 현재가 높아 최고가는 2026.10 14억9,000.",
+      "canonicalId": "naver:22555",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "103305",
@@ -1465,7 +1651,8 @@
         "rebLowMan": 134000,
         "rebHighMan": 145000,
         "jeonseRatioText": "49~51%",
-        "jeonseRatioPct": 50
+        "jeonseRatioPct": 50,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 146500,
@@ -1486,7 +1673,8 @@
             140000,
             139000,
             124500
-          ]
+          ],
+          "medianPriceMan": 135750
         },
         {
           "month": "2026-02",
@@ -1494,7 +1682,8 @@
           "avgPriceMan": 140000,
           "pricesMan": [
             140000
-          ]
+          ],
+          "medianPriceMan": 140000
         },
         {
           "month": "2026-03",
@@ -1503,7 +1692,8 @@
           "pricesMan": [
             135000,
             142000
-          ]
+          ],
+          "medianPriceMan": 138500
         },
         {
           "month": "2026-04",
@@ -1514,7 +1704,8 @@
             135000,
             117500,
             130000
-          ]
+          ],
+          "medianPriceMan": 132500
         },
         {
           "month": "2026-05",
@@ -1526,7 +1717,8 @@
             134750,
             132000,
             137000
-          ]
+          ],
+          "medianPriceMan": 137000
         },
         {
           "month": "2026-06",
@@ -1535,7 +1727,8 @@
           "pricesMan": [
             135000,
             140000
-          ]
+          ],
+          "medianPriceMan": 137500
         },
         {
           "month": "2026-07",
@@ -1545,7 +1738,8 @@
             142000,
             138000,
             141000
-          ]
+          ],
+          "medianPriceMan": 141000
         },
         {
           "month": "2026-08",
@@ -1553,13 +1747,15 @@
           "avgPriceMan": 143000,
           "pricesMan": [
             143000
-          ]
+          ],
+          "medianPriceMan": 143000
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
@@ -1569,7 +1765,8 @@
             144000,
             143000,
             115000
-          ]
+          ],
+          "medianPriceMan": 143000
         },
         {
           "month": "2026-11",
@@ -1577,10 +1774,15 @@
           "avgPriceMan": 146500,
           "pricesMan": [
             146500
-          ]
+          ],
+          "medianPriceMan": 146500,
+          "isPartial": true
         }
       ],
-      "note": "82㎡ 매물 매매67/전세10/월세11, 호가 매매 13억2,000~15억5,000, 전세 6억8,000~7억5,000(전세가율 44~57%). 저가 이상거래 포함: 2026.01 12억4,500(1층), 04 11억7,500(15층), 10 11억5,000(16층) — 시세보다 2~3억 낮아 특수관계/급매 가능성. 단지 전체 최근 실거래 18억(11/14,4층,184㎡)."
+      "note": "82㎡ 매물 매매67/전세10/월세11, 호가 매매 13억2,000~15억5,000, 전세 6억8,000~7억5,000(전세가율 44~57%). 저가 이상거래 포함: 2026.01 12억4,500(1층), 04 11억7,500(15층), 10 11억5,000(16층) — 시세보다 2~3억 낮아 특수관계/급매 가능성. 단지 전체 최근 실거래 18억(11/14,4층,184㎡).",
+      "canonicalId": "naver:103305",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "131485",
@@ -1610,7 +1812,8 @@
         "rebLowMan": 130000,
         "rebHighMan": 140000,
         "jeonseRatioText": "50~52%",
-        "jeonseRatioPct": 51
+        "jeonseRatioPct": 51,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 140000,
@@ -1628,13 +1831,15 @@
           "avgPriceMan": 126000,
           "pricesMan": [
             126000
-          ]
+          ],
+          "medianPriceMan": 126000
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
@@ -1644,7 +1849,8 @@
             136000,
             127000,
             135000
-          ]
+          ],
+          "medianPriceMan": 135000
         },
         {
           "month": "2026-04",
@@ -1652,7 +1858,8 @@
           "avgPriceMan": 127500,
           "pricesMan": [
             127500
-          ]
+          ],
+          "medianPriceMan": 127500
         },
         {
           "month": "2026-05",
@@ -1660,7 +1867,8 @@
           "avgPriceMan": 139200,
           "pricesMan": [
             139200
-          ]
+          ],
+          "medianPriceMan": 139200
         },
         {
           "month": "2026-06",
@@ -1668,19 +1876,22 @@
           "avgPriceMan": 134500,
           "pricesMan": [
             134500
-          ]
+          ],
+          "medianPriceMan": 134500
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
@@ -1688,7 +1899,8 @@
           "avgPriceMan": 135000,
           "pricesMan": [
             135000
-          ]
+          ],
+          "medianPriceMan": 135000
         },
         {
           "month": "2026-10",
@@ -1697,16 +1909,22 @@
           "pricesMan": [
             140000,
             136700
-          ]
+          ],
+          "medianPriceMan": 138350
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "81B 매물 매매78/전세13/월세39, 호가 매매 13억7,000~16억, 전세 7억5,000~8억(전세가율 47~58%). 81A/81C도 공급 81㎡대(전용 59.9)이며 81B가 최소면적 탭. 2023.06부터 거래 시작(준신축). 단지 전체 최근 실거래 15억3,000(10/29,2층,114㎡)."
+      "note": "81B 매물 매매78/전세13/월세39, 호가 매매 13억7,000~16억, 전세 7억5,000~8억(전세가율 47~58%). 81A/81C도 공급 81㎡대(전용 59.9)이며 81B가 최소면적 탭. 2023.06부터 거래 시작(준신축). 단지 전체 최근 실거래 15억3,000(10/29,2층,114㎡).",
+      "canonicalId": "naver:131485",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "11337",
@@ -1736,7 +1954,8 @@
         "rebLowMan": 135000,
         "rebHighMan": 150000,
         "jeonseRatioText": "45~46%",
-        "jeonseRatioPct": 45.5
+        "jeonseRatioPct": 45.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 143500,
@@ -1756,13 +1975,15 @@
             141500,
             120000,
             134000
-          ]
+          ],
+          "medianPriceMan": 134000
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
@@ -1774,7 +1995,8 @@
             139500,
             120000,
             146500
-          ]
+          ],
+          "medianPriceMan": 139500
         },
         {
           "month": "2026-04",
@@ -1785,7 +2007,8 @@
             144000,
             147000,
             124000
-          ]
+          ],
+          "medianPriceMan": 141250
         },
         {
           "month": "2026-05",
@@ -1793,13 +2016,15 @@
           "avgPriceMan": 138000,
           "pricesMan": [
             138000
-          ]
+          ],
+          "medianPriceMan": 138000
         },
         {
           "month": "2026-06",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-07",
@@ -1809,7 +2034,8 @@
             150000,
             149000,
             144000
-          ]
+          ],
+          "medianPriceMan": 149000
         },
         {
           "month": "2026-08",
@@ -1817,7 +2043,8 @@
           "avgPriceMan": 145000,
           "pricesMan": [
             145000
-          ]
+          ],
+          "medianPriceMan": 145000
         },
         {
           "month": "2026-09",
@@ -1825,7 +2052,8 @@
           "avgPriceMan": 149000,
           "pricesMan": [
             149000
-          ]
+          ],
+          "medianPriceMan": 149000
         },
         {
           "month": "2026-10",
@@ -1834,7 +2062,8 @@
           "pricesMan": [
             152000,
             154300
-          ]
+          ],
+          "medianPriceMan": 153150
         },
         {
           "month": "2026-11",
@@ -1842,10 +2071,15 @@
           "avgPriceMan": 143500,
           "pricesMan": [
             143500
-          ]
+          ],
+          "medianPriceMan": 143500,
+          "isPartial": true
         }
       ],
-      "note": "79㎡ 매물 매매6/전세0/월세2, 매매 호가 13억9,000~16억. 1층/2층 저가 거래(12억, 12억4,000) 포함. 5년 최고 15억4,300(2026.10.27,8층). 단지 전체 최근 실거래 17억1,000(11/19,14층,112㎡)."
+      "note": "79㎡ 매물 매매6/전세0/월세2, 매매 호가 13억9,000~16억. 1층/2층 저가 거래(12억, 12억4,000) 포함. 5년 최고 15억4,300(2026.10.27,8층). 단지 전체 최근 실거래 17억1,000(11/19,14층,112㎡).",
+      "canonicalId": "naver:11337",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "25901",
@@ -1875,7 +2109,8 @@
         "rebLowMan": 108000,
         "rebHighMan": 125000,
         "jeonseRatioText": "49%",
-        "jeonseRatioPct": 49
+        "jeonseRatioPct": 49,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 126000,
@@ -1891,7 +2126,8 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
@@ -1900,13 +2136,15 @@
           "pricesMan": [
             105000,
             113000
-          ]
+          ],
+          "medianPriceMan": 109000
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
@@ -1914,7 +2152,8 @@
           "avgPriceMan": 120000,
           "pricesMan": [
             120000
-          ]
+          ],
+          "medianPriceMan": 120000
         },
         {
           "month": "2026-05",
@@ -1922,31 +2161,36 @@
           "avgPriceMan": 120000,
           "pricesMan": [
             120000
-          ]
+          ],
+          "medianPriceMan": 120000
         },
         {
           "month": "2026-06",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
@@ -1957,16 +2201,22 @@
             126000,
             133500,
             120000
-          ]
+          ],
+          "medianPriceMan": 126000
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "80B 매물 매매44/전세0/월세2(3억/160), 매매 호가 12억8,000~13억5,000. 2026.06 12억3,000 1건 계약취소 제외. 80A도 전용 59.9㎡(별도 탭). 단지 전체 최근 실거래 14억5,000(11/06,9층,107㎡)."
+      "note": "80B 매물 매매44/전세0/월세2(3억/160), 매매 호가 12억8,000~13억5,000. 2026.06 12억3,000 1건 계약취소 제외. 80A도 전용 59.9㎡(별도 탭). 단지 전체 최근 실거래 14억5,000(11/06,9층,107㎡).",
+      "canonicalId": "naver:25901",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "122487",
@@ -1996,7 +2246,8 @@
         "rebLowMan": 117000,
         "rebHighMan": 136000,
         "jeonseRatioText": "50~51%",
-        "jeonseRatioPct": 50.5
+        "jeonseRatioPct": 50.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 117000,
@@ -2012,13 +2263,15 @@
           "month": "2026-01",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-02",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-03",
@@ -2026,58 +2279,71 @@
           "avgPriceMan": 117000,
           "pricesMan": [
             117000
-          ]
+          ],
+          "medianPriceMan": 117000
         },
         {
           "month": "2026-04",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-05",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-06",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-07",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-08",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-09",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-10",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-11",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null,
+          "isPartial": true
         }
       ],
-      "note": "81A 매물 매매99/전세0/월세0, 호가 14억1,000~15억. 2026년 81A 실거래는 3월 1건뿐(거래 침체). 5년 최고 13억(2025.12.30,20층). 단지 전체 최근 실거래 15억3,000(10/07,2층,107㎡). 81B도 전용 59.9㎡ 별도 탭."
+      "note": "81A 매물 매매99/전세0/월세0, 호가 14억1,000~15억. 2026년 81A 실거래는 3월 1건뿐(거래 침체). 5년 최고 13억(2025.12.30,20층). 단지 전체 최근 실거래 15억3,000(10/07,2층,107㎡). 81B도 전용 59.9㎡ 별도 탭.",
+      "canonicalId": "naver:122487",
+      "jeonseTrades": [],
+      "locationAttributes": null
     },
     {
       "complexNo": "127424",
@@ -2107,7 +2373,8 @@
         "rebLowMan": 130000,
         "rebHighMan": 149000,
         "jeonseRatioText": "47~48%",
-        "jeonseRatioPct": 47.5
+        "jeonseRatioPct": 47.5,
+        "jeonseRatioBasis": "시세(한국부동산원/KB 시세, 실거래 아님)"
       },
       "recentTrade": {
         "priceMan": 149500,
@@ -2131,7 +2398,8 @@
             138000,
             130000,
             128200
-          ]
+          ],
+          "medianPriceMan": 135000
         },
         {
           "month": "2026-02",
@@ -2143,13 +2411,15 @@
             140000,
             130000,
             140000
-          ]
+          ],
+          "medianPriceMan": 140000
         },
         {
           "month": "2026-03",
           "count": 0,
           "avgPriceMan": null,
-          "pricesMan": []
+          "pricesMan": [],
+          "medianPriceMan": null
         },
         {
           "month": "2026-04",
@@ -2157,7 +2427,8 @@
           "avgPriceMan": 141000,
           "pricesMan": [
             141000
-          ]
+          ],
+          "medianPriceMan": 141000
         },
         {
           "month": "2026-05",
@@ -2170,7 +2441,8 @@
             138300,
             139000,
             136500
-          ]
+          ],
+          "medianPriceMan": 137650
         },
         {
           "month": "2026-06",
@@ -2180,7 +2452,8 @@
             143000,
             147000,
             142000
-          ]
+          ],
+          "medianPriceMan": 143000
         },
         {
           "month": "2026-07",
@@ -2189,7 +2462,8 @@
           "pricesMan": [
             140000,
             141000
-          ]
+          ],
+          "medianPriceMan": 140500
         },
         {
           "month": "2026-08",
@@ -2197,7 +2471,8 @@
           "avgPriceMan": 149000,
           "pricesMan": [
             149000
-          ]
+          ],
+          "medianPriceMan": 149000
         },
         {
           "month": "2026-09",
@@ -2205,7 +2480,8 @@
           "avgPriceMan": 149500,
           "pricesMan": [
             149500
-          ]
+          ],
+          "medianPriceMan": 149500
         },
         {
           "month": "2026-10",
@@ -2214,7 +2490,8 @@
           "pricesMan": [
             147300,
             148000
-          ]
+          ],
+          "medianPriceMan": 147650
         },
         {
           "month": "2026-11",
@@ -2222,10 +2499,15 @@
           "avgPriceMan": 149500,
           "pricesMan": [
             149500
-          ]
+          ],
+          "medianPriceMan": 149500,
+          "isPartial": true
         }
       ],
-      "note": "82A 매물 매매59/전세4/월세3, 호가 매매 14억2,000~15억5,000, 전세 7억2,000~7억3,000(전세가율 46~51%). 2026.05 12억7,000(1층) 저가 1건 포함. 5년 최고 14억9,500(2026.09·11)."
+      "note": "82A 매물 매매59/전세4/월세3, 호가 매매 14억2,000~15억5,000, 전세 7억2,000~7억3,000(전세가율 46~51%). 2026.05 12억7,000(1층) 저가 1건 포함. 5년 최고 14억9,500(2026.09·11).",
+      "canonicalId": "naver:127424",
+      "jeonseTrades": [],
+      "locationAttributes": null
     }
   ],
   "macro": {
@@ -2401,7 +2683,7 @@
         "title": "⑥ 금융 및 거시경제",
         "status": "caution",
         "badge": "금리 3.25%·부담지수 고점",
-        "verdict": "기준금리 3.25% 인상과 주담대 5%대 진입으로 서울 K-HAI(185.3)·PIR(10.4~12배)이 한계치에 닿아 추격 매수가 어렵습니다. 다만 요령 님 조건(부모님 4억+합산소득 1.25억+대출 2~3억)으로는 DSR 40% 내 여유롭게 감당 가능합니다.",
+        "verdict": "기준금리 3.25% 인상과 주담대 5%대 진입으로 서울 K-HAI(185.3)·PIR(10.4~12배)이 한계치에 닿아 추격 매수가 어렵습니다. 다만 삼성동 꾀꼬리 님 조건(부모님 4억+합산소득 1.25억+대출 2~3억)으로는 DSR 40% 내 여유롭게 감당 가능합니다.",
         "sourceTag": "한국은행(11.28) · 5대 은행(11.30) · 국토부 주거실태 · 건산연",
         "metrics": [
           {
@@ -2425,7 +2707,7 @@
             "sub": "주택구입부담지수 전국 평균의 약 3배 (매수 체력 소진)"
           },
           {
-            "label": "요령님 DSR 한도(3단계)",
+            "label": "삼성동 꾀꼬리 님 DSR 한도(3단계)",
             "value": "3억 가능(월 163만)",
             "sub": "합산 1.25억 · 5년주기형(5.1%) 30년 기준 연소득 5,050만+ 필요"
           }
@@ -2565,7 +2847,138 @@
       "baseDate": "2026-10 말 (11.30 공표)",
       "normal": 39867,
       "afterCompletion": 27545,
-      "total": 67412
+      "total": 67412,
+      "afterCompletionSharePct": 40.9,
+      "changeMoMPct": null,
+      "scope": "전국",
+      "publishedAt": "2026-11-30",
+      "source": "국토교통 통계누리(2026-10월 주택통계, 11.30 공표)",
+      "unavailable": {
+        "changeMoMPct": "전월 미분양 미확보"
+      }
+    },
+    "asOf": "2026-11-30",
+    "priceIndex": {
+      "seoulWeeklyMomPct": 0.01,
+      "baseDate": "2026-11-23",
+      "source": "한국부동산원 R-ONE 주간 아파트 매매가격지수",
+      "note": "94주 최소 상승 · 동작/영등포 -0.01% 하락 전환",
+      "districts": {
+        "영등포구": -0.01,
+        "강서구": null,
+        "광명시": null
+      },
+      "yoyPct": null,
+      "unavailable": {
+        "yoyPct": "전년 동월 지수 미수집"
+      }
+    },
+    "volumeMarket": {
+      "month": "2026-10",
+      "seoul": 4048,
+      "seoulH1Avg": 6513,
+      "seoulNovProvisional": 1881,
+      "yoyPct": null,
+      "source": "국토부 실거래 계약일 기준",
+      "note": "11월은 30일 신고유예 잠정치",
+      "unavailable": {
+        "yoyPct": "2025년 동월 거래량 미수집"
+      }
+    },
+    "sentiment": {
+      "buyAdvantageIndex": 51.1,
+      "baseDate": "2026-11-29",
+      "source": "KB부동산",
+      "regions": {
+        "강남": 45.1,
+        "강북": 58.0
+      },
+      "note": "100 미만 매수우위"
+    },
+    "jeonseMarket": {
+      "seoulWeeklyChangePct": 0.15,
+      "supplyDemandIndex": 173.2,
+      "regionRatioPct": {
+        "광명": 52.5,
+        "영등포": 49.2,
+        "강서": 46.7,
+        "동작": 44.3
+      },
+      "ratioBasis": "시세(권역 12개월) — 실거래 아님",
+      "seoulRatioPct": null,
+      "change3mPct": null,
+      "baseDate": "2026-11-29",
+      "source": "KB부동산(11.29) · 국토부 실거래(해제 제외) · 네이버부동산",
+      "unavailable": {
+        "seoulRatioPct": "서울 전체 전세가율 미수집(권역별만 존재)",
+        "change3mPct": "전세 실거래 시계열 미수집"
+      }
+    },
+    "supply": {
+      "baseDate": "2026-10",
+      "unitsNext12m": null,
+      "unitsNext24m": null,
+      "unitsNext36m": null,
+      "burdenRatePct": null,
+      "byRegion": {},
+      "unsold": {
+        "normal": 39867,
+        "afterCompletion": 27545,
+        "total": 67412,
+        "afterCompletionSharePct": 40.9,
+        "changeMoMPct": null,
+        "baseDate": "2026-10",
+        "publishedAt": "2026-11-30",
+        "scope": "전국",
+        "source": "국토교통 통계누리(2026-10월 주택통계, 11.30 공표)"
+      },
+      "regionalReference": {
+        "seoulMoveInNov": 488,
+        "metro2027H1": 50000,
+        "metro2027H2": 72000,
+        "permitsOct": 13300,
+        "startsOct": 14000,
+        "source": "국토부 2026-10월 주택통계 · 직방·건산연",
+        "note": "서울 11월 입주 488가구(입주 가뭄) · 수도권 2027 상/하반기 입주예정 5.0만/7.2만"
+      },
+      "unavailable": {
+        "units": "시군구 단위 입주예정 확정치 미수집 → 공급부담률·입주물량 산출 보류",
+        "byRegion": "권역별 미분양·입주예정 미수집",
+        "unsoldChangeMoM": "전월 미분양 미확보"
+      },
+      "marketScope": "서울"
+    },
+    "population": {
+      "baseDate": "2026-10",
+      "period": "최근 1년",
+      "byRegion": {
+        "강서구": -2651,
+        "영등포구": null,
+        "광명시": null
+      },
+      "source": "행정안전부 주민등록 인구통계(강서구 순이동)",
+      "note": "동작·영등포는 실수요 유입으로 언급되나 정량 미수집",
+      "unavailable": {
+        "영등포구": "순이동 시계열 미수집",
+        "광명시": "순이동 시계열 미수집"
+      }
+    },
+    "finance": {
+      "baseRatePct": 3.25,
+      "baseRateDate": "2026-11-28",
+      "mortgageRatePct": 5.11,
+      "mortgageRangePct": {
+        "min": 4.33,
+        "max": 6.6
+      },
+      "bankBond5yPct": 4.059,
+      "khaiSeoul": 185.3,
+      "pirRange": [
+        10.4,
+        12.0
+      ],
+      "source": "한국은행(11.28) · 5대 은행(11.30) · 한국주택금융공사 K-HAI",
+      "note": "기준금리 3.25% 인상 · 고정형 주담대 평균 5.11%"
     }
   },
   "history": [
@@ -2664,5 +3077,174 @@
         }
       }
     }
-  ]
+  ],
+  "meta": {
+    "schemaVersion": "2.0",
+    "calculationVersion": "2.0.0",
+    "dataVersion": "2026-11-30.1",
+    "fetchedAt": "2026-11-30T18:10:00+09:00",
+    "lastSuccessAt": "2026-11-30T18:10:00+09:00",
+    "referenceMonth": "2026-11",
+    "timezone": "Asia/Seoul",
+    "currencyUnit": "만원",
+    "notes": [
+      "모든 금액 단위는 만원이며, 비율은 %로 저장한다.",
+      "결측은 null로 저장하고 화면에서 '데이터 부족/산출 보류'로 표시한다. 임의 기본값을 넣지 않는다.",
+      "실거래 전세가율은 전세 실거래 수집 전까지 산출 보류(jeonseTrades=[]).",
+      "history는 2026-11-30 1회 스냅샷만 있어 매물 증감률은 다음 수집부터 산출된다."
+    ],
+    "sources": [
+      {
+        "id": "naver-land",
+        "name": "네이버페이 부동산 단지 페이지",
+        "url": "https://new.land.naver.com/complexes/{complexNo}",
+        "fields": [
+          "시세(한국부동산원/KB)",
+          "매물 수·최저 호가",
+          "단지정보(세대수·준공)"
+        ],
+        "referenceDate": "2026-11-30",
+        "fetchedAt": "2026-11-30T18:10:00+09:00",
+        "note": "이용약관·수집 허용 여부 확인 필요. 비공식 수집을 기본 전제로 삼지 않는다."
+      },
+      {
+        "id": "molit-trade",
+        "name": "국토교통부 실거래가 공개시스템",
+        "url": "https://rt.molit.go.kr/",
+        "fields": [
+          "아파트 매매 실거래(계약일·해제 여부·가격·전용면적·층)"
+        ],
+        "referenceDate": "2026-11",
+        "fetchedAt": "2026-11-30T18:10:00+09:00",
+        "note": "공공데이터포털 API 키 미연결. 현재 값은 화면 수집 스냅샷이며 자동 수집 아님."
+      },
+      {
+        "id": "molit-trade-rent",
+        "name": "국토교통부 전월세 실거래",
+        "url": "https://rt.molit.go.kr/",
+        "fields": [
+          "전세 보증금 실거래"
+        ],
+        "status": "not_collected",
+        "note": "미수집 → 실거래 전세가율·실거래 갭 산출 보류"
+      },
+      {
+        "id": "reb-index",
+        "name": "한국부동산원 R-ONE",
+        "url": "https://www.reb.or.kr/r-one/",
+        "fields": [
+          "매매·전세 가격지수"
+        ],
+        "referenceDate": "2026-11-23"
+      },
+      {
+        "id": "kb",
+        "name": "KB부동산",
+        "fields": [
+          "매수우위지수",
+          "전세수급지수",
+          "권역 전세가율"
+        ],
+        "referenceDate": "2026-11-29"
+      },
+      {
+        "id": "molit-stats",
+        "name": "국토교통 통계누리",
+        "url": "https://stat.molit.go.kr/",
+        "fields": [
+          "미분양·준공 후 미분양",
+          "입주 물량",
+          "인허가·착공"
+        ],
+        "referenceDate": "2026-10",
+        "publishedAt": "2026-11-30"
+      },
+      {
+        "id": "bok",
+        "name": "한국은행 ECOS",
+        "url": "https://ecos.bok.or.kr/",
+        "fields": [
+          "기준금리"
+        ],
+        "referenceDate": "2026-11-28"
+      },
+      {
+        "id": "hf",
+        "name": "한국주택금융공사(K-HAI)",
+        "url": "https://www.hf.go.kr/",
+        "fields": [
+          "주택구입부담지수",
+          "PIR"
+        ],
+        "referenceDate": "2026-10"
+      },
+      {
+        "id": "mois",
+        "name": "행정안전부 주민등록 인구통계",
+        "fields": [
+          "순이동(강서구)"
+        ],
+        "referenceDate": "2026-10"
+      },
+      {
+        "id": "kosis",
+        "name": "KOSIS",
+        "url": "https://kosis.kr/",
+        "fields": [
+          "인구·세대 시계열"
+        ],
+        "status": "not_connected",
+        "note": "API 키 미연결 — 영등포구·광명시 순이동 산출 보류"
+      }
+    ],
+    "runLog": [
+      {
+        "runAt": "2026-11-30T18:10:00+09:00",
+        "source": "naver-land",
+        "status": "success",
+        "records": 15,
+        "note": "단지 15곳 시세·매물·실거래 스냅샷"
+      },
+      {
+        "runAt": "2026-11-30T18:10:00+09:00",
+        "source": "molit-trade",
+        "status": "snapshot",
+        "records": 15,
+        "note": "API 키 미연결 · 수동 스냅샷만 반영"
+      },
+      {
+        "runAt": "2026-11-30T18:10:00+09:00",
+        "source": "molit-stats",
+        "status": "manual",
+        "records": 5,
+        "note": "미분양·입주물량·인허가 수동 확인(11.30 공표, 기준 2026-10)"
+      },
+      {
+        "runAt": "2026-11-30T18:10:00+09:00",
+        "source": "molit-trade-rent",
+        "status": "not_collected",
+        "records": 0,
+        "note": "전세 실거래 미수집 → 실거래 전세가율 산출 보류"
+      },
+      {
+        "runAt": "2026-11-30T18:10:00+09:00",
+        "source": "kosis",
+        "status": "not_connected",
+        "records": 0,
+        "note": "인구·세대 시계열 미연결"
+      }
+    ],
+    "validation": {
+      "script": "scripts/validate_data.mjs",
+      "unitTests": "tests/test_indicators.mjs",
+      "status": "passed",
+      "checkedAt": "2026-11-30T21:20:00+09:00",
+      "note": "GitHub Actions에서 데이터 검증·단위 테스트 통과 시에만 배포"
+    },
+    "refreshPolicy": {
+      "mode": "manual_snapshot",
+      "planned": "평일 18:10 수집 예정(현재 자동 수집 파이프라인 미연결)",
+      "note": "화면의 기준일 표기는 마지막 성공 수집 시각이며, 자동 갱신 증명이 아니다."
+    }
+  }
 }
