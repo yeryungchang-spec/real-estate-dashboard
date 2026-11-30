@@ -3239,7 +3239,7 @@
       "unitTests": "tests/test_indicators.mjs",
       "status": "passed",
       "checkedAt": "2026-11-30T21:20:00+09:00",
-      "note": "GitHub Actions에서 데이터 검증·단위 테스트 통과 시에만 배포"
+      "note": "데이터 검증(scripts/validate_data.mjs)과 단위 테스트(tests/test_indicators.mjs)를 통과해야 배포합니다."
     },
     "refreshPolicy": {
       "mode": "manual_snapshot",
