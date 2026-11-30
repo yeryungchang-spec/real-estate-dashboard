@@ -808,7 +808,7 @@
         note: '층·향·동·거래 특성별 가격 차이는 매물 단위 데이터가 없어 보정하지 않았다.'
       },
       status: status, statusLabel: STATUS_LABEL[status],
-      formula: '적정가 = Σ(3·6·12개월 중앙값 × 가중 0.4/0.35/0.25) ÷ Σ가중 · 협상 목표 = 적정가 × 0.97 · 백분위 = 최근 실거래가의 35개월 분포 내 위치'
+      formula: '적정가 = Σ(3·6·12개월 중앙값 × 가중 0.4/0.35/0.25) ÷ Σ가중 · 협상 목표 = 적정가 × 0.97 · 백분위 = 최근 실거래가의 2021~2026 실거래 분포 내 위치'
     };
   }
 
@@ -1701,8 +1701,11 @@
     var listingCounts = (data.complexes || []).filter(function (c2) { return String(c2.complexNo) !== String(complex.complexNo); })
       .map(function (c2) { return toNum(resolveView(c2, viewMode).listings.dealCount); }).filter(function (x) { return x != null; });
 
+    // 2021~ 원장이 있으면 적정가 분포(백분위)도 5년 기준으로 계산한다(3·6·12개월 창은 동일).
+    var fairMonthly = tradeMonthlySeries(v.trades2021 || []);
+    if (!fairMonthly.length) fairMonthly = v.monthlyTrades;
     var fair = calcFairPrice({
-      monthly: v.monthlyTrades, asOfMonth: asOfMonth,
+      monthly: fairMonthly, asOfMonth: asOfMonth,
       minAskMan: askMan, medianAskMan: v.listings.medianAskMan,
       recentTradeMan: recentMan, ownPyeongMan: pricing,
       competitors: peerGroup,
@@ -2222,6 +2225,7 @@
       return {
         n: n,
         medianPct: n ? round(median(vals), 2) : null,
+        medianNetPct: n ? round(median(vals), 2) : null,
         meanPct: n ? round(mean(vals), 2) : null,
         hitRatePct: n ? round((vals.filter(function (v) { return v > 0; }).length / n) * 100, 1) : null,
         status: st,

@@ -963,7 +963,7 @@
         ${kpi('적정 매수가', eok0(a.fairPrice.fairPriceMan), a.fairPrice.status === 'ok' ? '3·6·12개월 중앙값 가중' : esc(a.fairPrice.statusLabel))}
         ${kpi('협상 목표가', eok0(a.fairPrice.negotiationTargetMan), '적정가 × 0.97 (3% 협상 여지)')}
         ${kpi('최저 호가 대비', pct(a.fairPrice.gaps ? a.fairPrice.gaps.fairVsMinAskPct : null), '적정가가 최저 호가보다 높으면(+) 급매')}
-        ${kpi('가격 백분위', a.fairPrice.pricePercentilePct == null ? '–' : a.fairPrice.pricePercentilePct + '백분위', '최근 실거래가 35개월 분포 내 위치')}
+        ${kpi('가격 백분위', a.fairPrice.pricePercentilePct == null ? '–' : a.fairPrice.pricePercentilePct + '백분위', '2021~2026 실거래 분포 내 위치')}
       </div>
       <div class="stat-line">
         <span>3개월 <b>${eok0(a.fairPrice.m3.medianMan)}</b> (${num(a.fairPrice.m3.count)}건)</span>
