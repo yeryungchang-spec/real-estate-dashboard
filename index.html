@@ -133,6 +133,11 @@
   .rrow .rfill{display:block; height:100%; border-radius:999px}
   .rrow .rv{font-weight:800; text-align:right; color:var(--text)}
   .rrow .rc{font-size:11.5px; color:var(--text3); text-align:right; white-space:nowrap}
+  /* 4분면 점 목록 */
+  .qlist{display:grid; grid-template-columns:repeat(2,1fr); gap:5px 20px; margin-top:12px; font-size:12.2px; color:var(--text2)}
+  .qlist .qi{display:flex; align-items:baseline; gap:6px; white-space:nowrap; overflow:hidden}
+  .qlist .qi b{flex:0 0 auto; min-width:17px; height:17px; line-height:17px; text-align:center; border-radius:50%; background:var(--blue-soft); color:var(--blue); font-size:10.5px}
+  .qlist .qi i{font-style:normal; color:var(--text3); font-size:11.5px; overflow:hidden; text-overflow:ellipsis}
   @media(max-width:1080px){
     .kpis{grid-template-columns:repeat(2,1fr)}
     .ccc{grid-template-columns:repeat(2,1fr)}
@@ -162,6 +167,7 @@
     /* 모바일에서는 차트를 줄이지 않고 가로 스크롤한다 — 글자 12px 이상 확보 */
     .chart-scroll svg{width:var(--cw,640px); min-width:var(--cw,640px); max-width:none}
     .scroll-tip{display:block; font-size:11.5px; font-weight:600; color:var(--text3); margin:0 0 6px}
+    .qlist{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -388,6 +394,62 @@
     return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
+  /** 가격 × 거래량 4분면: x=최근 3개월 거래량 vs 직전 3개월(%), y=최근 3개월 중위가 vs 직전 3개월(%) */
+  function svgQuadrant(items, opts) {
+    const o = opts || {};
+    const W = chartW('quad'), H = o.height || 420;
+    const padL = 66, padR = 28, padT = 34, padB = 52;
+    const pts = (items || []).filter(p => p.x != null && p.y != null);
+    if (!pts.length) return '<div class="empty">거래량·가격 변화를 계산할 만한 표본이 없습니다.</div>';
+    let xMin = Math.min(0, ...pts.map(p => p.x)), xMax = Math.max(0, ...pts.map(p => p.x));
+    let yMin = Math.min(0, ...pts.map(p => p.y)), yMax = Math.max(0, ...pts.map(p => p.y));
+    const padX = (xMax - xMin) * 0.1 || 10, padY = (yMax - yMin) * 0.18 || 1;
+    xMin -= padX; xMax += padX; yMin -= padY; yMax += padY;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const X = v => padL + ((v - xMin) / (xMax - xMin)) * iw;
+    const Y = v => padT + ih - ((v - yMin) / (yMax - yMin)) * ih;
+    const zx = X(0), zy = Y(0);
+    const wR = padL + iw - zx, hT = zy - padT, wL = zx - padL, hB = padT + ih - zy;
+    let g = '';
+    [[zx, padT, wR, hT, '#E9F6EE'], [padL, padT, wL, hT, '#FDF5E4'], [padL, zy, wL, hB, '#EDF3FD'], [zx, zy, wR, hB, '#E8F6F5']]
+      .forEach(q => { if (q[2] > 0.5 && q[3] > 0.5) g += `<rect x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" width="${q[2].toFixed(1)}" height="${q[3].toFixed(1)}" fill="${q[4]}"/>`; });
+    const niceStep = (range, target) => {
+      const raw = Math.abs(range) / Math.max(1, target);
+      const p = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+      const n = raw / p;
+      return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+    };
+    const xs = niceStep(xMax - xMin, 6), ys = niceStep(yMax - yMin, 5);
+    for (let i = Math.ceil(xMin / xs); i * xs <= xMax; i++) {
+      const t = i * xs, xx = X(t);
+      g += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + ih}" stroke="#FFFFFF" stroke-width="1.2"/>`;
+      g += `<text x="${xx.toFixed(1)}" y="${(padT + ih + 19).toFixed(1)}" text-anchor="middle" font-size="12" fill="#8B95A1">${t > 0 ? '+' : ''}${Math.round(t)}%</text>`;
+    }
+    for (let i = Math.ceil(yMin / ys); i * ys <= yMax; i++) {
+      const t = i * ys, yy = Y(t);
+      g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + iw}" y2="${yy.toFixed(1)}" stroke="#FFFFFF" stroke-width="1.2"/>`;
+      g += `<text x="${padL - 10}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#8B95A1">${Math.abs(t) < 1e-9 ? '0' : (t > 0 ? '+' : '') + (Math.round(t * 10) / 10) + '%'}</text>`;
+    }
+    g += `<line x1="${zx.toFixed(1)}" y1="${padT}" x2="${zx.toFixed(1)}" y2="${padT + ih}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
+    g += `<line x1="${padL}" y1="${zy.toFixed(1)}" x2="${padL + iw}" y2="${zy.toFixed(1)}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
+    const ql = (x, y, anchor, name, sub, fill) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12.5" font-weight="800" fill="${fill}">${esc(name)}</text>`
+      + `<text x="${x}" y="${y + 16}" text-anchor="${anchor}" font-size="12" fill="#8B95A1">${esc(sub)}</text>`;
+    g += ql(padL + iw - 12, padT + 20, 'end', '거래 동반 상승', '거래↑ · 가격↑', '#047857');
+    g += ql(padL + 12, padT + 20, 'start', '거래 위축 · 호가 고집', '거래↓ · 가격↑', '#B45309');
+    g += ql(padL + 12, padT + ih - 8, 'start', '조정 · 급매 출현', '거래↓ · 가격↓', '#1D4ED8');
+    g += ql(padL + iw - 12, padT + ih - 8, 'end', '회복 · 저평가', '거래↑ · 가격↓', '#0F766E');
+    const hhMax = Math.max(1, ...pts.map(p => p.hh || 1));
+    pts.forEach(p => {
+      const r = 9 + Math.sqrt((p.hh || 1) / hhMax) * 7;
+      const cx = X(p.x), cy = Y(p.y);
+      g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${p.color}" fill-opacity=".88" stroke="#fff" stroke-width="2"><title>${esc(p.name)} · 거래 ${p.x > 0 ? '+' : ''}${p.x.toFixed(1)}% · 가격 ${p.y > 0 ? '+' : ''}${p.y.toFixed(1)}% · ${num(p.hh)}세대</title></circle>`;
+      g += `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${p.no}</text>`;
+    });
+    g += `<text x="${padL + iw}" y="${padT + ih + 40}" text-anchor="end" font-size="12" fill="#8B95A1">거래량 변화(%) →</text>`;
+    g += `<text x="${padL}" y="${padT - 14}" font-size="12" fill="#8B95A1">↑ 가격 변화(%)</text>`;
+    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
+  }
+
   // ---------------------------------------------------------------- 점수/등급
   function gradeOf(score) {
     if (score == null) return { label: '산출 불가', cls: 'gray' };
@@ -494,6 +556,29 @@
       <div class="rbars">${body}</div>
       <div class="legend"><span><i style="background:#059669"></i>10% 이상 · 소화 빠름</span><span><i style="background:#3182F6"></i>5~10% · 보통</span><span><i style="background:#D97706"></i>5% 미만 · 매물 적체</span></div>
       <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. 10% 이상이면 매물이 빨리 소화되는 편, 5% 미만이면 매물이 쌓여 협상 여지가 큰 상태입니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요. 막대 길이는 단지 간 비교용으로, 가장 큰 값에 맞춰 늘렸습니다.</div>
+    </section>`;
+  }
+
+  // ---------------------------------------------------------------- 가격 × 거래량 4분면
+  function quadrantCard() {
+    const all = ANAL.complexes.map((a, i) => ({
+      no: i + 1, name: a.name, hh: a.households, color: COLORS[a.region],
+      x: a.volumeRecovery && a.volumeRecovery.pct != null ? a.volumeRecovery.pct : null,
+      y: a.price3mPct != null ? a.price3mPct : null
+    }));
+    const pts = all.filter(p => p.x != null && p.y != null);
+    const cnt = { tr: 0, tl: 0, bl: 0, br: 0 };
+    pts.forEach(p => { cnt[p.y >= 0 ? (p.x >= 0 ? 'tr' : 'tl') : (p.x >= 0 ? 'br' : 'bl')]++; });
+    const missed = all.length - pts.length;
+    const list = pts.map(p => `<span class="qi" title="${esc(p.name)} · 거래 ${p.x > 0 ? '+' : ''}${p.x.toFixed(1)}% · 가격 ${p.y > 0 ? '+' : ''}${p.y.toFixed(1)}%"><b>${p.no}</b>${esc(p.name)}<i>거래 ${p.x > 0 ? '+' : ''}${p.x.toFixed(0)}% · 가격 ${p.y > 0 ? '+' : ''}${p.y.toFixed(1)}%</i></span>`).join('');
+    return `
+    <section class="card">
+      <div class="card-h"><h2>가격 × 거래량 4분면 — 지금 어느 구간인가</h2><span class="hint">최근 3개월 vs 직전 3개월</span></div>
+      <p class="lede">가로축은 최근 3개월 거래량이 직전 3개월보다 몇 % 늘었는지, 세로축은 최근 3개월 중위 실거래가가 직전 3개월보다 몇 % 움직였는지입니다. 점 크기는 세대수, 색은 권역이며 점 안의 숫자는 바로 아래 목록과 같습니다.${missed ? ` 3개월 거래가 한쪽 기간에만 있어 비교할 수 없는 ${missed}곳은 뺐습니다.` : ''}</p>
+      ${svgQuadrant(pts, { height: 420 })}
+      <div class="qlist">${list}</div>
+      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span></div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 오른쪽 위(거래↑·가격↑)는 상승이 거래로 확인되는 구간, <b>왼쪽 위(거래↓·가격↑)는 호가만 높고 거래가 식은 '호가 고집' 구간</b>이라 추격 매수가 위험합니다. 오른쪽 아래(거래↑·가격↓)는 급매가 나오는 회복 구간, 왼쪽 아래는 조정 국면입니다.<br><b>지금 수치가 뜻하는 바</b> · ${pts.length}곳 중 <b>${cnt.tr}곳이 거래·가격 동반 상승</b>, ${cnt.tl}곳이 거래 위축·호가 고집, ${cnt.br}곳이 거래 회복·가격 조정입니다. 표본이 얇아 한두 건 거래로 방향이 바뀌는 단지는 점 크기(세대수)와 함께 보세요.</div>
     </section>`;
   }
 
@@ -620,6 +705,8 @@
       <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span>□ 최저 호가 · ● 중위 호가 · ■ 최고 호가</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 최저 호가가 0% 아래(파란 영역)면 직전 실거래보다 싼 급매가 있다는 뜻이고, 중위와 최고가 모두 0% 위에 몰려 있으면 호가가 실거래를 앞서 올라간 상태입니다. 최저와 최고의 폭이 넓을수록 <b>저층·세안고·올수리</b>처럼 조건 차이가 큰 매물이 섞여 있다는 신호입니다.</div>
     </section>
+
+    ${quadrantCard()}
 
     ${ratioCard()}
 
