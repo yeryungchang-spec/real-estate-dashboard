@@ -483,12 +483,13 @@
     const rowH = narrow ? 50 : 48;
     const H = padT + n * rowH + padB;
 
-    // x축 범위: 직전 실거래 대비 괴리율(%) — 실제 버블 위치만으로 정한다(0%는 항상 포함).
-    let lo = -4, hi = 4;
+    // x축 범위: 직전 실거래 대비 괴리율(%) — 실제 버블 위치만으로 정하고(0%는 항상 포함),
+    // 눈금은 5%(넓으면 10%) 단위의 안쪽 값에만 그린다.
+    let lo = 0, hi = 0;
     rows.forEach(r => (r.buckets || []).forEach(b => { if (b.gap < lo) lo = b.gap; if (b.gap > hi) hi = b.gap; }));
-    const tickStep = (hi - lo) > 34 ? 10 : 5;
-    lo = Math.floor((lo - 0.8) / tickStep) * tickStep;
-    hi = Math.ceil((hi + 0.8) / tickStep) * tickStep;
+    if (hi - lo < 10) { const mid = (hi + lo) / 2; lo = mid - 5; hi = mid + 5; }
+    lo -= 1.3; hi += 1.3;   // 버블 반지름이 잘리지 않을 만큼만 여백
+    const tickStep = (hi - lo) > 40 ? 10 : 5;
 
     const cntW = narrow ? 0 : 38;
     const padL = narrow ? 24 : Math.min(330, Math.max(215, Math.ceil(Math.max.apply(null, rows.map(r => textWidth(r.label, 12.5)).concat([0])) + cntW + 24)));
@@ -523,9 +524,11 @@
       const cy = narrow ? top + 32 : top + rowH / 2;
       const nameY = narrow ? top + 12 : cy + 4.5;
       // 단지명 (좁은 화면은 행 위쪽, 넓은 화면은 왼쪽 열) — 한 글자도 자르지 않는다
-      g += `<circle cx="${narrow ? 13 : 11}" cy="${(nameY - 4.2).toFixed(1)}" r="3.4" fill="${r.color || '#3182F6'}"/>`;
-      g += `<text x="${narrow ? 21 : padL - cntW - 10}" y="${nameY.toFixed(1)}" text-anchor="${narrow ? 'start' : 'end'}" font-size="${narrow ? 11.5 : 12.5}" font-weight="700" fill="#4E5968">${esc(r.label)}</text>`;
-      g += `<text x="${narrow ? W - 6 : padL - 8}" y="${(narrow ? nameY : cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8B95A1">${r.count === 0 ? '매물 0건' : num(r.count) + '건'}</text>`;
+      const nameW = textWidth(r.label, narrow ? 11.5 : 12.5);
+      const nameX = narrow ? 21 : padL - cntW - 10;
+      g += `<circle cx="${(narrow ? 13 : nameX - nameW - 9).toFixed(1)}" cy="${(nameY - 4.2).toFixed(1)}" r="3.4" fill="${r.color || '#3182F6'}"/>`;
+      g += `<text x="${nameX}" y="${nameY.toFixed(1)}" text-anchor="${narrow ? 'start' : 'end'}" font-size="${narrow ? 11.5 : 12.5}" font-weight="700" fill="#4E5968">${esc(r.label)}</text>`;
+      g += `<text x="${narrow ? W - 6 : padL - 8}" y="${(narrow ? nameY : cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8B95A1">${num(r.count)}건</text>`;
 
       if (!(r.buckets || []).length) {
         // 매물 0건 / 직전 실거래 없음 — 임의 값 대신 사실만 적는다
