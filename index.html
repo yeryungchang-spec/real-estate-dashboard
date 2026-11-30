@@ -239,7 +239,7 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.3.0"></script>
+<script src="indicators.js?v=3.4.0"></script>
 <script>
 (function () {
   'use strict';
@@ -886,82 +886,91 @@
   }
 
   function renderRegion() {
-    const regions = REGIONS.map(r => {
-      const list = ANAL.complexes.filter(a => a.region === r);
-      const ser = regionSeries(r);
-      const tot3y = ser.reduce((s, x) => s + x.count, 0);
-      const last3 = ser.slice(-3).reduce((s, x) => s + x.count, 0);
-      const avgScore = list.length ? list.reduce((s, a) => s + a.scores.improved.score, 0) / list.length : null;
-      const priced = ser.filter(x => x.price != null);
-      const first = priced[0] ? priced[0].price : null, last = priced[priced.length - 1] ? priced[priced.length - 1].price : null;
-      const chg = first && last ? ((last - first) / first) * 100 : null;
-      const unsold = DATA.macro.unsold.districts[r === '신길·보라매' ? '영등포구' : r === '우장산' ? '강서구' : '광명시'];
-      return { r, list, ser, tot3y, last3, avgScore, chg, unsold, last };
-    });
+    const META = { '신길·보라매': ['영등포구', '동작구'], '우장산': ['강서구'], '철산': ['광명시'] };
+    const scoreOf = (r) => {
+      const arr = ANAL.complexes.filter(a => a.region === r).map(a => a.scores.improved.score).filter(v => v != null);
+      return arr.length ? arr.reduce((x, y) => x + y, 0) / arr.length : null;
+    };
+    const lastComplexRegion = state.complexNo ? ((ANAL.complexes.find(c => String(c.complexNo) === String(state.complexNo)) || {}).region) : null;
+    const selected = REGIONS.includes(state.region) ? state.region : (REGIONS.includes(lastComplexRegion) ? lastComplexRegion : REGIONS[0]);
+    state.region = selected;
+    const list = ANAL.complexes.filter(a => a.region === selected);
+    const supply = DATA.macro.supply.byRegion || {};
+    const unsoldMap = (DATA.macro.unsold && DATA.macro.unsold.districts) || {};
+    const keys = META[selected] || [];
+    const units12 = keys.reduce((sum, k) => sum + ((supply[k] && supply[k].unitsNext12m) || 0), 0);
+    const units36 = keys.reduce((sum, k) => sum + ((supply[k] && supply[k].unitsNext36m) || 0), 0);
+    const unsold = keys.reduce((sum, k) => sum + ((unsoldMap[k] && unsoldMap[k].total) || 0), 0);
+    const medPrice = median(list.map(a => a.recentMan).filter(v => v != null));
+    const jeonseRatios = list.map(a => a.jeonse.ratioActual.ratioPct).filter(v => v != null);
+    const jeonseRatio = jeonseRatios.length ? median(jeonseRatios) : null;
+    const trades3 = list.reduce((sum, a) => sum + (a.liquidity.count3m || 0), 0);
+    const avgScore = scoreOf(selected);
+    const dds = list.map(a => a.fromPeakPct).filter(v => v != null);
+    const dd = dds.length ? median(dds) : null;
 
-    const priceSeries = regions.map((x, i) => ({
-      name: x.r, color: COLORS[x.r],
-      points: x.ser.map(p => ({ v: p.price })), tip: p => eok0(p.v)
-    }));
-    const barSeries = regions.map(x => ({ name: x.r, color: COLORS[x.r], points: x.ser.map(p => ({ v: p.count })) }));
-    const idxSeries = regions.map(x => {
-      const base = (x.ser.find(p => p.price != null) || {}).price;
-      return { name: x.r, color: COLORS[x.r], points: x.ser.map(p => ({ v: base && p.price != null ? (p.price / base) * 100 : null })), tip: p => p.v == null ? '' : (p.v - 100).toFixed(1) + '%' };
-    });
+    const chips = REGIONS.map(r => {
+      const sc = scoreOf(r);
+      return `<button class="chip ${r === selected ? 'on' : ''}" data-region="${esc(r)}" style="font-size:13px;padding:8px 14px">
+        <b style="color:${COLORS[r]}">●</b> ${esc(r)} <span style="color:#8B95A1">${sc == null ? '–' : sc.toFixed(1)}점</span></button>`;
+    }).join('');
 
-    const rows = ANAL.complexes.map(c => {
-      const L = c.view.listings || {}, base = c.recentMan;
-      if (!base) return null;
-      return { label: c.name, color: COLORS[c.region],
-        minMan: L.minAskMan, medMan: L.medianAskMan, maxMan: L.maxAskMan,
-        min: L.minAskMan != null ? ((L.minAskMan - base) / base) * 100 : null,
-        med: L.medianAskMan != null ? ((L.medianAskMan - base) / base) * 100 : null,
-        max: L.maxAskMan != null ? ((L.maxAskMan - base) / base) * 100 : null };
-    }).filter(r => r && (r.minMan || r.medMan || r.maxMan)).sort((a, b) => (a.med == null ? 999 : a.med) - (b.med == null ? 999 : b.med));
+    const spread = (L, base) => {
+      if (!base || L.minAskMan == null) return '<span style="color:#8B95A1;font-size:11.5px">호가 없음</span>';
+      const hiV = L.maxAskMan != null ? L.maxAskMan : L.minAskMan;
+      const lo = Math.min(L.minAskMan, base), hi = Math.max(hiV, base);
+      const span = Math.max(1, hi - lo);
+      const X = v => ((v - lo) / span) * 100;
+      return `<svg viewBox="0 0 100 14" preserveAspectRatio="none" style="width:112px;height:14px;vertical-align:middle" role="img" aria-label="호가 ${eok0(L.minAskMan)}~${eok0(hiV)}, 중위 ${eok0(L.medianAskMan)}, 직전 실거래 ${eok0(base)}">
+        <line x1="0" y1="7" x2="100" y2="7" stroke="#EEF1F5" stroke-width="4" stroke-linecap="round"/>
+        <line x1="${X(L.minAskMan).toFixed(1)}" y1="7" x2="${X(hiV).toFixed(1)}" y2="7" stroke="${COLORS[selected]}" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+        <circle cx="${X(base).toFixed(1)}" cy="7" r="2.6" fill="#191F28"/>
+        <circle cx="${X(L.medianAskMan != null ? L.medianAskMan : L.minAskMan).toFixed(1)}" cy="7" r="2.6" fill="${COLORS[selected]}"/>
+      </svg>`;
+    };
+
+    const rows = list.map(a => {
+      const L = a.view.listings || {};
+      const sup = a.listingSupply || {};
+      return `<tr>
+        <td style="font-weight:700"><span style="color:${COLORS[selected]}">●</span> ${esc(a.name)}</td>
+        <td class="num">${sup.listingCount == null ? '–' : num(sup.listingCount)}건 / ${sup.householdsOfType == null ? '–' : num(sup.householdsOfType)}세대${sup.ratioPct == null ? '' : ` (${sup.ratioPct.toFixed(1)}%)`}</td>
+        <td>${spread(L, a.recentMan)}</td>
+        <td class="num">${eok0(L.medianAskMan)}</td>
+        <td class="num">${num(a.liquidity.count3m)}건</td>
+        <td class="num">${pct(a.price3mPct)}</td>
+        <td class="num" style="font-weight:700;color:${scoreColor(a.scores.improved.score)}">${a.scores.improved.score == null ? '–' : a.scores.improved.score}</td>
+      </tr>`;
+    }).join('');
 
     return `
-    <div class="kpis">
-      ${regions.map(x => `<div class="kpi">
-        <div class="lbl">${x.r}</div>
-        <div class="val num">${x.avgScore == null ? '–' : x.avgScore.toFixed(1)}<span style="font-size:13px;color:#8B95A1"> 점</span></div>
-        <div class="sub">${x.list.length}개 단지 · 3년 ${num(x.tot3y)}건 · 최근 3개월 ${x.last3}건</div>
-        <div class="sub" style="margin-top:6px"><span class="pill ${cls(x.chg)}">3년 ${pct(x.chg)}</span> <span class="pill ${(x.unsold && x.unsold.total > 30) ? 'amber' : 'green'}">미분양 ${x.unsold ? x.unsold.total : '–'}호</span></div>
-      </div>`).join('')}
-      <div class="kpi">
-        <div class="lbl">읽는 법</div>
-        <div class="val num" style="font-size:17px;line-height:1.45;letter-spacing:0">권역 점수는 소속 단지 평균</div>
-        <div class="sub">점수가 높고 3년 상승률이 완만하면 실수요 안정권, 점수는 낮은데 상승률만 높으면 추격 위험 구간입니다.</div>
+    <section class="card">
+      <div class="card-h"><h2>권역 선택</h2><span class="hint">선택한 권역만 간단히 — 시장 전체 요약은 '전체', 5년 추이는 '추세' 탭</span></div>
+      <div class="chips">${chips}</div>
+      <div class="kpis" style="margin-top:16px">
+        ${kpi(`${selected} 매매 중위가`, eok0(medPrice), `${list.length}개 단지 · 최근 실거래 기준`)}
+        ${kpi('실거래 전세가율', jeonseRatio == null ? '–' : jeonseRatio + '%', '같은 기간(12개월) 매매·전세 실거래 중위')}
+        ${kpi('향후 12개월 입주', num(units12) + '세대', `36개월 ${num(units36)}세대 · ${keys.map(k => esc(k)).join('·')}`)}
+        ${kpi('미분양', num(unsold) + '호', unsold === 0 ? '해당 구 미분양 없음' : '관심권역 합계', unsold > 30 ? '#D97706' : '#059669')}
       </div>
-    </div>
+      <div class="stat-line" style="margin-top:10px">
+        <span>권역 평균 점수 <b>${avgScore == null ? '–' : avgScore.toFixed(1)}점</b></span>
+        <span>최근 3개월 거래 <b>${num(trades3)}건</b></span>
+        <span>3년 고점 대비 중위 <b>${pct(dd)}</b></span>
+        <span>${(() => { const g = gradeOf(avgScore); return `<span class="pill ${g.cls}">${g.label}</span>`; })()}</span>
+      </div>
+    </section>
+
+    <div class="card-h" style="margin:22px 0 10px"><h2 style="font-size:17px;font-weight:800">${esc(selected)} 단지 매력도</h2><span class="hint">클릭하면 단지 상세로 이동</span></div>
+    <div class="ccc">${list.map(a => complexCard(a)).join('')}</div>
 
     <section class="card" style="margin-top:20px">
-      <div class="card-h"><h2>권역별 월별 실거래가 (유사 평형 합산 중위가)</h2><span class="hint">2024.01~2026.11</span></div>
-      ${svgLine({ series: priceSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 300, fmtAxis: v => (v / 10000).toFixed(1) })}
-      <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${x.r}</span>`).join('')}</div>
-      <div class="guide"><b>이 그래프 보는 법</b> · 선이 우상향이면 그 권역 59㎡대 실거래 중위가가 오르는 중입니다. 전용 39㎡(래미안에스티움 최소평형)처럼 면적이 다른 타입은 권역 평균에서 제외했습니다. 세 선의 간격이 벌어지면 권역 간 가격 차가 커진 것이고, 최근 구간이 평평해지면 거래가 멈춘 '보합'으로 봅니다.</div>
-    </section>
-
-    <section class="card">
-      <div class="card-h"><h2>권역별 월별 거래량</h2><span class="hint">유사 평형 합산 건수</span></div>
-      ${svgBars({ series: barSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 200 })}
-      <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${x.r}</span>`).join('')}</div>
-      <div class="guide"><b>이 그래프 보는 법</b> · 막대가 길수록 그 달 계약이 많았다는 뜻입니다. 최근 3개월 막대가 2025년 같은 달보다 짧으면 거래가 식은 것이고, 길면 회복 국면입니다.</div>
-    </section>
-
-    <section class="card">
-      <div class="card-h"><h2>권역별 3년 가격 흐름 (2024.01 = 100)</h2><span class="hint">상승률 비교</span></div>
-      ${svgLine({ series: idxSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 260, refValue: 100, refLabel: '2024.01 = 100' })}
-      <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${esc(x.r)}</span>`).join('')}<span>— — 2024.01 = 100</span></div>
-      <div class="guide"><b>이 그래프 보는 법</b> · 100 위로 올라간 폭이 3년 상승률입니다. 120이면 3년간 +20%. 상승폭이 큰 권역은 이미 선반영됐을 수 있으니 <b>호가 괴리</b>와 함께 보세요.</div>
-    </section>
-
-    ${ratioRegionCard()}
-
-    <section class="card">
-      <div class="card-h"><h2>단지별 호가 괴리 비교</h2><span class="hint">직전 실거래 대비 %</span></div>
-      ${svgGapRows(rows, { rowH: 30 })}
-      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span>□ 최저 호가 · ● 중위 호가 · ■ 최고 호가</span></div>
-      <div class="guide"><b>이 그래프 보는 법</b> · 0% 왼쪽은 실거래보다 싼 호가, 오른쪽은 비싼 호가입니다. 중위가 0% 근처면 호가가 시세에 붙어 있어 협상 여지가 적고, 최저만 크게 왼쪽이면 급매 1~2건이 섞인 상태입니다.</div>
+      <div class="card-h"><h2>매물 분포 · 단지 비교</h2><span class="hint">${esc(selected)} ${list.length}개 단지 · 호가 범위와 직전 실거래 위치</span></div>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>단지</th><th>매물 / 평형 세대수</th><th>호가 범위</th><th>중위 호가</th><th>3개월 거래</th><th>3개월 가격</th><th>점수</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <div class="legend" style="margin-top:10px"><span><i style="background:#191F28;border-radius:999px"></i>직전 실거래</span><span><i style="background:${COLORS[selected]};border-radius:999px"></i>중위 호가</span><span>막대 = 최저~최고 호가</span></div>
+      <div class="guide"><b>이 탭에서 보는 것</b> · 선택한 권역의 요약(가격·전세가율·입주물량·미분양)과 소속 단지의 점수·매물 분포만 봅니다. 시장 전체 점수·7대 영역·전체 비교 차트는 <b>전체</b> 탭에, 5년 가격 추이와 매크로 이벤트는 <b>추세</b> 탭에 있습니다(중복 표시하지 않습니다).</div>
     </section>`;
   }
 
@@ -1412,13 +1421,23 @@
       if (!g) { g = { month: e.month, events: [] }; evGroups.push(g); }
       g.events.push(e);
     });
+    // 이벤트 월 전후 3개월 중위가 변화 — 여러 선의 값을 중위로 모으고, 거래 없는 달은 ±2개월 내 최근값으로 보완
+    const crossAt = (idx, dir) => {
+      for (let k = 0; k <= 2; k++) {
+        const j = idx + dir * k;
+        if (j < 0 || j >= MONTHS5.length) break;
+        const vals = series5Set.map(s => (s.points[j] ? s.points[j].v : null)).filter(v => v != null);
+        if (vals.length) return median(vals);
+      }
+      return null;
+    };
     evGroups.forEach((g, i) => {
       g.seq = i + 1;
       g.index = MONTHS5.indexOf(g.month);
-      const primary = series5Set[0] ? series5Set[0].points : [];
-      const p0 = primary[g.index] ? primary[g.index].v : null;
-      const p3 = primary[g.index + 3] ? primary[g.index + 3].v : null;
+      const p0 = crossAt(g.index, 0) != null ? crossAt(g.index, 0) : crossAt(g.index, -1);
+      const p3 = crossAt(g.index + 3, 1);
       g.forwardPct = (p0 != null && p3 != null && p0 > 0) ? ((p3 / p0) - 1) * 100 : null;
+      g.fromMonth = MONTHS5[Math.max(0, g.index)];
     });
     TREND_EV = { groups: evGroups };
     const markers = evGroups.filter(g => g.index >= 0).map(g => ({
@@ -1595,6 +1614,9 @@
     });
     const tm = document.getElementById('trendModeBox');
     if (tm) tm.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { state.trendMode = b.dataset.tm; render(); });
+    document.querySelectorAll('[data-region]').forEach(ch => ch.onclick = () => {
+      state.region = ch.getAttribute('data-region'); render();
+    });
     document.querySelectorAll('[data-pick]').forEach(ch => ch.onclick = () => {
       const no = ch.getAttribute('data-pick');
       const i = state.trendPick.indexOf(no);
@@ -1633,7 +1655,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.3.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.4.0', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};
