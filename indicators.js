@@ -278,18 +278,32 @@
   }
 
   /** 매물 대비 거래 비율: 최근 월평균 거래량 / 매물 수 × 100 (거래회전율과 별개 지표) */
+  /**
+   * 매물 대비 거래 비율 = 최근 월평균 거래량 ÷ 현재 매물 수 × 100.
+   *  - 매물 0건: 비율을 내지 않는다(품귀 상태 — '적체'로 표현하지 않는다).
+   *  - 매물 1건 이상·거래 0건: 비율은 0%지만 라벨을 '최근 3개월 무거래'로 따로 둔다.
+   */
   function listingToTradeRatio(opts) {
     var o = opts || {};
     var avgTrades = toNum(o.avgMonthlyTrades);
     var listings = toNum(o.avgListingCount);
+    var listingZero = listings != null && listings === 0;
+    var tradeZero = avgTrades != null && avgTrades === 0;
     var has = avgTrades != null && listings != null && listings > 0;
+    var statusLabel = has
+      ? (tradeZero ? '최근 3개월 무거래' : STATUS_LABEL.ok)
+      : (listingZero ? '매물 0건 — 산출 불가' : STATUS_LABEL.missing);
     return {
       ratioPct: has ? round((avgTrades / listings) * 100, 2) : null,
       avgMonthlyTrades: avgTrades,
       avgListingCount: listings,
+      listingZero: listingZero,
+      tradeZero: tradeZero,
       status: has ? STATUS.OK : STATUS.MISSING,
-      statusLabel: has ? STATUS_LABEL.ok : STATUS_LABEL.missing,
-      note: has ? null : '매물 수 또는 월평균 거래량 미확보',
+      statusLabel: statusLabel,
+      note: has
+        ? (tradeZero ? '매물은 있으나 최근 3개월 거래 0건 — 비율 0%는 수요 부재가 아니라 표본 부족일 수 있다' : null)
+        : (listingZero ? '현재 매물 0건(품귀) — 비율을 내지 않는다. 매물이 없는 상태로 소화 속도를 논할 수 없다.' : '매물 수 또는 월평균 거래량 미확보'),
       formula: '최근 월평균 거래량 / 매물 수 × 100'
     };
   }

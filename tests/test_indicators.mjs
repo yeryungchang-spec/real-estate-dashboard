@@ -849,3 +849,30 @@ test('매물 호가 배열 — 12개 단지 모두 개별 호가와 askPricesMan
     a.forEach(p => assert.ok(p > 0 && p < 400000, `${c.name} 호가 ${p}`));
   });
 });
+
+test('매물 대비 거래 비율 — 매물 0건은 산출 불가(품귀), 매물 1건+·거래 0건은 무거래로 구분한다', () => {
+  const zeroListings = I.listingToTradeRatio({ avgMonthlyTrades: 0.7, avgListingCount: 0 });
+  assert.equal(zeroListings.ratioPct, null);
+  assert.equal(zeroListings.listingZero, true);
+  assert.equal(zeroListings.status, 'missing');
+  assert.match(zeroListings.statusLabel, /매물 0건/);
+  assert.match(zeroListings.note, /품귀/);
+  assert.doesNotMatch(zeroListings.note, /적체|쌓였/);
+
+  const noTrades = I.listingToTradeRatio({ avgMonthlyTrades: 0, avgListingCount: 5 });
+  assert.equal(noTrades.ratioPct, 0);
+  assert.equal(noTrades.tradeZero, true);
+  assert.equal(noTrades.listingZero, false);
+  assert.equal(noTrades.status, 'ok');
+  assert.match(noTrades.statusLabel, /무거래/);
+
+  const normal = I.listingToTradeRatio({ avgMonthlyTrades: 2, avgListingCount: 5 });
+  assert.equal(normal.ratioPct, 40);
+  assert.equal(normal.tradeZero, false);
+  assert.equal(normal.statusLabel, '산출');
+
+  const missing = I.listingToTradeRatio({});
+  assert.equal(missing.ratioPct, null);
+  assert.equal(missing.listingZero, false);
+  assert.equal(missing.status, 'missing');
+});

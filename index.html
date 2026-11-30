@@ -580,19 +580,26 @@
 
   // ---------------------------------------------------------------- 매물 대비 거래 비율
   // 계산식: 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100 (indicators.js 의 a.listingToTrade)
+  // 매물 0건은 '품귀 — 산출 불가', 매물은 있는데 거래 0건은 '무거래'로 따로 표시한다.
   function ratioBand(lt) {
-    if (!lt || lt.ratioPct == null) return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
+    if (!lt) return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
+    const zeroListings = lt.listingZero === true || lt.avgListingCount === 0;
+    if (zeroListings) return { cls: 'gray', label: '품귀 · 산출 불가', color: '#CBD5E1' };
+    if (lt.ratioPct == null) return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
+    if (lt.tradeZero === true || lt.ratioPct === 0) return { cls: 'gray', label: '최근 3개월 무거래', color: '#94A3B8' };
     if (lt.ratioPct >= 10) return { cls: 'green', label: '소화 빠름', color: '#059669' };
     if (lt.ratioPct >= 5) return { cls: 'blue', label: '보통', color: '#3182F6' };
-    return { cls: 'amber', label: '매물 적체', color: '#D97706' };
+    return { cls: 'amber', label: '소화 느림', color: '#D97706' };
   }
   function ratioText(lt) {
+    if (lt && (lt.listingZero === true || lt.avgListingCount === 0)) return '–';
     return lt && lt.ratioPct != null ? lt.ratioPct.toFixed(1) + '%' : '–';
   }
   function ratioCounts(lt) {
     if (!lt || lt.avgListingCount == null) return '매물 수 미확보';
-    if (lt.avgListingCount === 0) return '매물 0건 · 산출 불가';
+    if (lt.listingZero === true || lt.avgListingCount === 0) return '매물 0건 · 산출 불가(품귀)';
     const m = lt.avgMonthlyTrades == null ? '–' : lt.avgMonthlyTrades.toFixed(1);
+    if (lt.tradeZero === true || lt.avgMonthlyTrades === 0) return `매물 ${num(lt.avgListingCount)}건 · 최근 3개월 거래 0건`;
     return `매물 ${num(lt.avgListingCount)}건 · 월 ${m}건`;
   }
 
@@ -600,9 +607,12 @@
     const rows = ANAL.complexes.map(a => ({ a, lt: a.listingToTrade, band: ratioBand(a.listingToTrade) }))
       .sort((x, y) => (y.lt && y.lt.ratioPct != null ? y.lt.ratioPct : -1) - (x.lt && x.lt.ratioPct != null ? x.lt.ratioPct : -1));
     const maxR = Math.max(10, ...rows.map(r => (r.lt && r.lt.ratioPct) || 0));
-    const fast = rows.filter(r => r.lt && r.lt.ratioPct != null && r.lt.ratioPct >= 10).length;
-    const stuck = rows.filter(r => r.lt && r.lt.ratioPct != null && r.lt.ratioPct < 5).length;
-    const noData = rows.filter(r => !r.lt || r.lt.ratioPct == null).length;
+    const live = rows.filter(r => r.lt && r.lt.avgListingCount > 0);
+    const fast = live.filter(r => r.lt.ratioPct != null && r.lt.ratioPct >= 10).length;
+    const slow = live.filter(r => r.lt.ratioPct != null && r.lt.ratioPct > 0 && r.lt.ratioPct < 5).length;
+    const noTrade = live.filter(r => r.lt.tradeZero === true || r.lt.ratioPct === 0).length;
+    const zeroListing = rows.filter(r => r.lt && (r.lt.listingZero === true || r.lt.avgListingCount === 0)).length;
+    const noData = rows.filter(r => !r.lt || (r.lt.ratioPct == null && !(r.lt.listingZero === true || r.lt.avgListingCount === 0))).length;
     const body = rows.map(r => {
       const p = r.lt && r.lt.ratioPct;
       const w = p == null ? 0 : Math.max(2, (p / maxR) * 100);
@@ -613,15 +623,19 @@
         <span class="rc">${esc(ratioCounts(r.lt))}</span>
       </div>`;
     }).join('');
-    const head = `12개 단지 중 <b>${fast}곳이 10% 이상</b>(매물 소화 빠름), <b>${stuck}곳은 5% 미만</b>(매물 적체)입니다.`
-      + (noData ? ` 매물 0건으로 비율을 낼 수 없는 ${noData}곳은 막대를 비했습니다.` : '');
+    const head = `매물이 있는 <b>${live.length}곳</b> 가운데 <b>${fast}곳이 10% 이상</b>(소화 빠름)`
+      + (slow ? `, <b>${slow}곳은 5% 미만</b>(소화 느림)` : '')
+      + (noTrade ? `, <b>${noTrade}곳은 최근 3개월 거래 0건</b>` : '')
+      + '.'
+      + (zeroListing ? ` 현재 매물이 <b>0건인 ${zeroListing}곳</b>은 비율을 내지 않고 <b>품귀 · 산출 불가</b>로 표시했습니다(매물이 쌓였다는 뜻이 아닙니다).` : '')
+      + (noData ? ` 매물 수를 확인하지 못한 ${noData}곳은 막대를 비웠습니다.` : '');
     return `
     <section class="card">
       <div class="card-h"><h2>매물 대비 거래 비율 — 매물이 얼마나 빨리 소화되는가</h2><span class="hint">최근 3개월 월평균 거래량 ÷ 현재 매물 수</span></div>
-      <p class="lede">${head} 막대가 길수록 매물이 빨리 팔리는 단지이고, 짧을수록 매물이 쌓여 있는 상태라 <b>매수자 입장에서 협상 여지가 큽니다</b>. 매물 수와 월평균 거래 건수를 오른쪽에 같이 적었으니 비율과 함께 보세요.</p>
+      <p class="lede">${head} 매물이 1건 이상 있는 단지에서 막대가 길수록 거래가 빨리 붙는 것이고, 짧을수록 소화가 느린 편입니다. <b>매물이 0건이면 품귀 상태이므로 비율을 내지 않고 '산출 불가'로 둡니다.</b> 매물 수와 월평균 거래 건수를 오른쪽에 같이 적었으니 비율과 함께 보세요.</p>
       <div class="rbars">${body}</div>
-      <div class="legend"><span><i style="background:#059669"></i>10% 이상 · 소화 빠름</span><span><i style="background:#3182F6"></i>5~10% · 보통</span><span><i style="background:#D97706"></i>5% 미만 · 매물 적체</span></div>
-      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. 10% 이상이면 매물이 빨리 소화되는 편, 5% 미만이면 매물이 쌓여 협상 여지가 큰 상태입니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요. 막대 길이는 단지 간 비교용으로, 가장 큰 값에 맞춰 늘렸습니다.</div>
+      <div class="legend"><span><i style="background:#059669"></i>10% 이상 · 소화 빠름</span><span><i style="background:#3182F6"></i>5~10% · 보통</span><span><i style="background:#D97706"></i>1건 이상·5% 미만 · 소화 느림</span><span><i style="background:#94A3B8"></i>최근 3개월 거래 0건</span><span><i style="background:#CBD5E1"></i>매물 0건 · 품귀(산출 불가)</span></div>
+      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. <b>매물이 실제로 있는 단지(1건 이상)에 한해</b> 10% 이상이면 소화가 빠른 편, 5% 미만이면 소화가 느린 편입니다. <b>현재 매물이 0건이면 품귀 상태이므로 비율을 내지 않고 '산출 불가'로 표시</b>하며, 매물이 쌓였다고 해석하지 않습니다. 매물은 있는데 최근 3개월 거래가 0건이면 비율은 0%지만 '무거래'로 따로 표시합니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요.</div>
     </section>`;
   }
 
@@ -1088,7 +1102,7 @@
       <p class="lede">점 하나가 <b>0.1억 단위로 묶인 호가대</b>이고, <b>거품이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 점을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명이 뜹니다. 직전 실거래선 왼쪽은 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
       ${svgAskBubbles(asks, base, '#3182F6', a.name)}
       <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span><span>매물 <b>${num(L.smallestDeal)}건</b></span><span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span><span>매물 대비 거래 <b>${ratioText(a.listingToTrade)}</b></span><span>거래회전율 <b>${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'}</b></span></div>
-      <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade))}). 10% 이상이면 매물 소화가 빠른 편, 5% 미만이면 매물이 쌓여 협상 여지가 큰 상태이고, 매물이 0건이면 비율을 내지 않고 '–'로 둡니다. 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
+      <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade))}). 10% 이상이면 소화가 빠른 편, 매물이 1건 이상인데 5% 미만이면 소화가 느린 편입니다. <b>매물이 0건이면 품귀 상태로 비율을 내지 않고 '산출 불가'로 두며, 매물이 쌓였다는 뜻이 아닙니다.</b> 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
     </section>
 
     <section class="card">
