@@ -12,11 +12,11 @@
       "approvedDate": "2010.07.26",
       "smallestType": {
         "label": "59㎡ (공급 85㎡)",
-        "exclusiveM2": 59,
-        "supplyM2": 85,
+        "exclusiveM2": 59.98,
+        "supplyM2": 85.22,
         "tab": "85㎡",
-        "exact": null,
-        "householdsOfType": null
+        "exact": "85.22/59.98㎡(전용률 70%)",
+        "householdsOfType": 97
       },
       "listings": {
         "totalDeal": 9,
@@ -136,7 +136,7 @@
         "supplyM2": 78,
         "tab": "78㎡",
         "exact": "78.82/59.78㎡",
-        "householdsOfType": null
+        "householdsOfType": 92
       },
       "listings": {
         "totalDeal": 100,

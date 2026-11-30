@@ -526,6 +526,7 @@
           isSwitched59: true,
           typeLabel: `${excM2}㎡ (공급 ${supM2}㎡)`,
           exclusiveM2: excM2,
+          householdsOfType: t.householdsOfType ?? null,
           dealCount: t.listings.smallestDeal,
           jeonseCount: t.listings.smallestJeonse,
           minAskMan: t.listings.minAskMan,
@@ -541,6 +542,7 @@
         isSwitched59: false,
         typeLabel: c.smallestType.label,
         exclusiveM2: c.smallestType.exclusiveM2,
+        householdsOfType: c.smallestType.householdsOfType ?? null,
         dealCount: c.listings.smallestDeal,
         jeonseCount: c.listings.smallestJeonse,
         minAskMan: c.listings.minAskMan,
@@ -568,6 +570,7 @@
       const last3 = (v.monthlyTrades2026 || []).slice(-3).reduce((s, m) => s + (m.count || 0), 0);
       const avg3m = last3 / 3;
       const turnoverPct = (v.dealCount > 0) ? (avg3m / v.dealCount * 100) : null;
+      const listingSharePct = (v.householdsOfType > 0 && v.dealCount != null) ? (v.dealCount / v.householdsOfType * 100) : null;
       const stockTurnoverPct = (c.households > 0) ? (avg3m / c.households * 100) : null;
       const pyeongPriceMan = (m_askOrTrade => m_askOrTrade && v.exclusiveM2 ? Math.round(m_askOrTrade / v.exclusiveM2 * 3.3058) : null)(v.minAskMan || v.recentTrade?.priceMan);
 
@@ -621,7 +624,7 @@
         }
       }
 
-      return { ...v, askGapPct, fromPeakPct, jeonsePct, jeonseRef, gapMan, trades2026, avg3m, turnoverPct, stockTurnoverPct, pyeongPriceMan, totalScore, scoreBreakdown: { scorePrice, scoreTrade, scoreJeonse, scoreSupply, scoreComp }, ret3m, ret6m, netRet6m, retYtd, mddPct, dealDelta };
+      return { ...v, askGapPct, fromPeakPct, jeonsePct, jeonseRef, gapMan, trades2026, avg3m, turnoverPct, listingSharePct, stockTurnoverPct, pyeongPriceMan, totalScore, scoreBreakdown: { scorePrice, scoreTrade, scoreJeonse, scoreSupply, scoreComp }, ret3m, ret6m, netRet6m, retYtd, mddPct, dealDelta };
     }
 
     function destroyCharts() {
@@ -647,7 +650,7 @@
             </div>
             <div class="ci-sub">
               <span>${c.region} · ${m.exclusiveM2}㎡</span>
-              <span>매물 ${m.dealCount ?? '-'} · 전세율 ${m.jeonsePct ? m.jeonsePct + '%' : '-'}</span>
+              <span>매물 ${m.dealCount ?? '-'}${m.listingSharePct != null ? ` (${m.listingSharePct.toFixed(1)}%)` : ''} · 전세율 ${m.jeonsePct ? m.jeonsePct + '%' : '-'}</span>
             </div>
           </div>
         `;
@@ -720,7 +723,7 @@
             <td class="${gapCls}">${m.askGapPct != null ? (m.askGapPct > 0 ? '+' : '') + m.askGapPct.toFixed(1) + '%' : '-'}</td>
             <td>${m.fromPeakPct != null ? m.fromPeakPct.toFixed(1) + '%' : '-'}</td>
             <td>${m.jeonsePct ? m.jeonsePct + '%' : '-'}<br><span style="font-size:10.5px;color:var(--muted)">갭 ${fmtEokShort(m.gapMan)}</span></td>
-            <td><strong>${m.dealCount ?? '-'}</strong>건<br><span style="font-size:10.5px;color:var(--muted)">단지전체 ${c.listings.totalDeal}</span></td>
+            <td><strong>${m.dealCount ?? '-'}</strong>건${m.listingSharePct != null ? ` <span style="font-size:11px;font-weight:700;color:${m.listingSharePct >= 15 ? 'var(--red)' : m.listingSharePct >= 8 ? 'var(--amber)' : 'var(--green)'};">(${m.listingSharePct.toFixed(1)}%)</span>` : ''}<br><span style="font-size:10.5px;color:var(--muted)">모수 ${m.householdsOfType ? m.householdsOfType + '세대' : '-'} · 전체 ${c.listings.totalDeal}</span></td>
             <td>${m.trades2026}건${m.trades2026 <= 3 ? ' <span title="표본 3건 이하 착시 주의">⚠️</span>' : ''}<br><span style="font-size:10.5px;color:var(--muted)">회전율 ${m.turnoverPct != null ? m.turnoverPct.toFixed(1) + '%' : '-'}</span></td>
           </tr>
         `;
@@ -835,7 +838,7 @@
                 <th data-sort="askGapPct">호가 괴리 ⇅</th>
                 <th data-sort="fromPeakPct">5년고점비 ⇅</th>
                 <th data-sort="jeonsePct">전세가율·갭 ⇅</th>
-                <th data-sort="dealCount">평형 매물 ⇅</th>
+                <th data-sort="listingSharePct">평형 매물·모수비율 ⇅</th>
                 <th data-sort="trades2026">26년 거래·회전율 ⇅</th>
               </tr>
             </thead>
@@ -1184,9 +1187,9 @@
             <div class="kpi-sub">전세 ${fmtEok(m.jeonseRef)} · 갭 ${fmtEokShort(m.gapMan)}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">기준평형 매물 수</div>
-            <div class="kpi-val">${m.dealCount ?? '-'}건</div>
-            <div class="kpi-sub">전세 ${m.jeonseCount ?? '-'}건 · 단지 전체 ${c.listings.totalDeal}건${m.dealDelta != null ? ` · 전일비 ${m.dealDelta > 0 ? '+' : ''}${m.dealDelta}` : ''}</div>
+            <div class="kpi-label">기준평형 매물 · 모수 비율</div>
+            <div class="kpi-val">${m.dealCount ?? '-'}건${m.listingSharePct != null ? ` <span style="font-size:15px;font-weight:700;color:${m.listingSharePct >= 15 ? 'var(--red)' : m.listingSharePct >= 8 ? 'var(--amber)' : 'var(--green)'};">(${m.listingSharePct.toFixed(1)}%)</span>` : ''}</div>
+            <div class="kpi-sub">해당 평형 ${m.householdsOfType ? m.householdsOfType + '세대' : '-'} 중 ${m.dealCount ?? '-'}건 · 전세 ${m.jeonseCount ?? '-'}건 · 전체 ${c.listings.totalDeal}건${m.dealDelta != null ? ` · 전일비 ${m.dealDelta > 0 ? '+' : ''}${m.dealDelta}` : ''}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">26년 거래 · 매물회전율</div>
