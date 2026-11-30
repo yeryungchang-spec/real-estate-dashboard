@@ -158,7 +158,9 @@
     .ci-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .ci-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ci-price { font-size: 12.5px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
-    .ci-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .ci-sub { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+    .ci-sub span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     /* Main Content */
     .main { flex: 1; min-width: 0; padding: 22px 26px 60px; max-width: 1380px; }
@@ -451,6 +453,7 @@
       .mobile-bar { display: flex; }
       .main { padding: 14px 14px 50px; }
       .charts-grid, .two-col, .sectors-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sim-result { grid-template-columns: 1fr; }
     }
     /* ===== v2 추가: 3단 탭 · 점수 패널 · 데이터 상태 ===== */
@@ -688,6 +691,13 @@
       return '<span class="st ' + cls + '">' + (SL[st] || st || '미확인') + '</span>';
     };
     const scoreCls = (v) => v == null ? '' : (v >= 65 ? 'buyer' : (v >= 50 ? 'neutral' : 'caution'));
+    const trimNum = (v, d) => isNum(v) ? String(Number(v.toFixed(d == null ? 2 : d))) : String(v);
+    const metricVal = (v, unit) => {
+      if (!isNum(v)) return '미수집';
+      if (unit === '%') return trimNum(v, 2) + '%';
+      if (unit === '세대' || unit === '년' || unit === '명') return Math.round(v).toLocaleString() + ' ' + unit;
+      return trimNum(v, 2) + (unit || '');
+    };
 
     // ------------------------------------------------------------ 데이터
     function refresh() {
@@ -1540,7 +1550,7 @@
                 <td><b>${f.label}</b>${f.proxy ? ' <span class="tag">대리</span>' : ''}</td>
                 <td>${f.weight}</td>
                 <td><b>${f.score == null ? '—' : f.score.toFixed(1)}</b></td>
-                <td class="sub-cell">${f.subs.map((s) => `${s.label}: ${s.value == null ? '<span class="muted">미수집</span>' : num(s.value, 2) + (s.unit || '')}${s.score == null ? '' : ' (' + s.score.toFixed(0) + ')'}`).join('<br>')}</td>
+                <td class="sub-cell">${f.subs.map((s) => `${s.label}: ${s.value == null ? '<span class="muted">미수집</span>' : metricVal(s.value, s.unit)}${s.score == null ? '' : ' (' + s.score.toFixed(0) + ')'}`).join('<br>')}</td>
                 <td>${stBadge(f.status)}</td>
               </tr>`).join('')}
           </tbody>
@@ -1746,11 +1756,11 @@
           <div class="complex-item ${active}" data-no="${c.complexNo}">
             <div class="ci-top">
               <div class="ci-name">${c.name}</div>
-              <div class="ci-price">${c.askMan ? eokShort(c.askMan) : '매물0'}</div>
+              <div class="ci-price">${c.askMan ? eokShort(c.askMan) : '호가없음'}</div>
             </div>
             <div class="ci-sub">
               <span>${c.region} · ${c.view.exclusiveM2 || '-'}㎡</span>
-              <span>매물 ${c.view.listings.dealCount == null ? '-' : c.view.listings.dealCount} · 호가전세 ${c.jeonseAsk.ratioPct == null ? '-' : c.jeonseAsk.ratioPct.toFixed(0) + '%'} · <b>${c.scores.improved.score}</b>점</span>
+              <span>매물 ${c.view.listings.dealCount == null ? '-' : c.view.listings.dealCount} · <b>${c.scores.improved.score}</b>점</span>
             </div>
           </div>`;
       }).join('');
