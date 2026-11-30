@@ -1,0 +1,2668 @@
+{
+  "updatedAt": "2026-11-30",
+  "source": "네이버페이 부동산 단지 페이지(new.land.naver.com/complexes/{complexNo}) 시세/실거래가·단지정보 탭. 시세는 한국부동산원(래미안에스티움 최소평형만 KB부동산), 실거래가는 국토교통부 2026.11 기준. 매물 수·호가는 단지정보 탭 면적별 정보(호가 기준). 금액 단위 만원.",
+  "noteSmallest": "smallestType은 해당 단지의 가장 작은 공급면적 평형. 전용 55㎡ 미만 평형이 최소인 단지(신길센트럴자이 52.95㎡, 힐스테이트클래시안 42.68㎡, 래미안에스티움 39.85㎡)는 전용 59㎡대 값을 type59에 함께 저장.",
+  "complexes": [
+    {
+      "complexNo": "27576",
+      "name": "보라매 e-편한세상",
+      "region": "신길·보라매",
+      "households": 386,
+      "approvedYear": 2010,
+      "approvedDate": "2010.07.26",
+      "smallestType": {
+        "label": "59㎡ (공급 85㎡)",
+        "exclusiveM2": 59,
+        "supplyM2": 85,
+        "tab": "85㎡",
+        "exact": null,
+        "householdsOfType": null
+      },
+      "listings": {
+        "totalDeal": 9,
+        "totalJeonse": 3,
+        "totalWolse": 3,
+        "smallestDeal": 1,
+        "smallestJeonse": 2,
+        "minAskMan": 143000,
+        "minJeonseAskMan": 73000
+      },
+      "valuation": {
+        "rebLowMan": 120000,
+        "rebHighMan": 139000,
+        "jeonseRatioText": "46~50%",
+        "jeonseRatioPct": 48
+      },
+      "recentTrade": {
+        "priceMan": 139000,
+        "date": "2026-10-22",
+        "floor": "9층"
+      },
+      "peakTrade": {
+        "priceMan": 139000,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 2,
+          "avgPriceMan": 119000,
+          "pricesMan": [
+            118000,
+            120000
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 129500,
+          "pricesMan": [
+            129500
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-06",
+          "count": 1,
+          "avgPriceMan": 130000,
+          "pricesMan": [
+            130000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 1,
+          "avgPriceMan": 126500,
+          "pricesMan": [
+            126500
+          ]
+        },
+        {
+          "month": "2026-10",
+          "count": 1,
+          "avgPriceMan": 139000,
+          "pricesMan": [
+            139000
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "시세탭 85㎡(전용59) 선택. 단지 전체 최근 실거래는 13억9,000(10/22,9층,85/59). 매물수는 단지 마커 요약(매매9/전세3/월세3), 최소평형 매물은 면적필터 후 목록 4건(매매1·전세2·월세1) 확인."
+    },
+    {
+      "complexNo": "12473",
+      "name": "보라매경남아너스빌",
+      "region": "신길·보라매",
+      "households": 669,
+      "approvedYear": 2005,
+      "approvedDate": "2005.08.12",
+      "smallestType": {
+        "label": "59㎡ (공급 78㎡)",
+        "exclusiveM2": 59,
+        "supplyM2": 78,
+        "tab": "78㎡",
+        "exact": "78.82/59.78㎡",
+        "householdsOfType": null
+      },
+      "listings": {
+        "totalDeal": 100,
+        "totalJeonse": 12,
+        "totalWolse": 0,
+        "smallestDeal": 22,
+        "smallestJeonse": 0,
+        "minAskMan": 130000,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 114000,
+        "rebHighMan": 127000,
+        "jeonseRatioText": "44%",
+        "jeonseRatioPct": 44
+      },
+      "recentTrade": {
+        "priceMan": 126500,
+        "date": "2026-07-07",
+        "floor": "3층"
+      },
+      "peakTrade": {
+        "priceMan": 127000,
+        "date": "2026-06"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 1,
+          "avgPriceMan": 113000,
+          "pricesMan": [
+            113000
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-05",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-06",
+          "count": 1,
+          "avgPriceMan": 127000,
+          "pricesMan": [
+            127000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 1,
+          "avgPriceMan": 126500,
+          "pricesMan": [
+            126500
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "단지정보 탭 78㎡: 공급78.82/전용59.78(76%), 92세대, 매물 매매22/전세0/월세0, 호가 13억~13억5,000. 2025.02 8억6,500 1건 계약취소 있어 제외. 단지 전체 최근 실거래 13억4,000(10/17,11층,106㎡)."
+    },
+    {
+      "complexNo": "120522",
+      "name": "e편한세상 영등포 아델포레",
+      "region": "신길·보라매",
+      "households": 859,
+      "approvedYear": 2020,
+      "approvedDate": "2020.07.28",
+      "smallestType": {
+        "label": "59㎡ (공급 82㎡)",
+        "exclusiveM2": 59,
+        "supplyM2": 82,
+        "tab": "82A㎡",
+        "exact": "82.72/59.96㎡",
+        "householdsOfType": 127
+      },
+      "listings": {
+        "totalDeal": 164,
+        "totalJeonse": 29,
+        "totalWolse": 17,
+        "smallestDeal": 24,
+        "smallestJeonse": 7,
+        "minAskMan": 147000,
+        "minJeonseAskMan": 64000
+      },
+      "valuation": {
+        "rebLowMan": 133000,
+        "rebHighMan": 147000,
+        "jeonseRatioText": "48~49%",
+        "jeonseRatioPct": 48.5
+      },
+      "recentTrade": {
+        "priceMan": 149800,
+        "date": "2026-10-16",
+        "floor": "8층"
+      },
+      "peakTrade": {
+        "priceMan": 149800,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 1,
+          "avgPriceMan": 140000,
+          "pricesMan": [
+            140000
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 1,
+          "avgPriceMan": 137000,
+          "pricesMan": [
+            137000
+          ]
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 136000,
+          "pricesMan": [
+            136000
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 1,
+          "avgPriceMan": 140000,
+          "pricesMan": [
+            140000
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 2,
+          "avgPriceMan": 145000,
+          "pricesMan": [
+            145000,
+            145000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 2,
+          "avgPriceMan": 146250,
+          "pricesMan": [
+            146000,
+            146500
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 1,
+          "avgPriceMan": 144500,
+          "pricesMan": [
+            144500
+          ]
+        },
+        {
+          "month": "2026-09",
+          "count": 1,
+          "avgPriceMan": 149000,
+          "pricesMan": [
+            149000
+          ]
+        },
+        {
+          "month": "2026-10",
+          "count": 1,
+          "avgPriceMan": 149800,
+          "pricesMan": [
+            149800
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "단지정보 82A: 매매24/전세7/월세0, 호가 매매 14억7,000~17억, 전세 6억4,000, 전세가율(호가기준) 38~44%. 시세탭 전세가율 48~49% 사용. 차트상 2021~22년 수준(11~12억)이 현재보다 낮아 5년 최고가는 2026년. 단지 전체 최근 실거래 15억7,500(10/30,5층,110㎡)."
+    },
+    {
+      "complexNo": "117792",
+      "name": "신길센트럴자이",
+      "region": "신길·보라매",
+      "households": 1008,
+      "approvedYear": 2021,
+      "approvedDate": "2021.04.13",
+      "smallestType": {
+        "label": "52㎡ (공급 79㎡)",
+        "exclusiveM2": 52.95,
+        "supplyM2": 79.59,
+        "tab": "79㎡",
+        "exact": "79.59/52.95㎡(전용률 67%)",
+        "householdsOfType": 18
+      },
+      "listings": {
+        "totalDeal": 198,
+        "totalJeonse": 127,
+        "totalWolse": 32,
+        "smallestDeal": 2,
+        "smallestJeonse": 1,
+        "minAskMan": 173000,
+        "minJeonseAskMan": 74000
+      },
+      "valuation": {
+        "rebLowMan": 155000,
+        "rebHighMan": 169000,
+        "jeonseRatioText": "38~39%",
+        "jeonseRatioPct": 38.5
+      },
+      "recentTrade": {
+        "priceMan": 169000,
+        "date": "2026-06-25",
+        "floor": "6층"
+      },
+      "peakTrade": {
+        "priceMan": 169000,
+        "date": "2026-06"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-05",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-06",
+          "count": 1,
+          "avgPriceMan": 169000,
+          "pricesMan": [
+            169000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "79㎡는 전용 52.95㎡로 59㎡ 미만 소형(18세대). 실거래 목록 전체 5건뿐(더보기 없음): 2026.06 16억9,000 / 2025.09 13억7,000 / 2025.05 12억6,250 / 2024.06 11억500 / 2021.05 10억5,000 → 5년 최고 16억9,000. 단지 전체 최근 실거래 18억(09/19,28층,85㎡). 59㎡대(83A/85B/85C)는 별도 평형이며 시세 별도.",
+      "type59": {
+        "tab": "83A㎡",
+        "exactSupplyExclusive": "83.94/59.98㎡(전용률 71%)",
+        "householdsOfType": 319,
+        "valuation": {
+          "rebLowMan": 167000,
+          "rebHighMan": 179000,
+          "jeonseRatioText": "43~44%",
+          "jeonseRatioPct": 43.5
+        },
+        "recentTrade": {
+          "priceMan": 180000,
+          "date": "2026-09-19",
+          "floor": "28층"
+        },
+        "peakTrade": {
+          "priceMan": 180000,
+          "date": "2026-09"
+        },
+        "listings": {
+          "smallestDeal": 45,
+          "smallestJeonse": 63,
+          "minAskMan": 170000,
+          "minJeonseAskMan": 78000,
+          "askJeonseRate": "42~50%"
+        },
+        "monthlyTrades2026": [
+          {
+            "month": "2026-01",
+            "count": 1,
+            "avgPriceMan": 169000,
+            "pricesMan": [
+              169000
+            ]
+          },
+          {
+            "month": "2026-02",
+            "count": 3,
+            "avgPriceMan": 157167,
+            "pricesMan": [
+              171500,
+              169000,
+              131000
+            ]
+          },
+          {
+            "month": "2026-03",
+            "count": 1,
+            "avgPriceMan": 169000,
+            "pricesMan": [
+              169000
+            ]
+          },
+          {
+            "month": "2026-04",
+            "count": 4,
+            "avgPriceMan": 168750,
+            "pricesMan": [
+              167000,
+              168000,
+              171000,
+              169000
+            ]
+          },
+          {
+            "month": "2026-05",
+            "count": 1,
+            "avgPriceMan": 166500,
+            "pricesMan": [
+              166500
+            ]
+          },
+          {
+            "month": "2026-06",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-07",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-08",
+            "count": 1,
+            "avgPriceMan": 179000,
+            "pricesMan": [
+              179000
+            ]
+          },
+          {
+            "month": "2026-09",
+            "count": 3,
+            "avgPriceMan": 178567,
+            "pricesMan": [
+              180000,
+              177700,
+              178000
+            ]
+          },
+          {
+            "month": "2026-10",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-11",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          }
+        ],
+        "note": "전용 59.98㎡ 319세대(방3/욕2). 2026.02 13억1,000 특이 저가 1건 포함."
+      }
+    },
+    {
+      "complexNo": "119377",
+      "name": "힐스테이트클래시안",
+      "region": "신길·보라매",
+      "households": 1476,
+      "approvedYear": 2020,
+      "approvedDate": "2020.12.29",
+      "smallestType": {
+        "label": "42㎡ (공급 62㎡)",
+        "exclusiveM2": 42.68,
+        "supplyM2": 62.45,
+        "tab": "62㎡",
+        "exact": "62.45/42.68㎡(전용률 68%)",
+        "householdsOfType": 65
+      },
+      "listings": {
+        "totalDeal": 327,
+        "totalJeonse": 218,
+        "totalWolse": 79,
+        "smallestDeal": 32,
+        "smallestJeonse": 0,
+        "minAskMan": 125000,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 99000,
+        "rebHighMan": 112000,
+        "jeonseRatioText": "50~51%",
+        "jeonseRatioPct": 50.5
+      },
+      "recentTrade": {
+        "priceMan": 114500,
+        "date": "2026-10-12",
+        "floor": "18층"
+      },
+      "peakTrade": {
+        "priceMan": 114500,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-05",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-06",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-07",
+          "count": 3,
+          "avgPriceMan": 106667,
+          "pricesMan": [
+            107500,
+            100000,
+            112500
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 1,
+          "avgPriceMan": 110000,
+          "pricesMan": [
+            110000
+          ]
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 1,
+          "avgPriceMan": 114500,
+          "pricesMan": [
+            114500
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "62㎡ 매물 매매32/전세0/월세12, 매매 호가 12억5,000~13억. 실거래 목록 2023.02부터(62㎡ 신축 초기). 단지 전체 최근 실거래 13억5,000(11/06,2층,85㎡)은 85A 특이거래와 일치.",
+      "type59": {
+        "tab": "85A㎡",
+        "exactSupplyExclusive": "85.08/59.91㎡(전용률 70%)",
+        "householdsOfType": 544,
+        "valuation": {
+          "rebLowMan": 158000,
+          "rebHighMan": 178000,
+          "jeonseRatioText": "45~46%",
+          "jeonseRatioPct": 45.5
+        },
+        "recentTrade": {
+          "priceMan": 178000,
+          "date": "2026-10-15",
+          "floor": "7층"
+        },
+        "peakTrade": {
+          "priceMan": 180000,
+          "date": "2026-08"
+        },
+        "listings": {
+          "smallestDeal": 135,
+          "smallestJeonse": 27,
+          "minAskMan": 172500,
+          "minJeonseAskMan": 80000,
+          "askJeonseRate": "43~48%"
+        },
+        "monthlyTrades2026": [
+          {
+            "month": "2026-01",
+            "count": 1,
+            "avgPriceMan": 161000,
+            "pricesMan": [
+              161000
+            ]
+          },
+          {
+            "month": "2026-02",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-03",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-04",
+            "count": 5,
+            "avgPriceMan": 165316,
+            "pricesMan": [
+              165000,
+              163000,
+              160080,
+              168500,
+              170000
+            ]
+          },
+          {
+            "month": "2026-05",
+            "count": 4,
+            "avgPriceMan": 161000,
+            "pricesMan": [
+              167000,
+              145000,
+              163000,
+              169000
+            ]
+          },
+          {
+            "month": "2026-06",
+            "count": 4,
+            "avgPriceMan": 170938,
+            "pricesMan": [
+              173000,
+              168500,
+              169250,
+              173000
+            ]
+          },
+          {
+            "month": "2026-07",
+            "count": 1,
+            "avgPriceMan": 174500,
+            "pricesMan": [
+              174500
+            ]
+          },
+          {
+            "month": "2026-08",
+            "count": 1,
+            "avgPriceMan": 180000,
+            "pricesMan": [
+              180000
+            ]
+          },
+          {
+            "month": "2026-09",
+            "count": 1,
+            "avgPriceMan": 178000,
+            "pricesMan": [
+              178000
+            ]
+          },
+          {
+            "month": "2026-10",
+            "count": 1,
+            "avgPriceMan": 178000,
+            "pricesMan": [
+              178000
+            ]
+          },
+          {
+            "month": "2026-11",
+            "count": 2,
+            "avgPriceMan": 154000,
+            "pricesMan": [
+              135000,
+              173000
+            ]
+          }
+        ],
+        "nov2026": "2026.11 13억5,000(2층,06일)은 시세 대비 이례적 저가(직전 대시보드에서도 제외 처리)",
+        "note": "전용 59㎡(319세대). 2026.04 12억8,000 1건 계약취소로 제외"
+      }
+    },
+    {
+      "complexNo": "109434",
+      "name": "래미안에스티움",
+      "region": "신길·보라매",
+      "households": 1722,
+      "approvedYear": 2017,
+      "approvedDate": "2017.04.12",
+      "smallestType": {
+        "label": "39㎡ (공급 60㎡)",
+        "exclusiveM2": 39.85,
+        "supplyM2": 60.41,
+        "tab": "60㎡",
+        "exact": "60.41/39.85㎡(전용률 66%)",
+        "householdsOfType": 8
+      },
+      "listings": {
+        "totalDeal": 550,
+        "totalJeonse": 49,
+        "totalWolse": 86,
+        "smallestDeal": 0,
+        "smallestJeonse": 0,
+        "minAskMan": null,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 97500,
+        "rebHighMan": 107500,
+        "jeonseRatioText": "47~51%",
+        "jeonseRatioPct": 49,
+        "source": "KB부동산(하위평균/상위평균)"
+      },
+      "recentTrade": {
+        "priceMan": 83500,
+        "date": "2024-10-19",
+        "floor": "10층"
+      },
+      "peakTrade": {
+        "priceMan": 83500,
+        "date": "2024-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-05",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-06",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "60㎡는 8세대뿐이고 2026년 거래 0건(최근 2024.10 8억3,500). 2021.04 9억2,700은 5년 창 밖. 59㎡대(85B)는 54세대로 훨씬 많아 type59 함께 수집. 단지 전체 최근 실거래 22억(11/20,13층,145㎡).",
+      "type59": {
+        "tab": "85B㎡",
+        "exactSupplyExclusive": "85.49/59.95㎡(전용률 70%)",
+        "householdsOfType": 54,
+        "valuation": {
+          "rebLowMan": 155000,
+          "rebHighMan": 170000,
+          "jeonseRatioText": "45~47%",
+          "jeonseRatioPct": 46
+        },
+        "recentTrade": {
+          "priceMan": 170000,
+          "date": "2026-05-08",
+          "floor": "9층"
+        },
+        "peakTrade": {
+          "priceMan": 170000,
+          "date": "2026-05"
+        },
+        "listings": {
+          "smallestDeal": 1,
+          "smallestJeonse": 1,
+          "minAskMan": 172000,
+          "minJeonseAskMan": 75000,
+          "askJeonseRate": "44%"
+        },
+        "monthlyTrades2026": [
+          {
+            "month": "2026-01",
+            "count": 1,
+            "avgPriceMan": 168300,
+            "pricesMan": [
+              168300
+            ]
+          },
+          {
+            "month": "2026-02",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-03",
+            "count": 1,
+            "avgPriceMan": 164500,
+            "pricesMan": [
+              164500
+            ]
+          },
+          {
+            "month": "2026-04",
+            "count": 1,
+            "avgPriceMan": 167000,
+            "pricesMan": [
+              167000
+            ]
+          },
+          {
+            "month": "2026-05",
+            "count": 1,
+            "avgPriceMan": 170000,
+            "pricesMan": [
+              170000
+            ]
+          },
+          {
+            "month": "2026-06",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-07",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-08",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-09",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-10",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          },
+          {
+            "month": "2026-11",
+            "count": 0,
+            "avgPriceMan": null,
+            "pricesMan": []
+          }
+        ]
+      }
+    },
+    {
+      "complexNo": "121788",
+      "name": "신길파크자이",
+      "region": "신길·보라매",
+      "households": 641,
+      "approvedYear": 2022,
+      "approvedDate": "2022.02.17",
+      "smallestType": {
+        "label": "59㎡ (공급 80㎡)",
+        "exclusiveM2": 59.97,
+        "supplyM2": 80.6,
+        "tab": "80A㎡",
+        "exact": "80.6/59.97㎡(전용률 74%)",
+        "householdsOfType": 54
+      },
+      "listings": {
+        "totalDeal": 125,
+        "totalJeonse": 113,
+        "totalWolse": 42,
+        "smallestDeal": 14,
+        "smallestJeonse": 4,
+        "minAskMan": 180000,
+        "minJeonseAskMan": 78000
+      },
+      "valuation": {
+        "rebLowMan": 155000,
+        "rebHighMan": 170000,
+        "jeonseRatioText": "45~47%",
+        "jeonseRatioPct": 46
+      },
+      "recentTrade": {
+        "priceMan": 161000,
+        "date": "2026-05-02",
+        "floor": "3층"
+      },
+      "peakTrade": {
+        "priceMan": 171000,
+        "date": "2026-04"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 1,
+          "avgPriceMan": 166000,
+          "pricesMan": [
+            166000
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 171000,
+          "pricesMan": [
+            171000
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 2,
+          "avgPriceMan": 162500,
+          "pricesMan": [
+            161000,
+            164000
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "80A 매물 매매14/전세4/월세2, 매매호가 18억(단일), 전세 7억8,000. 2025.06 계약취소 2건 제외. 단지 전체 최근 실거래 11억(2026.08.25,3층,82B㎡)은 동일면적 시세(15.5~17억)와 크게 벌어진 이례 거래로 확인 필요."
+    },
+    {
+      "complexNo": "117254",
+      "name": "보라매SK뷰",
+      "region": "신길·보라매",
+      "households": 1546,
+      "approvedYear": 2020,
+      "approvedDate": "2020.01.29",
+      "smallestType": {
+        "label": "59㎡ (공급 83㎡)",
+        "exclusiveM2": 59.98,
+        "supplyM2": 83.73,
+        "tab": "83A㎡",
+        "exact": "83.73/59.98㎡(전용률 72%)",
+        "householdsOfType": 203
+      },
+      "listings": {
+        "totalDeal": 270,
+        "totalJeonse": 4,
+        "totalWolse": 34,
+        "smallestDeal": 4,
+        "smallestJeonse": 0,
+        "minAskMan": 173000,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 155000,
+        "rebHighMan": 174000,
+        "jeonseRatioText": "43~44%",
+        "jeonseRatioPct": 43.5
+      },
+      "recentTrade": {
+        "priceMan": 171000,
+        "date": "2026-07-21",
+        "floor": "8층"
+      },
+      "peakTrade": {
+        "priceMan": 174500,
+        "date": "2026-05"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 1,
+          "avgPriceMan": 169200,
+          "pricesMan": [
+            169200
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 170500,
+          "pricesMan": [
+            170500
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 3,
+          "avgPriceMan": 171100,
+          "pricesMan": [
+            170500,
+            174500,
+            168300
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 2,
+          "avgPriceMan": 167000,
+          "pricesMan": [
+            169000,
+            165000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 1,
+          "avgPriceMan": 171000,
+          "pricesMan": [
+            171000
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "83A 매물 매매4/전세0/월세0, 호가 17억3,000~18억5,000. 5년 최고 17억4,500(2026.05.24,24층). 전세 매물은 단지 전체 4건뿐이며 59㎡엔 없음. 단지 전체 최근 실거래 20억9,500(10/14,14층,112㎡)."
+    },
+    {
+      "complexNo": "22555",
+      "name": "우장산 아이파크 e-편한세상",
+      "region": "우장산",
+      "households": 2517,
+      "approvedYear": 2008,
+      "approvedDate": "2008.01.08",
+      "smallestType": {
+        "label": "59㎡ (공급 79㎡)",
+        "exclusiveM2": 59.98,
+        "supplyM2": 79.93,
+        "tab": "79D㎡",
+        "exact": "79.93/59.98㎡(전용률 75%)",
+        "householdsOfType": 345
+      },
+      "listings": {
+        "totalDeal": 312,
+        "totalJeonse": 38,
+        "totalWolse": 49,
+        "smallestDeal": 15,
+        "smallestJeonse": 10,
+        "minAskMan": 139000,
+        "minJeonseAskMan": 73000
+      },
+      "valuation": {
+        "rebLowMan": 133000,
+        "rebHighMan": 143000,
+        "jeonseRatioText": "48%",
+        "jeonseRatioPct": 48
+      },
+      "recentTrade": {
+        "priceMan": 145000,
+        "date": "2026-11-14",
+        "floor": "14층"
+      },
+      "peakTrade": {
+        "priceMan": 149000,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 2,
+          "avgPriceMan": 133700,
+          "pricesMan": [
+            129900,
+            137500
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 2,
+          "avgPriceMan": 134450,
+          "pricesMan": [
+            134900,
+            134000
+          ]
+        },
+        {
+          "month": "2026-03",
+          "count": 1,
+          "avgPriceMan": 141500,
+          "pricesMan": [
+            141500
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 4,
+          "avgPriceMan": 138812,
+          "pricesMan": [
+            139500,
+            136000,
+            137000,
+            142750
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 3,
+          "avgPriceMan": 135500,
+          "pricesMan": [
+            132000,
+            135500,
+            139000
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 1,
+          "avgPriceMan": 143000,
+          "pricesMan": [
+            143000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 5,
+          "avgPriceMan": 141140,
+          "pricesMan": [
+            140500,
+            142500,
+            145000,
+            141000,
+            136700
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 4,
+          "avgPriceMan": 143000,
+          "pricesMan": [
+            141500,
+            143000,
+            142000,
+            145500
+          ]
+        },
+        {
+          "month": "2026-09",
+          "count": 2,
+          "avgPriceMan": 142250,
+          "pricesMan": [
+            141000,
+            143500
+          ]
+        },
+        {
+          "month": "2026-10",
+          "count": 3,
+          "avgPriceMan": 142333,
+          "pricesMan": [
+            138000,
+            149000,
+            140000
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 1,
+          "avgPriceMan": 145000,
+          "pricesMan": [
+            145000
+          ]
+        }
+      ],
+      "note": "79D 매물 매매15/전세10/월세5, 매매 호가 13억9,000~15억, 전세 7억3,000~8억(전세가율 49~58%). 2026.05 13억3,000 1건 계약취소 제외. 5년 차트상 2021.12(약 12억)보다 현재가 높아 최고가는 2026.10 14억9,000."
+    },
+    {
+      "complexNo": "103305",
+      "name": "강서힐스테이트",
+      "region": "우장산",
+      "households": 2603,
+      "approvedYear": 2015,
+      "approvedDate": "2015.08.19",
+      "smallestType": {
+        "label": "59㎡ (공급 82㎡)",
+        "exclusiveM2": 59.99,
+        "supplyM2": 82.13,
+        "tab": "82㎡",
+        "exact": "82.13/59.99㎡(전용률 73%)",
+        "householdsOfType": 530
+      },
+      "listings": {
+        "totalDeal": 374,
+        "totalJeonse": 50,
+        "totalWolse": 56,
+        "smallestDeal": 67,
+        "smallestJeonse": 10,
+        "minAskMan": 132000,
+        "minJeonseAskMan": 68000
+      },
+      "valuation": {
+        "rebLowMan": 134000,
+        "rebHighMan": 145000,
+        "jeonseRatioText": "49~51%",
+        "jeonseRatioPct": 50
+      },
+      "recentTrade": {
+        "priceMan": 146500,
+        "date": "2026-11-13",
+        "floor": "7층"
+      },
+      "peakTrade": {
+        "priceMan": 146500,
+        "date": "2026-11"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 4,
+          "avgPriceMan": 134000,
+          "pricesMan": [
+            132500,
+            140000,
+            139000,
+            124500
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 1,
+          "avgPriceMan": 140000,
+          "pricesMan": [
+            140000
+          ]
+        },
+        {
+          "month": "2026-03",
+          "count": 2,
+          "avgPriceMan": 138500,
+          "pricesMan": [
+            135000,
+            142000
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 4,
+          "avgPriceMan": 129375,
+          "pricesMan": [
+            135000,
+            135000,
+            117500,
+            130000
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 5,
+          "avgPriceMan": 137250,
+          "pricesMan": [
+            140000,
+            142500,
+            134750,
+            132000,
+            137000
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 2,
+          "avgPriceMan": 137500,
+          "pricesMan": [
+            135000,
+            140000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 3,
+          "avgPriceMan": 140333,
+          "pricesMan": [
+            142000,
+            138000,
+            141000
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 1,
+          "avgPriceMan": 143000,
+          "pricesMan": [
+            143000
+          ]
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 3,
+          "avgPriceMan": 134000,
+          "pricesMan": [
+            144000,
+            143000,
+            115000
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 1,
+          "avgPriceMan": 146500,
+          "pricesMan": [
+            146500
+          ]
+        }
+      ],
+      "note": "82㎡ 매물 매매67/전세10/월세11, 호가 매매 13억2,000~15억5,000, 전세 6억8,000~7억5,000(전세가율 44~57%). 저가 이상거래 포함: 2026.01 12억4,500(1층), 04 11억7,500(15층), 10 11억5,000(16층) — 시세보다 2~3억 낮아 특수관계/급매 가능성. 단지 전체 최근 실거래 18억(11/14,4층,184㎡)."
+    },
+    {
+      "complexNo": "131485",
+      "name": "우장산숲아이파크",
+      "region": "우장산",
+      "households": 576,
+      "approvedYear": 2022,
+      "approvedDate": "2022.12.01",
+      "smallestType": {
+        "label": "59㎡ (공급 81㎡)",
+        "exclusiveM2": 59.99,
+        "supplyM2": 81.7,
+        "tab": "81B㎡",
+        "exact": "81.7/59.99㎡(전용률 73%)",
+        "householdsOfType": 196
+      },
+      "listings": {
+        "totalDeal": 156,
+        "totalJeonse": 35,
+        "totalWolse": 106,
+        "smallestDeal": 78,
+        "smallestJeonse": 13,
+        "minAskMan": 137000,
+        "minJeonseAskMan": 75000
+      },
+      "valuation": {
+        "rebLowMan": 130000,
+        "rebHighMan": 140000,
+        "jeonseRatioText": "50~52%",
+        "jeonseRatioPct": 51
+      },
+      "recentTrade": {
+        "priceMan": 140000,
+        "date": "2026-10-24",
+        "floor": "6층"
+      },
+      "peakTrade": {
+        "priceMan": 140000,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 1,
+          "avgPriceMan": 126000,
+          "pricesMan": [
+            126000
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 3,
+          "avgPriceMan": 132667,
+          "pricesMan": [
+            136000,
+            127000,
+            135000
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 127500,
+          "pricesMan": [
+            127500
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 1,
+          "avgPriceMan": 139200,
+          "pricesMan": [
+            139200
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 1,
+          "avgPriceMan": 134500,
+          "pricesMan": [
+            134500
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 1,
+          "avgPriceMan": 135000,
+          "pricesMan": [
+            135000
+          ]
+        },
+        {
+          "month": "2026-10",
+          "count": 2,
+          "avgPriceMan": 138350,
+          "pricesMan": [
+            140000,
+            136700
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "81B 매물 매매78/전세13/월세39, 호가 매매 13억7,000~16억, 전세 7억5,000~8억(전세가율 47~58%). 81A/81C도 공급 81㎡대(전용 59.9)이며 81B가 최소면적 탭. 2023.06부터 거래 시작(준신축). 단지 전체 최근 실거래 15억3,000(10/29,2층,114㎡)."
+    },
+    {
+      "complexNo": "11337",
+      "name": "우장산 힐스테이트",
+      "region": "우장산",
+      "households": 2198,
+      "approvedYear": 2005,
+      "approvedDate": "2005.05.04",
+      "smallestType": {
+        "label": "59㎡ (공급 79㎡)",
+        "exclusiveM2": 59.98,
+        "supplyM2": 79.32,
+        "tab": "79㎡",
+        "exact": "79.32/59.98㎡(전용률 76%)",
+        "householdsOfType": 515
+      },
+      "listings": {
+        "totalDeal": 70,
+        "totalJeonse": 5,
+        "totalWolse": 8,
+        "smallestDeal": 6,
+        "smallestJeonse": 0,
+        "minAskMan": 139000,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 135000,
+        "rebHighMan": 150000,
+        "jeonseRatioText": "45~46%",
+        "jeonseRatioPct": 45.5
+      },
+      "recentTrade": {
+        "priceMan": 143500,
+        "date": "2026-11-02",
+        "floor": "10층"
+      },
+      "peakTrade": {
+        "priceMan": 154300,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 3,
+          "avgPriceMan": 131833,
+          "pricesMan": [
+            141500,
+            120000,
+            134000
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 5,
+          "avgPriceMan": 135600,
+          "pricesMan": [
+            140000,
+            132000,
+            139500,
+            120000,
+            146500
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 4,
+          "avgPriceMan": 138375,
+          "pricesMan": [
+            138500,
+            144000,
+            147000,
+            124000
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 1,
+          "avgPriceMan": 138000,
+          "pricesMan": [
+            138000
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-07",
+          "count": 3,
+          "avgPriceMan": 147667,
+          "pricesMan": [
+            150000,
+            149000,
+            144000
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 1,
+          "avgPriceMan": 145000,
+          "pricesMan": [
+            145000
+          ]
+        },
+        {
+          "month": "2026-09",
+          "count": 1,
+          "avgPriceMan": 149000,
+          "pricesMan": [
+            149000
+          ]
+        },
+        {
+          "month": "2026-10",
+          "count": 2,
+          "avgPriceMan": 153150,
+          "pricesMan": [
+            152000,
+            154300
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 1,
+          "avgPriceMan": 143500,
+          "pricesMan": [
+            143500
+          ]
+        }
+      ],
+      "note": "79㎡ 매물 매매6/전세0/월세2, 매매 호가 13억9,000~16억. 1층/2층 저가 거래(12억, 12억4,000) 포함. 5년 최고 15억4,300(2026.10.27,8층). 단지 전체 최근 실거래 17억1,000(11/19,14층,112㎡)."
+    },
+    {
+      "complexNo": "25901",
+      "name": "철산푸르지오하늘채",
+      "region": "철산",
+      "households": 1264,
+      "approvedYear": 2010,
+      "approvedDate": "2010.02.18",
+      "smallestType": {
+        "label": "59㎡ (공급 80㎡)",
+        "exclusiveM2": 59.97,
+        "supplyM2": 80.91,
+        "tab": "80B㎡",
+        "exact": "80.91/59.97㎡(전용률 74%)",
+        "householdsOfType": 146
+      },
+      "listings": {
+        "totalDeal": 246,
+        "totalJeonse": 7,
+        "totalWolse": 8,
+        "smallestDeal": 44,
+        "smallestJeonse": 0,
+        "minAskMan": 128000,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 108000,
+        "rebHighMan": 125000,
+        "jeonseRatioText": "49%",
+        "jeonseRatioPct": 49
+      },
+      "recentTrade": {
+        "priceMan": 126000,
+        "date": "2026-10-31",
+        "floor": "9층"
+      },
+      "peakTrade": {
+        "priceMan": 133500,
+        "date": "2026-10"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 2,
+          "avgPriceMan": 109000,
+          "pricesMan": [
+            105000,
+            113000
+          ]
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 120000,
+          "pricesMan": [
+            120000
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 1,
+          "avgPriceMan": 120000,
+          "pricesMan": [
+            120000
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 4,
+          "avgPriceMan": 126375,
+          "pricesMan": [
+            126000,
+            126000,
+            133500,
+            120000
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "80B 매물 매매44/전세0/월세2(3억/160), 매매 호가 12억8,000~13억5,000. 2026.06 12억3,000 1건 계약취소 제외. 80A도 전용 59.9㎡(별도 탭). 단지 전체 최근 실거래 14억5,000(11/06,9층,107㎡)."
+    },
+    {
+      "complexNo": "122487",
+      "name": "철산센트럴푸르지오",
+      "region": "철산",
+      "households": 798,
+      "approvedYear": 2021,
+      "approvedDate": "2021.02.26",
+      "smallestType": {
+        "label": "59㎡ (공급 81㎡)",
+        "exclusiveM2": 59.98,
+        "supplyM2": 81.29,
+        "tab": "81A㎡",
+        "exact": "81.29/59.98㎡(전용률 74%)",
+        "householdsOfType": 295
+      },
+      "listings": {
+        "totalDeal": 170,
+        "totalJeonse": 2,
+        "totalWolse": 2,
+        "smallestDeal": 99,
+        "smallestJeonse": 0,
+        "minAskMan": 141000,
+        "minJeonseAskMan": null
+      },
+      "valuation": {
+        "rebLowMan": 117000,
+        "rebHighMan": 136000,
+        "jeonseRatioText": "50~51%",
+        "jeonseRatioPct": 50.5
+      },
+      "recentTrade": {
+        "priceMan": 117000,
+        "date": "2026-03-19",
+        "floor": "2층"
+      },
+      "peakTrade": {
+        "priceMan": 130000,
+        "date": "2025-12"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-02",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-03",
+          "count": 1,
+          "avgPriceMan": 117000,
+          "pricesMan": [
+            117000
+          ]
+        },
+        {
+          "month": "2026-04",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-05",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-06",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-07",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-08",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-09",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-10",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-11",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        }
+      ],
+      "note": "81A 매물 매매99/전세0/월세0, 호가 14억1,000~15억. 2026년 81A 실거래는 3월 1건뿐(거래 침체). 5년 최고 13억(2025.12.30,20층). 단지 전체 최근 실거래 15억3,000(10/07,2층,107㎡). 81B도 전용 59.9㎡ 별도 탭."
+    },
+    {
+      "complexNo": "127424",
+      "name": "철산역 롯데캐슬&SK뷰 클래스티지",
+      "region": "철산",
+      "households": 1313,
+      "approvedYear": 2022,
+      "approvedDate": "2022.03.23",
+      "smallestType": {
+        "label": "59㎡ (공급 82㎡)",
+        "exclusiveM2": 59.98,
+        "supplyM2": 82.74,
+        "tab": "82A㎡",
+        "exact": "82.74/59.98㎡(전용률 72%)",
+        "householdsOfType": 483
+      },
+      "listings": {
+        "totalDeal": 125,
+        "totalJeonse": 5,
+        "totalWolse": 6,
+        "smallestDeal": 59,
+        "smallestJeonse": 4,
+        "minAskMan": 142000,
+        "minJeonseAskMan": 72000
+      },
+      "valuation": {
+        "rebLowMan": 130000,
+        "rebHighMan": 149000,
+        "jeonseRatioText": "47~48%",
+        "jeonseRatioPct": 47.5
+      },
+      "recentTrade": {
+        "priceMan": 149500,
+        "date": "2026-11-23",
+        "floor": "21층"
+      },
+      "peakTrade": {
+        "priceMan": 149500,
+        "date": "2026-11"
+      },
+      "monthlyTrades2026": [
+        {
+          "month": "2026-01",
+          "count": 7,
+          "avgPriceMan": 134386,
+          "pricesMan": [
+            135000,
+            136000,
+            134000,
+            139500,
+            138000,
+            130000,
+            128200
+          ]
+        },
+        {
+          "month": "2026-02",
+          "count": 5,
+          "avgPriceMan": 137760,
+          "pricesMan": [
+            138800,
+            140000,
+            140000,
+            130000,
+            140000
+          ]
+        },
+        {
+          "month": "2026-03",
+          "count": 0,
+          "avgPriceMan": null,
+          "pricesMan": []
+        },
+        {
+          "month": "2026-04",
+          "count": 1,
+          "avgPriceMan": 141000,
+          "pricesMan": [
+            141000
+          ]
+        },
+        {
+          "month": "2026-05",
+          "count": 6,
+          "avgPriceMan": 136800,
+          "pricesMan": [
+            143000,
+            127000,
+            137000,
+            138300,
+            139000,
+            136500
+          ]
+        },
+        {
+          "month": "2026-06",
+          "count": 3,
+          "avgPriceMan": 144000,
+          "pricesMan": [
+            143000,
+            147000,
+            142000
+          ]
+        },
+        {
+          "month": "2026-07",
+          "count": 2,
+          "avgPriceMan": 140500,
+          "pricesMan": [
+            140000,
+            141000
+          ]
+        },
+        {
+          "month": "2026-08",
+          "count": 1,
+          "avgPriceMan": 149000,
+          "pricesMan": [
+            149000
+          ]
+        },
+        {
+          "month": "2026-09",
+          "count": 1,
+          "avgPriceMan": 149500,
+          "pricesMan": [
+            149500
+          ]
+        },
+        {
+          "month": "2026-10",
+          "count": 2,
+          "avgPriceMan": 147650,
+          "pricesMan": [
+            147300,
+            148000
+          ]
+        },
+        {
+          "month": "2026-11",
+          "count": 1,
+          "avgPriceMan": 149500,
+          "pricesMan": [
+            149500
+          ]
+        }
+      ],
+      "note": "82A 매물 매매59/전세4/월세3, 호가 매매 14억2,000~15억5,000, 전세 7억2,000~7억3,000(전세가율 46~51%). 2026.05 12억7,000(1층) 저가 1건 포함. 5년 최고 14억9,500(2026.09·11)."
+    }
+  ],
+  "macro": {
+    "updatedAt": "2026-11-30",
+    "overallVerdict": {
+      "signal": "관망 · 선별 급매 협상",
+      "tone": "neutral",
+      "summary": "서울 거래량이 상반기 월평균 대비 37.8% 급감하고 매수우위지수(51.1)가 연중 최저로 꺾여 매도자 우위가 무너졌습니다. 다만 전세(94주 연속 상승)와 15억 이하 실수요(경매 낙찰가율 103.6%)가 하방을 받치고 있어, 호가를 추격하지 말고 거래가 멈춘 단지의 급매·저층 외 급매물을 5~8% 협상해 잡는 구간입니다."
+    },
+    "sectors": [
+      {
+        "id": 1,
+        "title": "① 시장의 방향",
+        "status": "buyer",
+        "badge": "매수자 협상 우위 전환",
+        "verdict": "서울 전체 거래량 급감 + 매물 증가 전환 + 매수우위지수 연중 최저(51.1)로 '매수자 협상 여지' 국면입니다. 다만 일부 단지는 거래 없이 신고가만 찍히는 '고가 착시'가 섞여 있어 호가 추격은 금물입니다.",
+        "sourceTag": "한국부동산원(표본 11.23) · KB부동산(11.29) · 국토부(계약일 기준, 30일 신고유예)",
+        "metrics": [
+          {
+            "label": "서울 매매가격지수(주간)",
+            "value": "+0.01%",
+            "sub": "94주 최소 상승 · 동작/영등포 -0.01% 하락전환"
+          },
+          {
+            "label": "서울 매수우위지수(KB)",
+            "value": "51.1",
+            "sub": "연중 최저 (100 미만 매수우위 · 강남 45.1 / 강북 58.0)"
+          },
+          {
+            "label": "서울 아파트 거래량(10월)",
+            "value": "4,048건",
+            "sub": "상반기 월평균(6,513건) 대비 -37.8% · 11월 잠정 1,881건"
+          },
+          {
+            "label": "서울 매매 매물(주간)",
+            "value": "83,087건",
+            "sub": "전주 대비 +784건(+1.0%) 증가 전환 · 전년비 +23.9%"
+          },
+          {
+            "label": "서울 경매 낙찰률(11.4주)",
+            "value": "15.6%",
+            "sub": "전주(34.8%) 대비 -19.2%p 급락 · 15억 이하 낙찰가율 103.6%"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "② 공급과 수요",
+        "status": "caution",
+        "badge": "서울 입주 가뭄 · 악성 미분양 주의",
+        "verdict": "서울은 11월 입주 488가구로 입주 가뭄이 극심해 공급 부족이 집값 하방을 받칩니다. 반면 전국 미분양(6.74만 호) 중 준공 후 악성 미분양이 40.9%(2.75만 호)에 달해 외곽·비선호 단지는 피해야 합니다.",
+        "sourceTag": "국토부 '26.10월 주택통계(11.30 공표 · 월간 지연) · 직방 · 건산연",
+        "metrics": [
+          {
+            "label": "서울 11월 입주 물량",
+            "value": "488가구",
+            "sub": "전년비 입주 가뭄 지속 · 소규모 3개 단지만 입주"
+          },
+          {
+            "label": "수도권 2027 입주 예정",
+            "value": "상 5.0만 / 하 7.2만",
+            "sub": "27년 하반기 일시 숨통 후 2028년 다시 감소 전망"
+          },
+          {
+            "label": "수도권 인허가·착공(10월)",
+            "value": "1.33만 / 1.40만호",
+            "sub": "인허가 -0.1% · 착공 +37.8%(전년동월비)"
+          },
+          {
+            "label": "일반 vs 준공후 미분양",
+            "value": "3.99만 / 2.75만호",
+            "sub": "총 67,412호 중 악성(준공후) 비중 40.9% (10월말 확정)"
+          },
+          {
+            "label": "강서구 순이동(최근 1년)",
+            "value": "-2,651명",
+            "sub": "인구 순유출 지속 · 동작/영등포는 실수요 유입"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "③ 전세와 매매의 관계",
+        "status": "neutral",
+        "badge": "전세 강세가 하방 지지",
+        "verdict": "서울 전세는 94주 연속 상승(전세수급지수 173.2 공급부족) 중이라, 최근 전세가율 상승은 매매가 폭락보다 '전세 수요 강세' 때문입니다. 관심단지 59㎡ 전세가율 48~52%대는 하방 경직성이 있는 편입니다.",
+        "sourceTag": "KB부동산(11.29) · 국토부 실거래(해제 제외) · 네이버부동산",
+        "metrics": [
+          {
+            "label": "서울 전세가격지수(주간)",
+            "value": "+0.14%~+0.16%",
+            "sub": "94주 연속 상승 · 2027년 전세 +4.5% > 매매 +2.0% 전망"
+          },
+          {
+            "label": "KB 서울 전세수급지수",
+            "value": "173.2",
+            "sub": "100 초과 공급 부족 · 강북 176.0 / 강남 170.7"
+          },
+          {
+            "label": "권역별 전세가율(12개월)",
+            "value": "44.3% ~ 52.5%",
+            "sub": "광명 52.5% · 영등포 49.2% · 강서 46.7% · 동작 44.3%"
+          },
+          {
+            "label": "전세가율 상승 원인 판독",
+            "value": "전세 수요 강세형",
+            "sub": "매매 보합 속 전세 매물 감소로 실거주·갭 하방 지지"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "④ 매수 적정 가격",
+        "status": "caution",
+        "badge": "5년 고점권 · 급매만 선별",
+        "verdict": "15개 관심단지 중 13곳이 2026년 들어 5년 최고가를 경신한 고점 구간입니다. 최저 호가가 직전 실거래가와 비슷하거나 더 높게 버티고 있어, 정상 호가 매수보다 저평가·매물적체 단지의 5% 이상 할인 급매만 노려야 합니다.",
+        "sourceTag": "네이버페이 부동산(11.30) · 국토부 실거래 5년 이력(해제 제외)",
+        "metrics": [
+          {
+            "label": "5년 최고가 대비 위치",
+            "value": "13/15곳 고점권",
+            "sub": "2021~22년 고점을 2026년에 돌파 · 철산센트럴만 -10%"
+          },
+          {
+            "label": "59㎡ 최저 호가 평균",
+            "value": "14.5억 원대",
+            "sub": "우장산 13.2~13.9억 · 철산 12.8~14.2억 · 신길 17~18억"
+          },
+          {
+            "label": "이상 저가 거래 주의",
+            "value": "8개 단지 포착",
+            "sub": "클래시안 13.5억(2층), 강서힐스 11.5억 등 특수·저층 제외 필수"
+          },
+          {
+            "label": "대장 대비 갭(59㎡)",
+            "value": "보라매SK뷰 17.3억",
+            "sub": "신길·보라매 대장 대비 경남아너스빌 4.3억, 아델포레 2.6억 저렴"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "⑤ 입지와 단지 경쟁력",
+        "status": "neutral",
+        "badge": "우장산·클래스티지 환금성 최상",
+        "verdict": "환금성(59㎡ 연간 거래량)은 클래스티지(29건)·우장산아이파크(28건)·강서힐스(26건)가 압도적입니다. 반면 철산센트럴푸르지오는 59㎡ 매물이 99개나 쌓였는데 올해 거래가 단 1건뿐이라 출구(환금성) 주의가 필요합니다.",
+        "sourceTag": "네이버페이 부동산(11.30) · 2026년 1~11월 59㎡ 실거래 누적",
+        "metrics": [
+          {
+            "label": "직주근접 핵심축",
+            "value": "여의도·마곡·강남",
+            "sub": "신길·보라매(여의도 10분) · 우장산(마곡 10분) · 철산(구디/강남)"
+          },
+          {
+            "label": "최고 환금성(26년 59㎡)",
+            "value": "26~29건/년",
+            "sub": "철산클래스티지(29) · 우장산아이파크(28) · 강서힐스(26)"
+          },
+          {
+            "label": "환금성 경계 단지",
+            "value": "철산센트럴푸르지오",
+            "sub": "59㎡ 매물 99건 적체 vs 올해 거래 1건(회전율 최하)"
+          },
+          {
+            "label": "준신축 대단지(2020~22)",
+            "value": "6개 단지",
+            "sub": "아델포레·클래시안·보라매SK뷰·신길파크·우장산숲·클래스티지"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "⑥ 금융 및 거시경제",
+        "status": "caution",
+        "badge": "금리 3.25%·부담지수 고점",
+        "verdict": "기준금리 3.25% 인상과 주담대 5%대 진입으로 서울 K-HAI(185.3)·PIR(10.4~12배)이 한계치에 닿아 추격 매수가 어렵습니다. 다만 요령 님 조건(부모님 4억+합산소득 1.25억+대출 2~3억)으로는 DSR 40% 내 여유롭게 감당 가능합니다.",
+        "sourceTag": "한국은행(11.28) · 5대 은행(11.30) · 국토부 주거실태 · 건산연",
+        "metrics": [
+          {
+            "label": "한국은행 기준금리",
+            "value": "3.25%",
+            "sub": "11.28 인상 · 고정형 주담대 평균 5.11% (5대은행 4.33~6.60%)"
+          },
+          {
+            "label": "은행채 5년물 금리",
+            "value": "4.059%",
+            "sub": "혼합형/주기형 주담대 산정 기준 상승 압력"
+          },
+          {
+            "label": "가계신용 / 주담대 잔액",
+            "value": "2,030.5조 / 1,202.3조",
+            "sub": "3분기 가계신용 +9.8조 · 주담대 비중 63.4%"
+          },
+          {
+            "label": "서울 K-HAI / PIR",
+            "value": "185.3 / 10.4~12.0배",
+            "sub": "주택구입부담지수 전국 평균의 약 3배 (매수 체력 소진)"
+          },
+          {
+            "label": "요령님 DSR 한도(3단계)",
+            "value": "3억 가능(월 163만)",
+            "sub": "합산 1.25억 · 5년주기형(5.1%) 30년 기준 연소득 5,050만+ 필요"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "⑦ 투자 위험 지표",
+        "status": "neutral",
+        "badge": "규제·선순위·등기 사전 점검",
+        "verdict": "현재 동작·영등포·강서·광명 일반 아파트는 토지거래허가구역이 아니어서 실거주 의무 없이 거래 가능하나, 대출 규제(스트레스 DSR 3단계)와 전세 승계 시 보증금 반환·선순위 근저당, 그리고 저층/특수거래 착시만 피하면 치명적 리스크는 낮습니다.",
+        "sourceTag": "국토부·서울시·경기도 규제현황(2026.11) · 실전 계약 체크리스트",
+        "metrics": [
+          {
+            "label": "토지거래허가구역 여부",
+            "value": "해당 없음(일반)",
+            "sub": "동작·영등포·강서·광명 일반 아파트 자유 거래 (강남3구/용산 중심)"
+          },
+          {
+            "label": "스트레스 DSR 3단계",
+            "value": "+1.2%p ~ +3.0%p",
+            "sub": "수도권 5년 주기형(+1.2%p) 선택 시 대출 한도 방어 유리"
+          },
+          {
+            "label": "계약 전 필수 등기 점검",
+            "value": "근저당·가압류·선순위",
+            "sub": "잔금 당일 말소 조건 특약 & 임대차 승계 시 보증금 반환 여력 확인"
+          },
+          {
+            "label": "건물·관리비 리스크",
+            "value": "2005~2010년식 주의",
+            "sub": "경남아너스빌(05)·우장산힐스(05)·하늘채(10) 장기수선충당금/누수 확인"
+          }
+        ]
+      }
+    ],
+    "comboSignals": [
+      {
+        "pattern": "매물 ↑ + 거래량 ↓",
+        "meaning": "매수자에게 협상 여지 생김",
+        "active": true,
+        "note": "현재 서울 전체(매물 +1.0%·거래 -37.8%) 및 철산/우장산 다수 단지 해당"
+      },
+      {
+        "pattern": "가격 ↑ + 거래량 ↓",
+        "meaning": "일부 고가 거래 착시 주의",
+        "active": true,
+        "note": "신길·보라매 일부 단지(월 0~1건 거래 속 호가만 고점 유지)"
+      },
+      {
+        "pattern": "가격 ↓ + 거래량 ↑",
+        "meaning": "저가 매수세 유입 가능성",
+        "active": false,
+        "note": "아직 본격 출현 전 — 급매 소진 시점 주시"
+      },
+      {
+        "pattern": "가격 ↑ + 거래량 ↑",
+        "meaning": "본격 상승장 진입",
+        "active": false,
+        "note": "상반기(4~5월) 이후 꺾인 상태"
+      }
+    ],
+    "districtVolumes": {
+      "months": [
+        "26.01",
+        "26.02",
+        "26.03",
+        "26.04",
+        "26.05",
+        "26.06",
+        "26.07",
+        "26.08",
+        "26.09",
+        "26.10",
+        "26.11(잠정)"
+      ],
+      "seoul": [
+        5353,
+        5744,
+        5480,
+        8588,
+        8611,
+        5300,
+        5483,
+        3538,
+        3186,
+        4048,
+        1881
+      ],
+      "yeongdeungpo": [
+        264,
+        313,
+        261,
+        394,
+        312,
+        256,
+        252,
+        143,
+        126,
+        153,
+        72
+      ],
+      "gangseo": [
+        365,
+        395,
+        356,
+        604,
+        571,
+        369,
+        391,
+        260,
+        258,
+        274,
+        147
+      ],
+      "gwangmyeong": [
+        353,
+        300,
+        333,
+        421,
+        409,
+        233,
+        294,
+        180,
+        149,
+        167,
+        102
+      ],
+      "h1Avg": {
+        "seoul": 6513,
+        "yeongdeungpo": 300,
+        "gangseo": 443,
+        "gwangmyeong": 342
+      }
+    },
+    "unsold": {
+      "baseDate": "2026-10 말 (11.30 공표)",
+      "normal": 39867,
+      "afterCompletion": 27545,
+      "total": 67412
+    }
+  },
+  "history": [
+    {
+      "date": "2026-11-30",
+      "complexes": {
+        "27576": {
+          "smallestDeal": 1,
+          "totalDeal": 9,
+          "minAskMan": 143000,
+          "minJeonseAskMan": 73000
+        },
+        "12473": {
+          "smallestDeal": 22,
+          "totalDeal": 100,
+          "minAskMan": 130000,
+          "minJeonseAskMan": null
+        },
+        "120522": {
+          "smallestDeal": 24,
+          "totalDeal": 164,
+          "minAskMan": 147000,
+          "minJeonseAskMan": 64000
+        },
+        "117792": {
+          "smallestDeal": 2,
+          "totalDeal": 198,
+          "minAskMan": 173000,
+          "minJeonseAskMan": 74000
+        },
+        "119377": {
+          "smallestDeal": 32,
+          "totalDeal": 327,
+          "minAskMan": 125000,
+          "minJeonseAskMan": null
+        },
+        "109434": {
+          "smallestDeal": 0,
+          "totalDeal": 550,
+          "minAskMan": null,
+          "minJeonseAskMan": null
+        },
+        "121788": {
+          "smallestDeal": 14,
+          "totalDeal": 125,
+          "minAskMan": 180000,
+          "minJeonseAskMan": 78000
+        },
+        "117254": {
+          "smallestDeal": 4,
+          "totalDeal": 270,
+          "minAskMan": 173000,
+          "minJeonseAskMan": null
+        },
+        "22555": {
+          "smallestDeal": 15,
+          "totalDeal": 312,
+          "minAskMan": 139000,
+          "minJeonseAskMan": 73000
+        },
+        "103305": {
+          "smallestDeal": 67,
+          "totalDeal": 374,
+          "minAskMan": 132000,
+          "minJeonseAskMan": 68000
+        },
+        "131485": {
+          "smallestDeal": 78,
+          "totalDeal": 156,
+          "minAskMan": 137000,
+          "minJeonseAskMan": 75000
+        },
+        "11337": {
+          "smallestDeal": 6,
+          "totalDeal": 70,
+          "minAskMan": 139000,
+          "minJeonseAskMan": null
+        },
+        "25901": {
+          "smallestDeal": 44,
+          "totalDeal": 246,
+          "minAskMan": 128000,
+          "minJeonseAskMan": null
+        },
+        "122487": {
+          "smallestDeal": 99,
+          "totalDeal": 170,
+          "minAskMan": 141000,
+          "minJeonseAskMan": null
+        },
+        "127424": {
+          "smallestDeal": 59,
+          "totalDeal": 125,
+          "minAskMan": 142000,
+          "minJeonseAskMan": 72000
+        }
+      }
+    }
+  ]
+}

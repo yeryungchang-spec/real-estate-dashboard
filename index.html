@@ -3,598 +3,1387 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>내 집 마련 · 일일 시황 대시보드</title>
+  <title>내 집 마련 7대 지표 · 15개 관심단지 실데이터 대시보드</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --sidebar: #111827;
-      --sidebar-text: #e5e7eb;
-      --sidebar-muted: #9ca3af;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --green: #059669;
-      --green-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-2: #182132;
+      --border: #232f45;
+      --text: #eef2f8;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      display: flex;
-      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
     }
-    /* Sidebar */
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .app { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 260px;
-      background: var(--sidebar);
-      color: var(--sidebar-text);
-      padding: 24px 18px;
+      width: 300px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 24px;
       position: sticky;
       top: 0;
       height: 100vh;
-      flex-shrink: 0;
+      z-index: 40;
+    }
+    .sidebar-header {
+      padding: 18px 16px 12px;
+      border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .brand h1 { font-size: 17px; font-weight: 700; color: #fff; }
-    .brand span { font-size: 12px; color: var(--sidebar-muted); }
-    .nav-group { display: flex; flex-direction: column; gap: 6px; }
-    .nav-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--sidebar-muted);
-      padding: 0 8px 4px;
-    }
-    .nav-btn {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      width: 100%;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--sidebar-text);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s;
-      text-align: left;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.08); }
-    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
-    .nav-count {
-      font-size: 12px;
-      background: rgba(255,255,255,0.14);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .nav-btn.active .nav-count { background: rgba(255,255,255,0.25); }
-    .sidebar-footer {
-      margin-top: auto;
-      font-size: 12px;
-      color: var(--sidebar-muted);
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 14px;
-    }
-
-    /* Main */
-    .main {
-      flex: 1;
-      padding: 28px 32px 48px;
-      max-width: 1280px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .topbar h2 { font-size: 22px; font-weight: 800; }
-    .date-badge {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    /* Conclusion Banner */
-    .conclusion-card {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 22px 24px;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
-    }
-    .conclusion-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(255,255,255,0.18);
-      padding: 3px 10px;
-      border-radius: 999px;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .conclusion-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-    .conclusion-list { list-style: none; display: grid; gap: 6px; font-size: 14px; color: #dbeafe; }
-    .conclusion-list li strong { color: #fff; }
-
-    /* Section Header */
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
+    .brand h1 { font-size: 16px; margin: 0; font-weight: 700; }
+    .date-pill {
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav-home {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
-
-    /* Macro & Judgment Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+    .nav-home.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .kpi-card {
-      background: var(--surface);
+    .toggle-group {
+      display: flex;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+    .toggle-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #06131f;
+    }
+    .region-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .region-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .region-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .complex-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
-    .pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      width: fit-content;
+    .complex-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .pill-red { background: var(--red-soft); color: var(--red); }
-    .pill-green { background: var(--green-soft); color: var(--green); }
-    .pill-amber { background: var(--amber-soft); color: var(--amber); }
-    .pill-blue { background: var(--accent-soft); color: var(--accent); }
-
-    /* Volume comparison bar */
-    .vol-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 20px;
+    .complex-item:hover { background: var(--surface-2); border-color: var(--border); }
+    .complex-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent);
     }
-    .bar-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
-    .bar-track { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
+    .ci-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ci-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ci-price { font-size: 12.5px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+    .ci-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    /* Main Content */
+    .main { flex: 1; min-width: 0; padding: 22px 26px 60px; max-width: 1380px; }
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
       align-items: center;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 12px;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .control-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, input[type="search"] {
-      padding: 8px 12px;
+    .menu-btn {
       border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 11px;
       border-radius: 8px;
       font-size: 13px;
-      background: #fff;
-      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
     }
+
+    /* Badges & Cards */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge.buyer { background: var(--green-bg); color: var(--green); }
+    .badge.neutral { background: var(--amber-bg); color: var(--amber); }
+    .badge.caution { background: var(--red-bg); color: var(--red); }
+    .badge.info { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #131d2e 0%, #172338 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .hero-desc { font-size: 13.5px; color: #cbd5e1; margin: 0; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* 7 Sectors Grid */
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .sector-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sector-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sector-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .sector-verdict {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      border-left: 3px solid var(--accent);
+    }
+    .sector-metrics { display: flex; flex-direction: column; gap: 7px; }
+    .sm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+    .sm-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .sm-label { font-size: 12px; color: var(--muted); }
+    .sm-sub { font-size: 11px; color: #64748b; }
+    .sm-val { font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; }
+    .source-tag {
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* Combo Signals */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .combo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      opacity: 0.58;
+    }
+    .combo-card.active {
+      opacity: 1;
+      border-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface));
+    }
+    .combo-pattern { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .combo-meaning { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .combo-note { font-size: 11.5px; color: var(--muted); }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .chart-card.full { grid-column: 1 / -1; }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .chart-title { font-size: 14.5px; font-weight: 800; margin: 0; }
+    .chart-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .chart-box { position: relative; height: 290px; width: 100%; }
+    .chart-box.tall { height: 380px; }
+
+    /* Spectrum Gauge */
+    .gauge-wrap { margin-top: 10px; }
+    .gauge-bar {
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e 0%, #eab308 50%, #ef4444 100%);
+      position: relative;
+      margin: 18px 0 8px;
+    }
+    .gauge-pin {
+      position: absolute;
+      top: -6px;
+      width: 4px;
+      height: 26px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+      transform: translateX(-50%);
+    }
+    .gauge-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 
     /* Table */
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow-x: auto;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 920px; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
     th {
-      text-align: left;
-      padding: 12px 14px;
-      background: #f9fafb;
+      background: var(--surface-2);
       color: var(--muted);
-      font-size: 12px;
       font-weight: 700;
-      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      cursor: pointer;
+      user-select: none;
       white-space: nowrap;
     }
-    td {
-      padding: 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f8fafc; }
-    .apt-name { font-weight: 700; font-size: 14px; color: var(--text); text-decoration: none; }
-    .apt-name:hover { color: var(--accent); text-decoration: underline; }
-    .apt-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-    .sub-num { font-size: 12px; color: var(--muted); font-weight: 400; }
+    th:hover { color: var(--text); }
+    tr.data-row { cursor: pointer; transition: background 0.12s; }
+    tr.data-row:hover { background: rgba(56, 189, 248, 0.08); }
 
-    @media (max-width: 860px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
-      .nav-group { flex-direction: row; flex-wrap: wrap; }
-      .nav-btn { width: auto; padding: 8px 12px; gap: 8px; }
-      .main { padding: 18px 16px 40px; }
-      .vol-panel { grid-template-columns: 1fr; }
+    /* Simulator & Checklist */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .field label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .sim-result {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sr-label { font-size: 11px; color: var(--muted); }
+    .sr-val { font-size: 15px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); }
+
+    /* Detail View */
+    .back-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 800; margin: 4px 0 3px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    .pos { color: var(--red); }
+    .neg { color: var(--green); }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .sidebar {
+        position: fixed;
+        left: -310px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open { left: 0; box-shadow: 10px 0 30px rgba(0, 0, 0, 0.6); }
+      .mobile-bar { display: flex; }
+      .main { padding: 14px 14px 50px; }
+      .charts-grid, .two-col, .sectors-grid { grid-template-columns: 1fr; }
+      .sim-result { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">
-      <h1>🏠 내 집 마련 시황</h1>
-      <span>관심단지 맞춤 일일 대시보드</span>
-    </div>
+  <div class="mobile-bar">
+    <button class="menu-btn" id="openMenuBtn">☰ 단지 목록 (15)</button>
+    <span class="date-pill" id="mobileDate">2026-11-30</span>
+  </div>
 
-    <div class="nav-group">
-      <div class="nav-label">권역별 매물 필터</div>
-      <button class="nav-btn active" data-region="ALL">
-        <span>전체 단지</span>
-        <span class="nav-count" id="cnt-ALL">15</span>
-      </button>
-      <button class="nav-btn" data-region="철산">
-        <span>철산</span>
-        <span class="nav-count" id="cnt-철산">3</span>
-      </button>
-      <button class="nav-btn" data-region="우장산">
-        <span>우장산·발산</span>
-        <span class="nav-count" id="cnt-우장산">4</span>
-      </button>
-      <button class="nav-btn" data-region="신길보라매">
-        <span>신길·보라매 (신풍역)</span>
-        <span class="nav-count" id="cnt-신길보라매">8</span>
-      </button>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-label">매수 판단 체크리스트</div>
-      <div style="font-size:12.5px; color:#d1d5db; padding:4px 8px; display:grid; gap:8px;">
-        <div>• <strong>예산:</strong> 10~12억대 (생애최초)</div>
-        <div>• <strong>규제:</strong> 투기과열 LTV 40%</div>
-        <div>• <strong>매물↑·거래↓:</strong> 하락 선행 신호</div>
-        <div>• <strong>괴리율(-):</strong> 호가 &lt; 직전 실거래</div>
-      </div>
-    </div>
-
-    <div class="sidebar-footer">
-      <div>기준일: <strong style="color:#fff;">2026-11-30</strong></div>
-      <div>매일 18:10 자동 업데이트</div>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="topbar">
-      <h2>부동산 시황 &amp; 관심단지 대시보드</h2>
-      <span class="date-badge">업데이트: 2026.11.30 19:20 KST</span>
-    </div>
-
-    <!-- Conclusion -->
-    <section class="conclusion-card">
-      <span class="conclusion-tag">오늘의 결론 · 매수 타이밍 판단</span>
-      <h3>금리 인상 + 매물 급증 + 거래량 -37% 감소 → 지금은 추격 매수보다 관망·급매 선별이 유리해요</h3>
-      <ul class="conclusion-list">
-        <li>• <strong>매크로 환경:</strong> 한은 기준금리 <strong>3.25%</strong>(추가 인상 우위)로 은행채 5년물 <strong>4.059%</strong>(4%대 재진입), 주담대 금리 <strong>4.33~6.60%</strong> 부담이 커졌어요.</li>
-        <li>• <strong>거래 절벽·매물 적체:</strong> 서울 아파트 매물은 3개월 새 <strong>+23.9%</strong>(8.3만 건) 늘어난 반면, 10월 거래량은 26년 상반기 월평균 대비 <strong>-37%</strong> 줄었어요.</li>
-        <li>• <strong>관심단지 핵심:</strong> 10~12억 예산권엔 <strong>철산푸르지오하늘채(59㎡ 12.5억)</strong>·<strong>보라매경남아너스빌(59㎡ 13억)</strong>이 가장 가깝고, <strong>철산역 클래스티지(59㎡ 호가 14.2억 vs 실거래 14.95억, -5.0%)</strong>는 호가가 실거래보다 낮게 나온 매물이 보여요.</li>
-      </ul>
-    </section>
-
-    <!-- Macro Indicators -->
-    <section>
-      <div class="section-title">📊 매크로 변수 &amp; 하락장 선행지표</div>
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">한은 기준금리 / 은행채 5년</div>
-          <div class="kpi-value">3.25% <span style="font-size:15px; color:var(--muted)">/ 4.059%</span></div>
-          <span class="pill pill-red">추가 인상 우위 (3.5~3.75%)</span>
-          <div class="kpi-sub">5대 은행 주담대 4.33~6.60%</div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <h1>🏠 내 집 마련 대시보드</h1>
+          <span class="date-pill" id="sidebarDate">2026-11-30</span>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">서울 아파트 매물량 (아실)</div>
-          <div class="kpi-value">83,087건</div>
-          <span class="pill pill-red">3개월 전 대비 +23.9%</span>
-          <div class="kpi-sub">25개 자치구 전체 매물 증가</div>
+        <button class="nav-home active" id="homeBtn">
+          <span>📊 7대 매수 판정 · 전체 비교</span>
+          <span>→</span>
+        </button>
+        <div class="toggle-group" title="신길센트럴자이·클래시안·래미안에스티움은 최소평형(39~52㎡)과 59㎡를 전환할 수 있습니다">
+          <button class="toggle-btn active" data-mode="smallest">가장 작은 평형</button>
+          <button class="toggle-btn" data-mode="type59">전용 59㎡ 통일</button>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">서울 거래량 (26년 상반기 대비)</div>
-          <div class="kpi-value">4,122건 <span style="font-size:14px; color:var(--red)">(-37.0%)</span></div>
-          <span class="pill pill-amber">상반기 월평균 6,545건</span>
-          <div class="kpi-sub">8월 3,618 · 9월 3,296 · 10월 잠정</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">KB 매수우위지수 / 서울 경매</div>
-          <div class="kpi-value">51.1 <span style="font-size:15px; color:var(--muted)">/ 93.2%</span></div>
-          <span class="pill pill-amber">올해 최저 · 5주 연속 하락</span>
-          <div class="kpi-sub">11월 4주 경매 낙찰률 15.6%</div>
+        <div class="region-tabs" id="regionTabs">
+          <button class="region-btn active" data-region="ALL">전체 15</button>
+          <button class="region-btn" data-region="철산">철산 3</button>
+          <button class="region-btn" data-region="우장산">우장산 4</button>
+          <button class="region-btn" data-region="신길·보라매">신길·보라매 8</button>
         </div>
       </div>
-    </section>
+      <div class="complex-list" id="complexList"></div>
+    </aside>
 
-    <!-- Volume Comparison -->
-    <section class="vol-panel">
-      <div>
-        <div class="section-title" style="margin-bottom:10px;">📉 26년 상반기 대비 서울·권역 거래량 비교</div>
-        <div class="bar-row">
-          <div class="bar-head"><span>26년 상반기(1~6월) 월평균</span><span>6,545건 (기준 100%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:100%; background:#94a3b8;"></div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-head"><span>26년 9월 거래량</span><span style="color:var(--red)">3,296건 (-49.6%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:50.4%; background:var(--red);"></div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-head"><span>26년 10월 거래량 (잠정)</span><span style="color:var(--amber)">4,122건 (-37.0%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:63%; background:var(--amber);"></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="section-title" style="margin-bottom:10px;">📍 관심 자치구 최근 12개월 거래 증감</div>
-        <div style="display:grid; gap:10px; font-size:13.5px;">
-          <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#f9fafb; border-radius:8px;">
-            <span><strong>동작구</strong> (보라매 e-편한세상 등)</span>
-            <span style="color:var(--red); font-weight:700;">▼ -46.9% (2,069건)</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#f9fafb; border-radius:8px;">
-            <span><strong>영등포구</strong> (신길·신풍·대림)</span>
-            <span style="color:var(--red); font-weight:700;">▼ -33.8% (2,818건)</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#f9fafb; border-radius:8px;">
-            <span><strong>강서구</strong> (우장산·발산)</span>
-            <span style="color:var(--green); font-weight:700;">▲ +5.1% (4,267건)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Complex Table -->
-    <section>
-      <div class="section-title">🏘️ 관심단지별 매물·호가·직전 실거래 대비 괴리율 (<span id="shown-count">15</span>곳)</div>
-      <div class="controls" style="margin-bottom:12px;">
-        <div class="control-group">
-          <input type="search" id="searchInput" placeholder="단지명·동 검색..." />
-          <select id="budgetFilter">
-            <option value="ALL">전체 가격대</option>
-            <option value="13">59㎡ 최저 13.5억 이하</option>
-            <option value="15">59㎡ 최저 15억 이하</option>
-            <option value="16">59㎡ 최저 16억 초과</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label for="sortSelect" style="font-size:12.5px; color:var(--muted); font-weight:600;">정렬:</label>
-          <select id="sortSelect">
-            <option value="default">권역별 기본순</option>
-            <option value="priceAsc">최저 호가 낮은순</option>
-            <option value="gapAsc">실거래 대비 호가 괴리율 낮은순</option>
-            <option value="listingsDesc">매매 매물 많은순</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>권역 · 단지명</th>
-              <th>매매 / 전세 매물</th>
-              <th>59㎡ 최저 호가</th>
-              <th>84㎡ 최저 호가</th>
-              <th>전세 호가 (전세가율)</th>
-              <th>최근 실거래가</th>
-              <th>직전 실거래 대비 호가</th>
-            </tr>
-          </thead>
-          <tbody id="aptBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+    <main class="main" id="mainView">
+      <div style="padding:40px; text-align:center; color:var(--muted);">실데이터(`data.json`) 불러오는 중...</div>
+    </main>
+  </div>
 
   <script>
-    const complexes = [
-      // 철산
-      {
-        region: "철산", name: "철산푸르지오하늘채", dong: "광명 철산동", id: "25901", info: "1,264세대 · 2010",
-        saleCnt: 30, jeonseCnt: 2, ask59: 12.5, ask84: 14.6, jeonseRange: "7.0~11.0억", jeonseRate: "52%",
-        lastTrade: "14.2억 (84㎡ · 26.10.20)", compareBase: 14.2, compareAsk: 14.6, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "철산", name: "철산센트럴푸르지오", dong: "광명 철산동", id: "122487", info: "798세대 · 2021",
-        saleCnt: 26, jeonseCnt: 3, ask59: 14.1, ask84: 15.8, jeonseRange: "7.5억", jeonseRate: "50~51%",
-        lastTrade: "11.7억 (59㎡ · 26.03.19)", compareBase: 11.7, compareAsk: 14.1, compareNote: "59㎡ 기준(3월 이후 미거래)"
-      },
-      {
-        region: "철산", name: "철산역 롯데캐슬&SK뷰 클래스티지", dong: "광명 철산동", id: "127424", info: "1,313세대 · 2022",
-        saleCnt: 33, jeonseCnt: 3, ask59: 14.2, ask84: 17.0, jeonseRange: "6.7~9.5억", jeonseRate: "47~48%",
-        lastTrade: "14.95억 (59㎡ · 26.11.23)", compareBase: 14.95, compareAsk: 14.2, compareNote: "59㎡ 기준"
-      },
-      // 우장산
-      {
-        region: "우장산", name: "강서힐스테이트", dong: "강서 화곡동", id: "103305", info: "2,603세대 · 2015",
-        saleCnt: 115, jeonseCnt: 28, ask59: 13.2, ask84: 16.0, jeonseRange: "6.8~12.0억", jeonseRate: "49~51%",
-        lastTrade: "14.65억 (59㎡ · 26.11.13)", compareBase: 14.65, compareAsk: 13.2, compareNote: "59㎡ 기준"
-      },
-      {
-        region: "우장산", name: "우장산 힐스테이트", dong: "강서 내발산동", id: "11337", info: "2,198세대 · 2005",
-        saleCnt: 30, jeonseCnt: 3, ask59: 13.9, ask84: 15.5, jeonseRange: "8.4~11.0억", jeonseRate: "50~52%",
-        lastTrade: "17.1억 (84㎡ · 26.11.19)", compareBase: 17.1, compareAsk: 15.5, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "우장산", name: "우장산숲아이파크", dong: "강서 화곡동", id: "131485", info: "576세대 · 2022",
-        saleCnt: 64, jeonseCnt: 24, ask59: 14.0, ask84: 16.0, jeonseRange: "6.95~8.7억", jeonseRate: "50~52%",
-        lastTrade: "14.0억 (59㎡ · 26.10.24)", compareBase: 14.0, compareAsk: 14.0, compareNote: "59㎡ 기준"
-      },
-      {
-        region: "우장산", name: "우장산 아이파크 e-편한세상", dong: "강서 화곡동", id: "22555", info: "2,517세대 · 2008",
-        saleCnt: 134, jeonseCnt: 20, ask59: 14.7, ask84: 15.8, jeonseRange: "7.3~10.0억", jeonseRate: "49~51%",
-        lastTrade: "16.3억 (84㎡ · 26.11.13)", compareBase: 16.3, compareAsk: 15.8, compareNote: "84㎡ 기준"
-      },
-      // 신길·보라매 (신풍역 포함)
-      {
-        region: "신길보라매", name: "보라매 경남아너스빌", dong: "영등포 신길동", id: "12473", info: "669세대 · 2005",
-        saleCnt: 19, jeonseCnt: 2, ask59: 13.0, ask84: 13.5, jeonseRange: "7.0~7.5억", jeonseRate: "51~54%",
-        lastTrade: "13.4억 (84㎡ · 26.10.17)", compareBase: 13.4, compareAsk: 13.5, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "신길보라매", name: "보라매 e-편한세상", dong: "동작 신대방동", id: "27576", info: "386세대 · 2010",
-        saleCnt: 9, jeonseCnt: 3, ask59: 14.3, ask84: 15.0, jeonseRange: "7.3~8.0억", jeonseRate: "47%",
-        lastTrade: "13.9억 (84㎡ · 26.10.22)", compareBase: 13.9, compareAsk: 15.0, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "신길보라매", name: "e편한세상 영등포 아델포레", dong: "영등포 대림동", id: "120522", info: "859세대 · 2020",
-        saleCnt: 44, jeonseCnt: 9, ask59: 14.7, ask84: 15.5, jeonseRange: "6.4~8.9억", jeonseRate: "49~50%",
-        lastTrade: "16.1억 (84㎡ · 26.10.29)", compareBase: 16.1, compareAsk: 15.5, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "신길보라매", name: "신길센트럴자이", dong: "영등포 신길동 · 신풍역", id: "117792", info: "1,008세대 · 2021",
-        saleCnt: 32, jeonseCnt: 12, ask59: 17.0, ask84: 19.3, jeonseRange: "7.4~12.5억", jeonseRate: "43~44%",
-        lastTrade: "17.77억 (59㎡ · 26.09.19)", compareBase: 17.77, compareAsk: 17.0, compareNote: "59㎡ 기준"
-      },
-      {
-        region: "신길보라매", name: "래미안에스티움", dong: "영등포 신길동 · 신풍역", id: "109434", info: "1,722세대 · 2017",
-        saleCnt: 80, jeonseCnt: 7, ask59: 17.0, ask84: 19.5, jeonseRange: "7.5~11.0억", jeonseRate: "45~47%",
-        lastTrade: "19.2억 (84㎡ · 26.08.26)", compareBase: 19.2, compareAsk: 19.5, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "신길보라매", name: "힐스테이트클래시안", dong: "영등포 신길동 · 신풍역", id: "119377", info: "1,476세대 · 2020",
-        saleCnt: 51, jeonseCnt: 14, ask59: 17.3, ask84: 20.5, jeonseRange: "7.7~10.3억", jeonseRate: "45~46%",
-        lastTrade: "17.3억 (59㎡ · 26.11.05)", compareBase: 17.3, compareAsk: 17.3, compareNote: "59㎡(11/6 2층 13.5억 제외)"
-      },
-      {
-        region: "신길보라매", name: "신길파크자이", dong: "영등포 신길동 · 신풍역", id: "121788", info: "641세대 · 2022",
-        saleCnt: 19, jeonseCnt: 14, ask59: 17.5, ask84: 19.5, jeonseRange: "7.8~11.0억", jeonseRate: "47~48%",
-        lastTrade: "19.6억 (84㎡ · 26.07.31)", compareBase: 19.6, compareAsk: 19.5, compareNote: "84㎡ 기준"
-      },
-      {
-        region: "신길보라매", name: "보라매SK뷰", dong: "영등포 신길동 · 신풍역", id: "117254", info: "1,546세대 · 2020",
-        saleCnt: 54, jeonseCnt: 4, ask59: 18.3, ask84: 19.4, jeonseRange: "10.5억", jeonseRate: "51%",
-        lastTrade: "20.95억 (84㎡ · 26.10.14)", compareBase: 20.95, compareAsk: 19.4, compareNote: "84㎡ 기준"
+    let DATA = null;
+    let state = {
+      view: 'home',       // 'home' | 'detail'
+      selectedNo: null,
+      region: 'ALL',
+      areaMode: 'smallest', // 'smallest' | 'type59'
+      districtChartKey: 'seoul',
+      sortKey: 'minAskMan',
+      sortAsc: true
+    };
+    let charts = {};
+
+    const fmtEok = (man) => {
+      if (man == null || isNaN(man)) return '-';
+      const eok = Math.floor(man / 10000);
+      const rem = Math.round(man % 10000);
+      if (eok === 0) return `${rem.toLocaleString()}만`;
+      if (rem === 0) return `${eok}억`;
+      return `${eok}억 ${rem.toLocaleString()}`;
+    };
+    const fmtEokShort = (man) => {
+      if (man == null || isNaN(man)) return '-';
+      return (man / 10000).toFixed(2).replace(/\.00$/, '') + '억';
+    };
+
+    function getViewData(c) {
+      if (state.areaMode === 'type59' && c.type59) {
+        const t = c.type59;
+        return {
+          isSwitched59: true,
+          typeLabel: `${t.exclusiveM2}㎡ (공급 ${t.supplyM2}㎡)`,
+          exclusiveM2: t.exclusiveM2,
+          dealCount: t.listings.smallestDeal,
+          jeonseCount: t.listings.smallestJeonse,
+          minAskMan: t.listings.minAskMan,
+          minJeonseAskMan: t.listings.minJeonseAskMan,
+          valuation: t.valuation,
+          recentTrade: t.recentTrade,
+          peakTrade: t.peakTrade,
+          monthlyTrades2026: t.monthlyTrades2026,
+          note: t.note || c.note
+        };
       }
-    ];
-
-    complexes.forEach(c => {
-      c.gapPct = ((c.compareAsk - c.compareBase) / c.compareBase) * 100;
-    });
-
-    let activeRegion = "ALL";
-    const tbody = document.getElementById("aptBody");
-    const searchInput = document.getElementById("searchInput");
-    const budgetFilter = document.getElementById("budgetFilter");
-    const sortSelect = document.getElementById("sortSelect");
-    const shownCount = document.getElementById("shown-count");
-
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const b = budgetFilter.value;
-      const s = sortSelect.value;
-
-      let list = complexes.filter(c => {
-        if (activeRegion !== "ALL" && c.region !== activeRegion) return false;
-        if (q && !(c.name + " " + c.dong).toLowerCase().includes(q)) return false;
-        if (b === "13" && c.ask59 > 13.5) return false;
-        if (b === "15" && c.ask59 > 15.0) return false;
-        if (b === "16" && c.ask59 <= 16.0) return false;
-        return true;
-      });
-
-      if (s === "priceAsc") list.sort((a, b) => a.ask59 - b.ask59);
-      else if (s === "gapAsc") list.sort((a, b) => a.gapPct - b.gapPct);
-      else if (s === "listingsDesc") list.sort((a, b) => b.saleCnt - a.saleCnt);
-
-      shownCount.textContent = list.length;
-
-      tbody.innerHTML = list.map(c => {
-        const gap = c.gapPct;
-        const gapSign = gap > 0 ? "+" : "";
-        let pillClass = "pill-amber";
-        if (gap < 0) pillClass = "pill-green";
-        else if (gap >= 5) pillClass = "pill-red";
-
-        const ratio = c.jeonseCnt > 0 ? (c.saleCnt / c.jeonseCnt).toFixed(1) : "-";
-        return `
-          <tr>
-            <td>
-              <a class="apt-name" href="https://new.land.naver.com/complexes/${c.id}" target="_blank" rel="noopener">${c.name} ↗</a>
-              <div class="apt-meta">${c.dong} · ${c.info}</div>
-            </td>
-            <td class="num">
-              매매 ${c.saleCnt} <span class="sub-num">/ 전세 ${c.jeonseCnt}</span>
-              <div class="sub-num">매매/전세 비 ${ratio}배</div>
-            </td>
-            <td class="num">${c.ask59.toFixed(1)}억</td>
-            <td class="num">${c.ask84.toFixed(1)}억</td>
-            <td class="num">
-              ${c.jeonseRange}
-              <div class="sub-num">전세가율 ${c.jeonseRate}</div>
-            </td>
-            <td class="num">${c.lastTrade}</td>
-            <td>
-              <span class="pill ${pillClass}">${gapSign}${gap.toFixed(1)}%</span>
-              <div class="sub-num" style="margin-top:3px;">${c.compareNote}</div>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      return {
+        isSwitched59: false,
+        typeLabel: c.smallestType.label,
+        exclusiveM2: c.smallestType.exclusiveM2,
+        dealCount: c.listings.smallestDeal,
+        jeonseCount: c.listings.smallestJeonse,
+        minAskMan: c.listings.minAskMan,
+        minJeonseAskMan: c.listings.minJeonseAskMan,
+        valuation: c.valuation,
+        recentTrade: c.recentTrade,
+        peakTrade: c.peakTrade,
+        monthlyTrades2026: c.monthlyTrades2026,
+        note: c.note
+      };
     }
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeRegion = btn.dataset.region;
-        render();
+    function calcMetrics(c) {
+      const v = getViewData(c);
+      const ask = v.minAskMan;
+      const recent = v.recentTrade?.priceMan;
+      const peak = v.peakTrade?.priceMan;
+      const askGapPct = (ask && recent) ? ((ask - recent) / recent * 100) : null;
+      const fromPeakPct = (recent && peak) ? ((recent - peak) / peak * 100) : null;
+      const jeonsePct = v.valuation?.jeonseRatioPct ?? null;
+      const jeonseRef = v.minJeonseAskMan || (recent && jeonsePct ? Math.round(recent * jeonsePct / 100) : null);
+      const gapMan = (ask && jeonseRef) ? (ask - jeonseRef) : null;
+
+      const trades2026 = (v.monthlyTrades2026 || []).reduce((s, m) => s + (m.count || 0), 0);
+      const last3 = (v.monthlyTrades2026 || []).slice(-3).reduce((s, m) => s + (m.count || 0), 0);
+      const avg3m = last3 / 3;
+      const turnoverPct = (v.dealCount > 0) ? (avg3m / v.dealCount * 100) : null;
+      const stockTurnoverPct = (c.households > 0) ? (avg3m / c.households * 100) : null;
+      const pyeongPriceMan = (m_askOrTrade => m_askOrTrade && v.exclusiveM2 ? Math.round(m_askOrTrade / v.exclusiveM2 * 3.3058) : null)(v.minAskMan || v.recentTrade?.priceMan);
+
+      // 100-point Buy Attractiveness Score (상대 비교 초기 가중치 모델: 가격 25 + 거래 20 + 전세 20 + 공급 20 + 경쟁력 15)
+      let scorePrice = 12;
+      if (askGapPct != null) scorePrice += Math.max(-8, Math.min(8, -askGapPct * 1.5));
+      if (fromPeakPct != null) scorePrice += Math.max(0, Math.min(5, -fromPeakPct * 0.5));
+      scorePrice = Math.max(0, Math.min(25, Math.round(scorePrice)));
+
+      const scoreTrade = Math.max(0, Math.min(20, Math.round((turnoverPct ?? 0) * 1.6 + Math.min(8, avg3m * 2))));
+      const scoreJeonse = Math.max(0, Math.min(20, Math.round(((jeonsePct ?? 45) - 35) * 1.0)));
+      const scoreSupply = Math.max(0, Math.min(20, Math.round(20 - Math.min(14, (v.dealCount ?? 20) * 0.14))));
+      const scoreComp = Math.max(0, Math.min(15, Math.round(Math.min(9, c.households / 250) + (c.approvedYear >= 2018 ? 6 : c.approvedYear >= 2010 ? 4 : 2))));
+      const totalScore = scorePrice + scoreTrade + scoreJeonse + scoreSupply + scoreComp;
+
+      // Backtest metrics from actual 2026 monthlyTrades2026 (net of ~4.2% round-trip cost: 취득세 3.3%+중개보수 0.9%)
+      const validMonths = (v.monthlyTrades2026 || []).filter(m => m.avgPriceMan != null);
+      let ret3m = null, ret6m = null, retYtd = null, mddPct = null, netRet6m = null;
+      if (validMonths.length >= 2) {
+        const latest = validMonths[validMonths.length - 1];
+        const latestIdx = (v.monthlyTrades2026 || []).findIndex(m => m.month === latest.month);
+        // 3m ago
+        const m3 = (v.monthlyTrades2026 || []).slice(0, Math.max(0, latestIdx - 2)).reverse().find(x => x.avgPriceMan != null);
+        if (m3) ret3m = ((latest.avgPriceMan - m3.avgPriceMan) / m3.avgPriceMan) * 100;
+        // 6m ago
+        const m6 = (v.monthlyTrades2026 || []).slice(0, Math.max(0, latestIdx - 5)).reverse().find(x => x.avgPriceMan != null);
+        if (m6) {
+          ret6m = ((latest.avgPriceMan - m6.avgPriceMan) / m6.avgPriceMan) * 100;
+          netRet6m = ret6m - 4.2;
+        }
+        // YTD (earliest valid -> latest valid)
+        const first = validMonths[0];
+        retYtd = ((latest.avgPriceMan - first.avgPriceMan) / first.avgPriceMan) * 100;
+        // MDD across valid months
+        let peakSoFar = validMonths[0].avgPriceMan;
+        let maxDd = 0;
+        for (const vm of validMonths) {
+          if (vm.avgPriceMan > peakSoFar) peakSoFar = vm.avgPriceMan;
+          const dd = ((vm.avgPriceMan - peakSoFar) / peakSoFar) * 100;
+          if (dd < maxDd) maxDd = dd;
+        }
+        mddPct = maxDd;
+      }
+
+      // History delta (vs previous snapshot if >1 days)
+      let dealDelta = null;
+      if (DATA.history && DATA.history.length >= 2) {
+        const prev = DATA.history[DATA.history.length - 2].complexes[String(c.complexNo)];
+        if (prev && prev.smallestDeal != null && c.listings.smallestDeal != null) {
+          dealDelta = c.listings.smallestDeal - prev.smallestDeal;
+        }
+      }
+
+      return { ...v, askGapPct, fromPeakPct, jeonsePct, jeonseRef, gapMan, trades2026, avg3m, turnoverPct, stockTurnoverPct, pyeongPriceMan, totalScore, scoreBreakdown: { scorePrice, scoreTrade, scoreJeonse, scoreSupply, scoreComp }, ret3m, ret6m, netRet6m, retYtd, mddPct, dealDelta };
+    }
+
+    function destroyCharts() {
+      Object.values(charts).forEach(ch => ch && ch.destroy());
+      charts = {};
+    }
+
+    function getFilteredComplexes() {
+      return DATA.complexes.filter(c => state.region === 'ALL' || c.region === state.region);
+    }
+
+    function renderSidebar() {
+      const listEl = document.getElementById('complexList');
+      const items = getFilteredComplexes();
+      listEl.innerHTML = items.map(c => {
+        const m = calcMetrics(c);
+        const active = state.view === 'detail' && state.selectedNo === c.complexNo ? 'active' : '';
+        return `
+          <div class="complex-item ${active}" data-no="${c.complexNo}">
+            <div class="ci-top">
+              <div class="ci-name">${c.name}</div>
+              <div class="ci-price">${m.minAskMan ? fmtEokShort(m.minAskMan) : '매물0'}</div>
+            </div>
+            <div class="ci-sub">
+              <span>${c.region} · ${m.exclusiveM2}㎡</span>
+              <span>매물 ${m.dealCount ?? '-'} · 전세율 ${m.jeonsePct ? m.jeonsePct + '%' : '-'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.complex-item').forEach(el => {
+        el.onclick = () => {
+          state.view = 'detail';
+          state.selectedNo = Number(el.dataset.no);
+          document.getElementById('sidebar').classList.remove('open');
+          render();
+        };
       });
+      document.getElementById('homeBtn').classList.toggle('active', state.view === 'home');
+    }
+
+    function renderHome() {
+      destroyCharts();
+      const main = document.getElementById('mainView');
+      const macro = DATA.macro;
+      const complexes = getFilteredComplexes();
+
+      // Sort table
+      const rows = complexes.map(c => ({ c, m: calcMetrics(c) })).sort((a, b) => {
+        const k = state.sortKey;
+        const va = a.m[k] ?? (state.sortAsc ? 9999999 : -9999999);
+        const vb = b.m[k] ?? (state.sortAsc ? 9999999 : -9999999);
+        return state.sortAsc ? va - vb : vb - va;
+      });
+
+      const sectorsHtml = macro.sectors.map(s => `
+        <div class="sector-card">
+          <div class="sector-head">
+            <h3>${s.title}</h3>
+            <span class="badge ${s.status}">${s.badge}</span>
+          </div>
+          <div class="sector-verdict"><strong>오늘의 판정:</strong> ${s.verdict}</div>
+          <div class="sector-metrics">
+            ${s.metrics.map(mt => `
+              <div class="sm-row">
+                <div>
+                  <div class="sm-label">${mt.label}</div>
+                  <div class="sm-sub">${mt.sub}</div>
+                </div>
+                <div class="sm-val">${mt.value}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="source-tag">출처·시차: ${s.sourceTag}</div>
+        </div>
+      `).join('');
+
+      const comboHtml = macro.comboSignals.map(cb => `
+        <div class="combo-card ${cb.active ? 'active' : ''}">
+          <div class="combo-pattern">${cb.active ? '🟢 ' : '⚪ '}${cb.pattern}</div>
+          <div class="combo-meaning">${cb.meaning}</div>
+          <div class="combo-note">${cb.note}</div>
+        </div>
+      `).join('');
+
+      const tableRowsHtml = rows.map(({ c, m }) => {
+        const gapCls = m.askGapPct == null ? '' : (m.askGapPct > 2 ? 'pos' : (m.askGapPct < 0 ? 'neg' : ''));
+        const scCls = m.totalScore >= 70 ? 'buyer' : (m.totalScore >= 55 ? 'neutral' : 'caution');
+        return `
+          <tr class="data-row" data-no="${c.complexNo}">
+            <td><strong>${c.name}</strong> <span class="badge ${scCls}" style="padding:1px 6px;font-size:10.5px;">${m.totalScore}점</span><br><span style="font-size:11px;color:var(--muted)">${c.region} · ${c.approvedYear}년 · ${c.households.toLocaleString()}세대</span></td>
+            <td>${m.exclusiveM2}㎡</td>
+            <td><strong>${fmtEok(m.minAskMan)}</strong><br><span style="font-size:10.5px;color:var(--muted)">평당 ${m.pyeongPriceMan ? m.pyeongPriceMan.toLocaleString() + '만' : '-'}</span></td>
+            <td>${m.recentTrade?.priceMan ? fmtEok(m.recentTrade.priceMan) : '-'}<br><span style="font-size:10.5px;color:var(--muted)">${m.recentTrade?.date || ''}</span></td>
+            <td class="${gapCls}">${m.askGapPct != null ? (m.askGapPct > 0 ? '+' : '') + m.askGapPct.toFixed(1) + '%' : '-'}</td>
+            <td>${m.fromPeakPct != null ? m.fromPeakPct.toFixed(1) + '%' : '-'}</td>
+            <td>${m.jeonsePct ? m.jeonsePct + '%' : '-'}<br><span style="font-size:10.5px;color:var(--muted)">갭 ${fmtEokShort(m.gapMan)}</span></td>
+            <td><strong>${m.dealCount ?? '-'}</strong>건<br><span style="font-size:10.5px;color:var(--muted)">단지전체 ${c.listings.totalDeal}</span></td>
+            <td>${m.trades2026}건${m.trades2026 <= 3 ? ' <span title="표본 3건 이하 착시 주의">⚠️</span>' : ''}<br><span style="font-size:10.5px;color:var(--muted)">회전율 ${m.turnoverPct != null ? m.turnoverPct.toFixed(1) + '%' : '-'}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const simOptions = DATA.complexes.map(c => {
+        const m = calcMetrics(c);
+        return `<option value="${c.complexNo}">${c.name} (${m.exclusiveM2}㎡ · 호가 ${fmtEokShort(m.minAskMan)})</option>`;
+      }).join('');
+
+      const checklists = [
+        "등기부등본 갑구·을구 확인 (근저당·가압류·신탁 여부 및 잔금일 말소 특약)",
+        "직전 거래가 이상 저가(급매·직거래·저층) 착시 여부 국토부 상세 확인",
+        "해당 동·층·향 일조권 및 장기수선충당금·월 관리비 수준 확인",
+        "전세 승계 시 임대보증금 반환 여력 및 역전세 리스크(전세가율) 점검",
+        "스트레스 DSR 3단계(5년 주기형 +1.2%p) 기준 은행 사전 한도 심사"
+      ];
+
+      main.innerHTML = `
+        <div class="hero-banner">
+          <div class="hero-top">
+            <h2 class="hero-title">🧭 오늘의 종합 매수 판정: ${macro.overallVerdict.signal}</h2>
+            <span class="badge neutral">기준일 ${DATA.updatedAt} · ${state.areaMode === 'type59' ? '전용 59㎡ 통일' : '가장 작은 평형 기준'}</span>
+          </div>
+          <p class="hero-desc">${macro.overallVerdict.summary}</p>
+        </div>
+
+        <div class="section-title">
+          <span>📌 7대 매수 판단 영역별 오늘의 결론</span>
+          <span class="section-sub">매일 18:10 최신 수치와 함께 7개 영역 결론이 자동 갱신됩니다</span>
+        </div>
+        <div class="sectors-grid">${sectorsHtml}</div>
+
+        <div class="section-title">
+          <span>🔍 가격 × 거래량 × 매물 조합 판독기</span>
+          <span class="section-sub">단일 지표가 아닌 조합으로 현재 국면을 판독합니다</span>
+        </div>
+        <div class="combo-grid">${comboHtml}</div>
+
+        <div class="section-title">
+          <span>📈 최적 지표 시각화</span>
+          <span class="section-sub">지표별 최적 차트(막대·기준선·스펙트럼·덤벨·사분면)</span>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">월별 아파트 거래량 vs 26 상반기 평균</h4>
+                <div class="chart-sub">국토부 계약일 기준 (11월은 30일 신고유예 잠정치)</div>
+              </div>
+              <div class="toggle-group" style="margin:0; width:auto;">
+                ${['seoul:서울', 'yeongdeungpo:영등포', 'gangseo:강서', 'gwangmyeong:광명'].map(x => {
+                  const [k, label] = x.split(':');
+                  return `<button class="toggle-btn ${state.districtChartKey === k ? 'active' : ''}" data-dist="${k}">${label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartVolume"></canvas></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">매수심리 스펙트럼 & 미분양 질적 분해</h4>
+                <div class="chart-sub">KB 매수우위지수(11.29) · 국토부 미분양(10월말 확정, 월간 지연)</div>
+              </div>
+            </div>
+            <div class="gauge-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+                <span>KB 서울 매수우위지수</span>
+                <span style="color:var(--green)">51.1 (연중 최저 · 매수자 우위)</span>
+              </div>
+              <div class="gauge-bar"><div class="gauge-pin" style="left:${51.1 / 200 * 100}%"></div></div>
+              <div class="gauge-labels"><span>0 (매수우위)</span><span>100 (균형)</span><span>200 (매도우위)</span></div>
+            </div>
+            <div class="chart-box" style="height:210px;margin-top:8px;"><canvas id="chartUnsold"></canvas></div>
+          </div>
+
+          <div class="chart-card full">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">관심단지 최저 호가 vs 직전 실거래가 vs 5년 최고가 (단위: 억원)</h4>
+                <div class="chart-sub">실거래가보다 최저 호가가 높게 형성된 단지(호가 버티기) vs 급매 협상 가능 단지를 한눈에 비교</div>
+              </div>
+            </div>
+            <div class="chart-box tall"><canvas id="chartDumbbell"></canvas></div>
+          </div>
+
+          <div class="chart-card full">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">매수 매력도 사분면: 매물 회전율(X) vs 호가-실거래 괴리율(Y)</h4>
+                <div class="chart-sub">오른쪽 아래(회전율 높고 호가 괴리 낮음)가 실거래 잘 붙는 적정 매수 존 · 버블 크기 = 세대수</div>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartScatter"></canvas></div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>🏘️ ${state.region === 'ALL' ? '전체 15개' : state.region} 관심단지 비교표 (${state.areaMode === 'type59' ? '59㎡ 통일' : '최소평형'})</span>
+          <span class="section-sub">열 제목 클릭 시 정렬 · 행 클릭 시 단지별 월별 꺾은선/막대 차트 이동</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="name">단지명</th>
+                <th data-sort="exclusiveM2">평형</th>
+                <th data-sort="minAskMan">최저 호가 ⇅</th>
+                <th>직전 실거래</th>
+                <th data-sort="askGapPct">호가 괴리 ⇅</th>
+                <th data-sort="fromPeakPct">5년고점비 ⇅</th>
+                <th data-sort="jeonsePct">전세가율·갭 ⇅</th>
+                <th data-sort="dealCount">평형 매물 ⇅</th>
+                <th data-sort="trades2026">26년 거래·회전율 ⇅</th>
+              </tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="section-title">
+          <span>📉 실거래 기반 백테스트 (3M · 6M · 12M · MDD · 거래비용 차감)</span>
+          <span class="section-sub">2026년 월별 실거래가 기반 실측 · 왕복 거래비용 약 4.2%(취득세 3.3%+중개보수 0.9%) 차감 기준</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>단지명</th>
+                <th>평형</th>
+                <th>3개월 수익률</th>
+                <th>6개월 수익률</th>
+                <th>연초대비(YTD) / 12M</th>
+                <th>최대 하락폭(MDD)</th>
+                <th>6M 순수익률(비용 4.2%↓)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(({ c, m }) => {
+                const fmtR = (v) => v == null ? '-' : `<span style="color:${v >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:700;">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
+                return `
+                  <tr class="data-row" data-no="${c.complexNo}">
+                    <td><strong>${c.name}</strong></td>
+                    <td>${m.exclusiveM2}㎡</td>
+                    <td>${fmtR(m.ret3m)}</td>
+                    <td>${fmtR(m.ret6m)}</td>
+                    <td>${fmtR(m.retYtd)} <span style="font-size:10.5px;color:var(--muted)">(12M 미집계)</span></td>
+                    <td style="color:${(m.mddPct ?? 0) < -5 ? 'var(--red)' : 'var(--muted)'};font-weight:700;">${m.mddPct != null ? m.mddPct.toFixed(1) + '%' : '-'}</td>
+                    <td>${fmtR(m.netRet6m)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-title">
+          <span>🏦 요령님 맞춤 대출·자금 시뮬레이터 & 계약 전 체크리스트</span>
+          <span class="section-sub">⑥ 금융거시 + ⑦ 투자위험 실전 점검</span>
+        </div>
+        <div class="two-col">
+          <div class="sector-card">
+            <h3 style="margin:0;font-size:15px;">💳 스트레스 DSR 3단계 자금 계산기</h3>
+            <div class="sim-grid">
+              <div class="field" style="grid-column:1/-1;">
+                <label>대상 단지 선택</label>
+                <select id="simComplex">${simOptions}</select>
+              </div>
+              <div class="field">
+                <label>주담대 금액 (억 원)</label>
+                <input type="number" id="simLoan" value="3.0" step="0.5" min="0" max="6" />
+              </div>
+              <div class="field">
+                <label>금리 (연 %, 5년 주기형)</label>
+                <input type="number" id="simRate" value="5.1" step="0.1" min="2" max="9" />
+              </div>
+              <div class="field">
+                <label>부모님 지원금 (억 원)</label>
+                <input type="number" id="simParent" value="4.0" step="0.5" min="0" max="10" />
+              </div>
+              <div class="field">
+                <label>부부 합산 연소득 (억 원)</label>
+                <input type="number" id="simIncome" value="1.25" step="0.05" min="0.4" max="5" />
+              </div>
+            </div>
+            <div class="sim-result" id="simResult"></div>
+          </div>
+
+          <div class="sector-card">
+            <h3 style="margin:0;font-size:15px;">🛡️ ⑦ 계약 전 투자 위험 체크리스트</h3>
+            <div class="check-list" id="checkList">
+              ${checklists.map((txt, idx) => {
+                const checked = localStorage.getItem('chk_' + idx) === '1' ? 'checked' : '';
+                return `<label class="check-item"><input type="checkbox" data-idx="${idx}" ${checked} /><span>${txt}</span></label>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind events
+      main.querySelectorAll('[data-dist]').forEach(btn => {
+        btn.onclick = () => { state.districtChartKey = btn.dataset.dist; renderVolumeChart(); main.querySelectorAll('[data-dist]').forEach(b => b.classList.toggle('active', b === btn)); };
+      });
+      main.querySelectorAll('th[data-sort]').forEach(th => {
+        th.onclick = () => {
+          const k = th.dataset.sort;
+          if (state.sortKey === k) state.sortAsc = !state.sortAsc;
+          else { state.sortKey = k; state.sortAsc = true; }
+          renderHome();
+        };
+      });
+      main.querySelectorAll('tr.data-row').forEach(tr => {
+        tr.onclick = () => {
+          state.view = 'detail';
+          state.selectedNo = Number(tr.dataset.no);
+          render();
+        };
+      });
+      main.querySelectorAll('#checkList input').forEach(cb => {
+        cb.onchange = () => localStorage.setItem('chk_' + cb.dataset.idx, cb.checked ? '1' : '0');
+      });
+
+      const updateSim = () => {
+        const cno = Number(document.getElementById('simComplex').value);
+        const c = DATA.complexes.find(x => x.complexNo === cno);
+        const m = calcMetrics(c);
+        const askEok = (m.minAskMan || 0) / 10000;
+        const loanEok = parseFloat(document.getElementById('simLoan').value) || 0;
+        const rate = parseFloat(document.getElementById('simRate').value) || 5.1;
+        const parentEok = parseFloat(document.getElementById('simParent').value) || 0;
+        const incEok = parseFloat(document.getElementById('simIncome').value) || 1.25;
+
+        const needCash = Math.max(0, askEok - loanEok - parentEok);
+        const r = rate / 100 / 12;
+        const n = 360;
+        const pmtMan = loanEok > 0 ? Math.round((loanEok * 10000) * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : 0;
+        const stressR = (rate + 1.2) / 100 / 12;
+        const stressPmtMan = loanEok > 0 ? Math.round((loanEok * 10000) * (stressR * Math.pow(1 + stressR, n)) / (Math.pow(1 + stressR, n) - 1)) : 0;
+        const dsrPct = (stressPmtMan * 12) / (incEok * 10000) * 100;
+
+        document.getElementById('simResult').innerHTML = `
+          <div><div class="sr-label">필요 자기자본(현금)</div><div class="sr-val">${askEok > 0 ? needCash.toFixed(2) + '억' : '-'}</div></div>
+          <div><div class="sr-label">월 원리금 (30년)</div><div class="sr-val">${pmtMan.toLocaleString()}만 원</div></div>
+          <div><div class="sr-label">스트레스 DSR (한도 40%)</div><div class="sr-val" style="color:${dsrPct <= 40 ? 'var(--green)' : 'var(--red)'}">${dsrPct.toFixed(1)}%</div></div>
+        `;
+      };
+      ['simComplex', 'simLoan', 'simRate', 'simParent', 'simIncome'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSim);
+      });
+      updateSim();
+
+      renderVolumeChart();
+      renderUnsoldChart();
+      renderDumbbellChart(rows);
+      renderScatterChart(rows);
+    }
+
+    function renderVolumeChart() {
+      if (charts.vol) charts.vol.destroy();
+      const dv = DATA.macro.districtVolumes;
+      const k = state.districtChartKey;
+      const vals = dv[k];
+      const h1 = dv.h1Avg[k];
+      charts.vol = new Chart(document.getElementById('chartVolume'), {
+        type: 'bar',
+        data: {
+          labels: dv.months,
+          datasets: [
+            {
+              label: '월별 매매 거래량(건)',
+              data: vals,
+              backgroundColor: dv.months.map((_, i) => i >= 6 ? 'rgba(56,189,248,0.75)' : 'rgba(148,163,184,0.35)'),
+              borderRadius: 5
+            },
+            {
+              type: 'line',
+              label: `26 상반기 월평균 (${h1}건)`,
+              data: dv.months.map(() => h1),
+              borderColor: '#f59e0b',
+              borderDash: [5, 5],
+              pointRadius: 0,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 10.5 } }, grid: { display: false } },
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+    }
+
+    function renderUnsoldChart() {
+      const u = DATA.macro.unsold;
+      charts.unsold = new Chart(document.getElementById('chartUnsold'), {
+        type: 'bar',
+        data: {
+          labels: [`전국 미분양 (${u.baseDate})`],
+          datasets: [
+            { label: `일반 미분양 (${u.normal.toLocaleString()}호)`, data: [u.normal], backgroundColor: '#38bdf8', borderRadius: 6 },
+            { label: `준공 후 악성 미분양 (${u.afterCompletion.toLocaleString()}호 · 40.9%)`, data: [u.afterCompletion], backgroundColor: '#ef4444', borderRadius: 6 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+            y: { stacked: true, ticks: { color: '#cbd5e1' }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderDumbbellChart(rows) {
+      const labels = rows.map(r => r.c.name);
+      charts.dumbbell = new Chart(document.getElementById('chartDumbbell'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: '최저 매매 호가(억)', data: rows.map(r => r.m.minAskMan ? +(r.m.minAskMan / 10000).toFixed(2) : null), backgroundColor: '#38bdf8', borderRadius: 4 },
+            { label: '직전 실거래가(억)', data: rows.map(r => r.m.recentTrade?.priceMan ? +(r.m.recentTrade.priceMan / 10000).toFixed(2) : null), backgroundColor: '#22c55e', borderRadius: 4 },
+            { label: '5년 최고가(억)', data: rows.map(r => r.m.peakTrade?.priceMan ? +(r.m.peakTrade.priceMan / 10000).toFixed(2) : null), backgroundColor: 'rgba(245,158,11,0.55)', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } },
+            y: { min: 7, ticks: { color: '#94a3b8', callback: v => v + '억' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+    }
+
+    function renderScatterChart(rows) {
+      const pts = rows.filter(r => r.m.turnoverPct != null && r.m.askGapPct != null).map(r => ({
+        x: +r.m.turnoverPct.toFixed(1),
+        y: +r.m.askGapPct.toFixed(1),
+        r: Math.max(6, Math.min(18, Math.sqrt(r.c.households) / 2.6)),
+        name: r.c.name,
+        ask: fmtEokShort(r.m.minAskMan)
+      }));
+      charts.scatter = new Chart(document.getElementById('chartScatter'), {
+        type: 'bubble',
+        data: {
+          datasets: [{
+            label: '관심단지 (X: 월 매물회전율 %, Y: 호가-실거래 괴리율 %)',
+            data: pts,
+            backgroundColor: pts.map(p => p.y <= 1 && p.x >= 4 ? 'rgba(34,197,94,0.72)' : (p.y > 5 ? 'rgba(239,68,68,0.65)' : 'rgba(56,189,248,0.68)')),
+            borderColor: '#fff',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#cbd5e1' } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const p = ctx.raw;
+                  return `${p.name} (${p.ask}): 회전율 ${p.x}%, 호가괴리 ${p.y > 0 ? '+' : ''}${p.y}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: '월 매물 회전율 (최근 3개월 월평균 거래 ÷ 매물 수, %)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+            y: { title: { display: true, text: '최저 호가 vs 직전 실거래 괴리율 (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+    }
+
+    function renderDetail() {
+      destroyCharts();
+      const c = DATA.complexes.find(x => x.complexNo === state.selectedNo) || DATA.complexes[0];
+      const m = calcMetrics(c);
+      const main = document.getElementById('mainView');
+
+      // Complex automatic verdict
+      let verdictTone = 'neutral';
+      let verdictMsg = '';
+      if (m.dealCount >= 50 && m.trades2026 <= 3) {
+        verdictTone = 'caution';
+        verdictMsg = `매물 적체(${m.dealCount}건) 대비 거래가 극도로 말라(${m.trades2026}건) 환금성 주의가 필요합니다. 급매 협상 없이는 추격 매수 비추천입니다.`;
+      } else if (m.askGapPct != null && m.askGapPct <= 0 && m.turnoverPct >= 4) {
+        verdictTone = 'buyer';
+        verdictMsg = `최저 호가가 직전 실거래가 이하(${m.askGapPct.toFixed(1)}%)이고 매물 회전율(${m.turnoverPct.toFixed(1)}%)도 양호해 급매 선별 협상에 유리한 단지입니다.`;
+      } else if (m.askGapPct != null && m.askGapPct > 3) {
+        verdictTone = 'caution';
+        verdictMsg = `최저 호가가 직전 실거래보다 +${m.askGapPct.toFixed(1)}% 높아 호가 버티기 구간입니다. 실거래가 수준까지 가격 조정을 확인한 뒤 접근하세요.`;
+      } else {
+        verdictMsg = `전세가율 ${m.jeonsePct || '-'}%로 하방 지지가 있으며, 5년 고점 대비 ${m.fromPeakPct != null ? m.fromPeakPct.toFixed(1) + '%' : '-'} 구간입니다. 동·층·향 조건이 맞는 급매 위주로 비교하세요.`;
+      }
+
+      const months = (m.monthlyTrades2026 || []).map(x => x.month.slice(2));
+      const counts = (m.monthlyTrades2026 || []).map(x => x.count || 0);
+      const avgPrices = (m.monthlyTrades2026 || []).map(x => x.avgPriceMan ? +(x.avgPriceMan / 10000).toFixed(2) : null);
+      const peakEok = m.peakTrade?.priceMan ? +(m.peakTrade.priceMan / 10000).toFixed(2) : null;
+
+      // History chart data
+      const histLabels = (DATA.history || []).map(h => h.date);
+      const histDeals = (DATA.history || []).map(h => h.complexes[String(c.complexNo)]?.smallestDeal ?? null);
+
+      // Finance summary (3억 대출, 부모님 4억 가정)
+      const askEok = m.minAskMan ? m.minAskMan / 10000 : null;
+      const needCash = askEok != null ? Math.max(0, askEok - 3.0 - 4.0).toFixed(2) + '억' : '-';
+
+      main.innerHTML = `
+        <button class="back-btn" id="backHomeBtn">← 7대 매수 판정 · 전체 비교로 돌아가기</button>
+
+        <div class="hero-banner" style="border-left-color:var(--${verdictTone === 'buyer' ? 'green' : verdictTone === 'caution' ? 'red' : 'amber'});">
+          <div class="hero-top">
+            <h2 class="hero-title">${c.name} <span style="font-size:13px;font-weight:500;color:var(--muted);">(${c.region} · ${c.approvedYear}년식 · ${c.households.toLocaleString()}세대)</span></h2>
+            <div>
+              <span class="badge ${m.totalScore >= 70 ? 'buyer' : m.totalScore >= 55 ? 'neutral' : 'caution'}">종합 ${m.totalScore}점/100</span>
+              <span class="badge info" style="margin-left:4px;">${m.typeLabel}</span>
+              <a href="https://new.land.naver.com/complexes/${c.complexNo}" target="_blank" class="badge neutral" style="margin-left:6px;">네이버부동산 ↗</a>
+            </div>
+          </div>
+          <p class="hero-desc"><strong>그래서 이 단지는:</strong> ${verdictMsg} <span style="color:var(--muted);font-size:11.5px;">(점수 세부: 가격 ${m.scoreBreakdown.scorePrice}/25 · 거래 ${m.scoreBreakdown.scoreTrade}/20 · 전세 ${m.scoreBreakdown.scoreJeonse}/20 · 공급 ${m.scoreBreakdown.scoreSupply}/20 · 경쟁력 ${m.scoreBreakdown.scoreComp}/15)</span></p>
+        </div>
+
+        ${m.note ? `<div class="warn-box">⚠️ <strong>특이사항 메모:</strong> ${m.note}</div>` : ''}
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">최저 매매 호가</div>
+            <div class="kpi-val" style="color:var(--accent)">${fmtEok(m.minAskMan)}</div>
+            <div class="kpi-sub">직전 실거래 대비 ${m.askGapPct != null ? (m.askGapPct > 0 ? '+' : '') + m.askGapPct.toFixed(1) + '%' : '-'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">직전 실거래가</div>
+            <div class="kpi-val">${fmtEok(m.recentTrade?.priceMan)}</div>
+            <div class="kpi-sub">${m.recentTrade?.date || '-'} · ${m.recentTrade?.floor || ''}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">5년 최고가 대비</div>
+            <div class="kpi-val">${m.fromPeakPct != null ? m.fromPeakPct.toFixed(1) + '%' : '-'}</div>
+            <div class="kpi-sub">최고 ${fmtEok(m.peakTrade?.priceMan)} (${m.peakTrade?.date || '-'})</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">전세가율 · 갭(실투자)</div>
+            <div class="kpi-val">${m.jeonsePct ? m.jeonsePct + '%' : '-'}</div>
+            <div class="kpi-sub">전세 ${fmtEok(m.jeonseRef)} · 갭 ${fmtEokShort(m.gapMan)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">기준평형 매물 수</div>
+            <div class="kpi-val">${m.dealCount ?? '-'}건</div>
+            <div class="kpi-sub">전세 ${m.jeonseCount ?? '-'}건 · 단지 전체 ${c.listings.totalDeal}건${m.dealDelta != null ? ` · 전일비 ${m.dealDelta > 0 ? '+' : ''}${m.dealDelta}` : ''}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">26년 거래 · 매물회전율</div>
+            <div class="kpi-val">${m.trades2026}건</div>
+            <div class="kpi-sub">최근3개월 월평균 ${m.avg3m.toFixed(1)}건 (회전율 ${m.turnoverPct != null ? m.turnoverPct.toFixed(1) + '%' : '-'})</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card full">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">2026년 월별 실거래가(꺾은선) & 거래량(막대) 추이</h4>
+                <div class="chart-sub">${m.typeLabel} 기준 · 국토부 실거래(계약 해제 제외, 11월은 신고 진행 중)</div>
+              </div>
+            </div>
+            <div class="chart-box tall"><canvas id="detailPriceVolChart"></canvas></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">가격 위치 비교 (시세 범위 vs 호가 vs 실거래)</h4>
+                <div class="chart-sub">한국부동산원 시세 하한~상한과 실제 호가·거래 비교</div>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="detailRangeChart"></canvas></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h4 class="chart-title">매물량 일별 추이 & 자금 시뮬레이션</h4>
+                <div class="chart-sub">11.30 기준점 시작 · 매일 18:10 자동 누적</div>
+              </div>
+            </div>
+            <div class="chart-box" style="height:175px;"><canvas id="detailListingHistChart"></canvas></div>
+            <div class="sim-result" style="margin-top:12px;">
+              <div><div class="sr-label">최저호가 매입 시</div><div class="sr-val">${fmtEokShort(m.minAskMan)}</div></div>
+              <div><div class="sr-label">부모님4억+대출3억 후 현금</div><div class="sr-val">${needCash}</div></div>
+              <div><div class="sr-label">대출 3억 월 원리금(5.1%)</div><div class="sr-val">약 163만 원</div></div>
+            </div>
+            <div class="sim-result" style="margin-top:8px;">
+              <div><div class="sr-label">백테스트 3M / 6M</div><div class="sr-val" style="font-size:13.5px;">${m.ret3m != null ? (m.ret3m>=0?'+':'')+m.ret3m.toFixed(1)+'%' : '-'} / ${m.ret6m != null ? (m.ret6m>=0?'+':'')+m.ret6m.toFixed(1)+'%' : '-'}</div></div>
+              <div><div class="sr-label">최대 하락폭(MDD)</div><div class="sr-val" style="font-size:13.5px;color:${(m.mddPct??0)<-5?'var(--red)':'var(--text)'}">${m.mddPct != null ? m.mddPct.toFixed(1)+'%' : '-'}</div></div>
+              <div><div class="sr-label">6M 순수익(비용 4.2%↓)</div><div class="sr-val" style="font-size:13.5px;color:${(m.netRet6m??0)>=0?'var(--green)':'var(--red)'}">${m.netRet6m != null ? (m.netRet6m>=0?'+':'')+m.netRet6m.toFixed(1)+'%' : '-'}</div></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('backHomeBtn').onclick = () => { state.view = 'home'; render(); };
+
+      // Detail Chart 1: Price Line + Volume Bar + Peak Line
+      charts.d1 = new Chart(document.getElementById('detailPriceVolChart'), {
+        data: {
+          labels: months,
+          datasets: [
+            {
+              type: 'line',
+              label: '월 평균 실거래가(억)',
+              data: avgPrices,
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56,189,248,0.15)',
+              tension: 0.25,
+              spanGaps: true,
+              yAxisID: 'y',
+              pointRadius: 5,
+              borderWidth: 2.5
+            },
+            ...(peakEok ? [{
+              type: 'line',
+              label: `5년 최고가 (${peakEok}억)`,
+              data: months.map(() => peakEok),
+              borderColor: '#f59e0b',
+              borderDash: [5, 5],
+              pointRadius: 0,
+              yAxisID: 'y',
+              borderWidth: 1.8
+            }] : []),
+            {
+              type: 'bar',
+              label: '월 거래 건수(건)',
+              data: counts,
+              backgroundColor: 'rgba(34,197,94,0.35)',
+              borderRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
+            y: { position: 'left', ticks: { color: '#38bdf8', callback: v => v + '억' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+            y1: { position: 'right', beginAtZero: true, ticks: { color: '#22c55e', stepSize: 1 }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Detail Chart 2: Valuation Range vs Ask vs Trade
+      charts.d2 = new Chart(document.getElementById('detailRangeChart'), {
+        type: 'bar',
+        data: {
+          labels: ['전세 최저', '시세 하한', '직전 실거래', '시세 상한', '최저 매매호가', '5년 최고가'],
+          datasets: [{
+            label: '금액(억 원)',
+            data: [
+              m.jeonseRef ? +(m.jeonseRef / 10000).toFixed(2) : null,
+              m.valuation?.rebLowMan ? +(m.valuation.rebLowMan / 10000).toFixed(2) : null,
+              m.recentTrade?.priceMan ? +(m.recentTrade.priceMan / 10000).toFixed(2) : null,
+              m.valuation?.rebHighMan ? +(m.valuation.rebHighMan / 10000).toFixed(2) : null,
+              m.minAskMan ? +(m.minAskMan / 10000).toFixed(2) : null,
+              peakEok
+            ],
+            backgroundColor: ['#64748b', '#94a3b8', '#22c55e', '#cbd5e1', '#38bdf8', '#f59e0b'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', callback: v => v + '억' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+            y: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Detail Chart 3: Listing History
+      charts.d3 = new Chart(document.getElementById('detailListingHistChart'), {
+        type: 'line',
+        data: {
+          labels: histLabels,
+          datasets: [{
+            label: '기준평형 매매 매물 수(건)',
+            data: histDeals,
+            borderColor: '#a78bfa',
+            backgroundColor: 'rgba(167,139,250,0.2)',
+            fill: true,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+    }
+
+    function render() {
+      renderSidebar();
+      if (state.view === 'home') renderHome();
+      else renderDetail();
+    }
+
+    async function init() {
+      const res = await fetch('data.json?t=' + Date.now());
+      DATA = await res.json();
+      document.getElementById('sidebarDate').textContent = DATA.updatedAt;
+      document.getElementById('mobileDate').textContent = DATA.updatedAt;
+
+      document.getElementById('homeBtn').onclick = () => {
+        state.view = 'home';
+        document.getElementById('sidebar').classList.remove('open');
+        render();
+      };
+      document.getElementById('openMenuBtn').onclick = () => {
+        document.getElementById('sidebar').classList.toggle('open');
+      };
+      document.querySelectorAll('.toggle-btn[data-mode]').forEach(btn => {
+        btn.onclick = () => {
+          state.areaMode = btn.dataset.mode;
+          document.querySelectorAll('.toggle-btn[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+          render();
+        };
+      });
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.region = btn.dataset.region;
+          document.querySelectorAll('.region-btn').forEach(b => b.classList.toggle('active', b === btn));
+          render();
+        };
+      });
+
+      render();
+    }
+
+    init().catch(err => {
+      document.getElementById('mainView').innerHTML = `<div style="padding:30px;color:var(--red);">데이터 로드 실패: ${err.message}</div>`;
     });
-
-    searchInput.addEventListener("input", render);
-    budgetFilter.addEventListener("change", render);
-    sortSelect.addEventListener("change", render);
-
-    render();
   </script>
 </body>
 </html>
