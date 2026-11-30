@@ -456,46 +456,116 @@
     return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
-  /** 호가 분포 가로 스캐터: x=직전 실거래 대비 괴리율(%), y=행(단지 또는 매물) */
-  function svgGapRows(rows, opts) {
-    const o = opts || {};
-    const W = chartW('gap'), rowH = o.rowH || 34, padR = 54, padT = 26;
-    const H = padT + rows.length * rowH + 24;
-    // 왼쪽 단지명이 한 글자도 잘리지 않도록 가장 긴 라벨의 폭을 추정해 왼쪽 여백을 정한다.
-    // 한글·한자 12.6px, 영문·기호·공백 7.2px 기준(font-size 12 bold)에 여백 16px을 더한다.
-    const labelWidth = s => {
-      let w = 0;
-      for (const ch of String(s == null ? '' : s)) {
-        w += /[\u1100-\u11FF\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/.test(ch) ? 12.6 : 7.2;
-      }
-      return w;
-    };
-    const padL = Math.min(270, Math.max(185, Math.ceil(Math.max.apply(null, rows.map(r => labelWidth(r.label)).concat([0])) + 16)));
-    let lo = -10, hi = 10;
-    rows.forEach(r => [r.min, r.med, r.max].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
-    const span = Math.max(6, hi - lo);
-    const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
-    let g = '';
-    const tickStep = span > 40 ? 20 : span > 20 ? 10 : 5;
-    for (let t = Math.ceil(lo / tickStep) * tickStep; t <= hi; t += tickStep) {
-      g += `<line x1="${x(t).toFixed(1)}" y1="${padT - 10}" x2="${x(t).toFixed(1)}" y2="${H - 22}" stroke="#F1F3F6"/>`;
-      g += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#8B95A1">${t > 0 ? '+' : ''}${t}%</text>`;
+  /** 글자 폭 추정(한글·한자 12.6px, 영문·기호 7.2px @ font-size 12 bold) */
+  function textWidth(s, size) {
+    const k = (size || 12) / 12;
+    let w = 0;
+    for (const ch of String(s == null ? '' : s)) {
+      w += (/[\u1100-\u11FF\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/.test(ch) ? 12.6 : 7.2) * k;
     }
-    g += `<line x1="${x(0).toFixed(1)}" y1="${padT - 10}" x2="${x(0).toFixed(1)}" y2="${H - 22}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
-    g += `<text x="${x(0).toFixed(1)}" y="${patTop(padT)}" text-anchor="middle" font-size="12" fill="#8B95A1">직전 실거래 = 0%</text>`;
+    return w;
+  }
+
+  /**
+   * 12개 단지 비교 — 실제 매물 호가 분포(버블).
+   *  - 행 = 단지, x = 직전 실거래 대비 괴리율(%), 0% 세로 점선 = 직전 실거래
+   *  - 버블 면적 = 그 0.1억(1,000만원) 호가대의 매물 수. 2건 이상이면 버블 안에 건수 표시
+   *  - 버블을 누르면(모바일 터치 포함) 단지명·가격·괴리율·매물 수 툴팁(단지별 탭과 같은 UX)
+   *  - 매물이 0건인 단지는 값을 만들지 않고 '매물 0건'으로 남긴다.
+   *  - 좁은 화면에서는 단지명을 행 위쪽에 두고 버블 띠를 화면 폭에 맞춰 그린다(이름 잘림·가로 스크롤 없음).
+   */
+  function svgAskBubbleRows(rows, opts) {
+    const o = opts || {};
+    const narrow = isNarrow();
+    const W = narrow ? 340 : chartW('gap');
+    const n = Math.max(1, rows.length);
+    const padT = narrow ? 36 : 40, padB = 34;
+    const rowH = narrow ? 50 : 48;
+    const H = padT + n * rowH + padB;
+
+    // x축 범위: 직전 실거래 대비 괴리율(%) — 실제 버블 위치만으로 정한다(0%는 항상 포함).
+    let lo = -4, hi = 4;
+    rows.forEach(r => (r.buckets || []).forEach(b => { if (b.gap < lo) lo = b.gap; if (b.gap > hi) hi = b.gap; }));
+    const tickStep = (hi - lo) > 34 ? 10 : 5;
+    lo = Math.floor((lo - 0.8) / tickStep) * tickStep;
+    hi = Math.ceil((hi + 0.8) / tickStep) * tickStep;
+
+    const cntW = narrow ? 0 : 38;
+    const padL = narrow ? 24 : Math.min(330, Math.max(215, Math.ceil(Math.max.apply(null, rows.map(r => textWidth(r.label, 12.5)).concat([0])) + cntW + 24)));
+    const padR = narrow ? 20 : 30;
+    const X = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
+
+    // 버블 반지름: 면적이 매물 수에 비례(sqrt). 2건 이상은 숫자를 넣을 수 있게 최소 반지름을 준다.
+    const R = c => {
+      const base = (narrow ? 4.0 : 4.2) + (narrow ? 2.3 : 3.2) * Math.sqrt(c);
+      return c >= 2 ? Math.max(base, 7.9) : base;
+    };
+    const laneD = narrow ? 9 : 11;   // 한 행 안에서 겹치면 위·아래 두 줄로 나눠 그린다
+
+    let g = '';
+    // 행 구분
     rows.forEach((r, i) => {
-      const cy = padT + i * rowH + rowH / 2;
-      const nm = r.label;
-      g += `<text x="${padL - 14}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="12.5" font-weight="700" fill="#4E5968">${esc(nm)}</text>`;
-      if (r.min != null && r.max != null) {
-        g += `<line x1="${x(r.min).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x(r.max).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${r.color || '#CBD5E1'}" stroke-width="7" stroke-linecap="round" opacity=".35"/>`;
-      }
-      if (r.med != null) g += `<circle cx="${x(r.med).toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${r.color || '#3182F6'}"><title>${esc(r.label)} · 중위 호가 ${eok0(r.medMan)} · ${pct(r.med)}</title></circle>`;
-      if (r.min != null) g += `<rect x="${(x(r.min) - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" rx="1.5" fill="#fff" stroke="${r.color || '#3182F6'}" stroke-width="2"><title>${esc(r.label)} · 최저 호가 ${eok0(r.minMan)} · ${pct(r.min)}</title></rect>`;
-      if (r.max != null) g += `<rect x="${(x(r.max) - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" rx="1.5" fill="${r.color || '#3182F6'}"><title>${esc(r.label)} · 최고 호가 ${eok0(r.maxMan)} · ${pct(r.max)}</title></rect>`;
+      const top = padT + i * rowH;
+      if (i % 2 === 1) g += `<rect x="0" y="${top.toFixed(1)}" width="${W}" height="${rowH}" fill="#FAFBFC"/>`;
+      g += `<line x1="6" y1="${(top + rowH).toFixed(1)}" x2="${(W - 6).toFixed(1)}" y2="${(top + rowH).toFixed(1)}" stroke="#F1F3F6"/>`;
     });
-    function patTop(t) { return (t - 12).toFixed(1); }
-    return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
+    // 세로 눈금 + 0%(직전 실거래) 기준선
+    for (let t = Math.ceil(lo / tickStep) * tickStep; t <= hi; t += tickStep) {
+      const xx = X(t).toFixed(1);
+      const zero = t === 0;
+      g += `<line x1="${xx}" y1="${padT - 8}" x2="${xx}" y2="${(H - padB + 4).toFixed(1)}" stroke="${zero ? '#9AA4B2' : '#F1F3F6'}"${zero ? ' stroke-dasharray="5 4"' : ''}/>`;
+      g += `<text x="${xx}" y="${H - padB + 20}" text-anchor="middle" font-size="11.5" fill="${zero ? '#4E5968' : '#8B95A1'}" font-weight="${zero ? 700 : 400}">${t > 0 ? '+' : ''}${t}%</text>`;
+    }
+    g += `<text x="${X(0).toFixed(1)}" y="${padT - 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B7684">직전 실거래 = 0%</text>`;
+
+    rows.forEach((r, i) => {
+      const top = padT + i * rowH;
+      const cy = narrow ? top + 32 : top + rowH / 2;
+      const nameY = narrow ? top + 12 : cy + 4.5;
+      // 단지명 (좁은 화면은 행 위쪽, 넓은 화면은 왼쪽 열) — 한 글자도 자르지 않는다
+      g += `<circle cx="${narrow ? 13 : 11}" cy="${(nameY - 4.2).toFixed(1)}" r="3.4" fill="${r.color || '#3182F6'}"/>`;
+      g += `<text x="${narrow ? 21 : padL - cntW - 10}" y="${nameY.toFixed(1)}" text-anchor="${narrow ? 'start' : 'end'}" font-size="${narrow ? 11.5 : 12.5}" font-weight="700" fill="#4E5968">${esc(r.label)}</text>`;
+      g += `<text x="${narrow ? W - 6 : padL - 8}" y="${(narrow ? nameY : cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8B95A1">${r.count === 0 ? '매물 0건' : num(r.count) + '건'}</text>`;
+
+      if (!(r.buckets || []).length) {
+        // 매물 0건 / 직전 실거래 없음 — 임의 값 대신 사실만 적는다
+        const msg = r.count === 0 ? '매물 0건' : '직전 실거래가 없어 괴리율 산출 불가';
+        const xx = Math.min(X(0) + 12, W - padR - textWidth(msg, 11.5) - 4);
+        g += `<text x="${xx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11.5" fill="#8B95A1">${msg}</text>`;
+        return;
+      }
+
+      // 같은 행 안에서 버블이 겹치면 위·아래 두 줄(lane)로 번갈아 배치한다.
+      const placed = [];
+      (r.buckets || []).forEach(b => {
+        const x = X(b.gap);
+        const rad = R(b.count);
+        let bestY = cy - laneD, bestCost = Infinity;
+        [-laneD, laneD].forEach(off => {
+          let cost = 0;
+          placed.forEach(q => { cost += Math.max(0, (q.r + rad + 1.2) - Math.hypot(q.x - x, q.y - (cy + off))); });
+          if (cost < bestCost - 0.01) { bestCost = cost; bestY = cy + off; }
+        });
+        placed.push({ x, y: bestY, r: rad });
+        const gapTxt = pct(b.gap, 1);
+        g += `<g class="ask-pt" data-ask-price="${b.price}" data-ask-gap="${b.gap.toFixed(2)}" data-ask-count="${b.count}" data-ask-name="${esc(r.label)}" role="button" tabindex="0" aria-label="${esc(r.label)} 호가 ${eok0(b.price)}, 직전 실거래 대비 ${gapTxt}, 매물 ${b.count}건">`
+          + `<circle class="bub" cx="${x.toFixed(1)}" cy="${bestY.toFixed(1)}" r="${rad.toFixed(1)}" fill="${r.color || '#3182F6'}" fill-opacity=".88" stroke="#fff" stroke-width="1.4"/>`
+          + `<circle cx="${x.toFixed(1)}" cy="${bestY.toFixed(1)}" r="${(rad + 8).toFixed(1)}" fill="transparent"/>`
+          + (b.count >= 2
+            ? `<text x="${x.toFixed(1)}" y="${(bestY + 3.4).toFixed(1)}" text-anchor="middle" font-size="${Math.max(8.3, Math.min(10.5, rad * 1.05)).toFixed(1)}" font-weight="800" fill="#FFFFFF" pointer-events="none">${b.count}</text>`
+            : '')
+          + `</g>`;
+      });
+    });
+
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12개 단지 매물 호가 분포 — 직전 실거래 대비 괴리율, 버블 크기는 해당 호가대 매물 수">${g}</svg>`;
+    const legend = '<div class="ask-legend">'
+      + '<span><i class="dot" style="width:16px;height:16px;background:#6B7684"></i>매물 많음</span>'
+      + '<span><i class="dot" style="width:11px;height:11px;background:#6B7684"></i>보통</span>'
+      + '<span><i class="dot" style="width:7px;height:7px;background:#6B7684"></i>1건</span>'
+      + '<span>0.1억(1,000만원) 단위 · 버블 면적 = 매물 수 · 버블을 누르면 가격·괴리율·건수</span></div>';
+    // 좁은 화면은 카드 폭에 맞춘 자체 SVG(가로 스크롤 없음), 넓은 화면은 기존 차트 프레임.
+    return (narrow ? `<div class="chart-wrap">${svg}</div>` : chartFrame(svg, W)) + legend;
   }
 
   /** 개별 매물 스캐터: x=괴리율(%), y=매물(호가 순) */
@@ -865,18 +935,28 @@
     const tot3y = ANAL.complexes.reduce((s, c) => s + (c.view.tradeCount3y || 0), 0);
     const last3 = ANAL.complexes.reduce((s, c) => s + (c.avg3m || 0), 0);
     const g = gradeOf(m.score);
+    // 12개 단지 각 행: 실제 매물 호가(listings.asks)를 0.1억 단위로 묶어 버블로 그린다.
+    // 매물이 0건인 단지도 목록에서 빼지 않고 '매물 0건'으로 남긴다(값 생성 금지).
+    const gapMedian = buckets => {
+      const tot = buckets.reduce((s, b) => s + b.count, 0);
+      if (!tot) return null;
+      const sorted = buckets.slice().sort((x, y) => x.gap - y.gap);
+      let acc = 0;
+      for (const b of sorted) { acc += b.count; if (acc >= tot / 2) return b.gap; }
+      return sorted[sorted.length - 1].gap;
+    };
     const rows = ANAL.complexes.map(c => {
-      const base = c.recentMan;
       const L = c.view.listings || {};
-      if (!base) return null;
-      return {
-        label: c.name, color: COLORS[c.region],
-        minMan: L.minAskMan, medMan: L.medianAskMan, maxMan: L.maxAskMan,
-        min: L.minAskMan != null ? ((L.minAskMan - base) / base) * 100 : null,
-        med: L.medianAskMan != null ? ((L.medianAskMan - base) / base) * 100 : null,
-        max: L.maxAskMan != null ? ((L.maxAskMan - base) / base) * 100 : null
-      };
-    }).filter(r => r && (r.minMan || r.medMan || r.maxMan)).sort((a, b) => (a.med == null ? 999 : a.med) - (b.med == null ? 999 : b.med));
+      const base = c.recentMan;
+      const asks = (L.asks || []).filter(p => typeof p === 'number' && isFinite(p) && p > 0);
+      const buckets = (base && asks.length)
+        ? I.askPriceBuckets(asks, { bucketMan: 1000 }).map(b => ({
+            price: b.priceMan, count: b.count, gap: ((b.priceMan - base) / base) * 100
+          }))
+        : [];
+      return { label: c.name, region: c.region, color: COLORS[c.region], base, count: asks.length, buckets, medGap: gapMedian(buckets) };
+    }).sort((a, b) => (a.medGap == null ? 999 : a.medGap) - (b.medGap == null ? 999 : b.medGap));
+    const totAsks = rows.reduce((s, r) => s + r.count, 0);
 
     const sectors = (DATA.macro.sectors || []).map(s => {
       const st = { good: ['green', '양호'], buyer: ['blue', '매수자 우위'], caution: ['amber', '주의'], neutral: ['gray', '중립'], bad: ['red', '위험'] }[s.status] || ['gray', s.status || ''];
@@ -909,11 +989,11 @@
     ${sentimentCard()}
 
     <section class="card" style="margin-top:20px">
-      <div class="card-h"><h2>호가 분포 — 직전 실거래 대비 얼마나 높은가</h2><span class="hint">최저 · 중위 · 최고 호가</span></div>
-      <p class="lede">막대는 매물 호가 범위, 점은 중위, 사각형은 최저·최고입니다. 0% 선이 직전 실거래가이므로 <b>점이 0%보다 왼쪽이면 시세보다 싼 매물</b>입니다.</p>
-      ${svgGapRows(rows, { rowH: 32 })}
-      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span>□ 최저 호가 · ● 중위 호가 · ■ 최고 호가</span></div>
-      <div class="guide"><b>이 그래프 보는 법</b> · 최저 호가가 0% 아래(파란 영역)면 직전 실거래보다 싼 급매가 있다는 뜻이고, 중위와 최고가 모두 0% 위에 몰려 있으면 호가가 실거래를 앞서 올라간 상태입니다. 최저와 최고의 폭이 넓을수록 <b>저층·세안고·올수리</b>처럼 조건 차이가 큰 매물이 섞여 있다는 신호입니다.</div>
+      <div class="card-h"><h2>매물 호가 분포 — 단지별로 어느 가격에 매물이 몰려 있나</h2><span class="hint">실제 매물 ${num(totAsks)}건 · 0.1억 단위 버블</span></div>
+      <p class="lede">버블 하나가 <b>0.1억(1,000만원) 단위 호가대</b>이고, <b>버블이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 0% 점선이 직전 실거래가이므로 <b>0% 왼쪽 버블은 최근 거래가보다 싼 매물</b>입니다. 버블을 누르면(모바일 터치 포함) 단지명·가격·직전 실거래 대비 괴리율·매물 수가 뜨고, 2건 이상은 버블 안에 건수가 적혀 있습니다.</p>
+      ${svgAskBubbleRows(rows)}
+      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span></div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 한 행이 한 단지이고, 왼쪽에 붙은 버블은 그 단지의 직전 실거래보다 싼 매물, 오른쪽으로 갈수록 호가가 높습니다. 버블이 한 가격대에 크게 몰려 있으면 <b>그 가격이 지금 시장의 심리선</b>이고, 0% 근처가 비어 있으면 호가와 실거래가 벌어져 거래가 붙기 어렵다는 뜻입니다. 버블이 아래위 두 줄로 나뉘어 보이는 것은 가까운 가격대 버블이 겹치지 않게 배치한 것이며, 가격 위치는 점의 가로 위치로만 읽습니다. 매물이 0건인 단지(래미안에스티움 등)는 값을 만들지 않고 <b>매물 0건</b>으로 두었습니다.</div>
     </section>
 
     ${quadrantCard()}
