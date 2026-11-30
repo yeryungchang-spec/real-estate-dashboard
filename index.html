@@ -239,7 +239,7 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.6.0"></script>
+<script src="indicators.js?v=3.7.0"></script>
 <script>
 (function () {
   'use strict';
@@ -1213,35 +1213,6 @@
     </section>
 
     <section class="card">
-      <div class="card-h"><h2>환금성 — 필요할 때 팔 수 있는가</h2><span class="hint">거래 건수 · 회전율 · 무거래 기간</span></div>
-      <div class="kpis">
-        ${kpi('3개월 회전율(평형 기준)', a.liquidity.turnoverRatePct == null ? '–' : a.liquidity.turnoverRatePct + '%', `연 환산 ${a.liquidity.turnoverRatePct == null ? '–' : (a.liquidity.turnoverRatePct * 4).toFixed(1) + '%'} · <span class="pill ${a.liquidity.level === 'high' ? 'green' : a.liquidity.level === 'mid' ? 'amber' : a.liquidity.level === 'low' ? 'red' : 'gray'}">${esc(a.liquidity.levelLabel || '데이터 부족')}</span>`, a.liquidity.level === 'high' ? '#059669' : a.liquidity.level === 'low' ? '#E11D48' : '#191F28')}
-        ${kpi('3개월 거래', num(a.liquidity.count3m) + '건', `6개월 ${num(a.liquidity.count6m)} · 12개월 ${num(a.liquidity.count12m)}건`)}
-        ${kpi('매물 소화개월수', a.liquidity.sellThroughMonths == null ? '산출 불가' : a.liquidity.sellThroughMonths + '개월', a.liquidity.sellThroughMonths == null ? esc(a.liquidity.sellThroughNote || '') : `현재 매물 ${num(a.liquidity.listingCount)}건 ÷ 월 ${(a.liquidity.count3m / 3).toFixed(1)}건`)}
-        ${kpi('최근 거래 없는 기간', a.liquidity.monthsSinceLastTrade == null ? '–' : (a.liquidity.monthsSinceLastTrade === 0 ? '이번 달 있음' : a.liquidity.monthsSinceLastTrade + '개월'), `최근 거래 ${esc(a.liquidity.lastTradeMonth || '–')}`)}
-      </div>
-      <div class="stat-line">
-        <span>단지 전체 회전율 <b>${a.liquidity.turnover.rateHouseholdsPct == null ? '–' : a.liquidity.turnover.rateHouseholdsPct + '%'}</b> (${num(a.households)}세대 기준)</span>
-        <span>매물 대비 월 거래 <b>${a.liquidity.listingToTrade.ratioPct == null ? '–' : a.liquidity.listingToTrade.ratioPct + '%'}</b></span>
-        <span>참고: 2021~26 분기 회전율 중위 <b>${a.liquidity.quarterly && a.liquidity.quarterly.p50 != null ? a.liquidity.quarterly.p50 + '%' : '데이터 부족'}</b>${a.liquidity.quarterly && a.liquidity.quarterly.p25 != null ? ` (하위 25% ${a.liquidity.quarterly.p25}%)` : ''}</span>
-        <span>표본 ${a.liquidity.turnover.tradeCount == null ? '–' : a.liquidity.turnover.tradeCount}건 · ${esc(a.liquidity.turnover.statusLabel)}</span>
-      </div>
-      <div class="guide"><b>판정 기준(절대)</b> · 3개월 회전율 = 최근 3개월 거래 ÷ 평형 세대수 × 100. <b>양호 ≥1.0%(연 환산 4%대)이면서 3개월 2건 이상 · 주의 0.5~1.0% · 위험 <0.5% 또는 0건</b>입니다. 1.0%/0.5%는 '연 4%/2%'로, 1~3개월 안에 팔릴 수 있는 수준인지를 뜻하며, 300세대 기준 월 1건(연 4%) 거래를 양호선으로 잡았습니다. 3개월 2건 조건은 세대수가 적은 단지에서 1건만으로 회전율이 튀는 착시를 막기 위한 것입니다. <b>매물 소화개월수</b>는 지금 매물을 내놨을 때 앞선 매물이 빠지는 데 걸리는 기간(현재 매물 ÷ 최근 3개월 월평균 거래)입니다. 과거 분포(중위·하위 25%)는 참고 맥락으로만 보여 주며 절대 기준을 대체하지 않습니다.</div>
-    </section>
-
-    <section class="card" style="margin-top:20px">
-      <div class="card-h"><h2>월별 실거래 중위가</h2><span class="hint">2024.01~2026.11 · 유사 평형 합산</span></div>
-      ${svgLine({ series: [{ name: '중위 실거래가', color: '#3182F6', points: pricePts, tip: p => eok0(p.v) }], labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 300, fmtAxis: v2 => (v2 / 10000).toFixed(1) })}
-      <div class="guide"><b>이 그래프 보는 법</b> · 선은 그 달 실거래의 중위가입니다. 점이 없는 달은 거래가 없었다는 뜻(0건)이고, 선이 계단처럼 뛰면 저층·고층이 섞여 생긴 착시일 수 있으니 거래량 그래프와 함께 보세요.</div>
-    </section>
-
-    <section class="card">
-      <div class="card-h"><h2>월별 거래량</h2><span class="hint">합산 평형 기준</span></div>
-      ${svgBars({ series: [{ name: '거래', color: '#059669', points: volPts }], labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 190 })}
-      <div class="guide"><b>이 그래프 보는 법</b> · 최근 3개월 막대 합계를 직전 3개월과 비교하면 거래 회복/위축을 바로 알 수 있습니다. 지금은 ${a.volumeRecovery && a.volumeRecovery.pct != null ? pct(a.volumeRecovery.pct) : '비교 불가'}입니다.</div>
-    </section>
-
-    <section class="card">
       <div class="card-h"><h2>매물 호가 분포</h2><span class="hint">${num(asks.length)}건 · 직전 실거래 대비</span></div>
       <p class="lede">점 하나가 <b>0.1억 단위로 묶인 호가대</b>이고, <b>거품이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 점을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명이 뜹니다. 직전 실거래선 왼쪽은 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
       ${svgAskBubbles(asks, base, '#3182F6', a.name)}
@@ -1797,7 +1768,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.6.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.7.0', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};
