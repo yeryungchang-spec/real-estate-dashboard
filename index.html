@@ -1436,7 +1436,7 @@
                     <div class="sb-name"><span class="sb-rank">#${idx + 1}</span>${c.name}</div>
                     <div class="sb-meta">${c.region} · ${c.approvedYear}년 · ${c.view.typeLabel.split(' ')[0]} · 호가 ${eokShort(c.askMan)}</div>
                   </div>
-                  <div class="sb-score ${scoreCls(sc)}">${sc == null ? '-' : sc.toFixed(1)}<small>${s.coverage.present}/${s.coverage.total} · ${s.reliability.label}</small></div>
+                  <div class="sb-score ${scoreCls(sc)}">${sc == null ? '-' : sc.toFixed(1)}<small>${s.coverage.label} · ${s.reliability.label}</small></div>
                 </div>
                 <div class="sb-bar"><i style="width:${sc == null ? 0 : Math.min(100, sc)}%;background:${barColor}"></i></div>
                 <div class="sb-factors">
