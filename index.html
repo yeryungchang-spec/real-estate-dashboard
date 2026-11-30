@@ -756,7 +756,7 @@
         <span class="pill gray">최저 ${eok0(a.askMan)}</span>
         <span class="pill ${cls(a.price3mPct)}">3M ${pct(a.price3mPct)}</span>
         <span class="pill gray">3년 ${num(t.tradeCount3y || 0)}건</span>
-        <span class="pill ${ratioBand(a.listingToTrade).cls}" title="최근 3개월 월평균 거래량 ÷ 매물 수 × 100 · ${esc(ratioCounts(a.listingToTrade))}">매물 대비 ${ratioText(a.listingToTrade)}</span>
+        <span class="pill ${ratioBand(a.listingToTrade).cls}" title="최근 3개월 월평균 거래량 ÷ 매물 수 × 100 · ${esc(ratioCounts(a.listingToTrade, a))}">매물 대비 ${ratioText(a.listingToTrade)}</span>
         <span class="pill gray" title="현재 매물 건수 ÷ 이 평형 전체 세대수">${esc(supplyText(a.listingSupply))}</span>
       </div>
     </article>`;
