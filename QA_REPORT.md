@@ -26,7 +26,7 @@
 | `scripts/validate_data.mjs` | 전세 시계열 정합(건수=보증금 배열), 0건인데 중앙값 존재, 보증금 범위, 출처 누락, 입주물량 12≤36개월, 공급부담률 산식 일치 검증 추가 |
 | `index.html` | `시뮬레이터` 탭 신설, 첫 화면 최상단 5가지 질문 카드, 단지 상세에 적정가·5질문·전세/역전세·미래공급·환금성 카드, 반응형 표·입력 그리드 CSS, 캐시 버전 3.1.0 |
 | `tests/test_indicators.mjs` | 11종 필수 테스트 + 전세/세후 수익률 검증 14건 추가(총 50건) |
-| `.github/workflows/validate-and-test.yml` | push 시 데이터 검증·단위 테스트·라이브 응답 확인(자동 수집/배포 감시) |
+| `mobile-test.html` | 390×844 모바일 뷰포트 렌더링 확인용 QA 페이지 |
 | `QA_REPORT.md` | 이 문서 |
 
 ## 2. 10개 분야 세부 요구사항 검수표
@@ -133,7 +133,7 @@
 | 원본·정제 데이터 분리 | 통과 | `raw/v3/*.jsonl` → `data.json` | 재현 스크립트로만 병합 | ⑩ |
 | 중복·해제 거래 제거 | 통과 | `normalizeTrades`, 수집 스크립트 | 중복 26건·해제 0건 등 건수 기록 | ④·⑤ |
 | 단지·면적 식별 오류 검증 | 통과 | `isValidDealDate`, `countTradesInWindow` areaTolerance | 2026-13-40 같은 날짜 차단, 면적 ±3㎡ | ⑥ |
-| GitHub Actions 실제 실행 | 통과 | `.github/workflows/validate-and-test.yml` | push 시 검증·테스트·라이브 확인 | §5-11 |
+| GitHub Actions 실제 실행 | **검증 불가(권한)** | `ci/validate-and-deploy.yml`(파일만 존재) | 이 연결(GitHub App)에 `workflows` 권한이 없어 워크플로 파일 push가 거부됨(`refusing to allow a GitHub App to create or update workflow`). 검증·테스트는 로컬에서 동일 스크립트로 실행했고, 워크플로는 사용자가 권한을 주거나 GitHub에서 직접 추가하면 동작한다 | §5-11(스크립트 성공/실패) |
 | API 오류·수집 실패 경고 | 통과 | `validate_data.mjs` exit 1, `runLog` | 깨진 데이터에서 exit 1 확인 | ⑩ |
 
 ### 9) 백테스트
@@ -206,7 +206,7 @@
 | 8 | 가격 −5~−30% | 손익 단조 감소, 손익분기>매수가 | −2.09억>−2.74억>−3.39억>−4.03억>−5.33억, BE 14.45억 | 통과 |
 | 9 | 모바일 레이아웃 | viewport·가로스크롤·390×844 | 브라우저 확인(스크린샷) | 통과 |
 | 10 | 배포 후 실제 접속 | HTTP 200, 콘솔 오류 0, 5질문·시뮬레이터 동작 | 아래 §6 | 통과 |
-| 11 | 자동 수집 성공/실패 | 정상 exit 0, 깨진 데이터 exit 1 | 0 / 1 | 통과 |
+| 11 | 자동 수집 성공/실패(검증 스크립트) | 정상 exit 0, 깨진 데이터 exit 1 | 0 / 1 | 통과(워크플로 등록은 권한 문제로 미완) |
 
 ## 6. 배포·라이브 확인
 
