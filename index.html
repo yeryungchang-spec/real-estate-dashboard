@@ -408,6 +408,15 @@
     region: '권역 여건', finance: '금융 여건', product: '단지 상품성', location: '입지', risk: '위험'
   };
 
+  // 점수 모델의 실제 항목·가중치를 화면 문구로 만든다(모델이 바뀌면 문구도 같이 바뀐다).
+  function factorList() {
+    const a = ANAL && ANAL.complexes && ANAL.complexes[0];
+    return a ? (a.scores.improved.factors || []).filter(f => f.weight > 0) : [];
+  }
+  function factorNamesText() { return factorList().map(f => esc(f.label)).join('·'); }
+  function factorWeightsText() { return factorList().map(f => f.weight + '%').join('·'); }
+  function factorWeightedText() { return factorList().map(f => esc(f.label) + ' ' + f.weight + '%').join(' · '); }
+
   // ---------------------------------------------------------------- 공통 조각
   function complexCard(a) {
     const sc = a.scores.improved;
@@ -621,7 +630,7 @@
 
     <section class="card">
       <div class="card-h"><h2>단지별 매수 매력도</h2><span class="hint">클릭하면 단지 상세로 이동</span></div>
-      <p class="lede">100점 만점. <b>60점 이상 매수 우위 · 52~60 중립 · 45~52 관망 · 45 미만 주의</b>로 읽습니다. 막대 7개는 가격·유동성·추세·권역·금융·상품성·입지 기여도입니다.</p>
+      <p class="lede">100점 만점. <b>60점 이상 매수 우위 · 52~60 중립 · 45~52 관망 · 45 미만 주의</b>로 읽습니다. 막대 ${factorList().length}개는 ${factorNamesText()} 기여도입니다(가중치 ${factorWeightsText()}).</p>
       <div class="ccc">${ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score).map(complexCard).join('')}</div>
     </section>
 
@@ -742,6 +751,7 @@
     const asks = (L.asks || []).slice(0, 40);
     const bt = a.backtest;
     const factors = (a.scores.improved.factors || []).filter(f => f.weight > 0);
+    const weightText = factorWeightedText();
 
     const opts = REGIONS.map(r => `<optgroup label="${r}">${ANAL.complexes.filter(x => x.region === r).map(x => `<option value="${x.complexNo}" ${String(x.complexNo) === String(a.complexNo) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
 
@@ -762,7 +772,6 @@
 
     const incl = (v.includedTypes || []).map(t => `<span class="chip on">${esc(t)}</span>`).join('');
     const outliers = (v.outliers || []);
-
     return `
     <section class="card">
       <div class="card-h" style="align-items:center">
@@ -815,7 +824,7 @@
     <section class="card">
       <div class="card-h"><h2>매수 매력도 구성</h2><span class="hint">총점 ${a.scores.improved.score == null ? '–' : a.scores.improved.score} / 100 · 신뢰도 ${a.scores.improved.reliability ? a.scores.improved.reliability.label : '–'}</span></div>
       <div class="factors">${factorRows}</div>
-      <div class="guide"><b>계산 방법</b> · 항목별 점수(0~100)에 가중치를 곱해 합산합니다. 가격 저평가 25% · 유동성 15% · 가격 흐름 15% · 권역 15% · 금융 10% · 상품성 10% · 입지 10%. <b>60점 이상 매수 우위, 52~60 중립, 45~52 관망, 45 미만 주의</b>이며 입지 항목은 속성 미수집으로 비어 있습니다.</div>
+      <div class="guide"><b>계산 방법</b> · 항목별 점수(0~100)에 가중치를 곱해 합산합니다. ${weightText}. <b>60점 이상 매수 우위, 52~60 중립, 45~52 관망, 45 미만 주의</b>이며, 표본이 부족한 항목은 점수에서 빼고 남은 가중치로 다시 나눕니다.</div>
       ${outliers.length ? `<div class="note">이상 저가 제외 ${outliers.length}건: ${outliers.map(o => `${esc(o.month)} ${eok0(o.priceMan)}`).join(' · ')}</div>` : ''}
     </section>`;
   }
