@@ -446,7 +446,9 @@
 
   // ---------------------------------------------------------------- 탭: 지역별
   function regionSeries(region) {
-    const list = ANAL.complexes.filter(a => region === 'all' || a.region === region);
+    // 전용 55㎡ 미만(래미안에스티움 39㎡ 등)은 평균가 왜곡을 막기 위해 권역 평균에서 제외한다.
+    const list = ANAL.complexes.filter(a => (region === 'all' || a.region === region)
+      && (a.view.exclusiveM2 == null || a.view.exclusiveM2 >= 55));
     return MONTHS.map(mo => {
       let sum = 0, cnt = 0, vol = 0;
       list.forEach(a => {
@@ -510,7 +512,7 @@
       <div class="card-h"><h2>권역별 월별 실거래가 (유사 평형 합산 중위가)</h2><span class="hint">2024.01~2026.11</span></div>
       ${svgLine({ series: priceSeries, labels: MONTHS.map(m => m.slice(2).replace('-', '.')), n: MONTHS.length, height: 300, fmtAxis: v => (v / 10000).toFixed(1) })}
       <div class="legend">${regions.map(x => `<span><i style="background:${COLORS[x.r]}"></i>${x.r}</span>`).join('')}</div>
-      <div class="guide"><b>이 그래프 보는 법</b> · 선이 우상향이면 그 권역 59㎡대 실거래 중위가가 오르는 중입니다. 세 선의 간격이 벌어지면 권역 간 가격 차가 커진 것이고, 최근 구간이 평평해지면 거래가 멈춘 '보합'으로 봅니다.</div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 선이 우상향이면 그 권역 59㎡대 실거래 중위가가 오르는 중입니다. 전용 39㎡(래미안에스티움 최소평형)처럼 면적이 다른 타입은 권역 평균에서 제외했습니다. 세 선의 간격이 벌어지면 권역 간 가격 차가 커진 것이고, 최근 구간이 평평해지면 거래가 멈춘 '보합'으로 봅니다.</div>
     </section>
 
     <section class="card">
@@ -690,7 +692,7 @@
         </div>
       </div>
       ${picker}
-      <p class="lede">2024년 1월부터 2026년 11월까지 35개월. 값은 그 달 실거래의 중위가이며, 거래가 없는 달은 선이 끊깁니다.</p>
+      <p class="lede">2024년 1월부터 2026년 11월까지 35개월. 값은 그 달 실거래의 중위가이며, 거래가 없는 달은 선이 끊깁니다.${isRegion ? ' 전용 39㎡(래미안에스티움 최소평형)는 면적이 달라 권역 평균에서 제외했습니다.' : ''}</p>
       ${svgLine({ series: seriesSet, labels, n: MONTHS.length, height: 320, fmtAxis: v => (v / 10000).toFixed(1) })}
       <div class="legend">${seriesSet.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>
       <div class="guide"><b>이 그래프 보는 법</b> · 오른쪽 끝이 지금입니다. 2024년 대비 얼마나 올라왔는지, 그리고 <b>최근 6개월이 우상향인지 평평한지</b>를 봅니다. 평평한데 호가만 높다면 매수세가 따라오지 않는 상태입니다.</div>
