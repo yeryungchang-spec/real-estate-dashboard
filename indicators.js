@@ -596,11 +596,18 @@
         volumeNow: volNow, volumePrev: volPrev,
         regime: (regimePrice != null && regimePrice > 0) ? '상승장' : '하락장',
         forward: horizons.reduce(function (acc, h) {
-          var later = series.filter(function (m) { return m.month > cur.month; }).slice(0, h);
-          if (later.length < h) {
-            acc[h] = { pct: null, status: h >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING, reason: '전방 ' + h + '개월 미확보' };
+          var target = addMonths(cur.month, h);
+          var end = null;
+          for (var k = 0; k < series.length; k++) {
+            if (series[k].month === target) { end = series[k]; break; }
+          }
+          if (!end || end.medianMan == null) {
+            acc[h] = {
+              pct: null,
+              status: h >= 12 ? STATUS.NO_HISTORY : STATUS.MISSING,
+              reason: '전방 ' + h + '개월(' + target + ') 실거래 없음'
+            };
           } else {
-            var end = later[later.length - 1];
             acc[h] = { pct: round(((end.medianMan - cur.medianMan) / cur.medianMan) * 100, 2), status: STATUS.OK, toMonth: end.month };
           }
           return acc;
@@ -657,9 +664,10 @@
       var last3 = series.slice(i - 2, i + 1), prev3 = series.slice(i - 5, i - 2);
       if (prev3.length < 3) continue;
       var vChange = pctChange(sum(last3.map(function (m) { return m.count; })), sum(prev3.map(function (m) { return m.count; })));
-      var later = series.slice(i + 1, i + 1 + lag);
-      var pChange = (later.length === lag && series[i].medianMan && later[later.length - 1].medianMan)
-        ? pctChange(later[later.length - 1].medianMan, series[i].medianMan) : null;
+      var targetMonth = addMonths(series[i].month, lag);
+      var later = series.filter(function (m) { return m.month === targetMonth; })[0];
+      var pChange = (later && later.medianMan != null && series[i].medianMan != null)
+        ? pctChange(later.medianMan, series[i].medianMan) : null;
       if (vChange == null || pChange == null) continue;
       pairs.push({ month: series[i].month, volumeChangePct: round(vChange, 1), forwardPriceChangePct: round(pChange, 2) });
     }

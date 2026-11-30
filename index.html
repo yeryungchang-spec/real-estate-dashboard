@@ -834,6 +834,10 @@
       const best = ranked.slice(0, 3), worst = ranked.slice(-3).reverse();
       const factors = averageFactorScores();
       const first = ANAL.complexes[0].scores.improved;
+      const presentCounts = ANAL.complexes.map((c) => c.scores.improved.coverage.presentFactors);
+      const covLabel = Math.min.apply(null, presentCounts) === Math.max.apply(null, presentCounts)
+        ? Math.min.apply(null, presentCounts) + '/7'
+        : Math.min.apply(null, presentCounts) + '~' + Math.max.apply(null, presentCounts) + '/7';
       return `
         <div class="score-card">
           <div class="score-head">
@@ -842,7 +846,7 @@
               <div class="score-main"><span class="score-num ${scoreCls(ANAL.averageComplexScore)}">${ANAL.averageComplexScore == null ? '-' : ANAL.averageComplexScore.toFixed(1)}</span><span class="score-max">/ 100 <span class="muted" style="font-size:12px">15곳 평균</span></span></div>
             </div>
             <div class="score-meta">
-              <div>커버리지 <b>${first.coverage.label}</b> <span class="muted">(단지별 동일)</span></div>
+              <div>커버리지 <b>${covLabel}</b> <span class="muted">(단지별)</span></div>
               <div>신뢰도 <b class="rel-${first.reliability.label}">${first.reliability.label}</b> <span class="muted">${first.reliability.score}점</span></div>
               <div class="muted" style="font-size:11px">${first.reliability.notes.join(' · ') || '결측 없음'}</div>
             </div>
@@ -1344,7 +1348,7 @@
             </table>
           </div>
           <div class="status-block">
-            <h4>결측률 ${QUAL.missingRatePct == null ? '-' : QUAL.missingRatePct.toFixed(1) + '%'}</h4>
+            <h4>결측률 ${QUAL.missingRatePct == null ? '-' : QUAL.missingRatePct.toFixed(1) + '%'} <span class="muted" style="font-weight:400">(주요 3개 필드 · 단지 단위)</span></h4>
             <table class="mini-table">
               <thead><tr><th>필드</th><th>미수집 단지</th><th>비고</th></tr></thead>
               <tbody>

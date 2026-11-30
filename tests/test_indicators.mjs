@@ -361,6 +361,21 @@ test('매수 신호 백테스트: as-of 규칙으로 신호·전방수익·국�
   assert.ok(agg.note);
 });
 
+test('신호 후 해당 월에 실거래가 없으면 −100%로 왜곡하지 않고 산출 보류', () => {
+  const rows = monthly([
+    ['2026-01', [100000]], ['2026-02', [100000]], ['2026-03', [100000]],
+    ['2026-04', [98000, 98000]], ['2026-05', [98000, 98000]], ['2026-06', [98000, 98000]],
+    ['2026-07', []], ['2026-08', []], ['2026-09', []], ['2026-10', []]
+  ]);
+  const bt = I.signalBacktest(rows, { horizons: [3] });
+  assert.equal(bt.signals.length, 1);
+  assert.equal(bt.signals[0].forward[3].pct, null);
+  assert.equal(bt.signals[0].forward[3].status, 'missing');
+  const agg = I.aggregateSignals([bt]);
+  assert.equal(agg.byHorizon[3].n, 0);
+  assert.equal(agg.byHorizon[3].avgPct, null);
+});
+
 test('거래량 변화와 이후 가격 변화의 관계를 요약한다', () => {
   const rows = monthly([
     ['2026-01', [100000]], ['2026-02', [100000]], ['2026-03', [100000]],
