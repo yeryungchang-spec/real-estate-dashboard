@@ -1136,8 +1136,9 @@
       evidence: [
         (sup.supply && sup.supply.unitsNext12m != null) ? '12개월 ' + sup.supply.unitsNext12m.toLocaleString('ko-KR') + '세대' : '12개월 입주 –',
         sup.unsold && sup.unsold.total != null ? '미분양 ' + sup.unsold.total + '호' + (sup.unsold.change == null ? '' : ' (전월 ' + (sup.unsold.change > 0 ? '+' : '') + sup.unsold.change + ')') : '미분양 –',
-        sup.population && sup.population.populationChange1yPct != null ? '인구 1년 ' + sup.population.populationChange1yPct + '%' : '인구 순이동 –'
-      ],
+        sup.population && sup.population.populationChange1yPct != null ? '인구 1년 ' + sup.population.populationChange1yPct + '%' : '인구 순이동 –',
+        sup.supply && sup.supply.note ? sup.supply.note : null
+      ].filter(function (x) { return x != null; }),
       status: burden == null ? STATUS.MISSING : STATUS.OK
     });
     // 5) 필요할 때 팔 수 있는가?
@@ -1741,14 +1742,33 @@
             burdenRatePct: round(median(list.map(function (s) { return s.burdenRatePct; })), 2),
             unitsNext36m: Math.round(median(list.map(function (s) { return s.unitsNext36m || 0; }))),
             unitsNext12m: Math.round(median(list.map(function (s) { return s.unitsNext12m || 0; }))),
-            note: '12개 단지가 속한 권역 부담률의 중위값(최고 ' + Math.max.apply(null, list.map(function (s) { return s.burdenRatePct; })) + '%)'
+            note: (function () {
+              var worst = complexes.map(function (c) { return { name: c.region, b: c.supplyJeonse.supply.burdenRatePct, u: c.supplyJeonse.supply.unitsNext36m }; })
+                .filter(function (x) { return x.b != null; }).sort(function (a, b) { return b.b - a.b; })[0];
+              return worst ? '12개 단지 권역 중위 ' + round(median(list.map(function (s) { return s.burdenRatePct; })), 2) + '%, 최고 ' + worst.b + '%(' + worst.name + ' ' + (worst.u == null ? '' : worst.u.toLocaleString('ko-KR') + '세대') + ')' : null;
+            })()
           };
         })(),
         unsold: DATA_UNSOLD(data),
         population: {},
-        jeonse: { change12mPct: agg.jeonse.length ? round(median(agg.jeonse), 1) : null, m12: { medianMan: null }, direction: null }
+        jeonse: {
+          change12mPct: agg.jeonse.length ? round(median(agg.jeonse), 1) : null,
+          m12: { medianMan: (function () {
+            var v = complexes.map(function (c) { return c.supplyJeonse.jeonse.m12.medianMan; }).filter(function (x) { return x != null; });
+            return v.length ? Math.round(median(v)) : null;
+          })() },
+          direction: '12개 단지 중위 기준'
+        }
       },
-      liquidity: { count12m: null, count3m: null, monthsSinceLastTrade: null, turnover: { rateHouseholdsPct: agg.turnover.length ? round(median(agg.turnover), 2) : null } }
+      liquidity: {
+        count12m: complexes.length ? complexes.reduce(function (a, c) { return a + (c.liquidity.count12m || 0); }, 0) : null,
+        count3m: complexes.length ? complexes.reduce(function (a, c) { return a + (c.liquidity.count3m || 0); }, 0) : null,
+        monthsSinceLastTrade: (function () {
+          var gaps = complexes.map(function (c) { return c.liquidity.monthsSinceLastTrade; }).filter(function (v) { return v != null; });
+          return gaps.length ? Math.min.apply(null, gaps) : null;
+        })(),
+        turnover: { rateHouseholdsPct: agg.turnover.length ? round(median(agg.turnover), 2) : null }
+      }
     };
     var aggregateQuestions = evaluateFiveQuestions(aggregateCtx);
 
