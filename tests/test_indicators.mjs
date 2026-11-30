@@ -898,3 +898,46 @@ test('평형 매물 비중 — 현재 매물 건수 ÷ 평형 세대수(합산 �
   assert.equal(c.listingSupply.listingCount, c.view.listings.dealCount);
   assert.ok(c.listingSupply.ratioPct != null);
 });
+
+// ================================================================ 매크로 이벤트(추세 탭)
+test('기준금리 이력 — 날짜·월 기준으로 당시 금리를 찾고, 같은 달 결정은 날짜로 구분한다', () => {
+  const path = [
+    { date: '2021-08-26', ratePct: 0.75 },
+    { date: '2022-11-24', ratePct: 3.25 },
+    { date: '2023-01-13', ratePct: 3.50 },
+    { date: '2025-05-29', ratePct: 2.50 },
+    { date: '2026-11-26', ratePct: 3.25 }
+  ];
+  assert.equal(I.baseRateAt(path, '2021-08-26'), 0.75);
+  assert.equal(I.baseRateAt(path, '2021-08-25'), null);      // 인상 전
+  assert.equal(I.baseRateAt(path, '2023-01-03'), 3.25);      // 같은 달이지만 인상 전
+  assert.equal(I.baseRateAt(path, '2023-01-13'), 3.50);
+  assert.equal(I.baseRateAt(path, '2023-06'), 3.50);
+  assert.equal(I.baseRateAt(path, '2025-06-03'), 2.50);
+  assert.equal(I.baseRateAt(path, '2026-11'), 3.25);
+  assert.equal(I.baseRateAt([], '2026-01'), null);
+  assert.equal(I.baseRateAt(path, 'nope'), null);
+});
+
+test('매크로 이벤트 — 기간 필터·정렬·필드 정규화', () => {
+  const ev = I.macroEventsInRange(DATA.macroEvents, '2024-01', '2025-12');
+  assert.ok(ev.length >= 5, `이벤트 ${ev.length}건`);
+  ev.forEach((e) => {
+    assert.match(e.month, /^\d{4}-\d{2}$/);
+    assert.ok(e.title && e.type);
+    assert.equal(e.ratePct, I.baseRateAt(DATA.baseRatePath, e.date));   // 당시 기준금리 일치
+  });
+  for (let i = 1; i < ev.length; i++) assert.ok(ev[i - 1].date <= ev[i].date);
+  assert.equal(I.macroEventsInRange(DATA.macroEvents, '2020-01', '2020-12').length, 0);
+});
+
+test('매크로 이벤트 데이터 — 2021~2026 실제 확인 날짜만, 12·3 계엄·탄핵·대선·6·27·10·15가 들어 있다', () => {
+  const dates = DATA.macroEvents.map((e) => e.date);
+  ['2021-08-26', '2023-01-13', '2023-01-30', '2024-09-01', '2024-12-03', '2024-12-14',
+    '2025-04-04', '2025-06-03', '2025-06-27', '2025-07-31', '2025-10-15'].forEach((d) => {
+    assert.ok(dates.includes(d), `${d} 이벤트 없음`);
+  });
+  assert.ok(DATA.macroEvents.every((e) => /^https?:\/\//.test(e.source || '')), '출처 URL 누락');
+  const sorted = dates.slice().sort();
+  assert.deepEqual(dates, sorted);
+});

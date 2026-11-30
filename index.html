@@ -93,6 +93,22 @@
   .ask-tip .t-r b{color:#fff}
   .ask-tip .t-x{position:absolute; top:4px; right:8px; color:#8B95A1; font-size:15px; line-height:1; cursor:pointer; padding:2px}
   .ask-tip .t-n{display:block; margin-top:3px; color:#B0B8C1; font-size:11.5px}
+  .ev-pt{cursor:pointer; outline:none}
+  .ev-pt circle{transition:stroke-width .12s}
+  .ev-pt:hover circle, .ev-pt:focus circle, .ev-pt.on circle{stroke:#3182F6; stroke-width:3}
+  .ev-tip{position:absolute; z-index:31; background:#191F28; color:#fff; border-radius:12px; padding:11px 14px 12px; font-size:12.5px; line-height:1.55; box-shadow:0 8px 24px rgba(17,24,39,.3); width:min(300px,86vw); transform:translate(-50%,-100%); margin-top:-12px}
+  .ev-tip .t-h{font-size:14px; font-weight:800; letter-spacing:-.2px; margin-bottom:4px}
+  .ev-tip .t-d{color:#8B95A1; font-size:11.5px; font-weight:700}
+  .ev-tip .t-b{color:#D1D6DB; margin-top:3px}
+  .ev-tip .t-r{color:#9BE3C4; margin-top:4px; font-weight:700}
+  .ev-tip .t-m{color:#B0B8C1; margin-top:2px}
+  .ev-tip .t-x{position:absolute; top:4px; right:8px; color:#8B95A1; font-size:15px; cursor:pointer; padding:2px}
+  .ev-list{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px}
+  .ev-item{display:flex; gap:9px; align-items:flex-start; background:#F7F9FC; border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:12.2px; color:var(--text2); cursor:pointer}
+  .ev-item:hover{border-color:#CFE3FD}
+  .ev-item .seq{flex:0 0 20px; height:20px; border-radius:999px; background:#191F28; color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center}
+  .ev-item b{color:var(--text); font-weight:700}
+  .ev-item .d{color:var(--text3); font-size:11.5px}
   .ask-legend{display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--text2); margin-top:8px}
   .ask-legend .dot{display:inline-block; border-radius:999px; background:#3182F6; opacity:.8; vertical-align:middle; margin-right:5px}
   .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text2); margin-top:8px}
@@ -223,7 +239,7 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.2.0"></script>
+<script src="indicators.js?v=3.3.0"></script>
 <script>
 (function () {
   'use strict';
@@ -235,6 +251,11 @@
   const REGIONS = ['신길·보라매', '우장산', '철산'];
   const COLORS = { '신길·보라매': '#3182F6', '우장산': '#059669', '철산': '#D97706' };
   const SERIES_COLORS = ['#3182F6', '#059669', '#D97706', '#E11D48'];
+  const MONTHS5 = (function () {
+    const out = []; let y = 2021, m = 1;
+    while (y < 2027) { if (y === 2026 && m > 11) break; out.push(y + '-' + String(m).padStart(2, '0')); m++; if (m > 12) { m = 1; y++; } }
+    return out;
+  })();
   const MONTHS = (function () {
     const out = []; let y = 2024, m = 1;
     while (y < 2027) { if (y === 2026 && m > 11) break; out.push(y + '-' + String(m).padStart(2, '0')); m++; if (m > 12) { m = 1; y++; } }
@@ -259,6 +280,23 @@
   function seriesOf(v) {
     return (v.monthlyTrades || []).map(m => ({ month: m.month, price: m.medianPriceMan, count: m.count || 0 }));
   }
+  function series5Of(a) {
+    return (a.series5 || []).map(m => ({ month: m.month, price: m.medianMan, count: m.count || 0 }));
+  }
+  function regionSeries5(r) {
+    const list = ANAL.complexes.filter(a => a.region === r);
+    return MONTHS5.map(m => {
+      const vals = list.map(a => {
+        const x = (a.series5 || []).find(s => s.month === m);
+        return x && x.medianMan != null ? x.medianMan : null;
+      }).filter(v => v != null);
+      const cnt = list.reduce((sum, a) => {
+        const x = (a.series5 || []).find(s => s.month === m);
+        return sum + (x ? x.count : 0);
+      }, 0);
+      return { month: m, price: vals.length ? median(vals) : null, count: cnt };
+    });
+  }
   function monthSpan() { return MONTHS; }
 
   // ---------------------------------------------------------------- 차트 폭(모바일 가로 스크롤)
@@ -278,7 +316,7 @@
 
   // ---------------------------------------------------------------- SVG 헬퍼
   function svgLine(opts) {
-    const W = chartW('line'), H = opts.height || 300, padL = 62, padR = 18, padT = 16, padB = 30;
+    const W = chartW('line'), H = opts.height || 300, padL = 62, padR = 18, padT = (opts.markers && opts.markers.length ? 38 : 16), padB = 30;
     const series = (opts.series || []).filter(s => s && s.points && s.points.some(p => p.v != null));
     const allV = series.flatMap(s => s.points.map(p => p.v)).filter(v => v != null);
     if (!allV.length) return '<div class="empty">표시할 값이 없습니다.</div>';
@@ -319,6 +357,17 @@
         g += `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${s.dot || 2.6}" fill="#fff" stroke="${s.color}" stroke-width="1.8"><title>${esc(s.name)} · ${esc(opts.labels[i] || '')} · ${esc(s.tip ? s.tip(p) : p.v)}</title></circle>`;
       });
     });
+    if (opts.markers && opts.markers.length) {
+      opts.markers.forEach(mk => {
+        const i = mk.index;
+        if (i == null || i < 0 || i >= (opts.n || 0)) return;
+        const X = x(i);
+        g += `<line x1="${X.toFixed(1)}" y1="${(padT - 12).toFixed(1)}" x2="${X.toFixed(1)}" y2="${H - padB}" stroke="#B0B8C1" stroke-dasharray="3 5" stroke-width="1"/>`;
+        g += `<g class="ev-pt" data-ev="${esc(mk.key)}" role="button" tabindex="0" aria-label="${esc(mk.label)}">`
+          + `<circle cx="${X.toFixed(1)}" cy="${(padT - 12).toFixed(1)}" r="10" fill="#191F28" opacity=".86"/>`
+          + `<text x="${X.toFixed(1)}" y="${(padT - 8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${mk.seq}</text></g>`;
+      });
+    }
     return chartFrame(`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`, W);
   }
 
@@ -678,22 +727,23 @@
       const list = ANAL.complexes.filter(a => a.region === r && a.listingToTrade && a.listingToTrade.avgListingCount != null);
       const tr = list.reduce((s, a) => s + (a.listingToTrade.avgMonthlyTrades || 0), 0);
       const ld = list.reduce((s, a) => s + (a.listingToTrade.avgListingCount || 0), 0);
+      const hh = list.reduce((s, a) => s + (a.listingSupply && a.listingSupply.householdsOfType ? a.listingSupply.householdsOfType : 0), 0);
       const ratio = ld ? (tr / ld) * 100 : null;
-      return { r, ratio, tr, ld, n: list.length, band: ratioBand({ ratioPct: ratio }) };
+      return { r, ratio, tr, ld, hh, n: list.length, band: ratioBand({ ratioPct: ratio, avgListingCount: ld, tradeZero: tr === 0, listingZero: ld === 0 }) };
     }).sort((x, y) => (y.ratio == null ? -1 : y.ratio) - (x.ratio == null ? -1 : x.ratio));
     const maxR = Math.max(10, ...groups.map(g => g.ratio || 0));
     const body = groups.map(g => `<div class="rrow" title="${esc(g.r)} · ${esc(g.band.label)}">
         <span class="rn" style="color:${COLORS[g.r]}">${esc(g.r)}</span>
         <span class="rtrack"><span class="rfill" style="width:${g.ratio == null ? 0 : Math.max(2, (g.ratio / maxR) * 100).toFixed(1)}%;background:${g.band.color}"></span></span>
         <span class="rv num">${g.ratio == null ? '–' : g.ratio.toFixed(1) + '%'}</span>
-        <span class="rc">매물 ${num(g.ld)}건 · 월 ${g.tr.toFixed(1)}건</span>
+        <span class="rc">${g.ld === 0 ? '매물 0건 · 산출 불가(품귀)' : `매물 ${num(g.ld)}건 · 월 ${g.tr.toFixed(1)}건`}${g.hh ? `<br><b style="color:#4E5968">매물 ${num(g.ld)}건 / ${num(g.hh)}세대 (${g.ld === 0 ? '0.0' : ((g.ld / g.hh) * 100).toFixed(1)}%)</b>` : ''}</span>
       </div>`).join('');
     return `
     <section class="card">
       <div class="card-h"><h2>권역별 매물 대비 거래 비율</h2><span class="hint">권역 매물 합계 대비 월평균 거래 합계</span></div>
-      <p class="lede">소속 단지의 매물 수와 최근 3개월 월평균 거래량을 권역별로 합산했습니다. 비율이 높은 권역은 매물이 빨리 빠지고, 낮은 권역은 매물이 쌓여 <b>가격 협상 여지가 큽니다</b>.</p>
+      <p class="lede">소속 단지의 매물 수와 최근 3개월 월평균 거래량을 권역별로 합산했습니다. <b>매물이 1건 이상 있는 권역</b>에서 비율이 높으면 매물이 빨리 빠지는 것이고, 낮으면 소화가 느린 편입니다. <b>매물이 0건인 권역은 품귀 상태이므로 비율을 내지 않고 '산출 불가'로 둡니다.</b></p>
       <div class="rbars">${body}</div>
-      <div class="guide"><b>계산식</b> · 권역 합산 월평균 거래량 ÷ 권역 합산 현재 매물 수 × 100(단지별 수치를 단순 합산). 단지별 비교는 <b>전체</b> 탭의 '매물 대비 거래 비율' 카드에 있습니다.</div>
+      <div class="guide"><b>계산식</b> · 권역 합산 월평균 거래량 ÷ 권역 합산 현재 매물 수 × 100(단지별 수치를 단순 합산). 매물이 0건이면 비율을 내지 않습니다. 함께 표시한 '매물 건수 / 권역 해당 평형 세대수(%)'는 그 권역 평형 세대수 중 지금 매물로 나온 비중입니다. 단지별 비교는 <b>전체</b> 탭의 '매물 대비 거래 비율' 카드에 있습니다.</div>
     </section>`;
   }
 
@@ -1344,7 +1394,56 @@
 
     const picker = isRegion ? '' : `<div class="chips" style="margin:6px 0 2px">${ANAL.complexes.map(a => `<span class="chip ${state.trendPick.includes(a.complexNo) ? 'on' : ''}" data-pick="${a.complexNo}">${esc(a.name)}</span>`).join('')}</div>`;
 
+    // ---------------------------------------------------------------- 5년 추이 × 매크로 이벤트
+    const labels5 = MONTHS5.map(m => m.slice(2).replace('-', '.'));
+    const series5Set = isRegion
+      ? REGIONS.map(r => {
+          const ser = regionSeries5(r);
+          return { name: r, color: COLORS[r], points: ser.map(p => ({ v: p.price })), counts: ser.map(p => p.count), tip: p => eok0(p.v) };
+        })
+      : state.trendPick.map((no, i) => {
+          const a = ANAL.complexes.find(x => String(x.complexNo) === String(no));
+          const ser = series5Of(a);
+          return { name: a.name, color: SERIES_COLORS[i % 4], points: ser.map(p => ({ v: p.price })), counts: ser.map(p => p.count), tip: p => eok0(p.v) };
+        });
+    const evGroups = [];
+    I.macroEventsInRange(DATA.macroEvents, MONTHS5[0], MONTHS5[MONTHS5.length - 1]).forEach(e => {
+      let g = evGroups.find(x => x.month === e.month);
+      if (!g) { g = { month: e.month, events: [] }; evGroups.push(g); }
+      g.events.push(e);
+    });
+    evGroups.forEach((g, i) => {
+      g.seq = i + 1;
+      g.index = MONTHS5.indexOf(g.month);
+      const primary = series5Set[0] ? series5Set[0].points : [];
+      const p0 = primary[g.index] ? primary[g.index].v : null;
+      const p3 = primary[g.index + 3] ? primary[g.index + 3].v : null;
+      g.forwardPct = (p0 != null && p3 != null && p0 > 0) ? ((p3 / p0) - 1) * 100 : null;
+    });
+    TREND_EV = { groups: evGroups };
+    const markers = evGroups.filter(g => g.index >= 0).map(g => ({
+      index: g.index, seq: g.seq, key: g.month,
+      label: `${g.month} ${g.events.map(e => e.title).join(', ')}`
+    }));
+    const evItems = evGroups.map(g => `<div class="ev-item" data-ev="${g.month}" role="button" tabindex="0">
+        <span class="seq">${g.seq}</span>
+        <span><b>${esc(g.events.map(e => e.title).join(' / '))}</b><br>
+        <span class="d">${esc(g.events[0].date)} · ${esc(g.events[0].type)}${g.events[0].ratePct != null ? ' · 기준금리 ' + g.events[0].ratePct.toFixed(2) + '%' : ''}${g.events.length > 1 ? ' · 외 ' + (g.events.length - 1) + '건' : ''}</span></span>
+      </div>`).join('');
+    const firstEv = evGroups[0];
+    const lastEv = evGroups[evGroups.length - 1];
+    const fiveYearCard = `
+    <section class="card">
+      <div class="card-h"><h2>5년 가격 추이 × 매크로 이벤트 (2021~2026)</h2><span class="hint">세로 점선 = 금리·정책·정치 이벤트 · 점을 누르면 상세</span></div>
+      <p class="lede">2021년 1월부터 2026년 11월까지 ${MONTHS5.length}개월 실거래 중위가 위에 <b>주요 금리·부동산 정책·정치 이벤트 ${evGroups.length}개</b>(사건 ${I.macroEventsInRange(DATA.macroEvents, MONTHS5[0], MONTHS5[MONTHS5.length - 1]).length}건)를 세로 점선으로 표시했습니다. <b>점을 누르면</b> 날짜·사건·당시 기준금리·시장 영향이 뜹니다.</p>
+      ${svgLine({ series: series5Set, labels: labels5, n: MONTHS5.length, height: 340, markers, fmtAxis: v => (v / 10000).toFixed(1) })}
+      <div class="legend">${series5Set.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}<span><i style="background:#191F28;border-radius:999px"></i>매크로 이벤트(번호)</span></div>
+      <div class="ev-list">${evItems}</div>
+      <div class="guide"><b>이 그래프 보는 법</b> · 가격(선)과 정책·금리(점선)를 같은 시간축에 놓고 봅니다. 금리 인상·대출 규제 구간에서 거래가 줄고 가격이 눌리는지, 규제 완화·금리 인하 구간에서 회복하는지가 보입니다. 맨 위 ${firstEv ? esc(firstEv.month) : '–'}부터 ${lastEv ? esc(lastEv.month) : '–'}까지이며, 점선은 <b>실제로 확인된 발표·시행일</b>만 넣었습니다(추정 날짜 없음).</div>
+    </section>`;
+
     return `
+    ${fiveYearCard}
     <section class="card">
       <div class="card-h" style="align-items:center">
         <h2>${title}</h2><span class="hint">${sub}</span>
@@ -1402,6 +1501,42 @@
     if (scrollY > 0 && state.tab !== 'overview') window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
+  // 매크로 이벤트 툴팁 — 날짜·제목·당시 기준금리·요약·시장 영향·이 차트의 직후 3개월 변화
+  let TREND_EV = null;
+  function showEventTip(el) {
+    const month = el.getAttribute('data-ev');
+    if (!TREND_EV) return;
+    const group = (TREND_EV.groups || []).find(g => g.month === month);
+    if (!group) return;
+    const wrap = el.closest('.chart-wrap') || el.closest('section.card');
+    if (!wrap) return;
+    let tip = wrap.querySelector('.ev-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'ev-tip'; wrap.appendChild(tip); }
+    document.querySelectorAll('.ev-pt.on').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    const fwd = group.forwardPct;
+    const body = group.events.map(e => `<div style="margin-top:6px">
+        <div class="t-d">${esc(e.date)} · ${esc(e.type)}</div>
+        <div class="t-h">${esc(e.title)}</div>
+        <div class="t-b">${esc(e.summary)}</div>
+        ${e.ratePct != null ? `<div class="t-r">당시 기준금리 ${e.ratePct.toFixed(2)}%</div>` : ''}
+        ${e.market ? `<div class="t-m">시장: ${esc(e.market)}</div>` : ''}
+      </div>`).join('');
+    tip.innerHTML = `<span class="t-x" role="button" aria-label="닫기">×</span>`
+      + body
+      + (fwd != null ? `<div class="t-m" style="margin-top:6px">이 차트 중위가: ${esc(group.month)} → 3개월 뒤 ${fwd > 0 ? '+' : ''}${fwd.toFixed(1)}%</div>` : '');
+    tip.querySelector('.t-x').onclick = (ev) => { ev.stopPropagation(); tip.remove(); el.classList.remove('on'); };
+    const r = el.getBoundingClientRect();
+    const rr = wrap.getBoundingClientRect();
+    const cx = r.left - rr.left + r.width / 2 + (wrap.scrollLeft || 0);
+    const cy = r.top - rr.top + (wrap.scrollTop || 0);
+    tip.style.display = 'block';
+    const tw = tip.offsetWidth || 260;
+    const half = tw / 2 + 6;
+    tip.style.left = Math.min(Math.max(cx, half), Math.max(half, rr.width - half)) + 'px';
+    tip.style.top = Math.max(cy, 6) + 'px';
+  }
+
   // 매물 거품 툴팁 — 가격·직전 실거래 대비 괴리율·매물 수·단지명을 그 자리에서 보여 준다.
   function showAskTip(el) {
     const wrap = el.closest('.chart-wrap') || el.closest('section.card');
@@ -1444,6 +1579,16 @@
         render();
       };
     });
+    document.querySelectorAll('.ev-pt').forEach(el => {
+      el.onclick = (ev) => { ev.stopPropagation(); showEventTip(el); };
+      el.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showEventTip(el); } };
+    });
+    document.querySelectorAll('.ev-item').forEach(el => {
+      el.onclick = () => {
+        const pt = document.querySelector(`.ev-pt[data-ev="${el.getAttribute('data-ev')}"]`);
+        if (pt) { pt.scrollIntoView({ inline: 'center', block: 'nearest' }); showEventTip(pt); }
+      };
+    });
     document.querySelectorAll('.ask-pt').forEach(el => {
       el.onclick = (ev) => { ev.stopPropagation(); showAskTip(el); };
       el.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showAskTip(el); } };
@@ -1475,17 +1620,20 @@
 
   document.addEventListener('click', (ev) => {
     const tipHost = ev.target.closest ? ev.target.closest('.chart-wrap') : null;
-    document.querySelectorAll('.ask-tip').forEach(t => {
+    document.querySelectorAll('.ask-tip, .ev-tip').forEach(t => {
       if (!tipHost || !tipHost.contains(ev.target)) { t.remove(); }
     });
     if (!ev.target.closest || !ev.target.closest('.ask-pt')) {
       document.querySelectorAll('.ask-pt.on').forEach(x => x.classList.remove('on'));
     }
+    if (!ev.target.closest || !ev.target.closest('.ev-pt')) {
+      document.querySelectorAll('.ev-pt.on').forEach(x => x.classList.remove('on'));
+    }
   }, true);
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.2.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.3.0', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};

@@ -230,6 +230,44 @@ const checkTradeBlock = (label, block) => {
   }
 });
 
+// ---------------------------------------------------------------- 2-1) 매크로 이벤트·기준금리 이력
+const ratePath = data.baseRatePath;
+if (!Array.isArray(ratePath) || !ratePath.length) err('baseRatePath 누락(기준금리 이력 필요)');
+else {
+  let prev = '';
+  ratePath.forEach((r, i) => {
+    if (!isDate(r.date)) err(`baseRatePath[${i}].date 오류(${r.date})`);
+    if (prev && r.date < prev) err(`baseRatePath[${i}] 날짜 정렬 안 됨`);
+    prev = r.date;
+    if (!isNum(r.ratePct) || r.ratePct < 0 || r.ratePct > 12) err(`baseRatePath[${i}].ratePct 오류(${r.ratePct})`);
+  });
+}
+const events = data.macroEvents;
+if (!Array.isArray(events)) err('macroEvents 누락(매크로 이벤트 배열 필요)');
+else {
+  let prev = '';
+  events.forEach((e, i) => {
+    if (!isDate(e.date)) err(`macroEvents[${i}].date 오류(${e.date})`);
+    else if (e.date < '2021-01-01' || e.date > '2026-11-30') err(`macroEvents[${i}] 범위 밖 날짜(${e.date})`);
+    if (prev && e.date < prev) err(`macroEvents[${i}] 날짜 정렬 안 됨(${e.date} < ${prev})`);
+    prev = e.date;
+    if (!isStr(e.title)) err(`macroEvents[${i}].title 누락`);
+    if (!isStr(e.type)) err(`macroEvents[${i}].type 누락`);
+    if (!isStr(e.summary)) err(`macroEvents[${i}].summary 누락`);
+    if (e.ratePct != null) {
+      if (!isNum(e.ratePct)) err(`macroEvents[${i}].ratePct 오류`);
+      else {
+        let found = null;
+        (ratePath || []).forEach((r) => { if (r.date <= e.date) found = r; });
+        if (found && Math.abs(found.ratePct - e.ratePct) > 0.001) {
+          err(`macroEvents[${i}](${e.title}) 기준금리 ${e.ratePct} ≠ 이력 ${found.ratePct}(${found.date})`);
+        }
+      }
+    }
+    if (!isStr(e.source)) warn(`macroEvents[${i}](${e.title}) 출처 URL 없음`);
+  });
+}
+
 // ---------------------------------------------------------------- 3) macro
 const macro = data.macro;
 if (!macro || typeof macro !== 'object') {

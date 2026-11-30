@@ -1574,6 +1574,8 @@
       recentTrade: (t ? t.recentTrade : complex.recentTrade) || null,
       peakTrade: (t ? t.peakTrade : complex.peakTrade) || null,
       monthlyTrades: (t ? t.monthlyTrades : complex.monthlyTrades) || complex.monthlyTrades2026 || [],
+      trades2021: (t ? t.trades2021 : (complex.smallestType && complex.smallestType.trades2021)) || [],
+      trades2021Meta: (t ? t.trades2021Meta : (complex.smallestType && complex.smallestType.trades2021Meta)) || null,
       tradeCount3y: (t ? t.tradeCount3y : complex.smallestType && complex.smallestType.tradeCount3y) == null
         ? null : (t ? t.tradeCount3y : complex.smallestType.tradeCount3y),
       includedTypes: (t ? t.includedTypes : complex.includedTypes) || [],
@@ -1789,7 +1791,8 @@
         spec: scoreComplexSpec(inputs, { freshnessDays: o.freshnessDays || 0 })
       },
       inputs: inputs, marketInputs: marketInputs, regionInputs: regionInputs,
-      dataNotes: v.note, series: series
+      dataNotes: v.note, series: series,
+      series5: tradeMonthlySeries(v.trades2021 || [])
     };
   }
 
@@ -1994,6 +1997,41 @@
     });
     return Object.keys(map).map(Number).sort(function (a, b) { return a - b; })
       .map(function (price) { return { priceMan: price, count: map[price] }; });
+  }
+
+  /**
+   * 특정 날짜('YYYY-MM-DD') 또는 월('YYYY-MM')의 기준금리(%) — 변경 이력에서 그 시점까지의 마지막 결정.
+   * 같은 달에 결정이 있으면 날짜로 비교한다(예: 2023-01-03은 3.25%, 2023-01-30은 3.50%).
+   */
+  function baseRateAt(path, asOf) {
+    var rows = (path || []).filter(function (r) { return r && isValidDealDate(String(r.date || '')); })
+      .slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var s = String(asOf || '');
+    var isDay = /^\d{4}-\d{2}-\d{2}$/.test(s);
+    if (!isDay && !isMonthStr(s)) return null;
+    var found = null;
+    rows.forEach(function (r) {
+      var d = String(r.date);
+      if (isDay ? d <= s : d.slice(0, 7) <= s) found = r;
+    });
+    return found ? toNum(found.ratePct) : null;
+  }
+
+  /** 기간 안에 들어오는 매크로 이벤트만 고른다(월 단위 비교). */
+  function macroEventsInRange(events, fromMonth, toMonth) {
+    return (events || []).filter(function (e) {
+      var m = e && isMonthStr(String(e.date || '').slice(0, 7)) ? String(e.date).slice(0, 7) : null;
+      if (!m) return false;
+      if (fromMonth && m < fromMonth) return false;
+      if (toMonth && m > toMonth) return false;
+      return true;
+    }).map(function (e) {
+      return {
+        date: e.date, month: String(e.date).slice(0, 7), type: e.type || '기타',
+        title: e.title || '', ratePct: toNum(e.ratePct), summary: e.summary || '',
+        market: e.market || '', source: e.source || null
+      };
+    }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   }
 
   /** 국면별 구간 정의(사이클 검증용). */
@@ -2340,6 +2378,7 @@
     REGIME: REGIME, REGIME_ORDER: REGIME_ORDER, CYCLE_PHASES: CYCLE_PHASES,
     tradeMonthlySeries: tradeMonthlySeries, historyStats: historyStats, floorStats: floorStats,
     fairPriceTrackRecord: fairPriceTrackRecord, regimeOfMonth: regimeOfMonth, regimeBacktest: regimeBacktest,
-    irrMonthlyPct: irrMonthlyPct, askPriceBuckets: askPriceBuckets, listingSupplyRatio: listingSupplyRatio
+    irrMonthlyPct: irrMonthlyPct, askPriceBuckets: askPriceBuckets, listingSupplyRatio: listingSupplyRatio,
+    baseRateAt: baseRateAt, macroEventsInRange: macroEventsInRange
   };
 });
