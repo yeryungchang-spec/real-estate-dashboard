@@ -28803,6 +28803,3644 @@
     "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
     "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
    }
+  },
+  {
+   "complexNo": "3457",
+   "name": "영등포푸르지오",
+   "region": "신길·보라매",
+   "households": 2462,
+   "approvedYear": 2002,
+   "approvedDate": "2002.05.31",
+   "smallestType": {
+    "label": "85 (전용 59.91㎡)",
+    "exclusiveM2": 59.91,
+    "supplyM2": 85.25,
+    "tab": "85",
+    "exact": "85.25/59.91㎡",
+    "householdsOfType": 370,
+    "includedTypes": [
+     "85(85.25/59.91㎡, 370세대)"
+    ],
+    "aggregationNote": "전용 59㎡대 타입이 85 하나뿐이라 합산 없이 그대로 집계",
+    "monthlyTrades": [
+     {
+      "month": "2024-01",
+      "count": 1,
+      "avgPriceMan": 88500,
+      "pricesMan": [
+       88500
+      ],
+      "medianPriceMan": 88500
+     },
+     {
+      "month": "2024-02",
+      "count": 1,
+      "avgPriceMan": 89000,
+      "pricesMan": [
+       89000
+      ],
+      "medianPriceMan": 89000
+     },
+     {
+      "month": "2024-03",
+      "count": 2,
+      "avgPriceMan": 90250,
+      "pricesMan": [
+       90000,
+       90500
+      ],
+      "medianPriceMan": 90250
+     },
+     {
+      "month": "2024-04",
+      "count": 2,
+      "avgPriceMan": 89900,
+      "pricesMan": [
+       85300,
+       94500
+      ],
+      "medianPriceMan": 89900
+     },
+     {
+      "month": "2024-05",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     },
+     {
+      "month": "2024-06",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     },
+     {
+      "month": "2024-07",
+      "count": 9,
+      "avgPriceMan": 95467,
+      "pricesMan": [
+       94000,
+       94000,
+       94900,
+       95000,
+       95000,
+       95700,
+       95800,
+       96800,
+       98000
+      ],
+      "medianPriceMan": 95000
+     },
+     {
+      "month": "2024-08",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     },
+     {
+      "month": "2024-09",
+      "count": 1,
+      "avgPriceMan": 98000,
+      "pricesMan": [
+       98000
+      ],
+      "medianPriceMan": 98000
+     },
+     {
+      "month": "2024-10",
+      "count": 2,
+      "avgPriceMan": 95500,
+      "pricesMan": [
+       93000,
+       98000
+      ],
+      "medianPriceMan": 95500
+     },
+     {
+      "month": "2024-11",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     },
+     {
+      "month": "2024-12",
+      "count": 1,
+      "avgPriceMan": 100600,
+      "pricesMan": [
+       100600
+      ],
+      "medianPriceMan": 100600
+     },
+     {
+      "month": "2025-01",
+      "count": 1,
+      "avgPriceMan": 98500,
+      "pricesMan": [
+       98500
+      ],
+      "medianPriceMan": 98500
+     },
+     {
+      "month": "2025-02",
+      "count": 3,
+      "avgPriceMan": 97833,
+      "pricesMan": [
+       96000,
+       97500,
+       100000
+      ],
+      "medianPriceMan": 97500
+     },
+     {
+      "month": "2025-03",
+      "count": 2,
+      "avgPriceMan": 105500,
+      "pricesMan": [
+       105000,
+       106000
+      ],
+      "medianPriceMan": 105500
+     },
+     {
+      "month": "2025-04",
+      "count": 1,
+      "avgPriceMan": 108000,
+      "pricesMan": [
+       108000
+      ],
+      "medianPriceMan": 108000
+     },
+     {
+      "month": "2025-05",
+      "count": 6,
+      "avgPriceMan": 106917,
+      "pricesMan": [
+       102500,
+       104500,
+       107500,
+       108500,
+       108500,
+       110000
+      ],
+      "medianPriceMan": 108000
+     },
+     {
+      "month": "2025-06",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     },
+     {
+      "month": "2025-07",
+      "count": 2,
+      "avgPriceMan": 113000,
+      "pricesMan": [
+       112000,
+       114000
+      ],
+      "medianPriceMan": 113000
+     },
+     {
+      "month": "2025-08",
+      "count": 1,
+      "avgPriceMan": 113000,
+      "pricesMan": [
+       113000
+      ],
+      "medianPriceMan": 113000
+     },
+     {
+      "month": "2025-09",
+      "count": 2,
+      "avgPriceMan": 102350,
+      "pricesMan": [
+       100700,
+       104000
+      ],
+      "medianPriceMan": 102350
+     },
+     {
+      "month": "2025-10",
+      "count": 2,
+      "avgPriceMan": 119500,
+      "pricesMan": [
+       117000,
+       122000
+      ],
+      "medianPriceMan": 119500
+     },
+     {
+      "month": "2025-11",
+      "count": 1,
+      "avgPriceMan": 125000,
+      "pricesMan": [
+       125000
+      ],
+      "medianPriceMan": 125000
+     },
+     {
+      "month": "2025-12",
+      "count": 1,
+      "avgPriceMan": 130000,
+      "pricesMan": [
+       130000
+      ],
+      "medianPriceMan": 130000
+     },
+     {
+      "month": "2026-01",
+      "count": 2,
+      "avgPriceMan": 140000,
+      "pricesMan": [
+       137000,
+       143000
+      ],
+      "medianPriceMan": 140000
+     },
+     {
+      "month": "2026-02",
+      "count": 4,
+      "avgPriceMan": 147125,
+      "pricesMan": [
+       140000,
+       145500,
+       150000,
+       153000
+      ],
+      "medianPriceMan": 147750
+     },
+     {
+      "month": "2026-03",
+      "count": 3,
+      "avgPriceMan": 150500,
+      "pricesMan": [
+       149500,
+       150000,
+       152000
+      ],
+      "medianPriceMan": 150000
+     },
+     {
+      "month": "2026-04",
+      "count": 2,
+      "avgPriceMan": 144650,
+      "pricesMan": [
+       142000,
+       147300
+      ],
+      "medianPriceMan": 144650
+     },
+     {
+      "month": "2026-05",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     },
+     {
+      "month": "2026-06",
+      "count": 2,
+      "avgPriceMan": 151400,
+      "pricesMan": [
+       150800,
+       152000
+      ],
+      "medianPriceMan": 151400
+     },
+     {
+      "month": "2026-07",
+      "count": 1,
+      "avgPriceMan": 154000,
+      "pricesMan": [
+       154000
+      ],
+      "medianPriceMan": 154000
+     },
+     {
+      "month": "2026-08",
+      "count": 2,
+      "avgPriceMan": 148250,
+      "pricesMan": [
+       142500,
+       154000
+      ],
+      "medianPriceMan": 148250
+     },
+     {
+      "month": "2026-09",
+      "count": 2,
+      "avgPriceMan": 155000,
+      "pricesMan": [
+       151000,
+       159000
+      ],
+      "medianPriceMan": 155000
+     },
+     {
+      "month": "2026-10",
+      "count": 1,
+      "avgPriceMan": 146500,
+      "pricesMan": [
+       146500
+      ],
+      "medianPriceMan": 146500
+     },
+     {
+      "month": "2026-11",
+      "count": 0,
+      "avgPriceMan": null,
+      "pricesMan": [],
+      "medianPriceMan": null
+     }
+    ],
+    "tradeCount3y": 60,
+    "outliers": [],
+    "recentTrade": {
+     "priceMan": 146500,
+     "date": "2026-10",
+     "floor": null,
+     "basis": "최근 거래월 평균가(전용 59.91㎡ 단일 타입)"
+    },
+    "peakTrade": {
+     "priceMan": 159000,
+     "date": "2026-09"
+    },
+    "jeonseTrades": [
+     {
+      "month": "2024-01",
+      "count": 2,
+      "medianDepositMan": 47450,
+      "depositsMan": [
+       44900,
+       50000
+      ]
+     },
+     {
+      "month": "2024-02",
+      "count": 5,
+      "medianDepositMan": 50000,
+      "depositsMan": [
+       45000,
+       45000,
+       50000,
+       50000,
+       50000
+      ]
+     },
+     {
+      "month": "2024-03",
+      "count": 1,
+      "medianDepositMan": 53500,
+      "depositsMan": [
+       53500
+      ]
+     },
+     {
+      "month": "2024-04",
+      "count": 3,
+      "medianDepositMan": 42990,
+      "depositsMan": [
+       42950,
+       42990,
+       42990
+      ]
+     },
+     {
+      "month": "2024-05",
+      "count": 2,
+      "medianDepositMan": 45200,
+      "depositsMan": [
+       44100,
+       46300
+      ]
+     },
+     {
+      "month": "2024-06",
+      "count": 1,
+      "medianDepositMan": 53000,
+      "depositsMan": [
+       53000
+      ]
+     },
+     {
+      "month": "2024-07",
+      "count": 1,
+      "medianDepositMan": 43000,
+      "depositsMan": [
+       43000
+      ]
+     },
+     {
+      "month": "2024-08",
+      "count": 2,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       55000,
+       55000
+      ]
+     },
+     {
+      "month": "2024-09",
+      "count": 1,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       55000
+      ]
+     },
+     {
+      "month": "2024-10",
+      "count": 6,
+      "medianDepositMan": 54500,
+      "depositsMan": [
+       43000,
+       53000,
+       54000,
+       55000,
+       57000,
+       57000
+      ]
+     },
+     {
+      "month": "2024-11",
+      "count": 3,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       42000,
+       55000,
+       55500
+      ]
+     },
+     {
+      "month": "2024-12",
+      "count": 0,
+      "medianDepositMan": null,
+      "depositsMan": []
+     },
+     {
+      "month": "2025-01",
+      "count": 5,
+      "medianDepositMan": 54000,
+      "depositsMan": [
+       40900,
+       47000,
+       54000,
+       55000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-02",
+      "count": 3,
+      "medianDepositMan": 56000,
+      "depositsMan": [
+       42900,
+       56000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-03",
+      "count": 2,
+      "medianDepositMan": 51000,
+      "depositsMan": [
+       45000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-04",
+      "count": 1,
+      "medianDepositMan": 58000,
+      "depositsMan": [
+       58000
+      ]
+     },
+     {
+      "month": "2025-05",
+      "count": 4,
+      "medianDepositMan": 52500,
+      "depositsMan": [
+       43050,
+       50000,
+       55000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-06",
+      "count": 3,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       44000,
+       55000,
+       58000
+      ]
+     },
+     {
+      "month": "2025-07",
+      "count": 2,
+      "medianDepositMan": 50500,
+      "depositsMan": [
+       43000,
+       58000
+      ]
+     },
+     {
+      "month": "2025-08",
+      "count": 2,
+      "medianDepositMan": 43400,
+      "depositsMan": [
+       43000,
+       43800
+      ]
+     },
+     {
+      "month": "2025-09",
+      "count": 3,
+      "medianDepositMan": 54000,
+      "depositsMan": [
+       50000,
+       54000,
+       56000
+      ]
+     },
+     {
+      "month": "2025-10",
+      "count": 1,
+      "medianDepositMan": 57000,
+      "depositsMan": [
+       57000
+      ]
+     },
+     {
+      "month": "2025-11",
+      "count": 7,
+      "medianDepositMan": 54000,
+      "depositsMan": [
+       47000,
+       48000,
+       53000,
+       54000,
+       56000,
+       57000,
+       60000
+      ]
+     },
+     {
+      "month": "2025-12",
+      "count": 4,
+      "medianDepositMan": 51650,
+      "depositsMan": [
+       47000,
+       48300,
+       55000,
+       57000
+      ]
+     },
+     {
+      "month": "2026-01",
+      "count": 2,
+      "medianDepositMan": 44986,
+      "depositsMan": [
+       44972,
+       45000
+      ]
+     },
+     {
+      "month": "2026-02",
+      "count": 5,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       44972,
+       47250,
+       55000,
+       58000,
+       58000
+      ]
+     },
+     {
+      "month": "2026-03",
+      "count": 4,
+      "medianDepositMan": 52500,
+      "depositsMan": [
+       44972,
+       52000,
+       53000,
+       60000
+      ]
+     },
+     {
+      "month": "2026-04",
+      "count": 5,
+      "medianDepositMan": 60000,
+      "depositsMan": [
+       45139,
+       58000,
+       60000,
+       60000,
+       60000
+      ]
+     },
+     {
+      "month": "2026-05",
+      "count": 2,
+      "medianDepositMan": 59000,
+      "depositsMan": [
+       58000,
+       60000
+      ]
+     },
+     {
+      "month": "2026-06",
+      "count": 3,
+      "medianDepositMan": 63000,
+      "depositsMan": [
+       59000,
+       63000,
+       68000
+      ]
+     },
+     {
+      "month": "2026-07",
+      "count": 2,
+      "medianDepositMan": 52350,
+      "depositsMan": [
+       48000,
+       56700
+      ]
+     },
+     {
+      "month": "2026-08",
+      "count": 3,
+      "medianDepositMan": 65000,
+      "depositsMan": [
+       63000,
+       65000,
+       67000
+      ]
+     },
+     {
+      "month": "2026-09",
+      "count": 1,
+      "medianDepositMan": 62000,
+      "depositsMan": [
+       62000
+      ]
+     },
+     {
+      "month": "2026-10",
+      "count": 3,
+      "medianDepositMan": 65000,
+      "depositsMan": [
+       60000,
+       65000,
+       65000
+      ]
+     },
+     {
+      "month": "2026-11",
+      "count": 1,
+      "medianDepositMan": 65000,
+      "depositsMan": [
+       65000
+      ]
+     }
+    ],
+    "jeonseRecentDepositMan": 65000,
+    "trades2021": [
+     {
+      "d": "2021-02-17",
+      "f": 6,
+      "p": 99500,
+      "g": null
+     },
+     {
+      "d": "2021-03-13",
+      "f": 1,
+      "p": 94000,
+      "g": null
+     },
+     {
+      "d": "2021-08-27",
+      "f": 7,
+      "p": 112000,
+      "g": null
+     },
+     {
+      "d": "2021-09-03",
+      "f": 7,
+      "p": 111000,
+      "g": null
+     },
+     {
+      "d": "2021-09-04",
+      "f": 9,
+      "p": 113500,
+      "g": null
+     },
+     {
+      "d": "2021-09-07",
+      "f": 15,
+      "p": 114800,
+      "g": null
+     },
+     {
+      "d": "2021-12-18",
+      "f": 20,
+      "p": 115800,
+      "g": null
+     },
+     {
+      "d": "2021-12-18",
+      "f": 21,
+      "p": 115000,
+      "g": null
+     },
+     {
+      "d": "2022-04-16",
+      "f": 4,
+      "p": 110000,
+      "g": null
+     },
+     {
+      "d": "2022-08-10",
+      "f": 19,
+      "p": 100000,
+      "g": null
+     },
+     {
+      "d": "2023-02-18",
+      "f": 22,
+      "p": 79500,
+      "g": "102"
+     },
+     {
+      "d": "2023-03-11",
+      "f": 10,
+      "p": 82500,
+      "g": "207"
+     },
+     {
+      "d": "2023-03-17",
+      "f": 15,
+      "p": 81700,
+      "g": "207"
+     },
+     {
+      "d": "2023-04-15",
+      "f": 2,
+      "p": 89000,
+      "g": "214"
+     },
+     {
+      "d": "2023-05-29",
+      "f": 19,
+      "p": 92000,
+      "g": "214"
+     },
+     {
+      "d": "2023-05-31",
+      "f": 8,
+      "p": 88000,
+      "g": "102"
+     },
+     {
+      "d": "2023-06-08",
+      "f": 5,
+      "p": 91300,
+      "g": "207"
+     },
+     {
+      "d": "2023-06-09",
+      "f": 11,
+      "p": 93500,
+      "g": "207"
+     },
+     {
+      "d": "2023-09-07",
+      "f": 19,
+      "p": 96000,
+      "g": "218"
+     },
+     {
+      "d": "2023-09-08",
+      "f": 14,
+      "p": 95000,
+      "g": "218"
+     },
+     {
+      "d": "2023-09-26",
+      "f": 23,
+      "p": 89500,
+      "g": "214"
+     },
+     {
+      "d": "2023-12-23",
+      "f": 20,
+      "p": 88000,
+      "g": "102"
+     },
+     {
+      "d": "2024-01-20",
+      "f": 12,
+      "p": 88500,
+      "g": "102"
+     },
+     {
+      "d": "2024-02-20",
+      "f": 6,
+      "p": 89000,
+      "g": "210"
+     },
+     {
+      "d": "2024-03-07",
+      "f": 8,
+      "p": 90000,
+      "g": "207"
+     },
+     {
+      "d": "2024-03-29",
+      "f": 20,
+      "p": 90500,
+      "g": "207"
+     },
+     {
+      "d": "2024-04-01",
+      "f": 6,
+      "p": 94500,
+      "g": "102"
+     },
+     {
+      "d": "2024-04-06",
+      "f": 1,
+      "p": 85300,
+      "g": "218"
+     },
+     {
+      "d": "2024-07-12",
+      "f": 21,
+      "p": 94900,
+      "g": "102"
+     },
+     {
+      "d": "2024-07-12",
+      "f": 15,
+      "p": 94000,
+      "g": "207"
+     },
+     {
+      "d": "2024-07-13",
+      "f": 17,
+      "p": 95700,
+      "g": "207"
+     },
+     {
+      "d": "2024-07-13",
+      "f": 12,
+      "p": 94000,
+      "g": "207"
+     },
+     {
+      "d": "2024-07-14",
+      "f": 19,
+      "p": 95000,
+      "g": "102"
+     },
+     {
+      "d": "2024-07-20",
+      "f": 13,
+      "p": 95800,
+      "g": "214"
+     },
+     {
+      "d": "2024-07-22",
+      "f": 18,
+      "p": 95000,
+      "g": "207"
+     },
+     {
+      "d": "2024-07-24",
+      "f": 22,
+      "p": 96800,
+      "g": "102"
+     },
+     {
+      "d": "2024-07-26",
+      "f": 9,
+      "p": 98000,
+      "g": "210"
+     },
+     {
+      "d": "2024-09-12",
+      "f": 14,
+      "p": 98000,
+      "g": "207"
+     },
+     {
+      "d": "2024-10-12",
+      "f": 1,
+      "p": 93000,
+      "g": "102"
+     },
+     {
+      "d": "2024-10-28",
+      "f": 11,
+      "p": 98000,
+      "g": "207"
+     },
+     {
+      "d": "2024-12-13",
+      "f": 12,
+      "p": 100600,
+      "g": "214"
+     },
+     {
+      "d": "2025-01-19",
+      "f": 6,
+      "p": 98500,
+      "g": "207"
+     },
+     {
+      "d": "2025-02-10",
+      "f": 19,
+      "p": 97500,
+      "g": "102"
+     },
+     {
+      "d": "2025-02-21",
+      "f": 3,
+      "p": 100000,
+      "g": "218"
+     },
+     {
+      "d": "2025-02-22",
+      "f": 2,
+      "p": 96000,
+      "g": "102"
+     },
+     {
+      "d": "2025-03-20",
+      "f": 9,
+      "p": 106000,
+      "g": "218"
+     },
+     {
+      "d": "2025-03-22",
+      "f": 8,
+      "p": 105000,
+      "g": "207"
+     },
+     {
+      "d": "2025-04-19",
+      "f": 10,
+      "p": 108000,
+      "g": "214"
+     },
+     {
+      "d": "2025-05-10",
+      "f": 5,
+      "p": 102500,
+      "g": "210"
+     },
+     {
+      "d": "2025-05-16",
+      "f": 3,
+      "p": 104500,
+      "g": "210"
+     },
+     {
+      "d": "2025-05-18",
+      "f": 9,
+      "p": 107500,
+      "g": "214"
+     },
+     {
+      "d": "2025-05-21",
+      "f": 19,
+      "p": 108500,
+      "g": "102"
+     },
+     {
+      "d": "2025-05-27",
+      "f": 22,
+      "p": 110000,
+      "g": "214"
+     },
+     {
+      "d": "2025-05-28",
+      "f": 10,
+      "p": 108500,
+      "g": "218"
+     },
+     {
+      "d": "2025-07-02",
+      "f": 16,
+      "p": 114000,
+      "g": "218"
+     },
+     {
+      "d": "2025-07-25",
+      "f": 21,
+      "p": 112000,
+      "g": "102"
+     },
+     {
+      "d": "2025-08-25",
+      "f": 17,
+      "p": 113000,
+      "g": "102"
+     },
+     {
+      "d": "2025-09-28",
+      "f": 1,
+      "p": 100700,
+      "g": "214"
+     },
+     {
+      "d": "2025-09-29",
+      "f": 2,
+      "p": 104000,
+      "g": "207"
+     },
+     {
+      "d": "2025-10-01",
+      "f": 10,
+      "p": 117000,
+      "g": "210"
+     },
+     {
+      "d": "2025-10-18",
+      "f": 16,
+      "p": 122000,
+      "g": "218"
+     },
+     {
+      "d": "2025-11-24",
+      "f": 15,
+      "p": 125000,
+      "g": "102"
+     },
+     {
+      "d": "2025-12-09",
+      "f": 16,
+      "p": 130000,
+      "g": "218"
+     },
+     {
+      "d": "2026-01-07",
+      "f": 17,
+      "p": 137000,
+      "g": "102"
+     },
+     {
+      "d": "2026-01-22",
+      "f": 5,
+      "p": 143000,
+      "g": "207"
+     },
+     {
+      "d": "2026-02-02",
+      "f": 1,
+      "p": 140000,
+      "g": "207"
+     },
+     {
+      "d": "2026-02-07",
+      "f": 16,
+      "p": 150000,
+      "g": "210"
+     },
+     {
+      "d": "2026-02-13",
+      "f": 9,
+      "p": 145500,
+      "g": "210"
+     },
+     {
+      "d": "2026-02-23",
+      "f": 21,
+      "p": 153000,
+      "g": "214"
+     },
+     {
+      "d": "2026-03-14",
+      "f": 6,
+      "p": 152000,
+      "g": "218"
+     },
+     {
+      "d": "2026-03-21",
+      "f": 5,
+      "p": 149500,
+      "g": "214"
+     },
+     {
+      "d": "2026-03-28",
+      "f": 21,
+      "p": 150000,
+      "g": "218"
+     },
+     {
+      "d": "2026-04-18",
+      "f": 2,
+      "p": 142000,
+      "g": "207"
+     },
+     {
+      "d": "2026-04-30",
+      "f": 8,
+      "p": 147300,
+      "g": "102"
+     },
+     {
+      "d": "2026-06-16",
+      "f": 19,
+      "p": 150800,
+      "g": "210"
+     },
+     {
+      "d": "2026-06-23",
+      "f": 8,
+      "p": 152000,
+      "g": "102"
+     },
+     {
+      "d": "2026-07-11",
+      "f": 12,
+      "p": 154000,
+      "g": "207"
+     },
+     {
+      "d": "2026-08-12",
+      "f": 19,
+      "p": 154000,
+      "g": null
+     },
+     {
+      "d": "2026-08-24",
+      "f": 2,
+      "p": 142500,
+      "g": null
+     },
+     {
+      "d": "2026-09-09",
+      "f": 6,
+      "p": 159000,
+      "g": "218"
+     },
+     {
+      "d": "2026-09-28",
+      "f": 17,
+      "p": 151000,
+      "g": null
+     },
+     {
+      "d": "2026-10-09",
+      "f": 3,
+      "p": 146500,
+      "g": null
+     }
+    ],
+    "trades2021Meta": {
+     "from": "2021-02-17",
+     "to": "2026-10-09",
+     "count": 82,
+     "excluded": {
+      "cancel": 0,
+      "occupancy": 0,
+      "outlier": 2
+     },
+     "source": "fin.land.naver.com pyeong/realPrice/list complexNumber=3457 pyeongTypeNumber=1 tradeType=A1 (2026-12-01 수집)",
+     "note": "해제·입주권 제외, 직전 6개월 중위가 70% 미만 거래 제외. 층(floor) 포함, 향·동 단위 보정 없음."
+    }
+   },
+   "listings": {
+    "totalDeal": 57,
+    "totalJeonse": 12,
+    "totalWolse": 7,
+    "smallestDeal": 8,
+    "smallestJeonse": 1,
+    "minAskMan": 152000,
+    "medianAskMan": 157000,
+    "maxAskMan": 160000,
+    "minJeonseAskMan": 65000,
+    "asks": [
+     152000,
+     155000,
+     155000,
+     157000,
+     157000,
+     158000,
+     159000,
+     160000
+    ],
+    "askPricesMan": [
+     152000,
+     155000,
+     155000,
+     157000,
+     157000,
+     158000,
+     159000,
+     160000
+    ],
+    "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 중개사 중복 묶음"
+   },
+   "valuation": {
+    "rebLowMan": 137000,
+    "rebHighMan": 154000,
+    "jeonseRatioText": "40~42%",
+    "jeonseRatioPct": 41,
+    "jeonseRatioBasis": "시세(한국부동산원 시세 2026.11.23 기준, 실거래 아님)"
+   },
+   "recentTrade": {
+    "priceMan": 146500,
+    "date": "2026-10",
+    "floor": null,
+    "basis": "최근 거래월 평균가(전용 59.91㎡ 단일 타입)"
+   },
+   "peakTrade": {
+    "priceMan": 159000,
+    "date": "2026-09"
+   },
+   "monthlyTrades": [
+    {
+     "month": "2024-01",
+     "count": 1,
+     "avgPriceMan": 88500,
+     "pricesMan": [
+      88500
+     ],
+     "medianPriceMan": 88500
+    },
+    {
+     "month": "2024-02",
+     "count": 1,
+     "avgPriceMan": 89000,
+     "pricesMan": [
+      89000
+     ],
+     "medianPriceMan": 89000
+    },
+    {
+     "month": "2024-03",
+     "count": 2,
+     "avgPriceMan": 90250,
+     "pricesMan": [
+      90000,
+      90500
+     ],
+     "medianPriceMan": 90250
+    },
+    {
+     "month": "2024-04",
+     "count": 2,
+     "avgPriceMan": 89900,
+     "pricesMan": [
+      85300,
+      94500
+     ],
+     "medianPriceMan": 89900
+    },
+    {
+     "month": "2024-05",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    },
+    {
+     "month": "2024-06",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    },
+    {
+     "month": "2024-07",
+     "count": 9,
+     "avgPriceMan": 95467,
+     "pricesMan": [
+      94000,
+      94000,
+      94900,
+      95000,
+      95000,
+      95700,
+      95800,
+      96800,
+      98000
+     ],
+     "medianPriceMan": 95000
+    },
+    {
+     "month": "2024-08",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    },
+    {
+     "month": "2024-09",
+     "count": 1,
+     "avgPriceMan": 98000,
+     "pricesMan": [
+      98000
+     ],
+     "medianPriceMan": 98000
+    },
+    {
+     "month": "2024-10",
+     "count": 2,
+     "avgPriceMan": 95500,
+     "pricesMan": [
+      93000,
+      98000
+     ],
+     "medianPriceMan": 95500
+    },
+    {
+     "month": "2024-11",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    },
+    {
+     "month": "2024-12",
+     "count": 1,
+     "avgPriceMan": 100600,
+     "pricesMan": [
+      100600
+     ],
+     "medianPriceMan": 100600
+    },
+    {
+     "month": "2025-01",
+     "count": 1,
+     "avgPriceMan": 98500,
+     "pricesMan": [
+      98500
+     ],
+     "medianPriceMan": 98500
+    },
+    {
+     "month": "2025-02",
+     "count": 3,
+     "avgPriceMan": 97833,
+     "pricesMan": [
+      96000,
+      97500,
+      100000
+     ],
+     "medianPriceMan": 97500
+    },
+    {
+     "month": "2025-03",
+     "count": 2,
+     "avgPriceMan": 105500,
+     "pricesMan": [
+      105000,
+      106000
+     ],
+     "medianPriceMan": 105500
+    },
+    {
+     "month": "2025-04",
+     "count": 1,
+     "avgPriceMan": 108000,
+     "pricesMan": [
+      108000
+     ],
+     "medianPriceMan": 108000
+    },
+    {
+     "month": "2025-05",
+     "count": 6,
+     "avgPriceMan": 106917,
+     "pricesMan": [
+      102500,
+      104500,
+      107500,
+      108500,
+      108500,
+      110000
+     ],
+     "medianPriceMan": 108000
+    },
+    {
+     "month": "2025-06",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    },
+    {
+     "month": "2025-07",
+     "count": 2,
+     "avgPriceMan": 113000,
+     "pricesMan": [
+      112000,
+      114000
+     ],
+     "medianPriceMan": 113000
+    },
+    {
+     "month": "2025-08",
+     "count": 1,
+     "avgPriceMan": 113000,
+     "pricesMan": [
+      113000
+     ],
+     "medianPriceMan": 113000
+    },
+    {
+     "month": "2025-09",
+     "count": 2,
+     "avgPriceMan": 102350,
+     "pricesMan": [
+      100700,
+      104000
+     ],
+     "medianPriceMan": 102350
+    },
+    {
+     "month": "2025-10",
+     "count": 2,
+     "avgPriceMan": 119500,
+     "pricesMan": [
+      117000,
+      122000
+     ],
+     "medianPriceMan": 119500
+    },
+    {
+     "month": "2025-11",
+     "count": 1,
+     "avgPriceMan": 125000,
+     "pricesMan": [
+      125000
+     ],
+     "medianPriceMan": 125000
+    },
+    {
+     "month": "2025-12",
+     "count": 1,
+     "avgPriceMan": 130000,
+     "pricesMan": [
+      130000
+     ],
+     "medianPriceMan": 130000
+    },
+    {
+     "month": "2026-01",
+     "count": 2,
+     "avgPriceMan": 140000,
+     "pricesMan": [
+      137000,
+      143000
+     ],
+     "medianPriceMan": 140000
+    },
+    {
+     "month": "2026-02",
+     "count": 4,
+     "avgPriceMan": 147125,
+     "pricesMan": [
+      140000,
+      145500,
+      150000,
+      153000
+     ],
+     "medianPriceMan": 147750
+    },
+    {
+     "month": "2026-03",
+     "count": 3,
+     "avgPriceMan": 150500,
+     "pricesMan": [
+      149500,
+      150000,
+      152000
+     ],
+     "medianPriceMan": 150000
+    },
+    {
+     "month": "2026-04",
+     "count": 2,
+     "avgPriceMan": 144650,
+     "pricesMan": [
+      142000,
+      147300
+     ],
+     "medianPriceMan": 144650
+    },
+    {
+     "month": "2026-05",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    },
+    {
+     "month": "2026-06",
+     "count": 2,
+     "avgPriceMan": 151400,
+     "pricesMan": [
+      150800,
+      152000
+     ],
+     "medianPriceMan": 151400
+    },
+    {
+     "month": "2026-07",
+     "count": 1,
+     "avgPriceMan": 154000,
+     "pricesMan": [
+      154000
+     ],
+     "medianPriceMan": 154000
+    },
+    {
+     "month": "2026-08",
+     "count": 2,
+     "avgPriceMan": 148250,
+     "pricesMan": [
+      142500,
+      154000
+     ],
+     "medianPriceMan": 148250
+    },
+    {
+     "month": "2026-09",
+     "count": 2,
+     "avgPriceMan": 155000,
+     "pricesMan": [
+      151000,
+      159000
+     ],
+     "medianPriceMan": 155000
+    },
+    {
+     "month": "2026-10",
+     "count": 1,
+     "avgPriceMan": 146500,
+     "pricesMan": [
+      146500
+     ],
+     "medianPriceMan": 146500
+    },
+    {
+     "month": "2026-11",
+     "count": 0,
+     "avgPriceMan": null,
+     "pricesMan": [],
+     "medianPriceMan": null
+    }
+   ],
+   "includedTypes": [
+    "85(85.25/59.91㎡, 370세대)"
+   ],
+   "jeonseTrades": [
+    {
+     "month": "2024-01",
+     "count": 2,
+     "medianDepositMan": 47450,
+     "depositsMan": [
+      44900,
+      50000
+     ]
+    },
+    {
+     "month": "2024-02",
+     "count": 5,
+     "medianDepositMan": 50000,
+     "depositsMan": [
+      45000,
+      45000,
+      50000,
+      50000,
+      50000
+     ]
+    },
+    {
+     "month": "2024-03",
+     "count": 1,
+     "medianDepositMan": 53500,
+     "depositsMan": [
+      53500
+     ]
+    },
+    {
+     "month": "2024-04",
+     "count": 3,
+     "medianDepositMan": 42990,
+     "depositsMan": [
+      42950,
+      42990,
+      42990
+     ]
+    },
+    {
+     "month": "2024-05",
+     "count": 2,
+     "medianDepositMan": 45200,
+     "depositsMan": [
+      44100,
+      46300
+     ]
+    },
+    {
+     "month": "2024-06",
+     "count": 1,
+     "medianDepositMan": 53000,
+     "depositsMan": [
+      53000
+     ]
+    },
+    {
+     "month": "2024-07",
+     "count": 1,
+     "medianDepositMan": 43000,
+     "depositsMan": [
+      43000
+     ]
+    },
+    {
+     "month": "2024-08",
+     "count": 2,
+     "medianDepositMan": 55000,
+     "depositsMan": [
+      55000,
+      55000
+     ]
+    },
+    {
+     "month": "2024-09",
+     "count": 1,
+     "medianDepositMan": 55000,
+     "depositsMan": [
+      55000
+     ]
+    },
+    {
+     "month": "2024-10",
+     "count": 6,
+     "medianDepositMan": 54500,
+     "depositsMan": [
+      43000,
+      53000,
+      54000,
+      55000,
+      57000,
+      57000
+     ]
+    },
+    {
+     "month": "2024-11",
+     "count": 3,
+     "medianDepositMan": 55000,
+     "depositsMan": [
+      42000,
+      55000,
+      55500
+     ]
+    },
+    {
+     "month": "2024-12",
+     "count": 0,
+     "medianDepositMan": null,
+     "depositsMan": []
+    },
+    {
+     "month": "2025-01",
+     "count": 5,
+     "medianDepositMan": 54000,
+     "depositsMan": [
+      40900,
+      47000,
+      54000,
+      55000,
+      57000
+     ]
+    },
+    {
+     "month": "2025-02",
+     "count": 3,
+     "medianDepositMan": 56000,
+     "depositsMan": [
+      42900,
+      56000,
+      57000
+     ]
+    },
+    {
+     "month": "2025-03",
+     "count": 2,
+     "medianDepositMan": 51000,
+     "depositsMan": [
+      45000,
+      57000
+     ]
+    },
+    {
+     "month": "2025-04",
+     "count": 1,
+     "medianDepositMan": 58000,
+     "depositsMan": [
+      58000
+     ]
+    },
+    {
+     "month": "2025-05",
+     "count": 4,
+     "medianDepositMan": 52500,
+     "depositsMan": [
+      43050,
+      50000,
+      55000,
+      57000
+     ]
+    },
+    {
+     "month": "2025-06",
+     "count": 3,
+     "medianDepositMan": 55000,
+     "depositsMan": [
+      44000,
+      55000,
+      58000
+     ]
+    },
+    {
+     "month": "2025-07",
+     "count": 2,
+     "medianDepositMan": 50500,
+     "depositsMan": [
+      43000,
+      58000
+     ]
+    },
+    {
+     "month": "2025-08",
+     "count": 2,
+     "medianDepositMan": 43400,
+     "depositsMan": [
+      43000,
+      43800
+     ]
+    },
+    {
+     "month": "2025-09",
+     "count": 3,
+     "medianDepositMan": 54000,
+     "depositsMan": [
+      50000,
+      54000,
+      56000
+     ]
+    },
+    {
+     "month": "2025-10",
+     "count": 1,
+     "medianDepositMan": 57000,
+     "depositsMan": [
+      57000
+     ]
+    },
+    {
+     "month": "2025-11",
+     "count": 7,
+     "medianDepositMan": 54000,
+     "depositsMan": [
+      47000,
+      48000,
+      53000,
+      54000,
+      56000,
+      57000,
+      60000
+     ]
+    },
+    {
+     "month": "2025-12",
+     "count": 4,
+     "medianDepositMan": 51650,
+     "depositsMan": [
+      47000,
+      48300,
+      55000,
+      57000
+     ]
+    },
+    {
+     "month": "2026-01",
+     "count": 2,
+     "medianDepositMan": 44986,
+     "depositsMan": [
+      44972,
+      45000
+     ]
+    },
+    {
+     "month": "2026-02",
+     "count": 5,
+     "medianDepositMan": 55000,
+     "depositsMan": [
+      44972,
+      47250,
+      55000,
+      58000,
+      58000
+     ]
+    },
+    {
+     "month": "2026-03",
+     "count": 4,
+     "medianDepositMan": 52500,
+     "depositsMan": [
+      44972,
+      52000,
+      53000,
+      60000
+     ]
+    },
+    {
+     "month": "2026-04",
+     "count": 5,
+     "medianDepositMan": 60000,
+     "depositsMan": [
+      45139,
+      58000,
+      60000,
+      60000,
+      60000
+     ]
+    },
+    {
+     "month": "2026-05",
+     "count": 2,
+     "medianDepositMan": 59000,
+     "depositsMan": [
+      58000,
+      60000
+     ]
+    },
+    {
+     "month": "2026-06",
+     "count": 3,
+     "medianDepositMan": 63000,
+     "depositsMan": [
+      59000,
+      63000,
+      68000
+     ]
+    },
+    {
+     "month": "2026-07",
+     "count": 2,
+     "medianDepositMan": 52350,
+     "depositsMan": [
+      48000,
+      56700
+     ]
+    },
+    {
+     "month": "2026-08",
+     "count": 3,
+     "medianDepositMan": 65000,
+     "depositsMan": [
+      63000,
+      65000,
+      67000
+     ]
+    },
+    {
+     "month": "2026-09",
+     "count": 1,
+     "medianDepositMan": 62000,
+     "depositsMan": [
+      62000
+     ]
+    },
+    {
+     "month": "2026-10",
+     "count": 3,
+     "medianDepositMan": 65000,
+     "depositsMan": [
+      60000,
+      65000,
+      65000
+     ]
+    },
+    {
+     "month": "2026-11",
+     "count": 1,
+     "medianDepositMan": 65000,
+     "depositsMan": [
+      65000
+     ]
+    }
+   ],
+   "locationAttributes": null,
+   "canonicalId": "naver:3457",
+   "note": "영등포역 5분·2,462세대 2002년 준공. 전용 59.91㎡(85타입) 370세대 단일 타입. Npay 매물 매매 8건(15억2,000~16억)·전세 1건(6억5,000), 단지 전체 매매 57·전세 12·월세 7건. 한국부동산원 시세 13억7,000~15억4,000(일반평균 14억5,500), 전세가율 40~42%. 2026-03·04에 8.5억·9.2억 직거래로 보이는 거래가 있어 이상치로 제외.",
+   "jeonseSummary": {
+    "monthly": [
+     {
+      "month": "2024-01",
+      "count": 2,
+      "medianDepositMan": 47450,
+      "depositsMan": [
+       44900,
+       50000
+      ]
+     },
+     {
+      "month": "2024-02",
+      "count": 5,
+      "medianDepositMan": 50000,
+      "depositsMan": [
+       45000,
+       45000,
+       50000,
+       50000,
+       50000
+      ]
+     },
+     {
+      "month": "2024-03",
+      "count": 1,
+      "medianDepositMan": 53500,
+      "depositsMan": [
+       53500
+      ]
+     },
+     {
+      "month": "2024-04",
+      "count": 3,
+      "medianDepositMan": 42990,
+      "depositsMan": [
+       42950,
+       42990,
+       42990
+      ]
+     },
+     {
+      "month": "2024-05",
+      "count": 2,
+      "medianDepositMan": 45200,
+      "depositsMan": [
+       44100,
+       46300
+      ]
+     },
+     {
+      "month": "2024-06",
+      "count": 1,
+      "medianDepositMan": 53000,
+      "depositsMan": [
+       53000
+      ]
+     },
+     {
+      "month": "2024-07",
+      "count": 1,
+      "medianDepositMan": 43000,
+      "depositsMan": [
+       43000
+      ]
+     },
+     {
+      "month": "2024-08",
+      "count": 2,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       55000,
+       55000
+      ]
+     },
+     {
+      "month": "2024-09",
+      "count": 1,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       55000
+      ]
+     },
+     {
+      "month": "2024-10",
+      "count": 6,
+      "medianDepositMan": 54500,
+      "depositsMan": [
+       43000,
+       53000,
+       54000,
+       55000,
+       57000,
+       57000
+      ]
+     },
+     {
+      "month": "2024-11",
+      "count": 3,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       42000,
+       55000,
+       55500
+      ]
+     },
+     {
+      "month": "2024-12",
+      "count": 0,
+      "medianDepositMan": null,
+      "depositsMan": []
+     },
+     {
+      "month": "2025-01",
+      "count": 5,
+      "medianDepositMan": 54000,
+      "depositsMan": [
+       40900,
+       47000,
+       54000,
+       55000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-02",
+      "count": 3,
+      "medianDepositMan": 56000,
+      "depositsMan": [
+       42900,
+       56000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-03",
+      "count": 2,
+      "medianDepositMan": 51000,
+      "depositsMan": [
+       45000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-04",
+      "count": 1,
+      "medianDepositMan": 58000,
+      "depositsMan": [
+       58000
+      ]
+     },
+     {
+      "month": "2025-05",
+      "count": 4,
+      "medianDepositMan": 52500,
+      "depositsMan": [
+       43050,
+       50000,
+       55000,
+       57000
+      ]
+     },
+     {
+      "month": "2025-06",
+      "count": 3,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       44000,
+       55000,
+       58000
+      ]
+     },
+     {
+      "month": "2025-07",
+      "count": 2,
+      "medianDepositMan": 50500,
+      "depositsMan": [
+       43000,
+       58000
+      ]
+     },
+     {
+      "month": "2025-08",
+      "count": 2,
+      "medianDepositMan": 43400,
+      "depositsMan": [
+       43000,
+       43800
+      ]
+     },
+     {
+      "month": "2025-09",
+      "count": 3,
+      "medianDepositMan": 54000,
+      "depositsMan": [
+       50000,
+       54000,
+       56000
+      ]
+     },
+     {
+      "month": "2025-10",
+      "count": 1,
+      "medianDepositMan": 57000,
+      "depositsMan": [
+       57000
+      ]
+     },
+     {
+      "month": "2025-11",
+      "count": 7,
+      "medianDepositMan": 54000,
+      "depositsMan": [
+       47000,
+       48000,
+       53000,
+       54000,
+       56000,
+       57000,
+       60000
+      ]
+     },
+     {
+      "month": "2025-12",
+      "count": 4,
+      "medianDepositMan": 51650,
+      "depositsMan": [
+       47000,
+       48300,
+       55000,
+       57000
+      ]
+     },
+     {
+      "month": "2026-01",
+      "count": 2,
+      "medianDepositMan": 44986,
+      "depositsMan": [
+       44972,
+       45000
+      ]
+     },
+     {
+      "month": "2026-02",
+      "count": 5,
+      "medianDepositMan": 55000,
+      "depositsMan": [
+       44972,
+       47250,
+       55000,
+       58000,
+       58000
+      ]
+     },
+     {
+      "month": "2026-03",
+      "count": 4,
+      "medianDepositMan": 52500,
+      "depositsMan": [
+       44972,
+       52000,
+       53000,
+       60000
+      ]
+     },
+     {
+      "month": "2026-04",
+      "count": 5,
+      "medianDepositMan": 60000,
+      "depositsMan": [
+       45139,
+       58000,
+       60000,
+       60000,
+       60000
+      ]
+     },
+     {
+      "month": "2026-05",
+      "count": 2,
+      "medianDepositMan": 59000,
+      "depositsMan": [
+       58000,
+       60000
+      ]
+     },
+     {
+      "month": "2026-06",
+      "count": 3,
+      "medianDepositMan": 63000,
+      "depositsMan": [
+       59000,
+       63000,
+       68000
+      ]
+     },
+     {
+      "month": "2026-07",
+      "count": 2,
+      "medianDepositMan": 52350,
+      "depositsMan": [
+       48000,
+       56700
+      ]
+     },
+     {
+      "month": "2026-08",
+      "count": 3,
+      "medianDepositMan": 65000,
+      "depositsMan": [
+       63000,
+       65000,
+       67000
+      ]
+     },
+     {
+      "month": "2026-09",
+      "count": 1,
+      "medianDepositMan": 62000,
+      "depositsMan": [
+       62000
+      ]
+     },
+     {
+      "month": "2026-10",
+      "count": 3,
+      "medianDepositMan": 65000,
+      "depositsMan": [
+       60000,
+       65000,
+       65000
+      ]
+     },
+     {
+      "month": "2026-11",
+      "count": 1,
+      "medianDepositMan": 65000,
+      "depositsMan": [
+       65000
+      ]
+     }
+    ],
+    "recentDepositMan": 65000,
+    "recentMonth": "2026-11",
+    "tradeCount3y": 95,
+    "outliers": [],
+    "renewCount": 71,
+    "cancelled": 0,
+    "duplicates": 24,
+    "rawCount": 214,
+    "basis": "핀.랜드 평형 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
+    "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-12-01 수집"
+   },
+   "jeonse2021": [
+    {
+     "d": "2021-01-08",
+     "f": 5,
+     "p": 37800,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-01-16",
+     "f": 11,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-01-23",
+     "f": 17,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-02-20",
+     "f": 1,
+     "p": 40400,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-03-05",
+     "f": 3,
+     "p": 39900,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-03-13",
+     "f": 20,
+     "p": 39900,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-05-01",
+     "f": 18,
+     "p": 52000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-05-13",
+     "f": 20,
+     "p": 39900,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-05-22",
+     "f": 17,
+     "p": 38850,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-05-25",
+     "f": 9,
+     "p": 39900,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-05-27",
+     "f": 18,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-05-31",
+     "f": 1,
+     "p": 38000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-06-05",
+     "f": 5,
+     "p": 39900,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-06-19",
+     "f": 13,
+     "p": 39900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-06-24",
+     "f": 10,
+     "p": 35500,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-06-25",
+     "f": 12,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-07-28",
+     "f": 9,
+     "p": 38850,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-07-31",
+     "f": 7,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-08-05",
+     "f": 10,
+     "p": 39300,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-08-15",
+     "f": 2,
+     "p": 39900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-09-03",
+     "f": 4,
+     "p": 42000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-10-16",
+     "f": 9,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-10-30",
+     "f": 19,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-11-11",
+     "f": 1,
+     "p": 39900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2021-12-11",
+     "f": 5,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-12-16",
+     "f": 11,
+     "p": 44100,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2021-12-28",
+     "f": 10,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-01-22",
+     "f": 8,
+     "p": 47500,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-02-04",
+     "f": 4,
+     "p": 42800,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-02-05",
+     "f": 23,
+     "p": 41890,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-02-08",
+     "f": 18,
+     "p": 44100,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-02-12",
+     "f": 5,
+     "p": 42000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-02-12",
+     "f": 20,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-02-12",
+     "f": 15,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-02-12",
+     "f": 10,
+     "p": 39900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-02-19",
+     "f": 1,
+     "p": 42400,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-02-25",
+     "f": 22,
+     "p": 37800,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-02-26",
+     "f": 5,
+     "p": 40950,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-02-28",
+     "f": 18,
+     "p": 62000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-03-05",
+     "f": 6,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-03-05",
+     "f": 15,
+     "p": 42000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-03-18",
+     "f": 12,
+     "p": 38000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-03-30",
+     "f": 20,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-04-02",
+     "f": 20,
+     "p": 44100,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-04-23",
+     "f": 5,
+     "p": 44100,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-05-15",
+     "f": 2,
+     "p": 42000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-05-20",
+     "f": 10,
+     "p": 41000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-06-04",
+     "f": 3,
+     "p": 42000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-06-21",
+     "f": 8,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-07-14",
+     "f": 1,
+     "p": 46200,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-07-18",
+     "f": 18,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-08-01",
+     "f": 20,
+     "p": 54000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-08-08",
+     "f": 1,
+     "p": 53000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-09-02",
+     "f": 21,
+     "p": 43000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-09-02",
+     "f": 20,
+     "p": 55000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-09-17",
+     "f": 14,
+     "p": 64000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-09-21",
+     "f": 1,
+     "p": 40500,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-09-29",
+     "f": 8,
+     "p": 49350,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-10-14",
+     "f": 1,
+     "p": 40790,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-10-14",
+     "f": 20,
+     "p": 50000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-11-02",
+     "f": 23,
+     "p": 43000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-11-12",
+     "f": 6,
+     "p": 38000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-11-12",
+     "f": 1,
+     "p": 42000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-11-14",
+     "f": 2,
+     "p": 46000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-11-23",
+     "f": 8,
+     "p": 50000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2022-12-16",
+     "f": 4,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-12-17",
+     "f": 4,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-12-24",
+     "f": 12,
+     "p": 42500,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-12-27",
+     "f": 5,
+     "p": 40000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-12-27",
+     "f": 2,
+     "p": 39000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2022-12-27",
+     "f": 2,
+     "p": 40900,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-01-17",
+     "f": 11,
+     "p": 48000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-02-11",
+     "f": 17,
+     "p": 40000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-03-02",
+     "f": 4,
+     "p": 40900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-03-04",
+     "f": 13,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-03-10",
+     "f": 3,
+     "p": 39900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-03-18",
+     "f": 11,
+     "p": 41000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-04-04",
+     "f": 18,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-05-13",
+     "f": 8,
+     "p": 48000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-05-19",
+     "f": 5,
+     "p": 43000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-05-20",
+     "f": 2,
+     "p": 46000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-06-03",
+     "f": 7,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-06-23",
+     "f": 19,
+     "p": 48000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-06-28",
+     "f": 1,
+     "p": 41000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-07-08",
+     "f": 7,
+     "p": 45000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-08-10",
+     "f": 20,
+     "p": 41800,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-09-06",
+     "f": 9,
+     "p": 41000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-10-19",
+     "f": 9,
+     "p": 45000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-10-20",
+     "f": 4,
+     "p": 41000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-11-02",
+     "f": 9,
+     "p": 52000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2023-11-18",
+     "f": 13,
+     "p": 49000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-11-25",
+     "f": 15,
+     "p": 54500,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-11-30",
+     "f": 1,
+     "p": 42830,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-12-02",
+     "f": 5,
+     "p": 52000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2023-12-12",
+     "f": 11,
+     "p": 46300,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-01-20",
+     "f": 4,
+     "p": 44900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-01-27",
+     "f": 18,
+     "p": 50000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-02-03",
+     "f": 10,
+     "p": 50000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-02-03",
+     "f": 20,
+     "p": 50000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-02-17",
+     "f": 5,
+     "p": 50000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-02-17",
+     "f": 1,
+     "p": 45000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-02-17",
+     "f": 3,
+     "p": 45000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-03-30",
+     "f": 20,
+     "p": 53500,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-04-06",
+     "f": 8,
+     "p": 42950,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-04-06",
+     "f": 5,
+     "p": 42990,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-04-06",
+     "f": 8,
+     "p": 42990,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-05-22",
+     "f": 5,
+     "p": 46300,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-05-29",
+     "f": 2,
+     "p": 44100,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-06-18",
+     "f": 8,
+     "p": 53000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-07-30",
+     "f": 21,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-08-04",
+     "f": 19,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-08-20",
+     "f": 7,
+     "p": 55000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-09-02",
+     "f": 7,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-10-01",
+     "f": 8,
+     "p": 54000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-10-01",
+     "f": 12,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-10-17",
+     "f": 23,
+     "p": 43000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2024-10-19",
+     "f": 8,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-10-22",
+     "f": 17,
+     "p": 53000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-10-31",
+     "f": 19,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-11-11",
+     "f": 22,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-11-16",
+     "f": 20,
+     "p": 55500,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2024-11-26",
+     "f": 5,
+     "p": 42000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-01-02",
+     "f": 10,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-01-11",
+     "f": 2,
+     "p": 40900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-01-11",
+     "f": 17,
+     "p": 47000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-01-18",
+     "f": 7,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-01-25",
+     "f": 13,
+     "p": 54000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-02-05",
+     "f": 4,
+     "p": 42900,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-02-08",
+     "f": 6,
+     "p": 56000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-02-08",
+     "f": 8,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-03-03",
+     "f": 9,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-03-10",
+     "f": 4,
+     "p": 45000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-04-05",
+     "f": 11,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-05-10",
+     "f": 11,
+     "p": 43050,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-05-10",
+     "f": 7,
+     "p": 50000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-05-18",
+     "f": 18,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-05-30",
+     "f": 10,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-06-07",
+     "f": 4,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-06-18",
+     "f": 17,
+     "p": 44000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-06-21",
+     "f": 5,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-07-11",
+     "f": 21,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-07-25",
+     "f": 1,
+     "p": 43000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-08-21",
+     "f": 9,
+     "p": 43000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-08-30",
+     "f": 20,
+     "p": 43800,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-09-01",
+     "f": 16,
+     "p": 50000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-09-05",
+     "f": 6,
+     "p": 56000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-09-30",
+     "f": 23,
+     "p": 54000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-10-25",
+     "f": 9,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-11-04",
+     "f": 9,
+     "p": 48000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-11-08",
+     "f": 19,
+     "p": 54000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-11-12",
+     "f": 9,
+     "p": 57000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-11-15",
+     "f": 1,
+     "p": 53000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-11-21",
+     "f": 15,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-11-24",
+     "f": 9,
+     "p": 47000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-11-27",
+     "f": 14,
+     "p": 56000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-12-07",
+     "f": 11,
+     "p": 48300,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2025-12-15",
+     "f": 13,
+     "p": 55000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-12-19",
+     "f": 4,
+     "p": 47000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2025-12-20",
+     "f": 10,
+     "p": 57000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-01-15",
+     "f": 1,
+     "p": 44972,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-01-15",
+     "f": 1,
+     "p": 45000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-02-21",
+     "f": 22,
+     "p": 55000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-02-21",
+     "f": 5,
+     "p": 58000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-02-21",
+     "f": 1,
+     "p": 44972,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-02-27",
+     "f": 3,
+     "p": 47250,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-02-28",
+     "f": 18,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-03-06",
+     "f": 9,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-03-12",
+     "f": 1,
+     "p": 44972,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-03-27",
+     "f": 4,
+     "p": 53000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-03-27",
+     "f": 20,
+     "p": 52000,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-04-09",
+     "f": 18,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-04-11",
+     "f": 5,
+     "p": 45139,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-04-18",
+     "f": 7,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-04-19",
+     "f": 6,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-04-26",
+     "f": 7,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-05-08",
+     "f": 14,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-05-16",
+     "f": 7,
+     "p": 58000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-06-13",
+     "f": 17,
+     "p": 68000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-06-13",
+     "f": 11,
+     "p": 63000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-06-20",
+     "f": 10,
+     "p": 59000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-07-16",
+     "f": 20,
+     "p": 56700,
+     "r": true,
+     "g": null
+    },
+    {
+     "d": "2026-07-22",
+     "f": 1,
+     "p": 48000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-08-29",
+     "f": 20,
+     "p": 65000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-08-29",
+     "f": 19,
+     "p": 67000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-08-30",
+     "f": 17,
+     "p": 63000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-09-19",
+     "f": 19,
+     "p": 62000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-10-14",
+     "f": 8,
+     "p": 65000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-10-24",
+     "f": 15,
+     "p": 65000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-10-28",
+     "f": 12,
+     "p": 60000,
+     "r": false,
+     "g": null
+    },
+    {
+     "d": "2026-11-24",
+     "f": 8,
+     "p": 65000,
+     "r": false,
+     "g": null
+    }
+   ],
+   "jeonse2021Meta": {
+    "from": "2021-01-08",
+    "to": "2026-11-24",
+    "count": 190,
+    "basis": "보증금(만원)·층 포함, 갱신계약(r=true) 구분",
+    "source": "fin.land.naver.com pyeong/realPrice/list complexNumber=3457 pyeongTypeNumber=1 tradeType=B1 (2026-12-01 수집)"
+   }
   }
  ],
  "macro": {
@@ -29534,9 +33172,9 @@
  "meta": {
   "schemaVersion": "3.0",
   "calculationVersion": "2.1.0",
-  "dataVersion": "2026-11-30.6",
-  "fetchedAt": "2026-11-30T18:10:00+09:00",
-  "lastSuccessAt": "2026-11-30T18:10:00+09:00",
+  "dataVersion": "2026-12-01.1",
+  "fetchedAt": "2026-12-01T08:30:00+09:00",
+  "lastSuccessAt": "2026-12-01T08:30:00+09:00",
   "referenceMonth": "2026-11",
   "timezone": "Asia/Seoul",
   "currencyUnit": "만원",
@@ -29549,7 +33187,8 @@
    "유사 평형 합산·3개년(35개월) 실거래 반영. 매물 수·호가는 핀.랜드 Npay 매물 기준(중개사 중복 묶음)으로 이전 스냅샷과 기준이 다르다.",
    "유사 평형 합산·3개년(35개월) 실거래 반영. 매물 수·호가는 핀.랜드 Npay 매물 기준(중개사 중복 묶음)으로 이전 스냅샷과 기준이 다르다.",
    "유사 평형 합산·3개년(35개월) 실거래 반영. 매물 수·호가는 핀.랜드 Npay 매물 기준(중개사 중복 묶음)으로 이전 스냅샷과 기준이 다르다.",
-   "유사 평형 합산·3개년(35개월) 실거래 반영. 매물 수·호가는 핀.랜드 Npay 매물 기준(중개사 중복 묶음)으로 이전 스냅샷과 기준이 다르다."
+   "유사 평형 합산·3개년(35개월) 실거래 반영. 매물 수·호가는 핀.랜드 Npay 매물 기준(중개사 중복 묶음)으로 이전 스냅샷과 기준이 다르다.",
+   "13번째 단지 영등포푸르지오(complexNumber 3457, 영등포구 영등포동) 추가. 전용 59.91㎡ 370세대, 매매 2021-01~2026-11 84건 수집(해제 0·이상치 2 제외 후 82건), 전세 2021-01~2026-11 190건(중복 제외)."
   ],
   "sources": [
    {
@@ -29690,6 +33329,11 @@
     "status": "not_connected",
     "records": 0,
     "note": "인구·세대 시계열 미연결"
+   },
+   {
+    "runAt": "2026-12-01T08:30:00+09:00",
+    "status": "ok",
+    "source": "삼성동 꾀꼬리 수동 갱신 (영등포푸르지오 59㎡ 추가)"
    }
   ],
   "validation": {
@@ -29714,7 +33358,8 @@
     "119377"
    ],
    "jeonseMonths": "2024-01~2026-11"
-  }
+  },
+  "complexCount": 13
  },
  "noteAggregation": "기준 평형대(가장 작은 전용면적대)에 속하는 유사 타입을 모두 합산했다. 예: 철산센트럴푸르지오 81A(59.98㎡)+81B(59.99㎡). monthlyTrades는 2024-01~2026-11 35개월 실거래(계약해제 제외) 합산이며, householdsOfType·매물 수·호가도 같은 타입 합산 기준이다.",
  "baseRatePath": [

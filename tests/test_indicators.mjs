@@ -392,9 +392,10 @@ test('거래량 변화와 이후 가격 변화의 관계를 요약한다', () =>
 });
 
 // ---------------------------------------------------------------- 실제 데이터
-test('실제 data.json 12개 단지가 모두 계산된다(결측은 상태코드로)', () => {
+test('실제 data.json 의 모든 단지(13곳)가 계산된다(결측은 상태코드로)', () => {
   const a = I.analyzeAll(DATA, 'smallest');
-  assert.equal(a.complexes.length, 12);
+  assert.equal(a.complexes.length, DATA.complexes.length);
+  assert.equal(a.complexes.length, DATA.meta.complexCount);
   assert.ok(a.market.score > 0 && a.market.score <= 100);
   assert.ok(a.market.coverage.presentFactors >= 4);
   a.complexes.forEach((c) => {
@@ -447,9 +448,9 @@ test('전용 59㎡ 통일 뷰가 유사 타입 합산 type59 데이터를 사용
 
 test('데이터 품질 요약: 미수집 필드를 숨기지 않는다', () => {
   const q = I.dataQuality(DATA);
-  // 전세 실거래는 2026-11-30 수집으로 12개 단지 모두 채워졌고, 입지 속성은 여전히 미수집이다.
+  // 전세 실거래는 2026-12-01 수집으로 13개 단지 모두 채워졌고, 입지 속성은 여전히 미수집이다.
   assert.equal(q.fields.find((f) => f.key === 'jeonseTrades').missingCount, 0);
-  assert.equal(q.fields.find((f) => f.key === 'locationAttributes').missingCount, 12);
+  assert.equal(q.fields.find((f) => f.key === 'locationAttributes').missingCount, DATA.complexes.length);
   assert.ok(q.missingRatePct > 0);
   assert.ok(q.sources.length >= 5);
   assert.ok(q.runLog.length >= 3);
@@ -645,10 +646,10 @@ test('⑩ 수집 검증 스크립트 — 정상 데이터는 통과(exit 0), 깨
   fs.unlinkSync(badPath);
 });
 
-test('⑪ 5가지 질문 — 12개 단지·선택 단지 모두 5문항과 판정을 돌려주고, 결측은 산출 불가로 남긴다', () => {
+test('⑪ 5가지 질문 — 모든 단지(13곳)·선택 단지 모두 5문항과 판정을 돌려주고, 결측은 산출 불가로 남긴다', () => {
   const q = ALL.fiveQuestions;
   assert.equal(q.aggregate.questions.length, 5);
-  assert.equal(Object.keys(q.byComplex).length, 12);
+  assert.equal(Object.keys(q.byComplex).length, DATA.complexes.length);
   const missing = I.evaluateFiveQuestions({});
   assert.equal(missing.questions.length, 5);
   assert.equal(missing.questions.every((x) => x.level === 'unknown' && x.status === 'missing'), true);
@@ -875,6 +876,25 @@ test('매물 대비 거래 비율 — 매물 0건은 산출 불가(품귀), 매�
   assert.equal(missing.ratioPct, null);
   assert.equal(missing.listingZero, false);
   assert.equal(missing.status, 'missing');
+  assert.equal(missing.state, 'unknown');
+});
+
+test('매물 대비 거래 비율 state — ①매물 없음 ②매물 있고 3개월 0건(적체) ③매물·거래 모두 있음(소화)을 구분한다', () => {
+  const noListing = I.listingToTradeRatio({ avgMonthlyTrades: 0.7, avgListingCount: 0, count3m: 2 });
+  assert.equal(noListing.state, 'no-listing');
+  assert.equal(noListing.ratioPct, null);
+
+  // 매물이 있는데 3개월 거래가 0건이면 avgMonthlyTrades 가 0 이 아니어도 적체로 본다.
+  const noTrade = I.listingToTradeRatio({ avgMonthlyTrades: 0.33, avgListingCount: 5, count3m: 0 });
+  assert.equal(noTrade.state, 'no-trade');
+  assert.equal(noTrade.tradeZero, true);
+  assert.equal(noTrade.count3m, 0);
+
+  const active = I.listingToTradeRatio({ avgMonthlyTrades: 1.33, avgListingCount: 8, count3m: 4 });
+  assert.equal(active.state, 'active');
+  assert.equal(active.count3m, 4);
+  assert.equal(active.ratioPct, 16.63);
+  assert.equal(active.tradeZero, false);
 });
 
 test('평형 매물 비중 — 현재 매물 건수 ÷ 평형 세대수(합산 기준)를 계산하고 0건도 0.0%로 둔다', () => {

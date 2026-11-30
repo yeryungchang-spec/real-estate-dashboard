@@ -37,6 +37,15 @@
   .tabline{max-width:1240px; margin:0 auto; padding:0 20px}
   .tabline hr{border:0; border-top:1px solid var(--line); margin:0}
   main{padding-top:22px}
+  /* 섹션 바로가기(퀵점프) 바 — 헤더 아래에 고정, 좁은 화면은 가로 스와이프 */
+  .jumpbar{position:sticky; top:var(--jumpTop,64px); z-index:18; background:rgba(245,247,250,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); margin-top:12px}
+  .jumpbar[hidden]{display:none}
+  .jumpbar-in{max-width:1240px; margin:0 auto; padding:8px 20px; display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .jumpbar-in::-webkit-scrollbar{display:none}
+  .jumpchip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--text2); font:inherit; font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .12s ease,color .12s ease,border-color .12s ease}
+  .jumpchip:hover{border-color:#CFE3FD; color:var(--text)}
+  .jumpchip.on{background:var(--blue); border-color:var(--blue); color:#fff}
+  @media (max-width:760px){ .jumpbar-in{padding:7px 14px; gap:6px} .jumpchip{font-size:12px; padding:6px 11px} }
   section.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 24px; margin-bottom:20px}
   .card-h{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:6px}
   .card-h h2{font-size:17px; font-weight:800; margin:0; letter-spacing:-.2px}
@@ -212,7 +221,7 @@
 <header class="top">
   <div class="top-inner">
     <div class="brand">🏠 관심단지 매수 대시보드
-      <span class="sub">삼성동 꾀꼬리 · 12개 단지 · 유사 평형 합산 · 2024.01~2026.11</span>
+      <span class="sub">삼성동 꾀꼬리 · <span id="complexCountSub">단지</span> · 유사 평형 합산 · 2024.01~2026.11</span>
     </div>
     <div class="spacer"></div>
     <div class="segbox" id="modeBox">
@@ -231,6 +240,7 @@
   <button class="tab" data-tab="sim">시뮬레이터</button>
 </nav>
 
+<nav class="jumpbar" id="jumpBar" aria-label="이 탭의 섹션 바로가기" hidden></nav>
 <main class="wrap" id="main"><div class="empty">데이터를 불러오는 중…</div></main>
 
 <footer>
@@ -467,7 +477,7 @@
   }
 
   /**
-   * 12개 단지 비교 — 실제 매물 호가 분포(버블).
+   * 전체 단지 비교 — 실제 매물 호가 분포(버블).
    *  - 행 = 단지, x = 직전 실거래 대비 괴리율(%), 0% 세로 점선 = 직전 실거래
    *  - 버블 면적 = 그 0.1억(1,000만원) 호가대의 매물 수. 2건 이상이면 버블 안에 건수 표시
    *  - 버블을 누르면(모바일 터치 포함) 단지명·가격·괴리율·매물 수 툴팁(단지별 탭과 같은 UX)
@@ -561,7 +571,7 @@
       });
     });
 
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12개 단지 매물 호가 분포 — 직전 실거래 대비 괴리율, 버블 크기는 해당 호가대 매물 수">${g}</svg>`;
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ANAL.complexes.length}개 단지 매물 호가 분포 — 직전 실거래 대비 괴리율, 버블 크기는 해당 호가대 매물 수">${g}</svg>`;
     const legend = '<div class="ask-legend">'
       + '<span><i class="dot" style="width:16px;height:16px;background:#6B7684"></i>매물 많음</span>'
       + '<span><i class="dot" style="width:11px;height:11px;background:#6B7684"></i>보통</span>'
@@ -771,20 +781,38 @@
 
   // ---------------------------------------------------------------- 매물 대비 거래 비율
   // 계산식: 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100 (indicators.js 의 a.listingToTrade)
-  // 매물 0건은 '품귀 — 산출 불가', 매물은 있는데 거래 0건은 '무거래'로 따로 표시한다.
+  // 사용자 질문(2026-12-01) — "매물이 있는데 거래가 안 된 건지, 매물이 없어서 거래가 안 된 건지"를
+  // 한눈에 구분하기 위해 상태 배지를 3가지로 나눈다.
+  //   ① no-listing : 매물 0건(품귀) — 비율을 내지 않는다. 매물이 쌓인 것과 반대 상태.
+  //   ② no-trade   : 매물 N건이 있는데 최근 3개월 거래 0건(적체).
+  //   ③ active     : 매물 N건 · 3개월 K건 소화(속도 등급을 함께 표시).
+  function ratioState(lt) {
+    if (!lt || lt.avgListingCount == null) return { key: 'unknown', label: '매물 수 미확보', cls: 'gray', color: '#CBD5E1' };
+    if (lt.state === 'no-listing' || lt.listingZero === true || lt.avgListingCount === 0) {
+      return { key: 'no-listing', label: '매물 없음 · 품귀', cls: 'gray', color: '#CBD5E1' };
+    }
+    if (lt.state === 'no-trade' || lt.tradeZero === true || lt.ratioPct === 0) {
+      return { key: 'no-trade', label: '매물 있는데 3개월 거래 0건 · 적체', cls: 'amber', color: '#94A3B8' };
+    }
+    if (lt.state === 'active' || (lt.avgListingCount > 0 && lt.avgMonthlyTrades > 0)) {
+      return { key: 'active', label: '매물 · 거래 모두 있음', cls: 'green', color: '#059669' };
+    }
+    return { key: 'unknown', label: '산출 불가', cls: 'gray', color: '#CBD5E1' };
+  }
+  // 속도 등급 — 매물이 실제로 있는 단지에서만 의미가 있다(막대 색).
   function ratioBand(lt) {
-    if (!lt) return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
-    const zeroListings = lt.listingZero === true || lt.avgListingCount === 0;
-    if (zeroListings) return { cls: 'gray', label: '품귀 · 산출 불가', color: '#CBD5E1' };
-    if (lt.ratioPct == null) return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
-    if (lt.tradeZero === true || lt.ratioPct === 0) return { cls: 'gray', label: '최근 3개월 무거래', color: '#94A3B8' };
+    const st = ratioState(lt);
+    if (st.key === 'no-listing') return { cls: 'gray', label: '품귀 · 비율 없음', color: '#CBD5E1' };
+    if (st.key === 'no-trade') return { cls: 'amber', label: '적체 · 거래 0건', color: '#94A3B8' };
+    if (st.key !== 'active') return { cls: 'gray', label: '산출 불가', color: '#CBD5E1' };
     if (lt.ratioPct >= 10) return { cls: 'green', label: '소화 빠름', color: '#059669' };
     if (lt.ratioPct >= 5) return { cls: 'blue', label: '보통', color: '#3182F6' };
     return { cls: 'amber', label: '소화 느림', color: '#D97706' };
   }
   function ratioText(lt) {
-    if (lt && (lt.listingZero === true || lt.avgListingCount === 0)) return '–';
-    return lt && lt.ratioPct != null ? lt.ratioPct.toFixed(1) + '%' : '–';
+    const st = ratioState(lt);
+    if (st.key !== 'active') return '–';
+    return lt.ratioPct != null ? lt.ratioPct.toFixed(1) + '%' : '–';
   }
   // 평형 전체 세대수 대비 매물 비중 표기: '매물 9건 / 285세대 (3.2%)'
   function supplyText(ls) {
@@ -793,49 +821,51 @@
     const r = ls.ratioPct == null ? '–' : ls.ratioPct.toFixed(1) + '%';
     return `매물 ${num(ls.listingCount)}건 / ${num(ls.householdsOfType)}세대 (${r})`;
   }
-
-  function ratioCounts(lt) {
+  // 상태 배지 아래 한 줄 — '매물 8건 / 모수 370세대 · 3개월 거래 4건'
+  function ratioCounts(lt, a) {
     if (!lt || lt.avgListingCount == null) return '매물 수 미확보';
-    if (lt.listingZero === true || lt.avgListingCount === 0) return '매물 0건 · 산출 불가(품귀)';
-    const m = lt.avgMonthlyTrades == null ? '–' : lt.avgMonthlyTrades.toFixed(1);
-    if (lt.tradeZero === true || lt.avgMonthlyTrades === 0) return `매물 ${num(lt.avgListingCount)}건 · 최근 3개월 거래 0건`;
-    return `매물 ${num(lt.avgListingCount)}건 · 월 ${m}건`;
+    const hh = a && a.listingSupply ? a.listingSupply.householdsOfType : null;
+    const left = (lt.avgListingCount === 0 ? '매물 0건' : `매물 ${num(lt.avgListingCount)}건`)
+      + (hh != null ? ` / 모수 ${num(hh)}세대` : ' / 모수 미확보');
+    const right = lt.count3m == null ? '3개월 거래 미확보' : `3개월 거래 ${num(lt.count3m)}건`;
+    return `${left} · ${right}`;
   }
 
   function ratioCard() {
-    const rows = ANAL.complexes.map(a => ({ a, lt: a.listingToTrade, band: ratioBand(a.listingToTrade) }))
+    const rows = ANAL.complexes.map(a => ({ a, lt: a.listingToTrade, st: ratioState(a.listingToTrade), band: ratioBand(a.listingToTrade) }))
       .sort((x, y) => (y.lt && y.lt.ratioPct != null ? y.lt.ratioPct : -1) - (x.lt && x.lt.ratioPct != null ? x.lt.ratioPct : -1));
     const maxR = Math.max(10, ...rows.map(r => (r.lt && r.lt.ratioPct) || 0));
-    const live = rows.filter(r => r.lt && r.lt.avgListingCount > 0);
+    const live = rows.filter(r => r.st.key === 'active');
     const fast = live.filter(r => r.lt.ratioPct != null && r.lt.ratioPct >= 10).length;
     const slow = live.filter(r => r.lt.ratioPct != null && r.lt.ratioPct > 0 && r.lt.ratioPct < 5).length;
-    const noTrade = live.filter(r => r.lt.tradeZero === true || r.lt.ratioPct === 0).length;
-    const zeroListing = rows.filter(r => r.lt && (r.lt.listingZero === true || r.lt.avgListingCount === 0)).length;
-    const noData = rows.filter(r => !r.lt || (r.lt.ratioPct == null && !(r.lt.listingZero === true || r.lt.avgListingCount === 0))).length;
+    const noTrade = rows.filter(r => r.st.key === 'no-trade').length;
+    const zeroListing = rows.filter(r => r.st.key === 'no-listing').length;
+    const noData = rows.filter(r => r.st.key === 'unknown').length;
     const body = rows.map(r => {
       const p = r.lt && r.lt.ratioPct;
-      const w = p == null ? 0 : Math.max(2, (p / maxR) * 100);
-      return `<div class="rrow" title="${esc(r.a.name)} · ${esc(r.band.label)}">
+      const w = r.st.key === 'no-listing' ? 0 : (p == null ? 0 : Math.max(2, (p / maxR) * 100));
+      const speed = r.band.key === 'active' ? ` <span class="pill ${r.band.cls}">${r.band.label}</span>` : '';
+      return `<div class="rrow" title="${esc(r.a.name)} · ${esc(r.st.label)} · ${esc(ratioCounts(r.lt, r.a))}">
         <span class="rn">${esc(r.a.name)}</span>
         <span class="rtrack"><span class="rfill" style="width:${w.toFixed(1)}%;background:${r.band.color}"></span></span>
         <span class="rv num">${ratioText(r.lt)}</span>
-        <span class="rc">${esc(ratioCounts(r.lt))}<br><b style="color:#4E5968">${esc(supplyText(r.a.listingSupply))}</b></span>
+        <span class="rc"><span class="pill ${r.st.cls}">${esc(r.st.label)}</span>${speed}<br><b style="color:#191F28">${esc(ratioCounts(r.lt, r.a))}</b></span>
       </div>`;
     }).join('');
-    const head = `매물이 있는 <b>${live.length}곳</b> 가운데 <b>${fast}곳이 10% 이상</b>(소화 빠름)`
-      + (slow ? `, <b>${slow}곳은 5% 미만</b>(소화 느림)` : '')
-      + (noTrade ? `, <b>${noTrade}곳은 최근 3개월 거래 0건</b>` : '')
-      + '.'
-      + (zeroListing ? ` 현재 매물이 <b>0건인 ${zeroListing}곳</b>은 비율을 내지 않고 <b>품귀 · 산출 불가</b>로 표시했습니다(매물이 쌓였다는 뜻이 아닙니다).` : '')
-      + (noData ? ` 매물 수를 확인하지 못한 ${noData}곳은 막대를 비웠습니다.` : '')
-      + ' 오른쪽 아래 숫자는 <b>현재 매물 건수 ÷ 해당 평형 전체 세대수</b>입니다(유사 평형 합산 단지는 합산 세대수 기준).';
+    const head = `<b>매물이 있는 단지 ${live.length + noTrade}곳</b> 가운데 `
+      + `<b>${live.length}곳은 매물과 거래가 모두 있고</b>`
+      + (fast ? ` 그중 ${fast}곳이 월 소화율 10% 이상(소화 빠름)` : '')
+      + (slow ? `, ${slow}곳은 5% 미만(소화 느림)` : '')
+      + (noTrade ? `, <b>${noTrade}곳은 매물이 있는데 최근 3개월 거래가 0건(적체)</b>` : '')
+      + (zeroListing ? `<br>매물이 처음부터 <b>0건인 ${zeroListing}곳</b>은 품귀 상태로, 비율을 내지 않고 <b>매물 없음</b>으로 표시했습니다(적체와 반대 상태입니다).` : '')
+      + (noData ? ` 매물 수를 확인하지 못한 ${noData}곳은 막대를 비웠습니다.` : '');
     return `
     <section class="card">
-      <div class="card-h"><h2>매물 대비 거래 비율 — 매물이 얼마나 빨리 소화되는가</h2><span class="hint">최근 3개월 월평균 거래량 ÷ 현재 매물 수</span></div>
-      <p class="lede">${head} 매물이 1건 이상 있는 단지에서 막대가 길수록 거래가 빨리 붙는 것이고, 짧을수록 소화가 느린 편입니다. <b>매물이 0건이면 품귀 상태이므로 비율을 내지 않고 '산출 불가'로 둡니다.</b> 매물 수와 월평균 거래 건수를 오른쪽에 같이 적었으니 비율과 함께 보세요.</p>
+      <div class="card-h"><h2>매물 대비 거래 비율 — 매물이 없어서인지, 매물이 있는데 안 팔리는 건지</h2><span class="hint">최근 3개월 월평균 거래량 ÷ 현재 매물 수</span></div>
+      <p class="lede">${head} 막대가 길수록 매물이 빨리 빠지고, 짧을수록 소화가 느립니다. 상태 배지로 <b>① 매물 없음(품귀)</b>과 <b>② 매물은 있는데 거래 0건(적체)</b>을 구분했고, 배지 아래에 <b>매물 N건 / 모수 M세대 · 3개월 거래 K건</b>을 함께 적었습니다.</p>
       <div class="rbars">${body}</div>
-      <div class="legend"><span><i style="background:#059669"></i>10% 이상 · 소화 빠름</span><span><i style="background:#3182F6"></i>5~10% · 보통</span><span><i style="background:#D97706"></i>1건 이상·5% 미만 · 소화 느림</span><span><i style="background:#94A3B8"></i>최근 3개월 거래 0건</span><span><i style="background:#CBD5E1"></i>매물 0건 · 품귀(산출 불가)</span></div>
-      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. <b>매물이 실제로 있는 단지(1건 이상)에 한해</b> 10% 이상이면 소화가 빠른 편, 5% 미만이면 소화가 느린 편입니다. <b>현재 매물이 0건이면 품귀 상태이므로 비율을 내지 않고 '산출 불가'로 표시</b>하며, 매물이 쌓였다고 해석하지 않습니다. 매물은 있는데 최근 3개월 거래가 0건이면 비율은 0%지만 '무거래'로 따로 표시합니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요.</div>
+      <div class="legend"><span><i style="background:#CBD5E1"></i>① 매물 0건 · 품귀(비율 없음)</span><span><i style="background:#94A3B8"></i>② 매물 있음 · 3개월 거래 0건(적체)</span><span><i style="background:#059669"></i>③ 소화 빠름(10% 이상)</span><span><i style="background:#3182F6"></i>③ 보통(5~10%)</span><span><i style="background:#D97706"></i>③ 소화 느림(5% 미만)</span></div>
+      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. <b>매물이 0건이면 품귀 상태로 비율을 내지 않으며 '적체'로 해석하지 않습니다.</b> 매물이 있는데 3개월 거래가 0건이면 비율 0%에 <b>적체</b> 배지를 달고, 매물과 거래가 모두 있으면 비율에 따라 소화 빠름(10% 이상)·보통(5~10%)·소화 느림(5% 미만)으로 나눕니다. '모수 M세대'는 유사 평형을 합산한 그 평형의 전체 세대수이고, 매물 건수는 Npay 기준 중개사 중복을 묶은 값입니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요.</div>
     </section>`;
   }
 
@@ -935,10 +965,11 @@
   function renderOverview() {
     const m = ANAL.market, mUnsold = DATA.macro.unsold;
     const avg = ANAL.averageComplexScore;
+    const NC = ANAL.complexes.length;
     const tot3y = ANAL.complexes.reduce((s, c) => s + (c.view.tradeCount3y || 0), 0);
     const last3 = ANAL.complexes.reduce((s, c) => s + (c.avg3m || 0), 0);
     const g = gradeOf(m.score);
-    // 12개 단지 각 행: 실제 매물 호가(listings.asks)를 0.1억 단위로 묶어 버블로 그린다.
+    // 전체 단지 각 행: 실제 매물 호가(listings.asks)를 0.1억 단위로 묶어 버블로 그린다.
     // 매물이 0건인 단지도 목록에서 빼지 않고 '매물 0건'으로 남긴다(값 생성 금지).
     const gapMedian = buckets => {
       const tot = buckets.reduce((s, b) => s + b.count, 0);
@@ -982,12 +1013,12 @@
     return `
     <div class="kpis">
       ${kpi('시장 매수 매력도', (m.score == null ? '–' : m.score), `<span class="pill ${g.cls}">${g.label}</span> · 7대 영역 가중 합산`)}
-      ${kpi('12개 단지 평균 점수', (avg == null ? '–' : avg), `최고 ${esc(ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score)[0].name)}`)}
-      ${kpi('최근 3개년 실거래', num(tot3y) + '건', `최근 3개월 월평균 ${last3.toFixed(1)}건 (12개 단지 합)`)}
+      ${kpi(`${NC}개 단지 평균 점수`, (avg == null ? '–' : avg), `최고 ${esc(ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score)[0].name)}`)}
+      ${kpi('최근 3개년 실거래', num(tot3y) + '건', `최근 3개월 월평균 ${last3.toFixed(1)}건 (${NC}개 단지 합)`)}
       ${kpi('서울 미분양', num(mUnsold.seoul.total) + '호', `전월 대비 ${pct(mUnsold.seoul.changeMoMPct)} · 관심권역 0호`, '#059669')}
     </div>
 
-    ${fiveQuestionsCard(ANAL.fiveQuestions.aggregate, '5가지 핵심 질문 — 12개 단지 요약', '13억 기준 · 단지별 판정은 단지 상세')}
+    ${fiveQuestionsCard(ANAL.fiveQuestions.aggregate, `5가지 핵심 질문 — ${NC}개 단지 요약`, '13억 기준 · 단지별 판정은 단지 상세')}
 
     ${sentimentCard()}
 
@@ -1169,6 +1200,14 @@
 
     const incl = (v.includedTypes || []).map(t => `<span class="chip on">${esc(t)}</span>`).join('');
     const outliers = (v.outliers || []);
+    // 환금성 카드 — 매물 유무와 거래 부진을 나눠 보여 주기 위한 값(2026-12-01 추가)
+    const liq = a.liquidity || {};
+    const rSt = ratioState(a.listingToTrade);
+    const rBd = ratioBand(a.listingToTrade);
+    const liqListing = a.listingToTrade && a.listingToTrade.avgListingCount != null ? a.listingToTrade.avgListingCount : null;
+    const liqHh = a.listingSupply ? a.listingSupply.householdsOfType : null;
+    const liqShare = a.listingSupply ? a.listingSupply.ratioPct : null;
+    const liqT3 = liq.count3m != null ? liq.count3m : (a.listingToTrade ? a.listingToTrade.count3m : null);
     return `
     <section class="card">
       <div class="card-h" style="align-items:center">
@@ -1187,8 +1226,27 @@
       ${kpi('최저 매매 호가', eok0(L.minAskMan), `중위 ${eok0(L.medianAskMan)} · 최고 ${eok0(L.maxAskMan)}`, '#3182F6')}
       ${kpi('직전 실거래', eok0(base), `${esc((v.recentTrade && v.recentTrade.date) || '–')} 기준 중위가`)}
       ${kpi('최저 호가 괴리', pct(a.askGapPct), `최저 호가가 실거래 대비 ${a.askGapPct == null ? '–' : (a.askGapPct > 0 ? '높음' : '낮음')}`, a.askGapPct > 0 ? '#E11D48' : '#3182F6')}
-      ${kpi('매물 대비 거래비율', ratioText(a.listingToTrade), `<span class="pill ${ratioBand(a.listingToTrade).cls}">${ratioBand(a.listingToTrade).label}</span> ${esc(ratioCounts(a.listingToTrade))}<br>${esc(supplyText(a.listingSupply))}`, ratioBand(a.listingToTrade).color)}
+      ${kpi('매물 대비 거래비율', ratioText(a.listingToTrade), `<span class="pill ${rSt.cls}">${esc(rSt.label)}</span> ${esc(ratioCounts(a.listingToTrade, a))}<br>${esc(supplyText(a.listingSupply))}`, rBd.color)}
     </div>
+
+    <section class="card">
+      <div class="card-h"><h2>환금성 — 매물이 없어서 거래가 없는 건지, 매물이 있는데 안 팔리는 건지</h2><span class="hint">현재 매물 · 최근 3개월 거래 · 소화 속도</span></div>
+      <p class="lede">이 카드 하나로 세 가지를 구분합니다. <b>① 매물 0건이면 품귀</b>(팔 물건이 없어 거래가 없는 상태), <b>② 매물은 있는데 최근 3개월 거래 0건이면 적체</b>(안 팔리는 상태), <b>③ 둘 다 있으면 소화</b>입니다. 지금 이 단지는 <span class="pill ${rSt.cls}">${esc(rSt.label)}</span>입니다.</p>
+      <div class="kpis">
+        ${kpi('매물 유무 · 상태', esc(rSt.label), liqListing == null ? '매물 수 미확보' : (liqListing === 0 ? '현재 매물 0건 — 품귀(적체 아님)' : `매물 ${num(liqListing)}건 있음`), rSt.color)}
+        ${kpi('현재 매물 / 모수', liqListing == null ? '–' : num(liqListing) + '건', liqHh == null ? '모수 세대수 미확보' : `모수 ${num(liqHh)}세대 중 ${liqShare == null ? '–' : liqShare.toFixed(1) + '%'}`, '#3182F6')}
+        ${kpi('최근 3개월 거래', liqT3 == null ? '–' : num(liqT3) + '건', liqT3 == null ? '실거래 미확보' : `월평균 ${(liqT3 / 3).toFixed(1)}건 · 6개월 ${num(liq.count6m)}건`, liqT3 === 0 ? '#E11D48' : '#059669')}
+        ${kpi('매물 소화개월수', liq.sellThroughMonths == null ? '–' : liq.sellThroughMonths + '개월', liq.sellThroughNote ? esc(liq.sellThroughNote) : '현재 매물 ÷ 최근 3개월 월평균 거래', '#D97706')}
+      </div>
+      <div class="stat-line">
+        <span>3개월 회전율 <b>${liq.turnoverRatePct == null ? '–' : liq.turnoverRatePct + '%'}</b></span>
+        <span>12개월 거래 <b>${num(liq.count12m)}건</b></span>
+        <span>최근 거래 <b>${liq.monthsSinceLastTrade == null ? '–' : (liq.monthsSinceLastTrade === 0 ? '이번 달' : liq.monthsSinceLastTrade + '개월 전')}</b></span>
+        <span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span>
+        <span>전세 매물 <b>${L.smallestJeonse == null ? '–' : num(L.smallestJeonse) + '건'}</b> · 전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span>
+      </div>
+      <div class="guide"><b>읽는 법</b> · ① <b>매물 없음(품귀)</b>은 팔려는 물건이 없어 거래가 뜸한 상태로, 가격이 눌릴 신호가 아닙니다. ② <b>적체</b>는 매물은 쌓였는데 3개월간 거래가 없던 상태로, 호가를 낮추지 않으면 팔리지 않는다는 뜻이라 협상 여지가 큽니다. ③ <b>소화</b>는 매물과 거래가 함께 있어 시장이 돌아가는 상태이며, 매물 N건 · 3개월 K건이면 대략 N÷(K÷3)개월이면 소진되는 속도입니다. 매물 수는 Npay 중개사 중복을 묶은 값이라 실제 매물과 하루 단위로 달라질 수 있습니다.</div>
+    </section>
 
 
     <section class="card">
@@ -1300,7 +1358,7 @@
       <p class="lede">점 하나가 <b>0.1억 단위로 묶인 호가대</b>이고, <b>거품이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 점을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명이 뜹니다. 직전 실거래선 왼쪽은 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
       ${svgAskBubbles(asks, base, '#3182F6', a.name)}
       <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span><span>매물 <b>${num(L.smallestDeal)}건</b> / ${num(v.householdsOfType)}세대${a.listingSupply && a.listingSupply.ratioPct != null ? ` <b>(${a.listingSupply.ratioPct.toFixed(1)}%)</b>` : ''}</span><span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span><span>매물 대비 거래 <b>${ratioText(a.listingToTrade)}</b></span><span>거래회전율 <b>${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'}</b></span></div>
-      <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade))}). 10% 이상이면 소화가 빠른 편, 매물이 1건 이상인데 5% 미만이면 소화가 느린 편입니다. <b>매물이 0건이면 품귀 상태로 비율을 내지 않고 '산출 불가'로 두며, 매물이 쌓였다는 뜻이 아닙니다.</b> 함께 표시한 '매물 건수 / 평형 세대수(%)'는 그 평형 전체 세대수 중 지금 매물로 나온 비중입니다(유사 평형 합산 시 합산 세대수 기준). 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
+      <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade, a))}). 10% 이상이면 소화가 빠른 편, 매물이 1건 이상인데 5% 미만이면 소화가 느린 편입니다. <b>매물이 0건이면 품귀 상태로 비율을 내지 않고 '산출 불가'로 두며, 매물이 쌓였다는 뜻이 아닙니다.</b> 함께 표시한 '매물 건수 / 평형 세대수(%)'는 그 평형 전체 세대수 중 지금 매물로 나온 비중입니다(유사 평형 합산 시 합산 세대수 기준). 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
     </section>
 
     <section class="card">
@@ -1699,6 +1757,68 @@
     </section>`;
   }
 
+  // ---------------------------------------------------------------- 섹션 바로가기(퀵점프)
+  // 활성 탭의 section.card 마다 id·scroll-margin-top을 주고, 상단 고정 칩 바에서 바로 이동한다.
+  let JUMP_TARGETS = [];
+  function jumpOffset() {
+    const head = document.querySelector('header.top');
+    const bar = document.getElementById('jumpBar');
+    return (head ? head.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 10;
+  }
+  function buildJumpBar() {
+    const bar = document.getElementById('jumpBar');
+    const root = document.getElementById('main');
+    if (!bar || !root) return;
+    // 헤더 높이가 바뀌어도 칩 바가 헤더에 가리지 않게 sticky 기준을 맞춘다.
+    const head = document.querySelector('header.top');
+    document.documentElement.style.setProperty('--jumpTop', (head ? head.offsetHeight : 0) + 'px');
+    const cards = Array.from(root.querySelectorAll('section.card'));
+    if (cards.length < 2) { bar.hidden = true; bar.innerHTML = ''; JUMP_TARGETS = []; return; }
+    JUMP_TARGETS = cards.map((el, i) => {
+      if (!el.id) el.id = 'sec-' + state.tab + '-' + i;
+      const h = el.querySelector('.card-h h2') || el.querySelector('h2');
+      let label = h ? h.textContent.replace(/\s+/g, ' ').trim() : ('섹션 ' + (i + 1));
+      label = label.split('—')[0].split('·')[0].trim() || ('섹션 ' + (i + 1));
+      if (label.length > 18) label = label.slice(0, 17) + '…';
+      return { el, label, id: el.id };
+    });
+    bar.hidden = false;
+    bar.innerHTML = '<div class="jumpbar-in">'
+      + JUMP_TARGETS.map(t => `<button class="jumpchip" type="button" data-jump="${t.id}">${esc(t.label)}</button>`).join('')
+      + '</div>';
+    const off = jumpOffset();
+    JUMP_TARGETS.forEach(t => { t.el.style.scrollMarginTop = off + 'px'; });
+    bar.querySelectorAll('[data-jump]').forEach(b => {
+      b.onclick = () => {
+        const el = document.getElementById(b.getAttribute('data-jump'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+    syncJumpActive();
+  }
+  function syncJumpActive() {
+    const bar = document.getElementById('jumpBar');
+    if (!bar || bar.hidden || !JUMP_TARGETS.length) return;
+    const chips = Array.from(bar.querySelectorAll('[data-jump]'));
+    const line = jumpOffset() - 8;
+    let active = chips[0];
+    chips.forEach(c => {
+      const el = document.getElementById(c.getAttribute('data-jump'));
+      if (el && el.getBoundingClientRect().top <= line) active = c;
+    });
+    // 맨 아래까지 내려가면 마지막 섹션이 활성으로 보이게 한다.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = chips[chips.length - 1];
+    chips.forEach(c => c.classList.toggle('on', c === active));
+    const on = bar.querySelector('.jumpchip.on');
+    if (on && bar.scrollWidth > bar.clientWidth) {
+      const inEl = bar.querySelector('.jumpbar-in');
+      const left = on.offsetLeft - inEl.offsetLeft;
+      if (left < inEl.scrollLeft || left + on.offsetWidth > inEl.scrollLeft + inEl.clientWidth) {
+        inEl.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+      }
+    }
+  }
+
   // ---------------------------------------------------------------- 렌더
   function render() {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
@@ -1710,6 +1830,9 @@
     else if (state.tab === 'sim') root.innerHTML = renderSimulator();
     else root.innerHTML = renderTrend();
     bind();
+    const sub = document.getElementById('complexCountSub');
+    if (sub && ANAL) sub.textContent = ANAL.complexes.length + '개 단지';
+    buildJumpBar();
     if (scrollY > 0 && state.tab !== 'overview') window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
@@ -1861,11 +1984,16 @@
       render();
       // 창 폭이 바뀌면(모바일↔PC) 차트 viewBox 폭과 렌더 크기를 다시 맞춘다.
       let narrowNow = isNarrow();
+      let rt = null;
       window.addEventListener('resize', () => {
+        // 헤더 높이·칩 바 위치는 폭이 바뀔 때마다 다시 맞춘다.
+        clearTimeout(rt);
+        rt = setTimeout(() => { if (ANAL) { buildJumpBar(); syncJumpActive(); } }, 120);
         if (isNarrow() === narrowNow) return;
         narrowNow = isNarrow();
         if (ANAL) render();
       });
+      window.addEventListener('scroll', syncJumpActive, { passive: true });
     } catch (err) {
       document.getElementById('main').innerHTML = `<div class="card"><b>데이터를 불러오지 못했습니다.</b><div class="note">${esc(err.message)}</div></div>`;
     }

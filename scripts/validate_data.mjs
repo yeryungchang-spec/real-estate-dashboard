@@ -88,6 +88,20 @@ if (!meta || typeof meta !== 'object') {
 const complexes = data.complexes;
 if (!Array.isArray(complexes) || complexes.length === 0) {
   err('complexes 배열이 없거나 비어 있습니다.');
+} else {
+  // 단지 수 검증: meta.complexCount 와 실제 배열 길이가 같아야 한다(화면·일일 시황 문구와 어긋나지 않도록).
+  const expectedCount = meta && meta.complexCount;
+  if (isNum(expectedCount) && complexes.length !== expectedCount) {
+    err(`단지 수 불일치: complexes ${complexes.length}곳 ≠ meta.complexCount ${expectedCount}`);
+  }
+  if (!isNum(expectedCount)) warn('meta.complexCount 없음 — 단지 수 검증을 건너뜀');
+  const seenNo = new Set();
+  complexes.forEach((c) => {
+    const no = String((c && c.complexNo) || '');
+    if (!no) return;
+    if (seenNo.has(no)) err(`complexNo 중복: ${no}(${c.name})`);
+    seenNo.add(no);
+  });
 }
 
 const checkMonthly = (label, monthly) => {

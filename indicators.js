@@ -302,14 +302,19 @@
    * 매물 대비 거래 비율 = 최근 월평균 거래량 ÷ 현재 매물 수 × 100.
    *  - 매물 0건: 비율을 내지 않는다(품귀 상태 — '적체'로 표현하지 않는다).
    *  - 매물 1건 이상·거래 0건: 비율은 0%지만 라벨을 '최근 3개월 무거래'로 따로 둔다.
+   *  - state 로 세 경우를 기계적으로 구분한다:
+   *      'no-listing' 매물 0건(품귀) · 'no-trade' 매물은 있는데 3개월 거래 0건(적체) · 'active' 매물·거래 모두 있음
+   *    화면 배지는 이 state 를 그대로 쓴다(매물 없음 / 적체 / 소화).
    */
   function listingToTradeRatio(opts) {
     var o = opts || {};
     var avgTrades = toNum(o.avgMonthlyTrades);
     var listings = toNum(o.avgListingCount);
+    var count3m = toNum(o.count3m);
     var listingZero = listings != null && listings === 0;
-    var tradeZero = avgTrades != null && avgTrades === 0;
+    var tradeZero = count3m != null ? count3m === 0 : (avgTrades != null && avgTrades === 0);
     var has = avgTrades != null && listings != null && listings > 0;
+    var state = listingZero ? 'no-listing' : (has ? (tradeZero ? 'no-trade' : 'active') : 'unknown');
     var statusLabel = has
       ? (tradeZero ? '최근 3개월 무거래' : STATUS_LABEL.ok)
       : (listingZero ? '매물 0건 — 산출 불가' : STATUS_LABEL.missing);
@@ -317,14 +322,16 @@
       ratioPct: has ? round((avgTrades / listings) * 100, 2) : null,
       avgMonthlyTrades: avgTrades,
       avgListingCount: listings,
+      count3m: count3m,
       listingZero: listingZero,
       tradeZero: tradeZero,
+      state: state,
       status: has ? STATUS.OK : STATUS.MISSING,
       statusLabel: statusLabel,
       note: has
         ? (tradeZero ? '매물은 있으나 최근 3개월 거래 0건 — 비율 0%는 수요 부재가 아니라 표본 부족일 수 있다' : null)
         : (listingZero ? '현재 매물 0건(품귀) — 비율을 내지 않는다. 매물이 없는 상태로 소화 속도를 논할 수 없다.' : '매물 수 또는 월평균 거래량 미확보'),
-      formula: '최근 월평균 거래량 / 매물 수 × 100'
+      formula: '최근 월평균 거래량 / 매물 수 × 100 · state = 매물 0건(no-listing) / 매물 있음·3개월 0건(no-trade) / 소화(active)'
     };
   }
 
@@ -1025,7 +1032,7 @@
       households: o.households, householdsOfType: o.householdsOfType, window: { fromMonth: c3.fromMonth, toMonth: c3.toMonth }
     });
     var avg3 = c3.count / 3;
-    var ltr = listingToTradeRatio({ avgMonthlyTrades: avg3, avgListingCount: o.listingCount });
+    var ltr = listingToTradeRatio({ avgMonthlyTrades: avg3, avgListingCount: o.listingCount, count3m: c3.count });
     // 환금성은 절대 기준: 3개월 회전율 + 최근 3개월 거래 건수.
     // 평형 세대수 기준 회전율을 우선 사용(내가 가진 그 평형이 얼마나 자주 거래되는지). 없으면 단지 전체 기준.
     var rate3 = turnover.rateTypePct != null ? turnover.rateTypePct
@@ -1711,7 +1718,7 @@
       months: 3, tradeCount: last3Count, typeTradeCount: last3Count,
       households: complex.households, householdsOfType: v.householdsOfType, window: avg3.window
     });
-    var listingToTrade = listingToTradeRatio({ avgMonthlyTrades: avg3.avg, avgListingCount: v.listings.dealCount });
+    var listingToTrade = listingToTradeRatio({ avgMonthlyTrades: avg3.avg, avgListingCount: v.listings.dealCount, count3m: last3Count });
     var jeonseAsk = jeonseRatioAsk({ saleAskMan: v.listings.minAskMan, jeonseAskMan: v.listings.minJeonseAskMan });
     // 전세가율은 같은 기간(최근 12개월)의 매매·전세 실거래로만 계산한다(3년 혼합은 추세 왜곡).
     var ratioFrom = addMonths(asOfMonth, -11);
@@ -1865,7 +1872,7 @@
     var improved = complexes.map(function (c) { return c.scores.improved.score; }).filter(function (s) { return s != null; });
     var avgImproved = improved.length ? round(mean(improved), 1) : null;
 
-    // 5가지 질문: 단지별 + 12개 단지 요약
+    // 5가지 질문: 단지별 + 전체 단지 요약
     var buyPriceDefault = o.buyPriceMan != null ? toNum(o.buyPriceMan) : 130000; // 13억 = 130,000만원
     var perComplex = {};
     var agg = { fair: [], turnover: [], jeonse: [], burden: [], gap: [], listing: [] };
@@ -1933,7 +1940,7 @@
             note: (function () {
               var worst = complexes.map(function (c) { return { name: c.region, b: c.supplyJeonse.supply.burdenRatePct, u: c.supplyJeonse.supply.unitsNext36m }; })
                 .filter(function (x) { return x.b != null; }).sort(function (a, b) { return b.b - a.b; })[0];
-              return worst ? '12개 단지 권역 중위 ' + round(median(list.map(function (s) { return s.burdenRatePct; })), 2) + '%, 최고 ' + worst.b + '%(' + worst.name + ' ' + (worst.u == null ? '' : worst.u.toLocaleString('ko-KR') + '세대') + ')' : null;
+              return worst ? complexes.length + '개 단지 권역 중위 ' + round(median(list.map(function (s) { return s.burdenRatePct; })), 2) + '%, 최고 ' + worst.b + '%(' + worst.name + ' ' + (worst.u == null ? '' : worst.u.toLocaleString('ko-KR') + '세대') + ')' : null;
             })()
           };
         })(),
@@ -1945,7 +1952,7 @@
             var v = complexes.map(function (c) { return c.supplyJeonse.jeonse.m12.medianMan; }).filter(function (x) { return x != null; });
             return v.length ? Math.round(median(v)) : null;
           })() },
-          direction: '12개 단지 중위 기준'
+          direction: complexes.length + '개 단지 중위 기준'
         }
       },
       liquidity: {
