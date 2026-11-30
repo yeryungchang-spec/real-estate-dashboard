@@ -88,8 +88,10 @@
   .sumrow{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px}
   .sumcard{background:#F7F9FC; border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px}
   .sumcard .l{font-size:12px; color:var(--text3); font-weight:700}
+  .sumcard .s+.s{margin-top:10px}
   .sumcard .v{font-size:19px; font-weight:800; margin-top:3px}
-  .sumcard .s{font-size:12px; color:var(--text2)}
+  .sumcard .s{font-size:12px; color:var(--text2); line-height:1.7}
+  .sumcard .pill{margin:2px 4px 2px 0}
   .stat-line{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--text2); margin:4px 0 0}
   .stat-line b{color:var(--text)}
   .note{font-size:12.3px; color:var(--text3); margin-top:12px}
@@ -672,7 +674,7 @@
         <div class="l" style="color:${y.s.color}">${esc(y.s.name)}</div>
         <div class="v num">${eok0(y.cur)}</div>
         <div class="s">2024 ${eok0(y.avg24)} → 2025 ${eok0(y.avg25)} → 2026 ${eok0(y.avg26)}</div>
-        <div class="s" style="margin-top:4px">
+        <div class="s">
           <span class="pill ${y.cur != null && y.hi ? (y.cur >= y.hi * 0.98 ? 'red' : y.cur <= y.lo * 1.02 ? 'blue' : 'gray') : 'gray'}">3년 ${eok0(y.lo)}~${eok0(y.hi)} 대비 ${y.cur != null && y.hi ? (((y.cur - y.hi) / y.hi) * 100).toFixed(1) + '%' : '–'}</span>
           <span class="pill ${y.chg == null ? 'gray' : y.chg >= 0 ? 'red' : 'blue'}">3개월 거래 ${y.v3}건 (${y.chg == null ? '–' : pct(y.chg)})</span>
         </div>
