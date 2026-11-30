@@ -3,7 +3,7 @@
 - 작성: 2026-11-30 (삼성동 꾀꼬리)
 - 대상: `real-estate-dashboard` (v3.1, `calculationVersion 2.0.0` → 화면·데이터 `dataVersion 2026-11-30.6`)
 - 배포 URL: **https://yeryungchang-spec.github.io/real-estate-dashboard/**
-- 커밋: `feat(v3.1): 13억 매수 판단 — 전세 실거래·적정 매수가·하락 시뮬레이터·공급/역전세·환금성·금리/세금·5질문 + QA 50테스트`
+- 커밋: `fab93e9`(기능) → `5b597f3`(계산 수정·QA 보고서) → `c43be8f`(캐시 3.1.1) → `e036206`(라이브 기록) → `ad52f51`(5질문 요약 보강·캐시 3.1.2)
 
 ## 0. 결론 요약
 
