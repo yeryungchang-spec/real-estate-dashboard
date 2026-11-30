@@ -548,7 +548,7 @@
     const ser = seriesOf(v);
     const pricePts = ser.map(s => ({ v: s.price }));
     const volPts = ser.map(s => ({ v: s.count }));
-    const L = Object.assign({}, bandListings, v.listings || {});
+    const L = Object.assign({}, v.listings || {}, bandListings);
     const base = a.recentMan;
     const asks = (L.asks || []).slice(0, 40);
     const bt = a.backtest;
