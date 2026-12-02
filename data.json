@@ -33019,10 +33019,10 @@
       "month": "2026-10",
       "seoul": 4048,
       "seoulH1Avg": 6513,
-      "seoulNovProvisional": 2257,
+      "seoulNovProvisional": 1881,
       "yoyPct": null,
       "source": "국토부 실거래 계약일 기준",
-      "note": "11월은 신고유예 잠정치(12.01 집계 2,257건, 출처별 1,881~2,257건 차이)",
+      "note": "11월은 30일 신고유예 잠정치(부동산지인 1,881건 · 현대Q 12.01 집계 2,257건으로 출처 간 차이)",
       "unavailable": {
         "yoyPct": "2025년 동월 거래량 미수집"
       }
