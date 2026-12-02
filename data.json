@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02T18:10:00+09:00",
   "source": "네이버페이 부동산 단지 페이지(new.land.naver.com/complexes/{complexNo}) 시세/실거래가·단지정보 탭. 시세는 한국부동산원(래미안에스티움 최소평형만 KB부동산), 실거래가는 국토교통부 2026.11 기준. 매물 수·호가는 단지정보 탭 면적별 정보(호가 기준). 금액 단위 만원.",
   "noteSmallest": "smallestType은 해당 단지의 가장 작은 공급면적 평형. 전용 55㎡ 미만 평형이 최소인 단지(신길센트럴자이 52.95㎡, 힐스테이트클래시안 42.68㎡, 래미안에스티움 39.85㎡)는 전용 59㎡대 값을 type59에 함께 저장.",
   "complexes": [
@@ -2809,13 +2809,15 @@
           },
           {
             "month": "2026-11",
-            "count": 0,
-            "medianDepositMan": null,
-            "depositsMan": []
+            "count": 1,
+            "medianDepositMan": 85000,
+            "depositsMan": [
+              85000
+            ]
           }
         ],
         "note": null,
-        "jeonseRecentDepositMan": 55000,
+        "jeonseRecentDepositMan": 85000,
         "trades2021": [
           {
             "d": "2021-04-18",
@@ -4088,16 +4090,16 @@
           "totalDeal": null,
           "totalJeonse": null,
           "totalWolse": null,
-          "smallestDeal": 19,
+          "smallestDeal": 20,
           "smallestJeonse": 0,
           "minAskMan": 170000,
-          "medianAskMan": 182000,
+          "medianAskMan": 183500,
           "maxAskMan": 187000,
           "minJeonseAskMan": null,
           "asks": [
             170000,
-            170000,
             172000,
+            175000,
             177000,
             180000,
             180000,
@@ -4105,6 +4107,7 @@
             180000,
             180000,
             182000,
+            185000,
             185000,
             185000,
             185000,
@@ -4118,8 +4121,8 @@
           "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 중개사 중복 묶음",
           "askPricesMan": [
             170000,
-            170000,
             172000,
+            175000,
             177000,
             180000,
             180000,
@@ -4127,6 +4130,7 @@
             180000,
             180000,
             182000,
+            185000,
             185000,
             185000,
             185000,
@@ -5091,13 +5095,15 @@
           },
           {
             "month": "2026-11",
-            "count": 0,
-            "medianDepositMan": null,
-            "depositsMan": []
+            "count": 1,
+            "medianDepositMan": 85000,
+            "depositsMan": [
+              85000
+            ]
           }
         ],
-        "recentDepositMan": 55000,
-        "recentMonth": "2026-05",
+        "recentDepositMan": 85000,
+        "recentMonth": "2026-11",
         "tradeCount3y": 3,
         "outliers": [],
         "renewCount": 37,
@@ -10672,17 +10678,18 @@
           },
           {
             "month": "2026-11",
-            "count": 3,
-            "medianDepositMan": 75000,
+            "count": 4,
+            "medianDepositMan": 72000,
             "depositsMan": [
               68250,
+              69000,
               75000,
               75000
             ]
           }
         ],
         "note": null,
-        "jeonseRecentDepositMan": 75000,
+        "jeonseRecentDepositMan": 72000,
         "trades2021": [
           {
             "d": "2021-01-22",
@@ -11549,17 +11556,17 @@
         "totalJeonse": null,
         "totalWolse": null,
         "smallestDeal": 19,
-        "smallestJeonse": 8,
+        "smallestJeonse": 7,
         "minAskMan": 132000,
         "medianAskMan": 147000,
         "maxAskMan": 155000,
-        "minJeonseAskMan": 68000,
+        "minJeonseAskMan": 71000,
         "asks": [
           132000,
           139000,
+          141000,
           142000,
           142000,
-          143000,
           143000,
           144000,
           144000,
@@ -11567,7 +11574,7 @@
           147000,
           147000,
           147000,
-          149000,
+          148000,
           149000,
           149000,
           149000,
@@ -11579,9 +11586,9 @@
         "askPricesMan": [
           132000,
           139000,
+          141000,
           142000,
           142000,
-          143000,
           143000,
           144000,
           144000,
@@ -11589,7 +11596,7 @@
           147000,
           147000,
           147000,
-          149000,
+          148000,
           149000,
           149000,
           149000,
@@ -12814,16 +12821,17 @@
           },
           {
             "month": "2026-11",
-            "count": 3,
-            "medianDepositMan": 75000,
+            "count": 4,
+            "medianDepositMan": 72000,
             "depositsMan": [
               68250,
+              69000,
               75000,
               75000
             ]
           }
         ],
-        "recentDepositMan": 75000,
+        "recentDepositMan": 72000,
         "recentMonth": "2026-11",
         "tradeCount3y": 165,
         "outliers": [],
@@ -19318,7 +19326,7 @@
         "totalDeal": null,
         "totalJeonse": null,
         "totalWolse": null,
-        "smallestDeal": 52,
+        "smallestDeal": 53,
         "smallestJeonse": 17,
         "minAskMan": 132000,
         "medianAskMan": 149000,
@@ -19334,6 +19342,7 @@
           141000,
           144000,
           144000,
+          145000,
           145000,
           145000,
           145000,
@@ -19389,6 +19398,7 @@
           141000,
           144000,
           144000,
+          145000,
           145000,
           145000,
           145000,
@@ -21902,12 +21912,12 @@
         "totalWolse": null,
         "smallestDeal": 14,
         "smallestJeonse": 2,
-        "minAskMan": 143000,
+        "minAskMan": 141000,
         "medianAskMan": 145000,
         "maxAskMan": 150000,
         "minJeonseAskMan": 75000,
         "asks": [
-          143000,
+          141000,
           143000,
           143000,
           143000,
@@ -21924,7 +21934,7 @@
         ],
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "askPricesMan": [
-          143000,
+          141000,
           143000,
           143000,
           143000,
@@ -23526,18 +23536,19 @@
           },
           {
             "month": "2026-11",
-            "count": 1,
-            "avgPriceMan": 149500,
+            "count": 2,
+            "avgPriceMan": 148750,
             "pricesMan": [
+              148000,
               149500
             ],
-            "medianPriceMan": 149500
+            "medianPriceMan": 148750
           }
         ],
-        "tradeCount3y": 151,
+        "tradeCount3y": 152,
         "outliers": [],
         "recentTrade": {
-          "priceMan": 149500,
+          "priceMan": 148750,
           "date": "2026-11",
           "floor": null,
           "basis": "최근 거래월 평균가(유사 평형 합산)"
@@ -24988,6 +24999,12 @@
             "g": null
           },
           {
+            "d": "2026-11-21",
+            "f": 11,
+            "p": 148000,
+            "g": null
+          },
+          {
             "d": "2026-11-23",
             "f": 21,
             "p": 149500,
@@ -24997,7 +25014,7 @@
         "trades2021Meta": {
           "from": "2022-04-06",
           "to": "2026-11-23",
-          "count": 153,
+          "count": 154,
           "excluded": {
             "cancel": 0,
             "occupancy": 0,
@@ -27856,7 +27873,7 @@
         "totalDeal": null,
         "totalJeonse": null,
         "totalWolse": null,
-        "smallestDeal": 9,
+        "smallestDeal": 10,
         "smallestJeonse": 0,
         "minAskMan": 125000,
         "medianAskMan": 130000,
@@ -27869,6 +27886,7 @@
           130000,
           130000,
           130000,
+          130000,
           132000,
           135000,
           135500
@@ -27877,6 +27895,7 @@
         "askPricesMan": [
           125000,
           128000,
+          130000,
           130000,
           130000,
           130000,
@@ -30152,11 +30171,11 @@
         "totalJeonse": 12,
         "totalWolse": 7,
         "smallestDeal": 8,
-        "smallestJeonse": 1,
+        "smallestJeonse": 0,
         "minAskMan": 152000,
         "medianAskMan": 157000,
         "maxAskMan": 160000,
-        "minJeonseAskMan": 65000,
+        "minJeonseAskMan": null,
         "asks": [
           152000,
           155000,
@@ -32574,7 +32593,7 @@
     }
   ],
   "macro": {
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-02T18:10:00+09:00",
     "overallVerdict": {
       "signal": "관망 · 선별 급매 협상",
       "tone": "neutral",
@@ -32980,7 +32999,7 @@
       "total": 796,
       "baseDate": "2026-10"
     },
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "priceIndex": {
       "seoulWeeklyMomPct": 0.01,
       "baseDate": "2026-11-23",
@@ -33000,10 +33019,10 @@
       "month": "2026-10",
       "seoul": 4048,
       "seoulH1Avg": 6513,
-      "seoulNovProvisional": 1881,
+      "seoulNovProvisional": 2257,
       "yoyPct": null,
       "source": "국토부 실거래 계약일 기준",
-      "note": "11월은 30일 신고유예 잠정치",
+      "note": "11월은 신고유예 잠정치(12.01 집계 2,257건, 출처별 1,881~2,257건 차이)",
       "unavailable": {
         "yoyPct": "2025년 동월 거래량 미수집"
       }
@@ -33031,7 +33050,17 @@
           "prevWeek": 59.8
         }
       },
-      "note": "100 미만 매수자 우위·100 초과 매도자 우위. 자치구별 수치는 KB 주간 동향에 공표되지 않아 관심 서울 권역(영등포·동작·강서)은 강남 11개구 값을 대용으로 본다. 철산(광명시)은 경기도로 이 지수에 포함되지 않는다."
+      "note": "100 미만 매수자 우위·100 초과 매도자 우위. 자치구별 수치는 KB 주간 동향에 공표되지 않아 관심 서울 권역(영등포·동작·강서)은 강남 11개구 값을 대용으로 본다. 철산(광명시)은 경기도로 이 지수에 포함되지 않는다.",
+      "monthly": {
+        "month": "2026-11",
+        "nationwide": 39,
+        "gangnam": 51,
+        "gangbuk": 59.8,
+        "tradeActivityIndex": 13.1,
+        "priceOutlookSeoul": 97,
+        "publishedAt": "2026-12-01",
+        "source": "KB부동산 11월 주택가격동향(12.01 발표)"
+      }
     },
     "jeonseMarket": {
       "seoulWeeklyChangePct": 0.15,
@@ -33215,19 +33244,22 @@
     "finance": {
       "baseRatePct": 3.25,
       "baseRateDate": "2026-11-28",
-      "mortgageRatePct": 5.11,
+      "mortgageRatePct": 4.98,
       "mortgageRangePct": {
         "min": 4.33,
         "max": 6.6
       },
-      "bankBond5yPct": 4.059,
+      "bankBond5yPct": 4.046,
       "khaiSeoul": 185.3,
       "pirRange": [
         10.4,
         12
       ],
-      "source": "한국은행(11.28) · 5대 은행(11.30) · 한국주택금융공사 K-HAI",
-      "note": "기준금리 3.25% 인상 · 고정형 주담대 평균 5.11%"
+      "source": "한국은행 2026년 10월 금융기관 가중평균금리(11.25 발표) · KIS금리 12.01 · 5대 은행(11.30) · 주금공 보금자리론 12월 동결(12.02)",
+      "note": "기준금리 3.25%(11.28 인상) · 신규 주담대 평균 4.98%(10월), 고정형 5.13%·변동형 4.90% · 은행채 5년물 4.046%(12.01) · 보금자리론 12월 5.00~5.30% 동결",
+      "bankBond5yDate": "2026-12-01",
+      "mortgageFixedPct": 5.13,
+      "mortgageVariablePct": 4.9
     }
   },
   "history": [
@@ -33390,14 +33422,97 @@
           "minJeonseAskMan": 75000
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "complexes": {
+        "3457": {
+          "smallestDeal": 8,
+          "totalDeal": 57,
+          "minAskMan": 152000,
+          "minJeonseAskMan": null
+        },
+        "11337": {
+          "smallestDeal": 5,
+          "totalDeal": null,
+          "minAskMan": 139000,
+          "minJeonseAskMan": 70000
+        },
+        "12473": {
+          "smallestDeal": 5,
+          "totalDeal": null,
+          "minAskMan": 130000,
+          "minJeonseAskMan": null
+        },
+        "22555": {
+          "smallestDeal": 11,
+          "totalDeal": null,
+          "minAskMan": 139000,
+          "minJeonseAskMan": 73000
+        },
+        "25901": {
+          "smallestDeal": 10,
+          "totalDeal": null,
+          "minAskMan": 125000,
+          "minJeonseAskMan": null
+        },
+        "27576": {
+          "smallestDeal": 1,
+          "totalDeal": null,
+          "minAskMan": 143000,
+          "minJeonseAskMan": 73000
+        },
+        "103305": {
+          "smallestDeal": 19,
+          "totalDeal": null,
+          "minAskMan": 132000,
+          "minJeonseAskMan": 71000
+        },
+        "109434": {
+          "smallestDeal": 20,
+          "totalDeal": null,
+          "minAskMan": 170000,
+          "minJeonseAskMan": null
+        },
+        "120522": {
+          "smallestDeal": 9,
+          "totalDeal": null,
+          "minAskMan": 147000,
+          "minJeonseAskMan": 64000
+        },
+        "121788": {
+          "smallestDeal": 5,
+          "totalDeal": null,
+          "minAskMan": 175000,
+          "minJeonseAskMan": 75000
+        },
+        "122487": {
+          "smallestDeal": 14,
+          "totalDeal": null,
+          "minAskMan": 141000,
+          "minJeonseAskMan": 75000
+        },
+        "127424": {
+          "smallestDeal": 16,
+          "totalDeal": null,
+          "minAskMan": 142000,
+          "minJeonseAskMan": 72000
+        },
+        "131485": {
+          "smallestDeal": 53,
+          "totalDeal": null,
+          "minAskMan": 132000,
+          "minJeonseAskMan": 75000
+        }
+      }
     }
   ],
   "meta": {
     "schemaVersion": "3.0",
     "calculationVersion": "2.1.0",
-    "dataVersion": "2026-12-01.2",
-    "fetchedAt": "2026-12-01T18:10:00+09:00",
-    "lastSuccessAt": "2026-12-01T18:10:00+09:00",
+    "dataVersion": "2026-12-02.1",
+    "fetchedAt": "2026-12-02T18:10:00+09:00",
+    "lastSuccessAt": "2026-12-02T18:10:00+09:00",
     "referenceMonth": "2026-11",
     "timezone": "Asia/Seoul",
     "currencyUnit": "만원",
@@ -33409,7 +33524,8 @@
       "13번째 단지 영등포푸르지오(complexNumber 3457, 영등포구 영등포동) 추가. 전용 59.91㎡ 370세대, 매매 2021-01~2026-11 84건 수집(해제 0·이상치 2 제외 후 82건), 전세 2021-01~2026-11 190건(중복 제외).",
       "유사 평형 합산·3개년(35개월) 실거래 반영. 매물 수·호가는 핀.랜드 Npay 매물 기준(매물 기사 단위).",
       "2026-12-01 수집: 59㎡ 밴드 전 타입(전용 59.9x㎡) 합산으로 매물·호가를 다시 집계. 이전 스냅샷에서 일부 타입이 누락돼 매물 수가 과소 기록된 단지(우장산숲아이파크 2→52, 철산푸르지오하늘채 5→9)는 오늘 수치를 기준값으로 삼는다.",
-      "실거래는 2026-12-01 기준 국토부 신고분까지 확인했으며 2026-11·12월 신규 거래는 없었다(직전 거래는 단지별 recentTrade 참조)."
+      "실거래는 2026-12-01 기준 국토부 신고분까지 확인했으며 2026-11·12월 신규 거래는 없었다(직전 거래는 단지별 recentTrade 참조).",
+      "2026-12-02 수집: 13개 단지 59㎡ 밴드 매물·호가(A1/B1) 재집계 — 매매 6곳·전세 3곳 변동. 실거래는 2026-11-21 클래스티지 148,000만원 1건 추가 신고, 전세는 래미안에스티움 11-03 85,000만원·강서힐스테이트 11-28 69,000만원 신규 반영(요약 기준). 2026-12 계약분은 원장 35개월 범위(2026-11까지) 밖이라 data.json에 넣지 않고 보고서에만 적는다."
     ],
     "sources": [
       {
@@ -33569,13 +33685,20 @@
         "status": "manual",
         "records": 4,
         "note": "아실 강남3구 매물(12-01), 양도세 장특공제 개편 재경위 통과(11-30), 리치고 서울 시세(12-01), 5대은행 주담대 금리(11-30)"
+      },
+      {
+        "runAt": "2026-12-02T18:10:00+09:00",
+        "source": "naver-land",
+        "status": "success",
+        "records": 13,
+        "note": "13개 단지 59㎡ 밴드 매물·호가(A1/B1) + 실거래(2026-10~12) 재수집"
       }
     ],
     "validation": {
       "script": "scripts/validate_data.mjs",
       "unitTests": "tests/test_indicators.mjs",
       "status": "passed",
-      "checkedAt": "2026-12-01T18:10:00+09:00",
+      "checkedAt": "2026-12-02T18:10:00+09:00",
       "note": "데이터 검증(scripts/validate_data.mjs)과 단위 테스트(tests/test_indicators.mjs)를 통과해야 배포합니다."
     },
     "refreshPolicy": {
