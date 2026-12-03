@@ -2313,6 +2313,23 @@
         "rawCount": 114,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2020,
+        "isRegulated": true,
+        "eligible2027Expiry": false,
+        "deals2012": 0,
+        "deals2018": 0,
+        "deals2019": 0,
+        "deals2018_19": 0,
+        "jeonse2018": 0,
+        "jeonse2019": 0,
+        "jeonse2018_19": 0,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "eligibilityNote": "2020년 준공 — 2018~2019년에는 입주 전이었고, 2020년 아파트 임대등록 폐지로 8년 만기 등록임대사업자 후보에 해당하지 않는다."
       }
     },
     {
@@ -5112,6 +5129,33 @@
         "rawCount": 110,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2017,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 0,
+        "deals2018": 0,
+        "deals2019": 2,
+        "deals2018_19": 2,
+        "jeonse2018": 11,
+        "jeonse2019": 79,
+        "jeonse2018_19": 90,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "viewLabel": "39㎡",
+        "extraViews": [
+          {
+            "label": "59㎡",
+            "deals2018": 22,
+            "deals2019": 56,
+            "deals2018_19": 78
+          }
+        ],
+        "note": "39㎡(8세대)는 2018~2019년 매매 2건, 59㎡대(82A+85B+86C)는 22+56=78건이다. 평형을 섞어 합산하지 않고 나눠 표기한다.",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -6606,6 +6650,23 @@
         "rawCount": 12,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2010,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 3,
+        "deals2018": 10,
+        "deals2019": 7,
+        "deals2018_19": 17,
+        "jeonse2018": 11,
+        "jeonse2019": 8,
+        "jeonse2018_19": 19,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -8144,6 +8205,23 @@
         "rawCount": 12,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2005,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 6,
+        "deals2018": 5,
+        "deals2019": 9,
+        "deals2018_19": 14,
+        "jeonse2018": 9,
+        "jeonse2019": 4,
+        "jeonse2018_19": 13,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -9866,6 +9944,23 @@
         "rawCount": 47,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2022,
+        "isRegulated": true,
+        "eligible2027Expiry": false,
+        "deals2012": 0,
+        "deals2018": 0,
+        "deals2019": 0,
+        "deals2018_19": 0,
+        "jeonse2018": 0,
+        "jeonse2019": 0,
+        "jeonse2018_19": 0,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "eligibilityNote": "2022년 준공 — 2018~2019년에는 입주 전이었고, 2020년 아파트 임대등록 폐지로 8년 만기 등록임대사업자 후보에 해당하지 않는다."
       }
     },
     {
@@ -12841,6 +12936,23 @@
         "rawCount": 182,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2015,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 0,
+        "deals2018": 42,
+        "deals2019": 46,
+        "deals2018_19": 88,
+        "jeonse2018": 89,
+        "jeonse2019": 60,
+        "jeonse2018_19": 149,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -15663,6 +15775,23 @@
         "rawCount": 158,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2008,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 25,
+        "deals2018": 29,
+        "deals2019": 41,
+        "deals2018_19": 70,
+        "jeonse2018": 63,
+        "jeonse2019": 61,
+        "jeonse2018_19": 124,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -18444,6 +18573,23 @@
         "rawCount": 149,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2005,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 18,
+        "deals2018": 26,
+        "deals2019": 27,
+        "deals2018_19": 53,
+        "jeonse2018": 61,
+        "jeonse2019": 58,
+        "jeonse2018_19": 119,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -20435,6 +20581,23 @@
         "rawCount": 89,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2022,
+        "isRegulated": true,
+        "eligible2027Expiry": false,
+        "deals2012": 0,
+        "deals2018": 0,
+        "deals2019": 0,
+        "deals2018_19": 0,
+        "jeonse2018": 0,
+        "jeonse2019": 0,
+        "jeonse2018_19": 0,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "eligibilityNote": "2022년 준공 — 2018~2019년에는 입주 전이었고, 2020년 아파트 임대등록 폐지로 8년 만기 등록임대사업자 후보에 해당하지 않는다."
       }
     },
     {
@@ -23096,6 +23259,23 @@
         "rawCount": 137,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2021,
+        "isRegulated": false,
+        "eligible2027Expiry": false,
+        "deals2012": 0,
+        "deals2018": 0,
+        "deals2019": 0,
+        "deals2018_19": 0,
+        "jeonse2018": 0,
+        "jeonse2019": 0,
+        "jeonse2018_19": 0,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "eligibilityNote": "2021년 준공 — 2018~2019년에는 입주 전이었고, 2020년 아파트 임대등록 폐지로 8년 만기 등록임대사업자 후보에 해당하지 않는다."
       }
     },
     {
@@ -26608,6 +26788,23 @@
         "rawCount": 310,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2022,
+        "isRegulated": false,
+        "eligible2027Expiry": false,
+        "deals2012": 0,
+        "deals2018": 0,
+        "deals2019": 0,
+        "deals2018_19": 0,
+        "jeonse2018": 0,
+        "jeonse2019": 0,
+        "jeonse2018_19": 0,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "eligibilityNote": "2022년 준공 — 2018~2019년에는 입주 전이었고, 2020년 아파트 임대등록 폐지로 8년 만기 등록임대사업자 후보에 해당하지 않는다."
       }
     },
     {
@@ -28950,6 +29147,24 @@
         "rawCount": 95,
         "basis": "핀.랜드 평형군 전세 실거래(보증금, 계약일 기준) · 갱신계약 포함, 해제·중복 제외",
         "source": "네이버페이 부동산(핀.랜드) front-api complex/pyeong/realPrice/list tradeType=B1, 2026-11-30 수집"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2010,
+        "isRegulated": false,
+        "eligible2027Expiry": true,
+        "deals2012": 15,
+        "deals2018": 23,
+        "deals2019": 23,
+        "deals2018_19": 46,
+        "jeonse2018": 18,
+        "jeonse2019": 17,
+        "jeonse2018_19": 35,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "note": "광명시는 비규제지역이어서 다주택 중과·등록임대 매물 압박이 서울보다 약하다. 배지에 비규제로 구분해 표기한다.",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     },
     {
@@ -32589,6 +32804,23 @@
         "count": 190,
         "basis": "보증금(만원)·층 포함, 갱신계약(r=true) 구분",
         "source": "fin.land.naver.com pyeong/realPrice/list complexNumber=3457 pyeongTypeNumber=1 tradeType=B1 (2026-12-01 수집)"
+      },
+      "historical2018_19": {
+        "source": "네이버페이 부동산(핀.랜드) 실거래 — 매매(A1) 2012·2018~2019 전수, 전세(B1) 2018~2019 대표 평형 1밴드",
+        "collectedAt": "2026-12-03",
+        "approvedYear": 2002,
+        "isRegulated": true,
+        "eligible2027Expiry": true,
+        "deals2012": 12,
+        "deals2018": 16,
+        "deals2019": 24,
+        "deals2018_19": 40,
+        "jeonse2018": 29,
+        "jeonse2019": 30,
+        "jeonse2018_19": 59,
+        "jeonseBasis": "전세는 단지별 대표 평형 1밴드만 2018~2019년 수집(평형 구분 없음)",
+        "viewBasis": "매매 건수는 대시보드 기준 평형(가장 작은 평형) 실거래 전수",
+        "limitation": "실거래에는 집주인 유형(등록임대사업자·다주택·비거주)이 공개되지 않아 실제 매물 여부는 알 수 없다. 2018~2019년에 매매가 있었던 단지일수록 8년 만기 매물이 섞여 있을 후보가 많다는 뜻으로만 읽는다."
       }
     }
   ],
@@ -33717,7 +33949,13 @@
       ],
       "jeonseMonths": "2024-01~2026-11"
     },
-    "complexCount": 13
+    "complexCount": 13,
+    "historical2018_19": {
+      "collectedAt": "2026-12-03",
+      "sourceFile": "raw/historical_2012_2020.json (네이버페이 부동산 실거래)",
+      "rule": "서울(조정대상지역) + 2017년 이전 준공 → 2027 8년만기 후보 / 광명(비규제) + 2017년 이전 준공 → 8년만기 후보·비규제 / 2020년 이후 준공은 배지 없음",
+      "badgeComplexCount": 8
+    }
   },
   "noteAggregation": "기준 평형대(가장 작은 전용면적대)에 속하는 유사 타입을 모두 합산했다. 예: 철산센트럴푸르지오 81A(59.98㎡)+81B(59.99㎡). monthlyTrades는 2024-01~2026-11 35개월 실거래(계약해제 제외) 합산이며, householdsOfType·매물 수·호가도 같은 타입 합산 기준이다.",
   "baseRatePath": [

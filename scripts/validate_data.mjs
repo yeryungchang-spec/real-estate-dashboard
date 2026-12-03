@@ -438,6 +438,57 @@ walk(data, 'data');
   if (!(macro && macro.population && macro.population.details)) warn('macro.population.details 미수집(세대수·인구)');
 })();
 
+// ---------------------------------------------------------------- 7) 2018~2019년 실거래·2027 8년만기 배지 (2026-12-03)
+(function validateHistorical2018_19() {
+  const badged = new Set();
+  const both = (label, a, b, sum) => {
+    if (isNum(a) && isNum(b) && isNum(sum) && a + b !== sum) err(`${label}: ${a} + ${b} ≠ ${sum}`);
+  };
+  (complexes || []).forEach((c) => {
+    const h = c.historical2018_19;
+    const label = `complexes[${c.complexNo}](${c.name}).historical2018_19`;
+    if (!h || typeof h !== 'object') { warn(`${label} 없음 — 2027 8년만기 배지를 표시할 수 없음`); return; }
+    ['deals2012', 'deals2018', 'deals2019', 'deals2018_19', 'jeonse2018', 'jeonse2019', 'jeonse2018_19'].forEach((k) => {
+      if (h[k] === undefined) { err(`${label}.${k} 누락`); return; }
+      if (h[k] != null && (!isNum(h[k]) || h[k] < 0 || !Number.isInteger(h[k]))) err(`${label}.${k} 오류(${h[k]})`);
+    });
+    both(`${label} 매매 2018+2019`, h.deals2018, h.deals2019, h.deals2018_19);
+    both(`${label} 전세 2018+2019`, h.jeonse2018, h.jeonse2019, h.jeonse2018_19);
+    if (typeof h.isRegulated !== 'boolean') err(`${label}.isRegulated 불리언 아님`);
+    if (typeof h.eligible2027Expiry !== 'boolean') err(`${label}.eligible2027Expiry 불리언 아님`);
+    if (h.approvedYear !== c.approvedYear) err(`${label}.approvedYear(${h.approvedYear}) ≠ 단지 준공연도(${c.approvedYear})`);
+    if (h.isRegulated !== (c.region !== '철산')) err(`${label}: isRegulated(${h.isRegulated}) ≠ 권역 규제 여부(${c.region})`);
+    if (!isStr(h.source)) err(`${label}.source 누락(출처 표시 의무)`);
+    // 배지 규칙: 2017년 이전 준공 + 2018~2019년 매매가 있었던 단지만 배지 대상, 2020년 이후 준공은 제외
+    if (h.eligible2027Expiry) {
+      badged.add(String(c.complexNo));
+      if (!(c.approvedYear <= 2017)) err(`${label}: ${c.approvedYear}년 준공인데 배지 대상`);
+      if (!(h.deals2018_19 > 0)) err(`${label}: 배지 대상인데 2018~2019년 매매 건수가 없음`);
+    } else if (c.approvedYear <= 2017 && isNum(h.deals2018_19) && h.deals2018_19 > 0) {
+      err(`${label}: 2017년 이전 준공·매매 ${h.deals2018_19}건인데 배지 대상이 아님`);
+    }
+    (Array.isArray(h.extraViews) ? h.extraViews : []).forEach((x, i) => {
+      if (!isStr(x && x.label)) err(`${label}.extraViews[${i}].label 누락`);
+      both(`${label}.extraViews[${i}] 매매 2018+2019`, x && x.deals2018, x && x.deals2019, x && x.deals2018_19);
+    });
+  });
+  const expected = meta && meta.historical2018_19 && meta.historical2018_19.badgeComplexCount;
+  if (!isNum(expected)) warn('meta.historical2018_19.badgeComplexCount 없음 — 배지 대상 수 검증 생략');
+  else if (expected !== badged.size) err(`배지 대상 수 불일치: 실제 ${badged.size}곳 ≠ meta ${expected}곳`);
+
+  // 2026년 상반기(1~6월) 평균 기준점이 나오려면 그 6개월 월별 실거래가 있어야 한다.
+  const h1Months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06'];
+  ['smallestType', 'type59'].forEach((key) => {
+    (complexes || []).forEach((c) => {
+      const v = c[key];
+      if (!v) return;
+      const have = new Set((v.monthlyTrades || []).map((m) => m.month));
+      const missing = h1Months.filter((m) => !have.has(m));
+      if (missing.length) warn(`complexes[${c.complexNo}].${key}: 2026년 상반기 ${missing.length}개월 실거래 없음(${missing.join(',')}) — 상반기 평균 산출 불가`);
+    });
+  });
+})();
+
 // ---------------------------------------------------------------- 결과
 const cCount = (complexes || []).length;
 const monthCount = (complexes || []).reduce((s, c) => s + ((c.monthlyTrades || c.monthlyTrades2026 || []).length), 0);

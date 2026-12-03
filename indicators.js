@@ -1703,6 +1703,92 @@
     };
   }
 
+  // ---------------------------------------------------------------- 2026년 상반기(1~6월) 평균 기준점
+  /**
+   * 2026-01~06 완결 6개월 실거래만으로 비교 기준값을 만든다.
+   *  - h1AvgPriceMan      : 그 6개월 개별 거래가의 가중평균(건수 기준). 거래 0건이면 null.
+   *  - h1MonthlyDeals     : 6개월 총 거래건수 ÷ 6. 거래 0건이면 null(0으로 만들지 않는다).
+   *  - h1MonthlyTurnover* : 월평균 거래건수 ÷ 세대수 × 100 (평형 세대수·단지 전체 세대수 두 기준)
+   * 2026년 상반기 당시의 매물 수·호가 시계열은 2026-11-30부터 수집을 시작해 존재하지 않는다
+   * (listingsUnavailable=true 로 남기고, 그 시점의 매물량·호가를 만들어 내지 않는다).
+   */
+  function h1Baseline(monthly, opts) {
+    var o = opts || {};
+    var from = o.fromMonth || '2026-01';
+    var to = o.toMonth || '2026-06';
+    var months = toNum(o.months) || 6;
+    var rows = (monthly || []).filter(function (m) { return m && m.month >= from && m.month <= to; });
+    var totalDeals = 0, prices = [], monthsWithDeals = 0;
+    rows.forEach(function (m) {
+      var c = toNum(m.count) || 0;
+      totalDeals += c;
+      if (c > 0) monthsWithDeals++;
+      if (Array.isArray(m.pricesMan) && m.pricesMan.length) {
+        m.pricesMan.forEach(function (p) { var x = toNum(p); if (x != null && x > 0) prices.push(x); });
+      } else if (c > 0 && toNum(m.medianPriceMan) != null) {
+        // 개별 가격 배열이 없는 달은 중위가만 있으므로 건수 가중에 쓴다(가격 배열이 있으면 쓰지 않는다).
+        for (var k = 0; k < c; k++) prices.push(toNum(m.medianPriceMan));
+      }
+    });
+    var avgPriceMan = prices.length ? Math.round(sum(prices) / prices.length) : null;
+    var monthlyDeals = totalDeals > 0 ? round(totalDeals / months, 2) : null;
+    var hh = toNum(o.households), hhType = toNum(o.householdsOfType);
+    var status = rows.length < months ? 'missing_months' : (totalDeals > 0 ? 'ok' : 'no_deals');
+    var statusLabel = status === 'ok' ? '산출'
+      : status === 'no_deals' ? '데이터 부족(2026 상반기 거래 0건)'
+        : '데이터 부족(2026 상반기 ' + rows.length + '/' + months + '개월만 있음)';
+    return {
+      period: from + '~' + to, fromMonth: from, toMonth: to, months: months,
+      monthsWithRows: rows.length, monthsWithDeals: monthsWithDeals,
+      totalDeals: totalDeals, avgPriceMan: avgPriceMan,
+      avgPriceBasis: '가중평균(개별 거래가 단순평균, 건수 기준)',
+      monthlyDeals: monthlyDeals,
+      turnoverMonthlyTypePct: (monthlyDeals != null && hhType > 0) ? round((monthlyDeals / hhType) * 100, 2) : null,
+      turnoverMonthlyComplexPct: (monthlyDeals != null && hh > 0) ? round((monthlyDeals / hh) * 100, 2) : null,
+      households: hh, householdsOfType: hhType,
+      listingsUnavailable: true,
+      status: status, statusLabel: statusLabel,
+      formula: '평균가 = 2026.01~06 실거래가 합 ÷ 거래건수 · 월평균 거래 = 6개월 거래건수 ÷ 6 · 월 회전율 = 월평균 거래 ÷ 세대수 × 100',
+      limitations: '2026년 상반기 매물 수·호가는 시계열이 없어(2026-11-30 수집 시작) 그때 매물량·호가와는 비교하지 않는다.'
+    };
+  }
+
+  /**
+   * 2027년 8년 만기 임대사업자·비거주 급매 후보 배지.
+   * data.json 의 complex.historical2018_19(2018~2019년 실거래 건수, 2012년 건수)만 읽어 문구를 만든다.
+   * eligible2027Expiry 가 true 가 아니면 배지를 달지 않는다(2020년 이후 준공 5곳).
+   */
+  function historicalBadge(complex) {
+    var h = complex && complex.historical2018_19;
+    if (!h || h.eligible2027Expiry !== true) return null;
+    var n = toNum(h.deals2018_19);
+    if (n == null) return null;
+    var parts = [];
+    parts.push(h.viewLabel ? (h.viewLabel + ' ' + n + '건') : (n + '건'));
+    (Array.isArray(h.extraViews) ? h.extraViews : []).forEach(function (x) {
+      var e = toNum(x && x.deals2018_19);
+      if (e != null) parts.push((x.label ? x.label + ' ' : '') + e + '건');
+    });
+    var label = h.isRegulated === true
+      ? '🏷️ 2027 8년만기 후보 (18~19년 ' + parts.join('·') + ')'
+      : '🏷️ 8년만기 후보·비규제 (18~19년 ' + parts.join('·') + ')';
+    var place = h.isRegulated === true ? '서울(조정대상지역)' : '비규제지역(광명) · 다주택 중과·임대 매물 압박이 서울보다 약함';
+    var d2012 = toNum(h.deals2012);
+    var j1819 = toNum(h.jeonse2018_19);
+    var title = '2027년에 8년 의무임대가 끝나는 등록임대사업자·장기 비거주 매물이 섞여 있을 후보입니다. '
+      + place + ' + ' + (toNum(h.approvedYear) != null ? toNum(h.approvedYear) + '년 준공. ' : '')
+      + '2018~2019년 매매 ' + n + '건' + (d2012 != null ? ' · 2012년 ' + d2012 + '건' : '')
+      + (j1819 != null ? ' · 2018~2019년 전세 ' + j1819 + '건(대표 평형 1밴드)' : '') + '. '
+      + '집주인 유형(임대사업자·다주택·비거주)은 실거래에 공개되지 않아 실제 매물 여부는 알 수 없습니다.';
+    return {
+      label: label, title: title,
+      regulated: h.isRegulated === true,
+      deals2018_19: n, deals2012: d2012, jeonse2018_19: j1819,
+      extraViews: Array.isArray(h.extraViews) ? h.extraViews : [],
+      note: h.note || null, limitation: h.limitation || null, source: h.source || null
+    };
+  }
+
   /** 한 단지의 모든 지표를 계산한다. UI와 테스트가 같은 함수를 쓴다. */
   function analyzeComplex(data, complex, viewMode, options) {
     var o = options || {};
@@ -1775,6 +1861,37 @@
     var listingSharePct = (v.householdsOfType && v.listings.dealCount != null)
       ? round((v.listings.dealCount / v.householdsOfType) * 100, 1) : null;
 
+    // 2026년 상반기(1~6월) 평균 기준 비교 — 체크박스로 켜고 끄는 값. 모두 위에서 계산한 값끼리만 비교한다.
+    var h1 = h1Baseline(v.monthlyTrades, { households: complex.households, householdsOfType: v.householdsOfType });
+    var turn3mType = (avg3.avg != null && v.householdsOfType > 0) ? round((avg3.avg / v.householdsOfType) * 100, 2) : null;
+    var turn3mComplex = (avg3.avg != null && complex.households > 0) ? round((avg3.avg / complex.households) * 100, 2) : null;
+    var gapVsH1 = function (ask) {
+      return (ask != null && ask > 0 && h1.avgPriceMan != null) ? round(((ask - h1.avgPriceMan) / h1.avgPriceMan) * 100, 1) : null;
+    };
+    var h1Compare = {
+      avgPriceMan: h1.avgPriceMan,
+      medianAskMan: v.listings.medianAskMan != null ? v.listings.medianAskMan : null,
+      minAskMan: v.listings.minAskMan != null ? v.listings.minAskMan : null,
+      medianAskVsH1Pct: gapVsH1(v.listings.medianAskMan),
+      minAskVsH1Pct: gapVsH1(v.listings.minAskMan),
+      deals3mMonthly: avg3.avg == null ? null : round(avg3.avg, 2),
+      dealsDeltaMan: (avg3.avg != null && h1.monthlyDeals != null) ? round(avg3.avg - h1.monthlyDeals, 2) : null,
+      dealsDeltaPct: (avg3.avg != null && h1.monthlyDeals != null && h1.monthlyDeals > 0)
+        ? round(((avg3.avg - h1.monthlyDeals) / h1.monthlyDeals) * 100, 1) : null,
+      turnover3mTypePct: turn3mType,
+      turnover3mComplexPct: turn3mComplex,
+      turnoverDeltaTypeP: (turn3mType != null && h1.turnoverMonthlyTypePct != null)
+        ? round(turn3mType - h1.turnoverMonthlyTypePct, 2) : null,
+      turnoverDeltaComplexP: (turn3mComplex != null && h1.turnoverMonthlyComplexPct != null)
+        ? round(turn3mComplex - h1.turnoverMonthlyComplexPct, 2) : null,
+      listingsNow: v.listings.dealCount != null ? v.listings.dealCount : null,
+      sellThroughMonthsAtH1: (h1.monthlyDeals != null && h1.monthlyDeals > 0 && v.listings.dealCount != null)
+        ? round(v.listings.dealCount / h1.monthlyDeals, 1) : null,
+      sellThroughMonthsNow: (avg3.avg != null && avg3.avg > 0 && v.listings.dealCount != null)
+        ? round(v.listings.dealCount / avg3.avg, 1) : null,
+      note: '2026년 상반기 매물 수·호가는 시계열이 없어(2026-11-30 수집 시작) 비교하지 않는다. 호가 비교는 현재 호가와 26년 상반기 평균 실거래가 사이에서만 한다.'
+    };
+
     // 경쟁 단지(같은 권역 우선, 전용면적 ±3㎡) 평당가·매물 수
     var competitorList = (data.complexes || []).filter(function (c2) { return String(c2.complexNo) !== String(complex.complexNo); })
       .map(function (c2) {
@@ -1832,6 +1949,9 @@
       listingChange: listingChangeRate(v.listings.dealCount, null),
       backtest: bt, signals: sig, volumePriceRelation: rel, price3mPct: momentum.pct, priceMomentum: momentum,
       fairPrice: fair, supplyJeonse: supplyJeonse, liquidity: liquidity,
+      h1: h1, h1Compare: h1Compare,
+      historical2018_19: complex.historical2018_19 || null,
+      histBadge: historicalBadge(complex),
       jeonse: {
         monthly: jeonseMonthly,
         summary: complex.jeonseSummary || (v.jeonseTrades ? { monthly: jeonseMonthly } : null),
@@ -2684,6 +2804,8 @@
     fairPriceTrackRecord: fairPriceTrackRecord, regimeOfMonth: regimeOfMonth, regimeBacktest: regimeBacktest,
     irrMonthlyPct: irrMonthlyPct, askPriceBuckets: askPriceBuckets, listingSupplyRatio: listingSupplyRatio,
     baseRateAt: baseRateAt, macroEventsInRange: macroEventsInRange,
-    riskAxes: assessRiskAxes, quarterlyTurnoverStats: quarterlyTurnoverStats, percentileOf: percentileOf
+    riskAxes: assessRiskAxes, quarterlyTurnoverStats: quarterlyTurnoverStats, percentileOf: percentileOf,
+    // 2026년 상반기 평균 기준점 · 2027 8년만기 배지 (2026-12-03)
+    h1Baseline: h1Baseline, historicalBadge: historicalBadge
   };
 });

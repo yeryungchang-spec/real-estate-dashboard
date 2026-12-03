@@ -1045,3 +1045,98 @@ test('5번 질문 2번 문구 — 하락·현금흐름·강제 매도 위험을 
   assert.ok(q2.axes);
   assert.match(q2.evidence.join(' '), /현금흐름 안정성/);
 });
+
+// ---------------------------------------------------------------- 2026년 상반기 평균 기준점 (2026-12-03)
+test('2026년 상반기 평균 — 1~6월 실거래만으로 가중평균가·월거래·월회전율을 낸다', () => {
+  const rows = monthly([
+    ['2025-12', [900000]],            // 기준 구간 밖
+    ['2026-01', [100000, 200000]],
+    ['2026-02', [300000]],
+    ['2026-03', []],
+    ['2026-04', []],
+    ['2026-05', []],
+    ['2026-06', [400000]],
+    ['2026-07', [999000]]             // 기준 구간 밖
+  ]);
+  const h = I.h1Baseline(rows, { households: 1000, householdsOfType: 400 });
+  assert.equal(h.period, '2026-01~2026-06');
+  assert.equal(h.totalDeals, 4, '1~6월 4건만 센다(12월·7월 제외)');
+  assert.equal(h.avgPriceMan, 250000, '(10+20+30+40)÷4 = 25만만원 = 25,000만원');
+  assert.equal(h.monthlyDeals, 0.67, '4건 ÷ 6개월');
+  assert.equal(h.turnoverMonthlyTypePct, 0.17, '월평균 거래 ÷ 평형 세대수 × 100');
+  assert.equal(h.turnoverMonthlyComplexPct, 0.07, '월평균 거래 ÷ 단지 전체 세대수 × 100');
+  assert.equal(h.status, 'ok');
+  assert.equal(h.listingsUnavailable, true, '2026년 상반기 매물·호가는 수집 이전이라 없다고 표시');
+});
+
+test('2026년 상반기 거래 0건은 평균가·회전율을 만들지 않고 null로 둔다', () => {
+  const rows = monthly([['2026-01', []], ['2026-02', []], ['2026-03', []], ['2026-04', []], ['2026-05', []], ['2026-06', []]]);
+  const h = I.h1Baseline(rows, { households: 100, householdsOfType: 10 });
+  assert.equal(h.avgPriceMan, null);
+  assert.equal(h.monthlyDeals, null);
+  assert.equal(h.turnoverMonthlyTypePct, null);
+  assert.equal(h.status, 'no_deals');
+  assert.match(h.statusLabel, /데이터 부족/);
+});
+
+test('2026년 상반기 6개월이 다 없으면 산출이 아니라 데이터 부족으로 표시한다', () => {
+  const rows = monthly([['2026-01', [100000]], ['2026-02', [100000]]]);
+  const h = I.h1Baseline(rows, {});
+  assert.equal(h.status, 'missing_months');
+  assert.equal(h.monthsWithRows, 2);
+});
+
+test('2026년 상반기 비교 — 강서힐스테이트 값이 monthlyTrades 원장과 일치한다', () => {
+  const c = DATA.complexes.find((x) => x.complexNo === '103305');
+  const rows = c.smallestType.monthlyTrades.filter((m) => m.month >= '2026-01' && m.month <= '2026-06');
+  const total = rows.reduce((s, m) => s + m.count, 0);
+  const px = rows.reduce((acc, m) => acc.concat(m.pricesMan), []);
+  const avg = Math.round(px.reduce((a, b) => a + b, 0) / px.length);
+  const A = I.analyzeAll(DATA, 'smallest');
+  const a = A.complexes.find((x) => x.complexNo === '103305');
+  assert.equal(a.h1.totalDeals, total);
+  assert.equal(a.h1.avgPriceMan, avg);
+  assert.equal(a.h1.monthlyDeals, Math.round((total / 6) * 100) / 100);
+  assert.equal(a.h1Compare.medianAskVsH1Pct, Math.round(((a.h1Compare.medianAskMan - avg) / avg) * 1000) / 10);
+  assert.equal(a.h1Compare.sellThroughMonthsAtH1, Math.round((a.h1Compare.listingsNow / a.h1.monthlyDeals) * 10) / 10);
+  assert.ok(a.h1Compare.note.includes('2026-11-30'), '상반기 매물·호가는 미수집이라고 밝힌다');
+});
+
+test('2026년 상반기 평균 — 거래 0건 단지는 비우고, 나머지 단지는 값을 낸다', () => {
+  const A = I.analyzeAll(DATA, 'smallest');
+  const known = A.complexes.filter((c) => c.h1.avgPriceMan != null);
+  assert.equal(known.length, DATA.complexes.length - 1, '39㎡ 8세대뿐인 래미안에스티움만 데이터 부족');
+  const rm = A.complexes.find((c) => c.complexNo === '109434');
+  assert.equal(rm.h1.totalDeals, 0);
+  assert.equal(rm.h1.avgPriceMan, null);
+  const A59 = I.analyzeAll(DATA, 'type59');
+  const rm59 = A59.complexes.find((c) => c.complexNo === '109434');
+  assert.equal(rm59.h1.status, 'ok');
+  assert.ok(rm59.h1.monthlyDeals > 0);
+});
+
+// ---------------------------------------------------------------- 2027 8년만기 후보 배지 (2026-12-03)
+test('2027 8년만기 배지 — 서울 7곳·광명 1곳(총 8곳)에만 붙고 2020년 이후 준공 5곳에는 붙지 않는다', () => {
+  const A = I.analyzeAll(DATA, 'smallest');
+  const badged = A.complexes.filter((c) => c.histBadge);
+  assert.equal(badged.length, 8);
+  assert.ok(badged.every((c) => c.approvedYear <= 2017), '배지는 2017년 이전 준공 단지에만');
+  const find = (no) => A.complexes.find((c) => c.complexNo === no);
+  assert.equal(find('103305').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 88건)');
+  assert.equal(find('22555').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 70건)');
+  assert.equal(find('11337').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 53건)');
+  assert.equal(find('3457').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 40건)');
+  assert.equal(find('27576').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 17건)');
+  assert.equal(find('12473').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 14건)');
+  assert.equal(find('109434').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 39㎡ 2건·59㎡ 78건)', '39㎡와 59㎡를 섞어 합산하지 않는다');
+  assert.equal(find('25901').histBadge.label, '🏷️ 8년만기 후보·비규제 (18~19년 46건)', '광명은 비규제로 구분');
+  ['120522', '121788', '131485', '122487', '127424'].forEach((no) => assert.equal(find(no).histBadge, null, '2020년 이후 준공은 배지 없음'));
+  assert.match(find('103305').histBadge.title, /공개되지 않아/, '집주인 유형 비공개 한계를 툴팁에 적는다');
+});
+
+test('배지·상반기 값은 data.json 만으로 계산된다 — 없는 값을 만들지 않는다', () => {
+  // historical2018_19 가 없는 단지는 배지를 달지 않는다(임의 건수 생성 금지)
+  assert.equal(I.historicalBadge({ complexNo: 'x', approvedYear: 2010 }), null);
+  assert.equal(I.historicalBadge({ historical2018_19: { eligible2027Expiry: false, deals2018_19: 5 } }), null);
+  assert.equal(I.historicalBadge({ historical2018_19: { eligible2027Expiry: true, isRegulated: true } }), null, '건수 없이 문구를 만들지 않는다');
+});

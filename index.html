@@ -64,6 +64,21 @@
   .pill.amber{background:var(--amber-soft); color:var(--amber)}
   .pill.red{background:var(--red-soft); color:var(--red)}
   .pill.gray{background:#F1F3F6; color:var(--text2)}
+  /* 🏷️ 2027 8년만기 후보 배지 (2026-12-03) — 서울 조정대상지역은 amber, 비규제(광명)는 회색 계열 */
+  .pill.hist{background:#FFF4E5; color:#B45309; border:1px solid #F6D9AE; font-weight:800; font-size:11.5px; padding:4px 10px; white-space:normal; word-break:keep-all; line-height:1.5; max-width:100%}
+  .pill.hist.nonreg{background:#F1F3F6; color:#4E5968; border-color:#DDE2E8}
+  .hb{margin:2px 0}
+  .hb:empty{display:none}
+  .histbox{margin:8px 0 0; padding:10px 12px; background:#FFFBF3; border:1px solid #F6E3C8; border-radius:10px}
+  .histbox .histmeta{font-size:12px; font-weight:700; color:#8A5A17; margin-top:6px}
+  .histbox .histnote{font-size:11.8px; color:var(--text3); margin-top:4px; line-height:1.6}
+  .histoff{font-size:11.8px; color:var(--text3); margin:8px 0 0}
+  /* 2026년 상반기 평균 대비 비교 컨트롤 */
+  .h1bar{display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px; margin-bottom:14px; box-shadow:var(--shadow)}
+  .h1toggle{display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:800; color:var(--text); cursor:pointer; user-select:none; white-space:nowrap}
+  .h1toggle input{width:19px; height:19px; accent-color:var(--blue); cursor:pointer; flex:0 0 auto; margin:0}
+  .h1bar .h1hint{font-size:11.8px; font-weight:600; color:var(--text3); line-height:1.55; flex:1 1 240px}
+  @media(max-width:620px){ .h1bar{padding:10px 12px} .h1bar .h1hint{flex:1 1 100%} }
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
   .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .sector{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px}
@@ -247,15 +262,16 @@
 <footer>
   출처: 네이버페이 부동산(핀.랜드) 단지·평형·실거래·매물 호가, 한국부동산원 시세, 국토교통부 실거래가 · 미분양(2026.10월 주택통계, 11.30 공표), 서울시 주택정책실.<br>
   실거래는 계약해제 제외·최근 3개년(35개월)이며 직전 6개월 중위가의 70% 미만인 이상 저가 거래는 분포 왜곡을 막기 위해 제외했습니다(단지 상세에 건수 표시). 매물 수·호가는 Npay 매물 기준으로 중개사 중복을 묶은 값입니다.<br>
+  🏷️ 2027 8년만기 후보 배지의 2012·2018~2019년 매매 건수는 네이버페이 부동산 실거래 전수 집계이고, 전세는 단지별 대표 평형 1밴드만 수집했습니다. 집주인 유형(등록임대사업자·다주택·비거주)은 실거래에 공개되지 않아 배지는 후보 표시일 뿐입니다. 2026년 상반기 평균은 2026.01~06 완결 6개월 실거래로 계산했고, 그 시점의 매물 수·호가는 미수집입니다.<br>
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.8.0"></script>
+<script src="indicators.js?v=3.9.0"></script>
 <script>
 (function () {
   'use strict';
   const I = window.Indicators;
-  const state = { tab: 'overview', mode: 'smallest', region: 'all', complexNo: null, trendMode: 'region', trendPick: [],
+  const state = { tab: 'overview', mode: 'smallest', region: 'all', complexNo: null, trendMode: 'region', trendPick: [], h1Compare: true,
     sim: { buyEok: 13, loanEok: 7.8, rate: 5.11, years: 2, repayment: 'equalPayment', tax: 'oneHome',
       incomeMan: null, livingMan: null, emergencyMan: null, jeonseObligationMan: null, cashNeed12mMan: null } };
   let DATA = null, ANAL = null;
@@ -498,6 +514,8 @@
     // 눈금은 5%(넓으면 10%) 단위의 안쪽 값에만 그린다.
     let lo = 0, hi = 0;
     rows.forEach(r => (r.buckets || []).forEach(b => { if (b.gap < lo) lo = b.gap; if (b.gap > hi) hi = b.gap; }));
+    // 26년 상반기 평균 실거래가 위치(직전 실거래 대비 %)도 축 범위에 넣는다.
+    if (o.showH1) rows.forEach(r => { if (r.h1Gap != null && isFinite(r.h1Gap)) { if (r.h1Gap < lo) lo = r.h1Gap; if (r.h1Gap > hi) hi = r.h1Gap; } });
     if (hi - lo < 10) { const mid = (hi + lo) / 2; lo = mid - 5; hi = mid + 5; }
     lo -= 1.3; hi += 1.3;   // 버블 반지름이 잘리지 않을 만큼만 여백
     const tickStep = (hi - lo) > 40 ? 10 : 5;
@@ -541,6 +559,13 @@
       g += `<text x="${nameX}" y="${nameY.toFixed(1)}" text-anchor="${narrow ? 'start' : 'end'}" font-size="${narrow ? 11.5 : 12.5}" font-weight="700" fill="#4E5968">${esc(r.label)}</text>`;
       g += `<text x="${narrow ? W - 6 : padL - 8}" y="${(narrow ? nameY : cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8B95A1">${num(r.count)}건</text>`;
 
+      // 26년 상반기 평균 실거래가 마커 — 버블 왼쪽에 있으면 지금 호가가 상반기 평균보다 비싸다.
+      if (o.showH1 && r.h1Gap != null && isFinite(r.h1Gap)) {
+        const xh = X(r.h1Gap);
+        g += `<g><title>26년 상반기 평균 실거래 ${eok0(r.h1PriceMan)} (직전 실거래 대비 ${pct(r.h1Gap)})</title>`
+          + `<path d="M ${xh.toFixed(1)} ${(cy - 7).toFixed(1)} L ${(xh + 5).toFixed(1)} ${cy.toFixed(1)} L ${xh.toFixed(1)} ${(cy + 7).toFixed(1)} L ${(xh - 5).toFixed(1)} ${cy.toFixed(1)} Z" fill="#B45309" stroke="#fff" stroke-width="1.2"/></g>`;
+      }
+
       if (!(r.buckets || []).length) {
         // 매물 0건 / 직전 실거래 없음 — 임의 값 대신 사실만 적는다
         const msg = r.count === 0 ? '매물 0건' : '직전 실거래가 없어 괴리율 산출 불가';
@@ -548,7 +573,6 @@
         g += `<text x="${xx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11.5" fill="#8B95A1">${msg}</text>`;
         return;
       }
-
       // 같은 행 안에서 버블이 겹치면 위·아래 두 줄(lane)로 번갈아 배치한다.
       const placed = [];
       (r.buckets || []).forEach(b => {
@@ -589,7 +613,8 @@
    *  - 거품을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명을 띄운다.
    *  - 개별 호가 배열(listings.asks)만 사용하며, 없는 매물 가격을 만들어 넣지 않는다.
    */
-  function svgAskBubbles(asks, base, color, name) {
+  function svgAskBubbles(asks, base, color, name, opts) {
+    const o = opts || {};
     const list = (asks || []).filter(p => typeof p === 'number' && isFinite(p) && p > 0);
     if (!list.length) return '<div class="empty">개별 매물 호가가 없어 표시할 수 없습니다(매물 0건 또는 수집 대상 아님).</div>';
     if (!base) return '<div class="empty">직전 실거래가가 없어 괴리율을 계산할 수 없습니다.</div>';
@@ -598,6 +623,7 @@
     const maxCount = Math.max.apply(null, pts.map(p => p.count));
     const W = chartW('bubble'), H = 300, padL = 52, padR = 24, padT = 30, padB = 52;
     const all = list.concat([base]);
+    if (o.h1Man != null && isFinite(o.h1Man)) all.push(o.h1Man);
     let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
     const pad = Math.max(1500, (hi - lo) * 0.18);
     lo -= pad; hi += pad;
@@ -626,6 +652,14 @@
     const xb = X(base);
     g += `<line x1="${xb.toFixed(1)}" y1="${padT - 8}" x2="${xb.toFixed(1)}" y2="${padT + ih}" stroke="#9AA4B2" stroke-dasharray="5 4"/>`;
     g += `<text x="${xb.toFixed(1)}" y="${padT - 12}" text-anchor="middle" font-size="11.5" fill="#6B7684">직전 실거래 ${eok0(base)}</text>`;
+    // 26년 상반기 평균 실거래가 기준선 — 틱박스가 켜져 있을 때만, 값이 산출된 단지만
+    if (o.h1Man != null && isFinite(o.h1Man) && o.h1Man > 0) {
+      const xh = X(o.h1Man);
+      const anchor = xh < padL + 70 ? 'start' : (xh > W - padR - 70 ? 'end' : 'middle');
+      const tx = anchor === 'start' ? padL : (anchor === 'end' ? W - padR : xh);
+      g += `<line x1="${xh.toFixed(1)}" y1="${padT - 8}" x2="${xh.toFixed(1)}" y2="${(padT + ih).toFixed(1)}" stroke="#B45309" stroke-dasharray="4 3"/>`;
+      g += `<text x="${tx.toFixed(1)}" y="${padT + 16}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#B45309" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">26 상반기 평균 ${eok0(o.h1Man)}</text>`;
+    }
     // 거품
     pts.forEach(p => {
       const cx = X(p.price), cy = Y(p.count), r = R(p.count);
@@ -734,6 +768,13 @@
   function factorWeightedText() { return factorList().map(f => esc(f.label) + ' ' + f.weight + '%').join(' · '); }
 
   // ---------------------------------------------------------------- 공통 조각
+  // 🏷️ 2027 8년만기 후보 배지 — data.json historical2018_19 값만 쓴다(해당 없으면 빈 문자열 → 배지 없음).
+  function histBadgePill(a) {
+    const b = a.histBadge || I.historicalBadge(a.raw || a);
+    if (!b) return '';
+    return `<span class="pill hist${b.regulated ? '' : ' nonreg'}" title="${esc(b.title)}">${esc(b.label)}</span>`;
+  }
+
   function complexCard(a) {
     const sc = a.scores.improved;
     const g = gradeOf(sc.score);
@@ -747,8 +788,10 @@
     }).join('');
     const v = view(a.raw || {});
     const t = a.view;
+    const hb = histBadgePill(a);
     return `<article class="cc" data-goto="${a.complexNo}">
       <div class="n">${esc(a.name)}</div>
+      ${hb ? `<div class="hb">${hb}</div>` : ''}
       <div class="r">${esc(a.region)} · ${num(a.households)}세대 · ${esc(t.typeLabel || '')}</div>
       <div class="s"><b class="num" style="color:${scoreColor(sc.score)}">${sc.score == null ? '–' : sc.score}</b><span>/ 100</span>
         <span class="pill ${g.cls}" style="margin-left:auto">${g.label}</span></div>
@@ -963,6 +1006,77 @@
   }
 
   // ---------------------------------------------------------------- 탭: 전체
+  // 2026년 상반기(1~6월) 평균 대비 비교 — 틱박스(state.h1Compare)가 켜져 있을 때만 그린다.
+  // 값은 ANAL.complexes[].h1(2026.01~06 실거래)과 h1Compare(현재 값과의 차이)에서만 가져온다.
+  function h1CompareBar() {
+    return `<div class="h1bar">
+      <label class="h1toggle" for="h1Compare"><input type="checkbox" id="h1Compare" ${state.h1Compare ? 'checked' : ''}> <span>☑️ 2026년 상반기 평균 대비 비교</span></label>
+      <span class="h1hint">켜면 2026.01~06 실거래로 만든 평균가·월 거래량·월 회전율을 지금 값과 나란히 놓고, 호가 분포 차트에 26년 상반기 평균가 기준선을 긋습니다. 26년 상반기 <b>매물 수·호가</b>는 2026-11-30부터 수집해 시계열이 없으므로 그때 매물량·호가와는 비교하지 않습니다.</span>
+    </div>`;
+  }
+
+  function h1CompareCard() {
+    const list = ANAL.complexes;
+    const gaps = list.map(c => c.h1Compare.medianAskVsH1Pct).filter(v => v != null);
+    const above = gaps.filter(g => g > 0).length;
+    const gapMed = median(gaps);
+    const deals3 = list.reduce((s, c) => s + (c.h1Compare.deals3mMonthly || 0), 0);
+    const dealsH1 = list.reduce((s, c) => s + (c.h1.monthlyDeals || 0), 0);
+    const dealsDeltaPct = dealsH1 > 0 ? ((deals3 - dealsH1) / dealsH1) * 100 : null;
+    const hhTypeSum = list.reduce((s, c) => s + (c.h1.householdsOfType || 0), 0);
+    const turn3 = hhTypeSum > 0 ? (deals3 / hhTypeSum) * 100 : null;
+    const turnH1 = hhTypeSum > 0 ? (dealsH1 / hhTypeSum) * 100 : null;
+    const listings = list.reduce((s, c) => s + (c.h1Compare.listingsNow || 0), 0);
+    const sellH1 = dealsH1 > 0 ? listings / dealsH1 : null;
+    const sellNow = deals3 > 0 ? listings / deals3 : null;
+    const h1Known = list.filter(c => c.h1.avgPriceMan != null).length;
+    const gapTone = gapMed == null ? null : (gapMed > 0.05 ? '#E11D48' : gapMed < -0.05 ? '#3182F6' : '#191F28');
+    const turnDiff = (turn3 != null && turnH1 != null) ? turn3 - turnH1 : null;
+    const rows = list.slice().sort((a, b) => {
+      const x = a.h1Compare.medianAskVsH1Pct, y = b.h1Compare.medianAskVsH1Pct;
+      return (y == null ? -999 : y) - (x == null ? -999 : x);
+    }).map(c => {
+      const h = c.h1, k = c.h1Compare;
+      const badge = c.histBadge ? ` <span title="${esc(c.histBadge.label)}">🏷️</span>` : '';
+      const askCell = k.medianAskMan == null
+        ? '<span style="color:#8B95A1">매물 0건</span>'
+        : `${eok0(k.medianAskMan)} ${k.medianAskVsH1Pct == null ? '' : `<span class="pill ${k.medianAskVsH1Pct > 0 ? 'red' : 'blue'}">${pct(k.medianAskVsH1Pct)}</span>`}`;
+      const dealCell = h.monthlyDeals == null || k.deals3mMonthly == null
+        ? '<span style="color:#8B95A1">데이터 부족</span>'
+        : `${k.deals3mMonthly.toFixed(1)}건 <span style="color:#8B95A1">← ${h.monthlyDeals.toFixed(1)}건</span> ${k.dealsDeltaPct == null ? '' : `<span class="pill ${k.dealsDeltaPct > 0 ? 'red' : 'blue'}">${pct(k.dealsDeltaPct)}</span>`}`;
+      const turnCell = h.turnoverMonthlyTypePct == null || k.turnover3mTypePct == null
+        ? '<span style="color:#8B95A1">–</span>'
+        : `${k.turnover3mTypePct.toFixed(2)}% <span style="color:#8B95A1">← ${h.turnoverMonthlyTypePct.toFixed(2)}%</span> ${k.turnoverDeltaTypeP == null ? '' : `<span class="pill ${k.turnoverDeltaTypeP > 0 ? 'red' : 'blue'}">${k.turnoverDeltaTypeP > 0 ? '+' : ''}${k.turnoverDeltaTypeP.toFixed(2)}p</span>`}`;
+      const sellCell = k.sellThroughMonthsAtH1 == null
+        ? '<span style="color:#8B95A1">–</span>'
+        : `${k.sellThroughMonthsAtH1.toFixed(1)}개월 <span style="color:#8B95A1">(현재 ${k.sellThroughMonthsNow == null ? '거래 0건' : k.sellThroughMonthsNow.toFixed(1) + '개월'})</span>`;
+      return `<tr>
+        <td style="font-weight:700"><span style="color:${COLORS[c.region]}">●</span> ${esc(c.name)}${badge}</td>
+        <td class="num">${eok0(h.avgPriceMan)}<br><small style="color:#8B95A1">${h.monthlyDeals == null ? '거래 0건' : '월 ' + h.monthlyDeals.toFixed(2) + '건'}</small></td>
+        <td class="num">${askCell}</td>
+        <td class="num">${dealCell}</td>
+        <td class="num">${turnCell}</td>
+        <td class="num">${sellCell}</td>
+      </tr>`;
+    }).join('');
+    return `
+    <section class="card">
+      <div class="card-h"><h2>2026년 상반기(1~6월) 평균 대비</h2><span class="hint">2026.01~06 완결 6개월 실거래만 사용</span></div>
+      <p class="lede">지금 호가와 거래 속도가 <b>2026년 상반기 평균</b>보다 얼마나 높은지/낮은지 한눈에 봅니다. 평균 실거래가가 나온 단지는 <b>${h1Known}곳</b>, 호가와 비교할 수 있는 단지는 <b>${gaps.length}곳</b>입니다(매물 0건·거래 0건은 값을 만들지 않고 비워 둡니다).</p>
+      <div class="kpis">
+        ${kpi('호가 vs 상반기 평균', gapMed == null ? '–' : pct(gapMed), `${gaps.length}곳 중 ${above}곳이 상반기 평균가보다 비쌈 · 중위 호가 기준`, gapTone)}
+        ${kpi('3개월 월평균 거래', deals3.toFixed(1) + '건', `상반기 ${dealsH1.toFixed(1)}건 대비 ${pct(dealsDeltaPct)} · ${list.length}곳 합계`, dealsDeltaPct != null && dealsDeltaPct < 0 ? '#3182F6' : '#191F28')}
+        ${kpi('월 회전율', turn3 == null ? '–' : turn3.toFixed(2) + '%', `상반기 ${turnH1 == null ? '–' : turnH1.toFixed(2) + '%'} ${turnDiff == null ? '' : `(${turnDiff > 0 ? '+' : ''}${turnDiff.toFixed(2)}p)`} · 월평균 거래÷평형 세대수`, '#191F28')}
+        ${kpi('소화개월수', sellH1 == null ? '–' : sellH1.toFixed(1) + '개월', `상반기 속도로 현재 매물 ${num(listings)}건 소화 · 현재 속도 ${sellNow == null ? '–' : sellNow.toFixed(1) + '개월'}`, '#D97706')}
+      </div>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>단지</th><th>상반기 평균 실거래<br><small>월 거래</small></th><th>현재 중위 호가<br><small>vs 상반기</small></th><th>3개월 월평균 거래<br><small>← 상반기 월 거래</small></th><th>월 회전율<br><small>← 상반기</small></th><th>소화개월수<br><small>상반기 속도(현재)</small></th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <div class="note">🏷️ = 2027 8년만기 후보 배지 단지. 2026년 상반기 당시의 <b>매물 수·호가는 시계열이 없습니다</b>(2026-11-30부터 수집 시작). 그래서 위 비교는 ① 현재 호가 ↔ 26년 상반기 평균 실거래가, ② 최근 3개월 거래·회전율 ↔ 26년 상반기 월평균, ③ 현재 매물을 26년 상반기 속도로 소화할 때의 개월 수 — 이 세 가지만 합니다. 26년 상반기 매물량·호가를 지어내지 않았습니다.</div>
+      <div class="guide"><b>계산식</b> · 상반기 평균가 = 2026.01~06 개별 실거래가의 가중평균(건수 기준) · 상반기 월 거래 = 6개월 거래건수 ÷ 6 · 월 회전율 = 월평균 거래 ÷ <b>평형 세대수</b> × 100 · 소화개월수 = 현재 매물 건수 ÷ 월평균 거래. 호가 vs 상반기 = (현재 중위 호가 − 상반기 평균가) ÷ 상반기 평균가 × 100입니다. 거래 0건인 단지는 평균가를 만들지 않고 '데이터 부족'으로 두었습니다.</div>
+    </section>`;
+  }
+
   function renderOverview() {
     const m = ANAL.market, mUnsold = DATA.macro.unsold;
     const avg = ANAL.averageComplexScore;
@@ -989,7 +1103,9 @@
             price: b.priceMan, count: b.count, gap: ((b.priceMan - base) / base) * 100
           }))
         : [];
-      return { label: c.name, region: c.region, color: COLORS[c.region], base, count: asks.length, buckets, medGap: gapMedian(buckets) };
+      return { label: c.name, region: c.region, color: COLORS[c.region], base, count: asks.length, buckets, medGap: gapMedian(buckets),
+        h1Gap: (c.h1 && c.h1.avgPriceMan != null && base) ? ((c.h1.avgPriceMan - base) / base) * 100 : null,
+        h1PriceMan: c.h1 ? c.h1.avgPriceMan : null };
     }).sort((a, b) => (a.medGap == null ? 999 : a.medGap) - (b.medGap == null ? 999 : b.medGap));
     const totAsks = rows.reduce((s, r) => s + r.count, 0);
 
@@ -1012,6 +1128,7 @@
     ].map(r => `<div class="metric"><span class="m-l">${r[0]}</span><span class="m-v num"><span class="pill ${r[3]}">${r[1]}</span><small>${r[2]}</small></span></div>`).join('');
 
     return `
+    ${h1CompareBar()}
     <div class="kpis">
       ${kpi('시장 매수 매력도', (m.score == null ? '–' : m.score), `<span class="pill ${g.cls}">${g.label}</span> · 7대 영역 가중 합산`)}
       ${kpi(`${NC}개 단지 평균 점수`, (avg == null ? '–' : avg), `최고 ${esc(ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score)[0].name)}`)}
@@ -1019,15 +1136,17 @@
       ${kpi('서울 미분양', num(mUnsold.seoul.total) + '호', `전월 대비 ${pct(mUnsold.seoul.changeMoMPct)} · 관심권역 0호`, '#059669')}
     </div>
 
+    ${state.h1Compare ? h1CompareCard() : ''}
+
     ${fiveQuestionsCard(ANAL.fiveQuestions.aggregate, `5가지 핵심 질문 — ${NC}개 단지 요약`, '13억 기준 · 단지별 판정은 단지 상세')}
 
     ${sentimentCard()}
 
     <section class="card" style="margin-top:20px">
       <div class="card-h"><h2>매물 호가 분포 — 단지별로 어느 가격에 매물이 몰려 있나</h2><span class="hint">실제 매물 ${num(totAsks)}건 · 0.1억 단위 버블</span></div>
-      <p class="lede">버블 하나가 <b>0.1억(1,000만원) 단위 호가대</b>이고, <b>버블이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 0% 점선이 직전 실거래가이므로 <b>0% 왼쪽 버블은 최근 거래가보다 싼 매물</b>입니다. 버블을 누르면(모바일 터치 포함) 단지명·가격·직전 실거래 대비 괴리율·매물 수가 뜨고, 2건 이상은 버블 안에 건수가 적혀 있습니다.</p>
-      ${svgAskBubbleRows(rows)}
-      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span></div>
+      <p class="lede">버블 하나가 <b>0.1억(1,000만원) 단위 호가대</b>이고, <b>버블이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 0% 점선이 직전 실거래가이므로 <b>0% 왼쪽 버블은 최근 거래가보다 싼 매물</b>입니다.${state.h1Compare ? ' <b>◆ 갈색 마커는 2026년 상반기 평균 실거래가 위치</b>입니다 — 마커 오른쪽에 몰린 호가는 상반기 평균보다 비싼 매물입니다.' : ''} 버블을 누르면(모바일 터치 포함) 단지명·가격·직전 실거래 대비 괴리율·매물 수가 뜨고, 2건 이상은 버블 안에 건수가 적혀 있습니다.</p>
+      ${svgAskBubbleRows(rows, { showH1: state.h1Compare })}
+      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span>${state.h1Compare ? '<span><i style="background:#B45309;transform:rotate(45deg);border-radius:1px"></i>◆ 26년 상반기 평균 실거래(직전 실거래 대비 위치)</span>' : ''}</div>
       <div class="guide"><b>이 그래프 보는 법</b> · 한 행이 한 단지이고, 왼쪽에 붙은 버블은 그 단지의 직전 실거래보다 싼 매물, 오른쪽으로 갈수록 호가가 높습니다. 버블이 한 가격대에 크게 몰려 있으면 <b>그 가격이 지금 시장의 심리선</b>이고, 0% 근처가 비어 있으면 호가와 실거래가 벌어져 거래가 붙기 어렵다는 뜻입니다. 버블이 아래위 두 줄로 나뉘어 보이는 것은 가까운 가격대 버블이 겹치지 않게 배치한 것이며, 가격 위치는 점의 가로 위치로만 읽습니다. 매물이 0건인 단지(래미안에스티움 등)는 값을 만들지 않고 <b>매물 0건</b>으로 두었습니다.</div>
     </section>
 
@@ -1213,10 +1332,34 @@
     const liqStateSub = rSt.key === 'no-listing' ? '매물 0건 — 팔 물건이 없어 거래가 없는 상태'
       : rSt.key === 'no-trade' ? `매물 ${num(liqListing)}건 있는데 3개월 거래 0건 — 안 팔리는 상태`
         : rSt.key === 'active' ? `매물 ${num(liqListing)}건 · 3개월 거래 ${num(liqT3)}건` : '매물 수를 확인하지 못함';
+    // 🏷️ 2027 8년만기 후보 배지 — 해당 단지 헤더와 근거 상자
+    const hb = a.histBadge;
+    const histBox = hb
+      ? `<div class="histbox">
+          <div class="histmeta">2012년 매매 ${hb.deals2012 == null ? '–' : num(hb.deals2012)}건 · 2018~2019년 매매 ${num(hb.deals2018_19)}건${(hb.extraViews || []).length ? ' + ' + (hb.extraViews || []).map(x => `${esc(x.label || '')} ${num(x.deals2018_19)}건`).join('·') : ''} · 2018~2019년 전세 ${hb.jeonse2018_19 == null ? '–' : num(hb.jeonse2018_19)}건(대표 평형 1밴드) · ${hb.regulated ? '서울 조정대상지역' : '광명 비규제지역'}</div>
+          <div class="histnote">${hb.note ? esc(hb.note) + ' ' : ''}집주인 유형(등록임대사업자·다주택·비거주)은 실거래에 공개되지 않아 실제 매물 여부는 알 수 없습니다.</div>
+        </div>`
+      : `<div class="histoff">🏷️ 2027 8년만기 후보 아님 — ${esc((a.historical2018_19 && a.historical2018_19.eligibilityNote) || '2018~2019년 거래 근거 없음')}</div>`;
+    // 2026년 상반기(1~6월) 평균 대비 — 틱박스가 켜져 있을 때만
+    const h1 = a.h1 || {}, h1c = a.h1Compare || {};
+    const h1Card = state.h1Compare ? `
+    <section class="card">
+      <div class="card-h"><h2>2026년 상반기(1~6월) 평균 대비</h2><span class="hint">${esc(h1.period || '2026-01~2026-06')} 실거래 ${num(h1.totalDeals)}건 · ${esc(h1.statusLabel || '')}</span></div>
+      <div class="kpis">
+        ${kpi('중위 호가 vs 상반기 평균', h1c.medianAskVsH1Pct == null ? '–' : pct(h1c.medianAskVsH1Pct), h1c.medianAskMan == null ? '매물 0건 — 비교할 호가 없음' : `중위 ${eok0(h1c.medianAskMan)} · 상반기 평균 ${eok0(h1.avgPriceMan)}`, h1c.medianAskVsH1Pct > 0 ? '#E11D48' : h1c.medianAskVsH1Pct < 0 ? '#3182F6' : '#191F28')}
+        ${kpi('3개월 월평균 거래', h1c.deals3mMonthly == null ? '–' : h1c.deals3mMonthly.toFixed(1) + '건', `상반기 월 ${h1.monthlyDeals == null ? '–' : h1.monthlyDeals.toFixed(2)}건 · ${pct(h1c.dealsDeltaPct)} (${h1c.dealsDeltaMan == null ? '–' : (h1c.dealsDeltaMan > 0 ? '+' : '') + h1c.dealsDeltaMan.toFixed(1) + '건'})`, h1c.dealsDeltaMan < 0 ? '#3182F6' : '#191F28')}
+        ${kpi('월 회전율', h1c.turnover3mTypePct == null ? '–' : h1c.turnover3mTypePct.toFixed(2) + '%', `상반기 ${h1.turnoverMonthlyTypePct == null ? '–' : h1.turnoverMonthlyTypePct.toFixed(2) + '%'} · ${h1c.turnoverDeltaTypeP == null ? '–' : (h1c.turnoverDeltaTypeP > 0 ? '+' : '') + h1c.turnoverDeltaTypeP.toFixed(2) + 'p'} · 평형 ${num(h1.householdsOfType)}세대 기준`, '#191F28')}
+        ${kpi('소화개월수', h1c.sellThroughMonthsAtH1 == null ? '–' : h1c.sellThroughMonthsAtH1.toFixed(1) + '개월', h1c.listingsNow == null ? '매물 수 미확보' : `현재 매물 ${num(h1c.listingsNow)}건 ÷ 상반기 월 ${h1.monthlyDeals == null ? '–' : h1.monthlyDeals.toFixed(2)}건 · 현재 속도 ${h1c.sellThroughMonthsNow == null ? '–' : h1c.sellThroughMonthsNow.toFixed(1) + '개월'}`, '#D97706')}
+      </div>
+      <div class="stat-line"><span>상반기 평균 실거래 <b>${eok0(h1.avgPriceMan)}</b> (${num(h1.totalDeals)}건)</span><span>2018~2019년 매매 <b>${a.historical2018_19 ? num(a.historical2018_19.deals2018_19) : '–'}건</b></span><span>최저 호가 vs 상반기 <b>${h1c.minAskVsH1Pct == null ? '–' : pct(h1c.minAskVsH1Pct)}</b></span></div>
+      <div class="guide"><b>계산식</b> · ${esc(h1.formula || '')}. 호가 vs 상반기 = (현재 호가 − 상반기 평균가) ÷ 상반기 평균가 × 100입니다. <b>한계</b> · ${esc(h1.limitations || '')} 그래서 위 카드는 현재 호가 ↔ 상반기 평균 실거래가, 최근 3개월 거래·회전율 ↔ 상반기 월평균, 현재 매물을 상반기 속도로 소화할 때의 개월 수만 비교합니다.</div>
+    </section>` : '';
     return `
+    ${h1CompareBar()}
     <section class="card">
       <div class="card-h" style="align-items:center">
         <h2>${esc(a.name)}</h2>
+        ${hb ? histBadgePill(a) : ''}
         <span class="pill gray">${esc(a.region)}</span>
         <span class="pill gray">${num(a.households)}세대</span>
         <span class="pill gray">${esc(v.label || '')}</span>
@@ -1225,6 +1368,7 @@
       </div>
       <p class="lede">합산 대상 평형 · ${esc(v.aggregationNote || '')} (합산 세대수 ${num(v.householdsOfType)}세대)</p>
       <div class="chips">${incl}</div>
+      ${histBox}
     </section>
 
     <div class="kpis">
@@ -1233,6 +1377,8 @@
       ${kpi('최저 호가 괴리', pct(a.askGapPct), `최저 호가가 실거래 대비 ${a.askGapPct == null ? '–' : (a.askGapPct > 0 ? '높음' : '낮음')}`, a.askGapPct > 0 ? '#E11D48' : '#3182F6')}
       ${kpi('매물 대비 거래비율', ratioText(a.listingToTrade), `<span class="pill ${rSt.cls}">${esc(rSt.label)}</span> ${esc(ratioCounts(a.listingToTrade, a))}<br>${esc(supplyText(a.listingSupply))}`, rBd.color)}
     </div>
+
+    ${h1Card}
 
     <section class="card">
       <div class="card-h"><h2>환금성 — 매물이 없어서 거래가 없는 건지, 매물이 있는데 안 팔리는 건지</h2><span class="hint">현재 매물 · 최근 3개월 거래 · 소화 속도</span></div>
@@ -1361,7 +1507,7 @@
     <section class="card">
       <div class="card-h"><h2>매물 호가 분포</h2><span class="hint">${num(asks.length)}건 · 직전 실거래 대비</span></div>
       <p class="lede">점 하나가 <b>0.1억 단위로 묶인 호가대</b>이고, <b>거품이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 점을 누르면(모바일 터치 포함) 가격·직전 실거래 대비 괴리율·매물 수·단지명이 뜹니다. 직전 실거래선 왼쪽은 <b>지금 사는 게 최근 거래가보다 싼</b> 매물입니다.</p>
-      ${svgAskBubbles(asks, base, '#3182F6', a.name)}
+      ${svgAskBubbles(asks, base, '#3182F6', a.name, state.h1Compare ? { h1Man: h1.avgPriceMan } : {})}
       <div class="stat-line"><span>최저 <b>${eok0(L.minAskMan)}</b></span><span>중위 <b>${eok0(L.medianAskMan)}</b></span><span>최고 <b>${eok0(L.maxAskMan)}</b></span><span>전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span><span>매물 <b>${num(L.smallestDeal)}건</b> / ${num(v.householdsOfType)}세대${a.listingSupply && a.listingSupply.ratioPct != null ? ` <b>(${a.listingSupply.ratioPct.toFixed(1)}%)</b>` : ''}</span><span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span><span>매물 대비 거래 <b>${ratioText(a.listingToTrade)}</b></span><span>거래회전율 <b>${a.turnover.rateHouseholdsPct == null ? '–' : a.turnover.rateHouseholdsPct + '%'}</b></span></div>
       <div class="guide"><b>매물 대비 거래비율</b> · 최근 3개월 월평균 거래량 ÷ 현재 매물 수 × 100으로 계산했습니다(현재 ${esc(ratioCounts(a.listingToTrade, a))}). 10% 이상이면 소화가 빠른 편, 매물이 1건 이상인데 5% 미만이면 소화가 느린 편입니다. <b>매물이 0건이면 품귀 상태로 비율을 내지 않고 '산출 불가'로 두며, 매물이 쌓였다는 뜻이 아닙니다.</b> 함께 표시한 '매물 건수 / 평형 세대수(%)'는 그 평형 전체 세대수 중 지금 매물로 나온 비중입니다(유사 평형 합산 시 합산 세대수 기준). 거래회전율(최근 3개월 거래 ÷ 세대수)과는 분모가 달라 값이 다릅니다.<br><br><b>왜 최저가와 최고가가 벌어지나</b> · 최저 호가는 대개 저층·세안고·수리 필요 매물이고, 최고 호가는 올수리·고층·역근접입니다. 폭이 넓다는 건 <b>같은 평형 안에서도 조건 차가 크다</b>는 뜻이니, 싼 매물의 이유를 확인하고 비교해야 합니다. 층·특이사항 세부 정보는 이번 수집에 포함되지 않았습니다.</div>
     </section>
@@ -1909,6 +2055,9 @@
     document.querySelectorAll('[data-goto]').forEach(el => {
       el.onclick = () => { state.complexNo = el.getAttribute('data-goto'); state.tab = 'complex'; render(); };
     });
+    // ☑️ 2026년 상반기 평균 대비 비교 틱박스 — 전체·단지별 탭에서 켜고 끈다(기본 켜짐).
+    const h1Cb = document.getElementById('h1Compare');
+    if (h1Cb) h1Cb.onchange = () => { state.h1Compare = !!h1Cb.checked; render(); };
     const pick = document.getElementById('complexPick');
     if (pick) pick.onchange = e => { state.complexNo = e.target.value; render(); };
     document.querySelectorAll('[data-sim]').forEach(el => {
@@ -1979,7 +2128,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.8.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.9.0', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};
