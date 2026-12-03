@@ -78,7 +78,8 @@
   .h1toggle{display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:800; color:var(--text); cursor:pointer; user-select:none; white-space:nowrap}
   .h1toggle input{width:19px; height:19px; accent-color:var(--blue); cursor:pointer; flex:0 0 auto; margin:0}
   .h1bar .h1hint{font-size:11.8px; font-weight:600; color:var(--text3); line-height:1.55; flex:1 1 240px}
-  @media(max-width:620px){ .h1bar{padding:10px 12px} .h1bar .h1hint{flex:1 1 100%} }
+  @media(max-width:620px){ .h1bar{padding:10px 12px} .h1bar .h1hint{flex:1 1 100%} .h1kpis{grid-template-columns:1fr 1fr !important} .h1kpis .kpi{padding:14px 12px} .h1kpis .kpi .val{font-size:20px} .h1kpis .kpi .sub{font-size:11.5px} }
+  @media(max-width:380px){ .h1kpis{grid-template-columns:1fr !important} }
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
   .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .sector{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px}
@@ -1063,7 +1064,7 @@
     <section class="card">
       <div class="card-h"><h2>2026년 상반기(1~6월) 평균 대비</h2><span class="hint">2026.01~06 완결 6개월 실거래만 사용</span></div>
       <p class="lede">지금 호가와 거래 속도가 <b>2026년 상반기 평균</b>보다 얼마나 높은지/낮은지 한눈에 봅니다. 평균 실거래가가 나온 단지는 <b>${h1Known}곳</b>, 호가와 비교할 수 있는 단지는 <b>${gaps.length}곳</b>입니다(매물 0건·거래 0건은 값을 만들지 않고 비워 둡니다).</p>
-      <div class="kpis">
+      <div class="kpis h1kpis">
         ${kpi('호가 vs 상반기 평균', gapMed == null ? '–' : pct(gapMed), `${gaps.length}곳 중 ${above}곳이 상반기 평균가보다 비쌈 · 중위 호가 기준`, gapTone)}
         ${kpi('3개월 월평균 거래', deals3.toFixed(1) + '건', `상반기 ${dealsH1.toFixed(1)}건 대비 ${pct(dealsDeltaPct)} · ${list.length}곳 합계`, dealsDeltaPct != null && dealsDeltaPct < 0 ? '#3182F6' : '#191F28')}
         ${kpi('월 회전율', turn3 == null ? '–' : turn3.toFixed(2) + '%', `상반기 ${turnH1 == null ? '–' : turnH1.toFixed(2) + '%'} ${turnDiff == null ? '' : `(${turnDiff > 0 ? '+' : ''}${turnDiff.toFixed(2)}p)`} · 월평균 거래÷평형 세대수`, '#191F28')}
@@ -1345,7 +1346,7 @@
     const h1Card = state.h1Compare ? `
     <section class="card">
       <div class="card-h"><h2>2026년 상반기(1~6월) 평균 대비</h2><span class="hint">${esc(h1.period || '2026-01~2026-06')} 실거래 ${num(h1.totalDeals)}건 · ${esc(h1.statusLabel || '')}</span></div>
-      <div class="kpis">
+      <div class="kpis h1kpis">
         ${kpi('중위 호가 vs 상반기 평균', h1c.medianAskVsH1Pct == null ? '–' : pct(h1c.medianAskVsH1Pct), h1c.medianAskMan == null ? '매물 0건 — 비교할 호가 없음' : `중위 ${eok0(h1c.medianAskMan)} · 상반기 평균 ${eok0(h1.avgPriceMan)}`, h1c.medianAskVsH1Pct > 0 ? '#E11D48' : h1c.medianAskVsH1Pct < 0 ? '#3182F6' : '#191F28')}
         ${kpi('3개월 월평균 거래', h1c.deals3mMonthly == null ? '–' : h1c.deals3mMonthly.toFixed(1) + '건', `상반기 월 ${h1.monthlyDeals == null ? '–' : h1.monthlyDeals.toFixed(2)}건 · ${pct(h1c.dealsDeltaPct)} (${h1c.dealsDeltaMan == null ? '–' : (h1c.dealsDeltaMan > 0 ? '+' : '') + h1c.dealsDeltaMan.toFixed(1) + '건'})`, h1c.dealsDeltaMan < 0 ? '#3182F6' : '#191F28')}
         ${kpi('월 회전율', h1c.turnover3mTypePct == null ? '–' : h1c.turnover3mTypePct.toFixed(2) + '%', `상반기 ${h1.turnoverMonthlyTypePct == null ? '–' : h1.turnoverMonthlyTypePct.toFixed(2) + '%'} · ${h1c.turnoverDeltaTypeP == null ? '–' : (h1c.turnoverDeltaTypeP > 0 ? '+' : '') + h1c.turnoverDeltaTypeP.toFixed(2) + 'p'} · 평형 ${num(h1.householdsOfType)}세대 기준`, '#191F28')}
