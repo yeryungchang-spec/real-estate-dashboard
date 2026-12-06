@@ -34972,7 +34972,11 @@
           },
           "source": "fin.land.naver.com pyeong/realPrice/list complexNumber=25937 pyeongTypeNumber=1 tradeType=A1 (2026-12-06 수집)",
           "note": "해제·입주권 제외, 직전 6개월 중위가 70% 미만 거래 제외. 층(floor) 포함, 향·동 단위 보정 없음."
-        }
+        },
+        "includedTypes": [
+          "84(84.65/59.98㎡, 596세대)"
+        ],
+        "aggregationNote": "전용 59㎡대 타입이 84 하나뿐이라 합산 없이 그대로 집계"
       },
       "listings": {
         "totalDeal": 84,
@@ -39119,7 +39123,12 @@
           },
           "source": "fin.land.naver.com pyeong/realPrice/list complexNumber=25784 pyeongTypeNumber=1·2 tradeType=A1 (2026-12-06 수집)",
           "note": "해제·입주권 제외, 직전 6개월 중위가 70% 미만 거래 제외. 층(floor) 포함, 향·동 단위 보정 없음."
-        }
+        },
+        "includedTypes": [
+          "82B(82.71/59.98㎡, 194세대)",
+          "85A(85.69/59.99㎡, 56세대)"
+        ],
+        "aggregationNote": "전용 59㎡대 두 타입 82B(59.98㎡, 194세대) + 85A(59.99㎡, 56세대) = 250세대 합산"
       },
       "listings": {
         "totalDeal": 28,
