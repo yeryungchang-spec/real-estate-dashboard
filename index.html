@@ -1248,7 +1248,7 @@
     return `
     <section class="card">
       <div class="card-h"><h2>권역 선택</h2><span class="hint">선택한 권역만 간단히 — 시장 전체 요약은 '전체', 5년 추이는 '추세' 탭</span></div>
-      <div class="chips">${chips}</div>
+      <div class="chips" id="regionChips">${chips}</div>
       <div class="kpis" style="margin-top:16px">
         ${kpi(`${selected} 매매 중위가`, eok0(medPrice), `${list.length}개 단지 · 최근 실거래 기준`)}
         ${kpi('실거래 전세가율', jeonseRatio == null ? '–' : jeonseRatio + '%', '같은 기간(12개월) 매매·전세 실거래 중위')}
@@ -1803,7 +1803,7 @@
 
     const volSeries = seriesSet.map(s => ({ name: s.name, color: s.color, points: s.counts.map(v => ({ v })) }));
 
-    const picker = isRegion ? '' : `<div class="chips" style="margin:6px 0 2px">${ANAL.complexes.map(a => `<span class="chip ${state.trendPick.includes(a.complexNo) ? 'on' : ''}" data-pick="${a.complexNo}">${esc(a.name)}</span>`).join('')}</div>`;
+    const picker = isRegion ? '' : `<div class="chips" id="trendPicker" style="margin:6px 0 2px">${ANAL.complexes.map(a => `<span class="chip ${state.trendPick.includes(a.complexNo) ? 'on' : ''}" data-pick="${a.complexNo}">${esc(a.name)}</span>`).join('')}</div>`;
 
     // ---------------------------------------------------------------- 5년 추이 × 매크로 이벤트
     const labels5 = MONTHS5.map(m => m.slice(2).replace('-', '.'));
@@ -1971,10 +1971,22 @@
   }
 
   // ---------------------------------------------------------------- 렌더
-  function render() {
+  // 탭이 실제로 바뀔 때만 맨 위로 올린다. 같은 탭 안에서 비교 단지 칩·지역별/단지별 토글·
+  // 시뮬레이터 입력처럼 필터 상태만 바꿔 다시 그릴 때는 스크롤이 튀지 않아야 하므로,
+  // 누른 요소(opts.anchor 셀렉터)의 화면상 위치를 그대로 붙잡아 두고 다시 맞춘다.
+  let renderedTab = null;
+  function render(opts) {
+    const o = opts || {};
+    const prevTab = renderedTab;
+    const scrollY = window.scrollY;
+    const anchorSel = o.anchor || null;
+    let anchorTop = null;
+    if (anchorSel) {
+      const a = document.querySelector(anchorSel);
+      if (a) anchorTop = a.getBoundingClientRect().top;
+    }
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
     const root = document.getElementById('main');
-    const scrollY = window.scrollY;
     if (state.tab === 'overview') root.innerHTML = renderOverview();
     else if (state.tab === 'region') root.innerHTML = renderRegion();
     else if (state.tab === 'complex') root.innerHTML = renderComplexTab();
@@ -1984,7 +1996,21 @@
     const sub = document.getElementById('complexCountSub');
     if (sub && ANAL) sub.textContent = ANAL.complexes.length + '개 단지';
     buildJumpBar();
-    if (scrollY > 0 && state.tab !== 'overview') window.scrollTo({ top: 0, behavior: 'auto' });
+    const tabChanged = prevTab != null && prevTab !== state.tab;
+    renderedTab = state.tab;
+    if (tabChanged || o.top === true) { window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (anchorTop != null && anchorSel) {
+      const a2 = document.querySelector(anchorSel);
+      if (a2) {
+        // 위쪽 카드 높이가 달라졌으면 그만큼 보정해, 누른 칩이 화면에서 제자리에 있게 한다.
+        const d = a2.getBoundingClientRect().top - anchorTop;
+        if (Math.abs(d) > 0.5) window.scrollTo({ top: Math.max(0, window.scrollY + d), behavior: 'auto' });
+        syncJumpActive();
+        return;
+      }
+    }
+    if (window.scrollY !== scrollY) window.scrollTo({ top: scrollY, behavior: 'auto' });
+    syncJumpActive();
   }
 
   // 매크로 이벤트 툴팁 — 날짜·제목·당시 기준금리·요약·시장 영향·이 차트의 직후 3개월 변화
@@ -2053,13 +2079,13 @@
 
   function bind() {
     document.querySelectorAll('[data-goto]').forEach(el => {
-      el.onclick = () => { state.complexNo = el.getAttribute('data-goto'); state.tab = 'complex'; render(); };
+      el.onclick = () => { state.complexNo = el.getAttribute('data-goto'); state.tab = 'complex'; render({ top: true }); };
     });
     // ☑️ 2026년 상반기 평균 대비 비교 틱박스 — 전체·단지별 탭에서 켜고 끈다(기본 켜짐).
     const h1Cb = document.getElementById('h1Compare');
-    if (h1Cb) h1Cb.onchange = () => { state.h1Compare = !!h1Cb.checked; render(); };
+    if (h1Cb) h1Cb.onchange = () => { state.h1Compare = !!h1Cb.checked; render({ anchor: '#h1Compare' }); };
     const pick = document.getElementById('complexPick');
-    if (pick) pick.onchange = e => { state.complexNo = e.target.value; render(); };
+    if (pick) pick.onchange = e => { state.complexNo = e.target.value; render({ anchor: '#complexPick' }); };
     document.querySelectorAll('[data-sim]').forEach(el => {
       el.onchange = e => {
         const k = e.target.getAttribute('data-sim');
@@ -2068,7 +2094,7 @@
         else if (v === '' || v == null) state.sim[k] = null;
         else state.sim[k] = Number(v);
         if (AFF_KEYS.indexOf(k) >= 0) ANAL = I.analyzeAll(DATA, state.mode, { affordability: affInputs() });
-        render();
+        render({ anchor: `[data-sim="${k}"]` });
       };
     });
     document.querySelectorAll('.ev-pt').forEach(el => {
@@ -2086,16 +2112,16 @@
       el.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showAskTip(el); } };
     });
     const tm = document.getElementById('trendModeBox');
-    if (tm) tm.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { state.trendMode = b.dataset.tm; render(); });
+    if (tm) tm.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { state.trendMode = b.dataset.tm; render({ anchor: '#trendModeBox' }); });
     document.querySelectorAll('[data-region]').forEach(ch => ch.onclick = () => {
-      state.region = ch.getAttribute('data-region'); render();
+      state.region = ch.getAttribute('data-region'); render({ anchor: '#regionChips' });
     });
     document.querySelectorAll('[data-pick]').forEach(ch => ch.onclick = () => {
       const no = ch.getAttribute('data-pick');
       const i = state.trendPick.indexOf(no);
       if (i >= 0) state.trendPick.splice(i, 1);
       else { state.trendPick.push(no); if (state.trendPick.length > 4) state.trendPick.shift(); }
-      render();
+      render({ anchor: '#trendPicker' });
     });
   }
 
