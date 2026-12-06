@@ -1338,7 +1338,7 @@
     const hb = a.histBadge;
     const histBox = hb
       ? `<div class="histbox">
-          <div class="histmeta">2012년 매매 ${hb.deals2012 == null ? '–' : num(hb.deals2012)}건 · 2018~2019년 매매 ${num(hb.deals2018_19)}건${(hb.extraViews || []).length ? ' + ' + (hb.extraViews || []).map(x => `${esc(x.label || '')} ${num(x.deals2018_19)}건`).join('·') : ''} · 2018~2019년 전세 ${hb.jeonse2018_19 == null ? '–' : num(hb.jeonse2018_19)}건(대표 평형 1밴드) · ${hb.regulated ? '서울 조정대상지역' : '광명 비규제지역'}</div>
+          <div class="histmeta">2012년 매매 ${hb.deals2012 == null ? '–' : num(hb.deals2012)}건 · 2018~2019년 매매 ${num(hb.deals2018_19)}건${(hb.extraViews || []).length ? ' + ' + (hb.extraViews || []).map(x => `${esc(x.label || '')} ${num(x.deals2018_19)}건`).join('·') : ''} · 2018~2019년 전세 ${hb.jeonse2018_19 == null ? '–' : num(hb.jeonse2018_19)}건(대표 평형 1밴드) · ${hb.regulated ? (/평촌|안양/.test(String((a.raw && a.raw.region) || '')) ? '경기 안양시 동안구 규제지역' : '서울 조정대상지역') : '광명 비규제지역'}</div>
           <div class="histnote">${hb.note ? esc(hb.note) + ' ' : ''}집주인 유형(등록임대사업자·다주택·비거주)은 실거래에 공개되지 않아 실제 매물 여부는 알 수 없습니다.</div>
         </div>`
       : `<div class="histoff">🏷️ 2027 8년만기 후보 아님 — ${esc((a.historical2018_19 && a.historical2018_19.eligibilityNote) || '2018~2019년 거래 근거 없음')}</div>`;
