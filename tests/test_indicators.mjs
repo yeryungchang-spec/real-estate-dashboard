@@ -1116,10 +1116,10 @@ test('2026년 상반기 평균 — 거래 0건 단지는 비우고, 나머지 �
 });
 
 // ---------------------------------------------------------------- 2027 8년만기 후보 배지 (2026-12-03)
-test('2027 8년만기 배지 — 서울 7곳·광명 3곳(총 10곳)에만 붙고 2020년 이후 준공 5곳에는 붙지 않는다', () => {
+test('2027 8년만기 배지 — 서울 7곳·광명 3곳·평촌 1곳(총 11곳)에만 붙고 2020년 이후 준공 5곳에는 붙지 않는다', () => {
   const A = I.analyzeAll(DATA, 'smallest');
   const badged = A.complexes.filter((c) => c.histBadge);
-  assert.equal(badged.length, 10);
+  assert.equal(badged.length, 11);
   assert.ok(badged.every((c) => c.approvedYear <= 2017), '배지는 2017년 이전 준공 단지에만');
   const find = (no) => A.complexes.find((c) => c.complexNo === no);
   assert.equal(find('103305').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 88건)');
@@ -1132,6 +1132,7 @@ test('2027 8년만기 배지 — 서울 7곳·광명 3곳(총 10곳)에만 붙�
   assert.equal(find('25901').histBadge.label, '🏷️ 8년만기 후보·비규제 (18~19년 46건)', '광명은 비규제로 구분');
   assert.equal(find('25937').histBadge.label, '🏷️ 8년만기 후보·비규제 (18~19년 76건)', '광명 e편한세상센트레빌');
   assert.equal(find('25784').histBadge.label, '🏷️ 8년만기 후보·비규제 (18~19년 21건)', '광명 두산위브 트레지움');
+  assert.equal(find('107579').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 67건)', '평촌더샵센트럴시티 — 규제지역');
   ['120522', '121788', '131485', '122487', '127424'].forEach((no) => assert.equal(find(no).histBadge, null, '2020년 이후 준공은 배지 없음'));
   assert.match(find('103305').histBadge.title, /공개되지 않아/, '집주인 유형 비공개 한계를 툴팁에 적는다');
 });
