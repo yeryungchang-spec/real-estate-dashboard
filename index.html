@@ -261,7 +261,7 @@
 
 <footer>
   출처: 네이버페이 부동산(핀.랜드) 단지·평형·실거래·매물 호가, 한국부동산원 시세, 국토교통부 실거래가 · 미분양(2026.10월 주택통계, 11.30 공표), 서울시 주택정책실.<br>
-  실거래는 계약해제 제외·최근 3개년(35개월)이며 직전 6개월 중위가의 70% 미만인 이상 저가 거래는 분포 왜곡을 막기 위해 제외했습니다(단지 상세에 건수 표시). 매물 수·호가는 Npay 매물 기준으로 중개사 중복을 묶은 값입니다.<br>
+  실거래는 계약해제 제외·최근 3개년(35개월)이며 직전 6개월 중위가의 70% 미만인 이상 저가 거래는 분포 왜곡을 막기 위해 제외했습니다(단지 상세에 건수 표시). 매물 수·호가는 Npay 매물(기사) 단위이며 같은 매물을 여러 중개사가 올리면 각각 집계됩니다.<br>
   🏷️ 2027 8년만기 후보 배지의 2012·2018~2019년 매매 건수는 네이버페이 부동산 실거래 전수 집계이고, 전세는 단지별 대표 평형 1밴드만 수집했습니다. 집주인 유형(등록임대사업자·다주택·비거주)은 실거래에 공개되지 않아 배지는 후보 표시일 뿐입니다. 2026년 상반기 평균은 2026.01~06 완결 6개월 실거래로 계산했고, 그 시점의 매물 수·호가는 미수집입니다.<br>
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
@@ -557,7 +557,7 @@
       const nameX = narrow ? 21 : padL - cntW - 10;
       g += `<circle cx="${(narrow ? 13 : nameX - nameW - 9).toFixed(1)}" cy="${(nameY - 4.2).toFixed(1)}" r="3.4" fill="${r.color || '#3182F6'}"/>`;
       g += `<text x="${nameX}" y="${nameY.toFixed(1)}" text-anchor="${narrow ? 'start' : 'end'}" font-size="${narrow ? 11.5 : 12.5}" font-weight="700" fill="#4E5968">${esc(r.label)}</text>`;
-      g += `<text x="${narrow ? W - 6 : padL - 8}" y="${(narrow ? nameY : cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8B95A1">${num(r.count)}건</text>`;
+      g += `<text x="${narrow ? W - 6 : padL - 8}" y="${(narrow ? nameY : cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8B95A1">${r.countKnown ? num(r.count) + '건' : '–'}</text>`;
 
       // 26년 상반기 평균 실거래가 마커 — 버블 왼쪽에 있으면 지금 호가가 상반기 평균보다 비싸다.
       if (o.showH1 && r.h1Gap != null && isFinite(r.h1Gap)) {
@@ -568,7 +568,7 @@
 
       if (!(r.buckets || []).length) {
         // 매물 0건 / 직전 실거래 없음 — 임의 값 대신 사실만 적는다
-        const msg = r.count === 0 ? '매물 0건' : '직전 실거래가 없어 괴리율 산출 불가';
+        const msg = r.count === 0 ? (r.countKnown ? '매물 0건' : '매물 수 미확보') : '직전 실거래가 없어 괴리율 산출 불가';
         const xx = Math.min(X(0) + 12, W - padR - textWidth(msg, 11.5) - 4);
         g += `<text x="${xx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11.5" fill="#8B95A1">${msg}</text>`;
         return;
@@ -911,7 +911,7 @@
       <p class="lede">${head} 막대가 길수록 매물이 빨리 빠지고, 짧을수록 소화가 느립니다. 상태 배지로 <b>① 매물 없음(품귀)</b>과 <b>② 매물은 있는데 거래 0건(적체)</b>을 구분했고, 배지 아래에 <b>매물 N건 / 모수 M세대 · 3개월 거래 K건</b>을 함께 적었습니다.</p>
       <div class="rbars">${body}</div>
       <div class="legend"><span><i style="background:#CBD5E1"></i>① 매물 0건 · 품귀(비율 없음)</span><span><i style="background:#94A3B8"></i>② 매물 있음 · 3개월 거래 0건(적체)</span><span><i style="background:#059669"></i>③ 소화 빠름(10% 이상)</span><span><i style="background:#3182F6"></i>③ 보통(5~10%)</span><span><i style="background:#D97706"></i>③ 소화 느림(5% 미만)</span></div>
-      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. <b>매물이 0건이면 품귀 상태로 비율을 내지 않으며 '적체'로 해석하지 않습니다.</b> 매물이 있는데 3개월 거래가 0건이면 비율 0%에 <b>적체</b> 배지를 달고, 매물과 거래가 모두 있으면 비율에 따라 소화 빠름(10% 이상)·보통(5~10%)·소화 느림(5% 미만)으로 나눕니다. '모수 M세대'는 유사 평형을 합산한 그 평형의 전체 세대수이고, 매물 건수는 Npay 기준 중개사 중복을 묶은 값입니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요.</div>
+      <div class="guide"><b>계산식</b> · 최근 3개월(2026.09~11) 월평균 거래량 ÷ 현재 매물 수 × 100. <b>매물이 0건이면 품귀 상태로 비율을 내지 않으며 '적체'로 해석하지 않습니다.</b> 매물이 있는데 3개월 거래가 0건이면 비율 0%에 <b>적체</b> 배지를 달고, 매물과 거래가 모두 있으면 비율에 따라 소화 빠름(10% 이상)·보통(5~10%)·소화 느림(5% 미만)으로 나눕니다. '모수 M세대'는 유사 평형을 합산한 그 평형의 전체 세대수이고, 매물 건수는 Npay 매물(기사) 단위라 같은 매물을 여러 중개사가 올리면 각각 집계됩니다. 매물이 한두 건뿐인 단지는 비율이 크게 튀므로 건수를 함께 보세요.</div>
     </section>`;
   }
 
@@ -1105,7 +1105,7 @@
             price: b.priceMan, count: b.count, gap: ((b.priceMan - base) / base) * 100
           }))
         : [];
-      return { label: c.name, region: c.region, color: COLORS[c.region], base, count: asks.length, buckets, medGap: gapMedian(buckets),
+      return { label: c.name, region: c.region, color: COLORS[c.region], base, count: asks.length, countKnown: L.dealCount != null, buckets, medGap: gapMedian(buckets),
         h1Gap: (c.h1 && c.h1.avgPriceMan != null && base) ? ((c.h1.avgPriceMan - base) / base) * 100 : null,
         h1PriceMan: c.h1 ? c.h1.avgPriceMan : null };
     }).sort((a, b) => (a.medGap == null ? 999 : a.medGap) - (b.medGap == null ? 999 : b.medGap));
@@ -1403,7 +1403,7 @@
         <span>3년 거래 <b>${num(v.tradeCount3y)}건</b></span>
         <span>전세 매물 <b>${L.smallestJeonse == null ? '–' : num(L.smallestJeonse) + '건'}</b> · 전세 최저 <b>${eok0(L.minJeonseAskMan)}</b></span>
       </div>
-      <div class="guide"><b>읽는 법</b> · ① <b>매물 없음(품귀)</b>은 팔려는 물건이 없어 거래가 뜸한 상태로, 가격이 눌릴 신호가 아닙니다. ② <b>적체</b>는 매물은 쌓였는데 3개월간 거래가 없던 상태로, 호가를 낮추지 않으면 팔리지 않는다는 뜻이라 협상 여지가 큽니다. ③ <b>소화</b>는 매물과 거래가 함께 있어 시장이 돌아가는 상태이며, 매물 N건 · 3개월 K건이면 대략 N÷(K÷3)개월이면 소진되는 속도입니다. 매물 수는 Npay 중개사 중복을 묶은 값이라 실제 매물과 하루 단위로 달라질 수 있습니다.</div>
+      <div class="guide"><b>읽는 법</b> · ① <b>매물 없음(품귀)</b>은 팔려는 물건이 없어 거래가 뜸한 상태로, 가격이 눌릴 신호가 아닙니다. ② <b>적체</b>는 매물은 쌓였는데 3개월간 거래가 없던 상태로, 호가를 낮추지 않으면 팔리지 않는다는 뜻이라 협상 여지가 큽니다. ③ <b>소화</b>는 매물과 거래가 함께 있어 시장이 돌아가는 상태이며, 매물 N건 · 3개월 K건이면 대략 N÷(K÷3)개월이면 소진되는 속도입니다. 매물 수는 Npay 매물(기사) 단위라 같은 매물의 중개사 중복이 섞일 수 있고, 실제 매물과 하루 단위로 달라질 수 있습니다.</div>
     </section>
 
 
