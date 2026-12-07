@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T08:34:12+09:00",
+  "updatedAt": "2026-12-07T18:10:00+09:00",
   "source": "네이버페이 부동산 단지 페이지(new.land.naver.com/complexes/{complexNo}) 시세/실거래가·단지정보 탭. 시세는 한국부동산원(래미안에스티움 최소평형만 KB부동산), 실거래가는 국토교통부 2026.11 기준. 매물 수·호가는 단지정보 탭 면적별 정보(호가 기준). 금액 단위 만원.",
   "noteSmallest": "smallestType은 해당 단지의 가장 작은 공급면적 평형. 전용 55㎡ 미만 평형이 최소인 단지(신길센트럴자이 52.95㎡, 힐스테이트클래시안 42.68㎡, 래미안에스티움 39.85㎡)는 전용 59㎡대 값을 type59에 함께 저장.",
   "complexes": [
@@ -1205,9 +1205,9 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
+        "totalDeal": 36,
+        "totalJeonse": 6,
+        "totalWolse": 0,
         "smallestDeal": 8,
         "smallestJeonse": 2,
         "minAskMan": 149900,
@@ -2865,9 +2865,9 @@
         }
       },
       "listings": {
-        "totalDeal": null,
+        "totalDeal": 0,
         "totalJeonse": null,
-        "totalWolse": null,
+        "totalWolse": 1,
         "smallestDeal": 0,
         "smallestJeonse": 0,
         "minAskMan": null,
@@ -4107,13 +4107,13 @@
         ],
         "note": null,
         "listings": {
-          "totalDeal": null,
-          "totalJeonse": null,
-          "totalWolse": null,
-          "smallestDeal": 18,
+          "totalDeal": 73,
+          "totalJeonse": 4,
+          "totalWolse": 5,
+          "smallestDeal": 19,
           "smallestJeonse": 0,
           "minAskMan": 165000,
-          "medianAskMan": 182500,
+          "medianAskMan": 182000,
           "maxAskMan": 187000,
           "minJeonseAskMan": null,
           "asks": [
@@ -4126,6 +4126,7 @@
             180000,
             180000,
             180000,
+            182000,
             185000,
             185000,
             185000,
@@ -4147,6 +4148,7 @@
             180000,
             180000,
             180000,
+            182000,
             185000,
             185000,
             185000,
@@ -5855,9 +5857,9 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
+        "totalDeal": 7,
+        "totalJeonse": 1,
+        "totalWolse": 2,
         "smallestDeal": 1,
         "smallestJeonse": 1,
         "minAskMan": 143000,
@@ -7401,18 +7403,19 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
-        "smallestDeal": 4,
+        "totalDeal": 21,
+        "totalJeonse": 1,
+        "totalWolse": 0,
+        "smallestDeal": 5,
         "smallestJeonse": 0,
         "minAskMan": 130000,
-        "medianAskMan": 132500,
+        "medianAskMan": 135000,
         "maxAskMan": 135000,
         "minJeonseAskMan": null,
         "asks": [
           130000,
           130000,
+          135000,
           135000,
           135000
         ],
@@ -7420,6 +7423,7 @@
         "askPricesMan": [
           130000,
           130000,
+          135000,
           135000,
           135000
         ],
@@ -9043,15 +9047,15 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
+        "totalDeal": 17,
+        "totalJeonse": 10,
+        "totalWolse": 3,
         "smallestDeal": 4,
-        "smallestJeonse": 2,
+        "smallestJeonse": 0,
         "minAskMan": 175000,
         "medianAskMan": 180000,
         "maxAskMan": 180000,
-        "minJeonseAskMan": 75000,
+        "minJeonseAskMan": null,
         "asks": [
           175000,
           180000,
@@ -9065,7 +9069,7 @@
           180000,
           180000
         ],
-        "wolseCount": 1
+        "wolseCount": 0
       },
       "valuation": {
         "rebLowMan": 155000,
@@ -11658,21 +11662,22 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
-        "smallestDeal": 18,
-        "smallestJeonse": 6,
+        "totalDeal": 45,
+        "totalJeonse": 12,
+        "totalWolse": 18,
+        "smallestDeal": 19,
+        "smallestJeonse": 5,
         "minAskMan": 130000,
         "medianAskMan": 147000,
         "maxAskMan": 155000,
         "minJeonseAskMan": 71000,
         "asks": [
           130000,
+          140000,
           141000,
           142000,
           142000,
-          143000,
+          144000,
           144000,
           145000,
           147000,
@@ -11690,10 +11695,11 @@
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "askPricesMan": [
           130000,
+          140000,
           141000,
           142000,
           142000,
-          143000,
+          144000,
           144000,
           145000,
           147000,
@@ -14562,23 +14568,22 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
-        "smallestDeal": 12,
+        "totalDeal": 100,
+        "totalJeonse": 19,
+        "totalWolse": 8,
+        "smallestDeal": 11,
         "smallestJeonse": 10,
         "minAskMan": 139000,
         "medianAskMan": 146000,
         "maxAskMan": 150000,
-        "minJeonseAskMan": 73000,
+        "minJeonseAskMan": 75000,
         "asks": [
           139000,
           139000,
           142000,
           143000,
-          143000,
           145000,
-          147000,
+          146000,
           147000,
           147500,
           148000,
@@ -14591,9 +14596,8 @@
           139000,
           142000,
           143000,
-          143000,
           145000,
-          147000,
+          146000,
           147000,
           147500,
           148000,
@@ -17385,9 +17389,9 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
+        "totalDeal": 26,
+        "totalJeonse": 3,
+        "totalWolse": 5,
         "smallestDeal": 6,
         "smallestJeonse": 1,
         "minAskMan": 139000,
@@ -19491,24 +19495,24 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
-        "smallestDeal": 46,
-        "smallestJeonse": 18,
+        "totalDeal": 65,
+        "totalJeonse": 23,
+        "totalWolse": 27,
+        "smallestDeal": 48,
+        "smallestJeonse": 17,
         "minAskMan": 132000,
-        "medianAskMan": 148500,
+        "medianAskMan": 148000,
         "maxAskMan": 160000,
         "minJeonseAskMan": 70000,
         "asks": [
           132000,
+          139000,
           140000,
           140000,
           140000,
           140000,
           141000,
           144000,
-          144000,
           145000,
           145000,
           145000,
@@ -19521,7 +19525,9 @@
           145000,
           145000,
           145000,
-          148000,
+          145000,
+          145000,
+          145000,
           148000,
           148000,
           149000,
@@ -19551,13 +19557,13 @@
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "askPricesMan": [
           132000,
+          139000,
           140000,
           140000,
           140000,
           140000,
           141000,
           144000,
-          144000,
           145000,
           145000,
           145000,
@@ -19570,7 +19576,9 @@
           145000,
           145000,
           145000,
-          148000,
+          145000,
+          145000,
+          145000,
           148000,
           148000,
           149000,
@@ -19597,7 +19605,7 @@
           155000,
           160000
         ],
-        "wolseCount": 19
+        "wolseCount": 17
       },
       "valuation": {
         "rebLowMan": 130000,
@@ -22080,19 +22088,20 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
-        "smallestDeal": 14,
-        "smallestJeonse": 3,
+        "totalDeal": 26,
+        "totalJeonse": 7,
+        "totalWolse": 2,
+        "smallestDeal": 15,
+        "smallestJeonse": 4,
         "minAskMan": 140000,
         "medianAskMan": 145000,
         "maxAskMan": 150000,
-        "minJeonseAskMan": 74000,
+        "minJeonseAskMan": 72000,
         "asks": [
           140000,
           141000,
           141000,
+          143000,
           143000,
           144000,
           145000,
@@ -22110,6 +22119,7 @@
           140000,
           141000,
           141000,
+          143000,
           143000,
           144000,
           145000,
@@ -25222,9 +25232,9 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
+        "totalDeal": 30,
+        "totalJeonse": 3,
+        "totalWolse": 5,
         "smallestDeal": 18,
         "smallestJeonse": 2,
         "minAskMan": 142000,
@@ -28088,9 +28098,9 @@
         }
       },
       "listings": {
-        "totalDeal": null,
-        "totalJeonse": null,
-        "totalWolse": null,
+        "totalDeal": 23,
+        "totalJeonse": 2,
+        "totalWolse": 3,
         "smallestDeal": 10,
         "smallestJeonse": 0,
         "minAskMan": 125000,
@@ -30419,8 +30429,8 @@
       },
       "listings": {
         "totalDeal": 57,
-        "totalJeonse": 12,
-        "totalWolse": 7,
+        "totalJeonse": 14,
+        "totalWolse": 4,
         "smallestDeal": 8,
         "smallestJeonse": 0,
         "minAskMan": 152000,
@@ -34980,8 +34990,8 @@
       },
       "listings": {
         "totalDeal": 84,
-        "totalJeonse": 6,
-        "totalWolse": 8,
+        "totalJeonse": 7,
+        "totalWolse": 7,
         "smallestDeal": 13,
         "smallestJeonse": 1,
         "minAskMan": 110000,
@@ -39131,7 +39141,7 @@
         "aggregationNote": "전용 59㎡대 두 타입 82B(59.98㎡, 194세대) + 85A(59.99㎡, 56세대) = 250세대 합산"
       },
       "listings": {
-        "totalDeal": 28,
+        "totalDeal": 29,
         "totalJeonse": 1,
         "totalWolse": 2,
         "smallestDeal": 7,
@@ -39142,7 +39152,7 @@
         "minJeonseAskMan": null,
         "asks": [
           125000,
-          128000,
+          125000,
           128000,
           128000,
           130000,
@@ -39151,7 +39161,7 @@
         ],
         "askPricesMan": [
           125000,
-          128000,
+          125000,
           128000,
           128000,
           130000,
@@ -44033,12 +44043,12 @@
     }
   ],
   "macro": {
-    "updatedAt": "2026-12-06T18:10:00+09:00",
+    "updatedAt": "2026-12-07T18:10:00+09:00",
     "overallVerdict": {
       "signal": "관망 · 선별 급매 협상",
       "tone": "neutral",
-      "summary": "서울 아파트 매매 매물이 12월 6일 8만4,279건으로 연중 최고까지 늘었고(11월 초 대비 +7%), 12월 첫 주(11.29~12.05) 신규 실거래 1,176건 가운데 신고가가 19.5%(229건)였습니다. 부동산원 주간 -0.01%로 95주 만에 하락 전환한 흐름과 매물 적체가 맞물려, 급매만 선별해 5~8% 협상하는 구간이라는 판단은 유지합니다. 다만 강서·영등포는 신고가 비중이 25%·27%로 높아 권역별 온도차가 큽니다.",
-      "asOf": "2026-12-06"
+      "summary": "서울 아파트 매매 매물이 12월 7일 아실 기준 8만2,949건으로 12월 5일 고점(8만4,809건)에서 소폭 줄었지만 1년 전보다 37.3% 많은 상태입니다. 11월 상승거래 비중은 48.9%로 6개월 만에 50%를 밑돌았고(직방), 부동산원 주간 -0.01%·KB 매수우위지수 46.9의 약세가 이어집니다. 반대로 전세는 매물이 줄며 95주째 상승해 매매·전세 온도차가 커졌습니다. 급매만 선별해 5~8% 협상하는 판단은 유지합니다.",
+      "asOf": "2026-12-07"
     },
     "sectors": [
       {
@@ -44046,8 +44056,8 @@
         "title": "① 시장의 방향",
         "status": "buyer",
         "badge": "매수자 협상 우위 · 매수심리 1년9개월 최저",
-        "verdict": "서울 아파트 매매가격은 부동산원 주간(11.30 기준) -0.01%로 95주 만에 하락 전환했고, KB 주간(같은 주)은 +0.09%로 상승폭만 줄었습니다. 두 지표가 갈리는 것은 강남·고가 아파트(송파 -0.57%, 강남 -0.35%, 서초 -0.28%)가 먼저 꺾이고 강북 중저가(노원 +0.21%, 중랑 +0.20%, 강서 +0.14%)가 버티는 구성 때문입니다. 매수 심리는 더 빠르게 식었습니다. KB 서울 매수우위지수는 46.9로 전주보다 4.2p 떨어져 2025년 2월 이후 1년 9개월 만에 50을 밑돌았고, 강남11구 42.2·강북14구 52.3입니다. 관심권역은 동작 -0.04%(3주 연속 하락), 영등포 0.00% 보합입니다. 거래는 10월 4,110건(계약일 기준)으로 상반기 월평균의 60% 수준이고 11월은 신고 진행 중 2,400~2,700건입니다. 12월 6일 아실 기준 서울 매매 매물은 8만4,279건으로 11월 1일(7만8,711건)보다 7% 늘어 연중 최고입니다. 증가세가 강남에서 성북(+15.9%)·노원(+13.2%)·중랑(+13.0%)·동작(+12.5%)·강서(+10.6%)까지 도심·외곽으로 번졌습니다. 매수자 협상 여지는 커졌지만, 관심단지 59㎡ 실거래가가 따라 내려오는지가 다음 확인 지점입니다.",
-        "sourceTag": "한국부동산원 주간(11.30 기준, 12.03 발표) · KB부동산 주간(11.30 기준, 12.03 발표) · 부동산지인 국토부 계약일 집계(12.04 조회) · 아실 매물(12.06, 한국일보·뉴시스) · 12.06 신규 가격지표 발표 없음",
+        "verdict": "서울 아파트 매매가격은 부동산원 주간(11.30 기준) -0.01%로 95주 만에 하락 전환했고, KB 주간(같은 주)은 +0.09%로 상승폭만 줄었습니다. 두 지표가 갈리는 것은 강남·고가 아파트(송파 -0.57%, 강남 -0.35%, 서초 -0.28%)가 먼저 꺾이고 강북 중저가(노원 +0.21%, 중랑 +0.20%, 강서 +0.14%)가 버티는 구성 때문입니다. 매수 심리는 더 빠르게 식었습니다. KB 서울 매수우위지수는 46.9로 전주보다 4.2p 떨어져 2025년 2월 이후 1년 9개월 만에 50을 밑돌았고, 강남11구 42.2·강북14구 52.3입니다. 관심권역은 동작 -0.04%(3주 연속 하락), 영등포 0.00% 보합입니다. 거래는 10월 4,110건(계약일 기준)으로 상반기 월평균의 60% 수준이고 11월은 신고 진행 중 2,400~2,700건입니다. 12월 7일 아실 기준 서울 매매 매물은 8만2,949건으로 12월 5일 고점(8만4,809건)에서 1,860건 줄었지만 1년 전보다 37.3% 많은 수준입니다. 11월 상승거래 비중은 48.9%로 6개월 만에 50%를 밑돌았습니다(직방). 증가세가 강남에서 성북(+15.9%)·노원(+13.2%)·중랑(+13.0%)·동작(+12.5%)·강서(+10.6%)까지 도심·외곽으로 번졌습니다. 매수자 협상 여지는 커졌지만, 관심단지 59㎡ 실거래가가 따라 내려오는지가 다음 확인 지점입니다.",
+        "sourceTag": "한국부동산원 주간(11.30 기준, 12.03 발표) · KB부동산 주간(11.30 기준, 12.03 발표) · 아실 매물(12.07, 뉴스토마토·글로벌이코노믹) · 직방 상승거래 비중(12.07) · 서울부동산정보광장 10월 거래량(12.07)",
         "metrics": [
           {
             "label": "서울 매매가격지수(주간)",
@@ -44072,13 +44082,13 @@
           },
           {
             "label": "서울 아파트 거래량(10월)",
-            "value": "4,110건",
-            "sub": "계약일 기준 · 상반기 월평균(6,513건) 대비 -36.9% · 11월 2,417건(신고 중)"
+            "value": "4,345건",
+            "sub": "서울부동산정보광장 계약일 기준 · 5월 8,988건 대비 -51.7%"
           },
           {
             "label": "서울 매매 매물(아실)",
-            "value": "84,279건",
-            "sub": "12.06 기준 · 11.01(78,711건) 대비 +7% · 연중 최고"
+            "value": "82,949건",
+            "sub": "12.07 아실 · 12.05 84,809건(1년7개월 최다) → 12.07 82,949건 · 1년 전 대비 +37.3%"
           },
           {
             "label": "전국 / 수도권 주간",
@@ -44216,9 +44226,9 @@
         "id": 6,
         "title": "⑥ 금융 및 거시경제",
         "status": "caution",
-        "badge": "금리 3.25% · 신규 주담대 5.12%",
-        "verdict": "기준금리 3.25%(11.26 인상)에 5대 은행 신규 주담대 평균은 11월 5.116%로 5%를 넘었습니다(하나 5.44, 농협 5.19, 신한 5.14, 국민 4.95, 우리 4.86). 인터넷은행 3사 평균은 4.883%로 0.23%p 낮아 대환 수요가 몰리고 있고, 농협은 12.03부터 비대면 주담대 금리를 최대 0.35%p 내렸습니다. 고정형 준거인 은행채 5년물은 기준금리 인상일(11.26) 4.00%로 전일보다 0.03%p 올랐고, 10월 평균은 4.34%였습니다. 국고 3년 3.741%·5년 3.816%·10년 3.929%(12.04)로 장단기 금리차가 좁아진 상태입니다. 12월 6일 보도로는 5대 은행 중 2곳이 올해 가계대출 목표치를 넘겨 연말 대출 조이기에 들어갔고, 변동형 주담대 상단은 6.59%까지 올라 있습니다. 12월 금통위 추가 인상 여부와 은행별 우대금리 조정이 매수 타이밍의 핵심 변수입니다.",
-        "sourceTag": "한국은행 기준금리(11.26) · 은행연합회 주담대 금리(11월 평균, 12.04 보도) · 금융투자협회 국채 수익률(12.04) · 5대 은행 가계대출 한도(12.06 보도)",
+        "badge": "금리 3.25% · 변동형 상단 6.67%",
+        "verdict": "기준금리 3.25%(11.26 인상)에 코픽스가 따라 오르며 변동형 주담대 상단이 12월 7일 6.67%까지 올랐습니다(12월 1일 6.61%). 반대로 은행채 5년물이 4.159%로 내려 고정형(5년)이 4.33~6.26%로 변동형보다 낮아지는 역전이 5대 은행 모두에서 나타났습니다. 연말 대출 셧다운 우려는 예년보다 줄었고 신한·우리·하나는 내년 실행분부터 MCI·MCG 제한을 완화했지만, KB는 한도 3억 축소를 유지하는 등 문턱은 여전히 높습니다. 금융위 장기고정금리 TF는 내년 1~2월 발표 예정입니다.",
+        "sourceTag": "한국은행 기준금리(11.26) · 은행연합회 10월 신규취급 평균(5.116%) · 5대 은행 변동형·고정형 금리(12.03~12.07 뉴시스·헤럴드경제) · 금융위 장기고정금리 TF(12.03 1차 회의, 12.07 보도)",
         "metrics": [
           {
             "label": "한국은행 기준금리",
@@ -44228,7 +44238,7 @@
           {
             "label": "5대 은행 신규 주담대(11월)",
             "value": "평균 5.116%",
-            "sub": "하나 5.44 · 농협 5.19 · 신한 5.14 · 국민 4.95 · 우리 4.86"
+            "sub": "평균 5.116% · 변동형(6개월) 12.07 4.53~6.67% (12.01 4.49~6.61%)"
           },
           {
             "label": "인터넷은행 주담대(11월)",
@@ -44237,8 +44247,8 @@
           },
           {
             "label": "은행채 5년물",
-            "value": "4.00%",
-            "sub": "11.26 기준 · 10월 평균 4.34% · 고정형 주담대 준거금리"
+            "value": "4.159%",
+            "sub": "11.16 기준 · 고정형(5년) 12.03 4.33~6.26%"
           },
           {
             "label": "국고채 3년 / 5년 / 10년 (12.04)",
@@ -44453,7 +44463,7 @@
       "total": 796,
       "baseDate": "2026-10"
     },
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-07",
     "priceIndex": {
       "seoulWeeklyMomPct": -0.01,
       "baseDate": "2026-11-30",
@@ -44736,21 +44746,21 @@
       "mortgageRatePct": 4.98,
       "mortgageRangePct": {
         "min": 4.33,
-        "max": 6.6
+        "max": 6.67
       },
-      "bankBond5yPct": 4.046,
+      "bankBond5yPct": 4.159,
       "khaiSeoul": 185.3,
       "pirRange": [
         10.4,
         12
       ],
-      "source": "한국은행 2026년 10월 금융기관 가중평균금리(11.25 발표) · KIS금리 12.01 · 5대 은행(11.30) · 주금공 보금자리론 12월 동결(12.02)",
-      "note": "기준금리 3.25%(11.26 인상) · 신규 주담대 평균 4.98%(10월), 고정형 5.13%·변동형 4.90% · 은행채 5년물 4.046%(12.01) · 국고 5년 3.816%(12.04) · 보금자리론 12월 5.00~5.30% 동결",
-      "bankBond5yDate": "2026-12-01",
+      "source": "한국은행 금융기관 가중평균금리(10월) · 은행연합회 11월 신규취급 평균 · 5대 은행 고시(12.03~12.07) · KIS금리",
+      "note": "기준금리 3.25%(11.26 인상) · 10월 신규 주담대 평균 4.98%(5대 은행 11월 5.116%) · 고정형(5년) 4.33~6.26% · 변동형(6개월) 4.53~6.67%(12.07) · 은행채 5년물 4.159%(11.16) · 보금자리론 12월 5.00~5.30% 동결",
+      "bankBond5yDate": "2026-11-16",
       "mortgageFixedPct": 5.13,
       "mortgageVariablePct": 4.9
     },
-    "collectionNote": "2026-12-05(토) 수집: 주말로 신규 주간지표 발표 없음. 부동산원 주간·KB 주간·국토부 월간 모두 직전 발표(12.03 / 12.03 / 11.30) 값 유지, 관심단지 매물·호가·실거래만 12.05 18시 재조회."
+    "collectionNote": "2026-12-07 18:10 수집: 16개 단지 59㎡ 밴드 매물·호가(A1/B1/B2) 재집계, 실거래 2026-09-01~12-07 재조회(신규 매매·전세 0건). 금리·매물·상승거래 비중은 12.07 보도 기준. 전세 월별집계는 원자료와 불일치가 확인되어 이번 갱신에서 수정하지 않음(보고서 참조)."
   },
   "history": [
     {
@@ -45339,14 +45349,115 @@
           "minJeonseAskMan": 70000
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "complexes": {
+        "3457": {
+          "smallestDeal": 8,
+          "totalDeal": 57,
+          "minAskMan": 152000,
+          "minJeonseAskMan": null
+        },
+        "11337": {
+          "smallestDeal": 6,
+          "totalDeal": 26,
+          "minAskMan": 139000,
+          "minJeonseAskMan": 70000
+        },
+        "12473": {
+          "smallestDeal": 5,
+          "totalDeal": 21,
+          "minAskMan": 130000,
+          "minJeonseAskMan": null
+        },
+        "22555": {
+          "smallestDeal": 11,
+          "totalDeal": 100,
+          "minAskMan": 139000,
+          "minJeonseAskMan": 75000
+        },
+        "25784": {
+          "smallestDeal": 7,
+          "totalDeal": 29,
+          "minAskMan": 125000,
+          "minJeonseAskMan": null
+        },
+        "25901": {
+          "smallestDeal": 10,
+          "totalDeal": 23,
+          "minAskMan": 125000,
+          "minJeonseAskMan": null
+        },
+        "25937": {
+          "smallestDeal": 13,
+          "totalDeal": 84,
+          "minAskMan": 110000,
+          "minJeonseAskMan": 59000
+        },
+        "27576": {
+          "smallestDeal": 1,
+          "totalDeal": 7,
+          "minAskMan": 143000,
+          "minJeonseAskMan": 73000
+        },
+        "103305": {
+          "smallestDeal": 19,
+          "totalDeal": 45,
+          "minAskMan": 130000,
+          "minJeonseAskMan": 71000
+        },
+        "107579": {
+          "smallestDeal": 9,
+          "totalDeal": 46,
+          "minAskMan": 127000,
+          "minJeonseAskMan": null
+        },
+        "109434": {
+          "smallestDeal": 19,
+          "totalDeal": 73,
+          "minAskMan": 165000,
+          "minJeonseAskMan": null
+        },
+        "120522": {
+          "smallestDeal": 8,
+          "totalDeal": 36,
+          "minAskMan": 149900,
+          "minJeonseAskMan": 74000
+        },
+        "121788": {
+          "smallestDeal": 4,
+          "totalDeal": 17,
+          "minAskMan": 175000,
+          "minJeonseAskMan": null
+        },
+        "122487": {
+          "smallestDeal": 15,
+          "totalDeal": 26,
+          "minAskMan": 140000,
+          "minJeonseAskMan": 72000
+        },
+        "127424": {
+          "smallestDeal": 18,
+          "totalDeal": 30,
+          "minAskMan": 142000,
+          "minJeonseAskMan": 72000
+        },
+        "131485": {
+          "smallestDeal": 48,
+          "totalDeal": 65,
+          "minAskMan": 132000,
+          "minJeonseAskMan": 70000
+        }
+      }
     }
   ],
   "meta": {
     "schemaVersion": "3.0",
     "calculationVersion": "2.1.0",
-    "dataVersion": "2026-12-07.1",
-    "fetchedAt": "2026-12-07T08:33:51+09:00",
-    "lastSuccessAt": "2026-12-07T08:33:51+09:00",
+    "dataVersion": "2026-12-07.2",
+    "fetchedAt": "2026-12-07T18:10:00+09:00",
+    "lastSuccessAt": "2026-12-07T18:10:00+09:00",
     "referenceMonth": "2026-11",
     "timezone": "Asia/Seoul",
     "currencyUnit": "만원",
@@ -45375,8 +45486,8 @@
           "매물 수·최저 호가",
           "단지정보(세대수·준공)"
         ],
-        "referenceDate": "2026-12-06",
-        "fetchedAt": "2026-12-06T18:10:00+09:00",
+        "referenceDate": "2026-12-07",
+        "fetchedAt": "2026-12-07T18:10:00+09:00",
         "note": "이용약관·수집 허용 여부 확인 필요. 비공식 수집을 기본 전제로 삼지 않는다."
       },
       {
@@ -45579,13 +45690,20 @@
         "status": "success",
         "records": 1,
         "note": "평촌더샵센트럴시티(107579) 신규 편입 — 59㎡ 밴드 매물·호가(A1/B1/B2)·실거래(2021-01~2026-12-07)·2012·2018~19 실거래, 부동산원 시세 수집"
+      },
+      {
+        "runAt": "2026-12-07T18:10:00+09:00",
+        "source": "naver-land",
+        "status": "success",
+        "records": 16,
+        "note": "16개 단지 59㎡ 밴드 매물·호가(A1/B1/B2, 전 타입 조회 후 articleNumber 중복 제거) + 실거래(2026-09-01~12-07) 재조회. 신규 매매·전세 실거래 0건, 2026-12 계약분 3건(갱신) 유지."
       }
     ],
     "validation": {
       "script": "scripts/validate_data.mjs",
       "unitTests": "tests/test_indicators.mjs",
       "status": "passed",
-      "checkedAt": "2026-12-07T08:33:51+09:00",
+      "checkedAt": "2026-12-07T18:10:00+09:00",
       "note": "데이터 검증(scripts/validate_data.mjs)과 단위 테스트(tests/test_indicators.mjs)를 통과해야 배포합니다."
     },
     "refreshPolicy": {
