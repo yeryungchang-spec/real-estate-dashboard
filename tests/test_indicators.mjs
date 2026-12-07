@@ -408,9 +408,12 @@ test('실제 data.json 의 모든 단지(13곳)가 계산된다(결측은 상태
       assert.ok(c.jeonseActual.ratioPct > 0 && c.jeonseActual.ratioPct < 100, `${c.name}: 전세가율 ${c.jeonseActual.ratioPct}`);
       assert.equal(c.jeonseActual.basis, '실거래');
     }
-    if (c.view.listings.minJeonseAskMan != null) {
+    if (c.view.listings.minJeonseAskMan != null && c.view.listings.minAskMan != null) {
       assert.ok(c.jeonseAsk.ratioPct > 0, `${c.name}: 호가 전세가율`);
       assert.equal(c.jeonseAsk.basis, '호가');
+    } else if (c.view.listings.minJeonseAskMan != null) {
+      // 전세 호가는 있으나 매매 호가가 0건이면(동부센트레빌 82.19㎡) 비율을 만들지 않는다.
+      assert.equal(c.jeonseAsk.ratioPct, null, `${c.name}: 매매 호가 없음 → 호가 전세가율 산출 보류`);
     } else {
       assert.equal(c.jeonseAsk.ratioPct, null, `${c.name}: 전세 호가 없음 → 기본값 금지`);
       assert.equal(c.jeonseAsk.status, 'missing');
@@ -1126,10 +1129,10 @@ test('2026년 상반기 평균 — 거래 0건 단지는 비우고, 나머지 �
 });
 
 // ---------------------------------------------------------------- 2027 8년만기 후보 배지 (2026-12-03)
-test('2027 8년만기 배지 — 서울 11곳·광명 3곳·평촌 1곳(총 15곳)에만 붙고 2017년 이후 준공 단지에는 붙지 않는다', () => {
+test('2027 8년만기 배지 — 서울 14곳·광명 3곳·평촌 1곳(총 18곳)에만 붙고 2017년 이후 준공 단지에는 붙지 않는다', () => {
   const A = I.analyzeAll(DATA, 'smallest');
   const badged = A.complexes.filter((c) => c.histBadge);
-  assert.equal(badged.length, 15);
+  assert.equal(badged.length, 18);
   assert.ok(badged.every((c) => c.approvedYear <= 2017), '배지는 2017년 이전 준공 단지에만');
   const find = (no) => A.complexes.find((c) => c.complexNo === no);
   assert.equal(find('103305').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 88건)');
@@ -1147,6 +1150,9 @@ test('2027 8년만기 배지 — 서울 11곳·광명 3곳·평촌 1곳(총 15�
   assert.equal(find('108064').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 75건)', 'DMC파크뷰자이');
   assert.equal(find('8199').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 68건)', '이문e-편한세상');
   assert.equal(find('3275').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 80건)', '신이문 쌍용');
+  assert.equal(find('2985').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 11건)', '당산 동부센트레빌');
+  assert.equal(find('3801').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 47건)', '양평현대6차');
+  assert.equal(find('11116').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 33건)', '경남아너스빌');
   ['120522', '121788', '131485', '122487', '127424', '136043', '134528', '118025', '134321', '174562', '184737', '157123', '163360', '112482'].forEach((no) => assert.equal(find(no).histBadge, null, '2017년 이후 준공은 배지 없음'));
   assert.match(find('103305').histBadge.title, /공개되지 않아/, '집주인 유형 비공개 한계를 툴팁에 적는다');
 });

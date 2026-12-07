@@ -276,8 +276,8 @@
       incomeMan: null, livingMan: null, emergencyMan: null, jeonseObligationMan: null, cashNeed12mMan: null } };
   let DATA = null, ANAL = null;
 
-  const REGIONS = ['신길·보라매', '우장산', '철산', '평촌', 'DMC', '이문·회기'];
-  const COLORS = { '신길·보라매': '#3182F6', '우장산': '#059669', '철산': '#D97706', '평촌': '#E11D48', 'DMC': '#7C3AED', '이문·회기': '#0891B2' };
+  const REGIONS = ['신길·보라매', '당산·영등포', '우장산', '철산', '평촌', 'DMC', '이문·회기'];
+  const COLORS = { '신길·보라매': '#3182F6', '당산·영등포': '#64748B', '우장산': '#059669', '철산': '#D97706', '평촌': '#E11D48', 'DMC': '#7C3AED', '이문·회기': '#0891B2' };
   const SERIES_COLORS = ['#3182F6', '#059669', '#D97706', '#E11D48', '#7C3AED', '#0891B2'];
   const MONTHS5 = (function () {
     const out = []; let y = 2021, m = 1;
@@ -933,7 +933,7 @@
       <p class="lede">가로축은 최근 3개월 거래량이 직전 3개월보다 몇 % 늘었는지, 세로축은 최근 3개월 중위 실거래가가 직전 3개월보다 몇 % 움직였는지입니다. 점 크기는 세대수, 색은 권역이며 점 안의 숫자는 바로 아래 목록과 같습니다.${missed ? ` 3개월 거래가 한쪽 기간에만 있어 비교할 수 없는 ${missed}곳은 뺐습니다.` : ''}</p>
       ${svgQuadrant(pts, { height: 420 })}
       <div class="qlist">${list}</div>
-      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span><i style="background:#E11D48"></i>평촌</span><span><i style="background:#7C3AED"></i>DMC</span><span><i style="background:#0891B2"></i>이문·회기</span></div>
+      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#64748B"></i>당산·영등포</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span><i style="background:#E11D48"></i>평촌</span><span><i style="background:#7C3AED"></i>DMC</span><span><i style="background:#0891B2"></i>이문·회기</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 오른쪽 위(거래↑·가격↑)는 상승이 거래로 확인되는 구간, <b>왼쪽 위(거래↓·가격↑)는 호가만 높고 거래가 식은 '호가 고집' 구간</b>이라 추격 매수가 위험합니다. 오른쪽 아래(거래↑·가격↓)는 급매가 나오는 회복 구간, 왼쪽 아래는 조정 국면입니다.<br><b>지금 수치가 뜻하는 바</b> · ${pts.length}곳 중 <b>${cnt.tr}곳이 거래·가격 동반 상승</b>, ${cnt.tl}곳이 거래 위축·호가 고집, ${cnt.br}곳이 거래 회복·가격 조정입니다. 표본이 얇아 한두 건 거래로 방향이 바뀌는 단지는 점 크기(세대수)와 함께 보세요.</div>
     </section>`;
   }
@@ -1122,7 +1122,7 @@
 
     const unsoldRows = [
       ['서울 전체', num(mUnsold.seoul.total) + '호', pct(mUnsold.seoul.changeMoMPct) + ' · 전월 ' + num(mUnsold.seoul.prevTotal) + '호', mUnsold.seoul.changeMoMPct < 0 ? 'green' : 'red'],
-      ['영등포구(신길)', '0호', '미분양 없음', 'green'],
+      ['영등포구(신길·보라매·당산·영등포)', '0호', '미분양 없음', 'green'],
       ['동작구(보라매)', '0호', '미분양 없음', 'green'],
       ['강서구(우장산)', num(mUnsold.districts['강서구'].total) + '호', '전월 107호 → ' + pct(-52.3) + ' · 전부 준공 후', 'green'],
       ['은평구(DMC 수색·증산)', num(mUnsold.districts['은평구'].total) + '호', '미분양 없음', 'green'],
@@ -1152,7 +1152,7 @@
       <div class="card-h"><h2>매물 호가 분포 — 단지별로 어느 가격에 매물이 몰려 있나</h2><span class="hint">실제 매물 ${num(totAsks)}건 · 0.1억 단위 버블</span></div>
       <p class="lede">버블 하나가 <b>0.1억(1,000만원) 단위 호가대</b>이고, <b>버블이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 0% 점선이 직전 실거래가이므로 <b>0% 왼쪽 버블은 최근 거래가보다 싼 매물</b>입니다.${state.h1Compare ? ' <b>◆ 갈색 마커는 2026년 상반기 평균 실거래가 위치</b>입니다 — 마커 오른쪽에 몰린 호가는 상반기 평균보다 비싼 매물입니다.' : ''} 버블을 누르면(모바일 터치 포함) 단지명·가격·직전 실거래 대비 괴리율·매물 수가 뜨고, 2건 이상은 버블 안에 건수가 적혀 있습니다.</p>
       ${svgAskBubbleRows(rows, { showH1: state.h1Compare })}
-      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span><i style="background:#E11D48;border-radius:999px"></i>평촌</span><span><i style="background:#7C3AED;border-radius:999px"></i>DMC</span><span><i style="background:#0891B2;border-radius:999px"></i>이문·회기</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span>${state.h1Compare ? '<span><i style="background:#B45309;transform:rotate(45deg);border-radius:1px"></i>◆ 26년 상반기 평균 실거래(직전 실거래 대비 위치)</span>' : ''}</div>
+      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#64748B;border-radius:999px"></i>당산·영등포</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span><i style="background:#E11D48;border-radius:999px"></i>평촌</span><span><i style="background:#7C3AED;border-radius:999px"></i>DMC</span><span><i style="background:#0891B2;border-radius:999px"></i>이문·회기</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span>${state.h1Compare ? '<span><i style="background:#B45309;transform:rotate(45deg);border-radius:1px"></i>◆ 26년 상반기 평균 실거래(직전 실거래 대비 위치)</span>' : ''}</div>
       <div class="guide"><b>이 그래프 보는 법</b> · 한 행이 한 단지이고, 왼쪽에 붙은 버블은 그 단지의 직전 실거래보다 싼 매물, 오른쪽으로 갈수록 호가가 높습니다. 버블이 한 가격대에 크게 몰려 있으면 <b>그 가격이 지금 시장의 심리선</b>이고, 0% 근처가 비어 있으면 호가와 실거래가 벌어져 거래가 붙기 어렵다는 뜻입니다. 버블이 아래위 두 줄로 나뉘어 보이는 것은 가까운 가격대 버블이 겹치지 않게 배치한 것이며, 가격 위치는 점의 가로 위치로만 읽습니다. 매물이 0건인 단지(래미안에스티움 등)는 값을 만들지 않고 <b>매물 0건</b>으로 두었습니다.</div>
     </section>
 
@@ -1194,7 +1194,7 @@
   }
 
   function renderRegion() {
-    const META = { '신길·보라매': ['영등포구', '동작구'], '우장산': ['강서구'], '철산': ['광명시'], '평촌': ['안양시 동안구'], 'DMC': ['은평구', '서대문구'], '이문·회기': ['동대문구'] };
+    const META = { '신길·보라매': ['영등포구', '동작구'], '당산·영등포': ['영등포구'], '우장산': ['강서구'], '철산': ['광명시'], '평촌': ['안양시 동안구'], 'DMC': ['은평구', '서대문구'], '이문·회기': ['동대문구'] };
     const scoreOf = (r) => {
       const arr = ANAL.complexes.filter(a => a.region === r).map(a => a.scores.improved.score).filter(v => v != null);
       return arr.length ? arr.reduce((x, y) => x + y, 0) / arr.length : null;
@@ -1759,7 +1759,7 @@
 
     if (isRegion) {
       title = '권역별 3개년 추세';
-      sub = '강서/우장산 · 철산 · 신길·보라매 · 평촌 · DMC · 이문·회기';
+      sub = '강서/우장산 · 철산 · 신길·보라매 · 당산·영등포 · 평촌 · DMC · 이문·회기';
       seriesSet = REGIONS.map(r => {
         const ser = regionSeries(r);
         return { name: r, color: COLORS[r], points: ser.map(p => ({ v: p.price })), counts: ser.map(p => p.count), tip: p => eok0(p.v) };

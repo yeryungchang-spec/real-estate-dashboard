@@ -1578,7 +1578,7 @@
   // ---------------------------------------------------------------- 데이터 매핑
   function districtKeyOfRegion(region) {
     var r = String(region || '');
-    if (/신길|보라매/.test(r)) return 'yeongdeungpo';
+    if (/신길|보라매|당산|영등포/.test(r)) return 'yeongdeungpo';
     if (/우장산|강서/.test(r)) return 'gangseo';
     if (/철산|광명/.test(r)) return 'gwangmyeong';
     if (/평촌|안양/.test(r)) return 'anyang';
