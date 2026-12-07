@@ -656,10 +656,14 @@ test('⑪ 5가지 질문 — 모든 단지(13곳)·선택 단지 모두 5문항�
   assert.equal(missing.summary.answered, 0);
 });
 
-test('전세 실거래 — 12개 단지 3개년 시계열이 있고 중앙값이 보증금 범위 안에 있다', () => {
+test('전세 실거래 — 원장이 있는 단지는 3개년 시계열과 보증금 범위가 맞고, 0건 단지는 산출 보류 사유를 남긴다', () => {
   DATA.complexes.forEach((c) => {
     assert.equal(c.jeonseTrades.length, 35, c.name);
     const s = c.jeonseSummary;
+    if (s.rawCount === 0) {
+      assert.match(s.note || '', /산출 보류/, `${c.name} 전세 0건 사유`);
+      return;
+    }
     assert.ok(s.rawCount > 0, `${c.name} 전세 원천 ${s.rawCount}건`);
     c.jeonseTrades.forEach((m) => {
       if (m.count > 0) {
@@ -1105,7 +1109,13 @@ test('2026년 상반기 비교 — 강서힐스테이트 값이 monthlyTrades �
 test('2026년 상반기 평균 — 거래 0건 단지는 비우고, 나머지 단지는 값을 낸다', () => {
   const A = I.analyzeAll(DATA, 'smallest');
   const known = A.complexes.filter((c) => c.h1.avgPriceMan != null);
-  assert.equal(known.length, DATA.complexes.length - 1, '39㎡ 8세대뿐인 래미안에스티움만 데이터 부족');
+  assert.equal(known.length, DATA.complexes.length - 4, '래미안에스티움(39㎡ 8세대)과 일반매매 0건인 이문아이파크자이 3-1·3-2BL·휘경자이디센시아');
+  ['109434', '174562', '184737', '157123'].forEach((no) => {
+    const x = A.complexes.find((c) => c.complexNo === no);
+    assert.equal(x.h1.totalDeals, 0, `${no} 상반기 거래 0건`);
+    assert.equal(x.h1.avgPriceMan, null, `${no} 평균가 산출 보류`);
+    assert.equal(x.h1.status, 'no_deals');
+  });
   const rm = A.complexes.find((c) => c.complexNo === '109434');
   assert.equal(rm.h1.totalDeals, 0);
   assert.equal(rm.h1.avgPriceMan, null);
@@ -1116,10 +1126,10 @@ test('2026년 상반기 평균 — 거래 0건 단지는 비우고, 나머지 �
 });
 
 // ---------------------------------------------------------------- 2027 8년만기 후보 배지 (2026-12-03)
-test('2027 8년만기 배지 — 서울 7곳·광명 3곳·평촌 1곳(총 11곳)에만 붙고 2020년 이후 준공 5곳에는 붙지 않는다', () => {
+test('2027 8년만기 배지 — 서울 11곳·광명 3곳·평촌 1곳(총 15곳)에만 붙고 2017년 이후 준공 단지에는 붙지 않는다', () => {
   const A = I.analyzeAll(DATA, 'smallest');
   const badged = A.complexes.filter((c) => c.histBadge);
-  assert.equal(badged.length, 11);
+  assert.equal(badged.length, 15);
   assert.ok(badged.every((c) => c.approvedYear <= 2017), '배지는 2017년 이전 준공 단지에만');
   const find = (no) => A.complexes.find((c) => c.complexNo === no);
   assert.equal(find('103305').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 88건)');
@@ -1133,7 +1143,11 @@ test('2027 8년만기 배지 — 서울 7곳·광명 3곳·평촌 1곳(총 11곳
   assert.equal(find('25937').histBadge.label, '🏷️ 8년만기 후보·비규제 (18~19년 76건)', '광명 e편한세상센트레빌');
   assert.equal(find('25784').histBadge.label, '🏷️ 8년만기 후보·비규제 (18~19년 21건)', '광명 두산위브 트레지움');
   assert.equal(find('107579').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 67건)', '평촌더샵센트럴시티 — 규제지역');
-  ['120522', '121788', '131485', '122487', '127424'].forEach((no) => assert.equal(find(no).histBadge, null, '2020년 이후 준공은 배지 없음'));
+  assert.equal(find('101160').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 63건)', 'DMC래미안e편한세상');
+  assert.equal(find('108064').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 75건)', 'DMC파크뷰자이');
+  assert.equal(find('8199').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 68건)', '이문e-편한세상');
+  assert.equal(find('3275').histBadge.label, '🏷️ 2027 8년만기 후보 (18~19년 80건)', '신이문 쌍용');
+  ['120522', '121788', '131485', '122487', '127424', '136043', '134528', '118025', '134321', '174562', '184737', '157123', '163360', '112482'].forEach((no) => assert.equal(find(no).histBadge, null, '2017년 이후 준공은 배지 없음'));
   assert.match(find('103305').histBadge.title, /공개되지 않아/, '집주인 유형 비공개 한계를 툴팁에 적는다');
 });
 

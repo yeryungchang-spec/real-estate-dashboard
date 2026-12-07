@@ -266,7 +266,7 @@
   본 화면은 투자 권유가 아니라 데이터 요약이며, 표본이 적은 단지·지표는 '표본 부족'으로 표시합니다. · 제작: 삼성동 꾀꼬리
 </footer>
 
-<script src="indicators.js?v=3.9.0"></script>
+<script src="indicators.js?v=3.10.0"></script>
 <script>
 (function () {
   'use strict';
@@ -276,9 +276,9 @@
       incomeMan: null, livingMan: null, emergencyMan: null, jeonseObligationMan: null, cashNeed12mMan: null } };
   let DATA = null, ANAL = null;
 
-  const REGIONS = ['신길·보라매', '우장산', '철산', '평촌'];
-  const COLORS = { '신길·보라매': '#3182F6', '우장산': '#059669', '철산': '#D97706', '평촌': '#E11D48' };
-  const SERIES_COLORS = ['#3182F6', '#059669', '#D97706', '#E11D48'];
+  const REGIONS = ['신길·보라매', '우장산', '철산', '평촌', 'DMC', '이문·회기'];
+  const COLORS = { '신길·보라매': '#3182F6', '우장산': '#059669', '철산': '#D97706', '평촌': '#E11D48', 'DMC': '#7C3AED', '이문·회기': '#0891B2' };
+  const SERIES_COLORS = ['#3182F6', '#059669', '#D97706', '#E11D48', '#7C3AED', '#0891B2'];
   const MONTHS5 = (function () {
     const out = []; let y = 2021, m = 1;
     while (y < 2027) { if (y === 2026 && m > 11) break; out.push(y + '-' + String(m).padStart(2, '0')); m++; if (m > 12) { m = 1; y++; } }
@@ -777,7 +777,9 @@
 
   function complexCard(a) {
     const sc = a.scores.improved;
-    const g = gradeOf(sc.score);
+    const cov = sc.coverage || {};
+    const thin = cov.ratio != null && cov.ratio < 0.5;   // 가용 가중치 50% 미만은 등급을 확정하지 않는다
+    const g = thin ? { label: '자료 부족', cls: 'gray' } : gradeOf(sc.score);
     const fs = (sc.factors || []).filter(f => f.weight > 0).slice(0, 7);
     const bars = fs.map(f => {
       const s = f.score == null ? null : Math.round(f.score);
@@ -792,7 +794,7 @@
     return `<article class="cc" data-goto="${a.complexNo}">
       <div class="n">${esc(a.name)}</div>
       ${hb ? `<div class="hb">${hb}</div>` : ''}
-      <div class="r">${esc(a.region)} · ${num(a.households)}세대 · ${esc(t.typeLabel || '')}</div>
+      <div class="r">${esc(a.region)} · ${num(a.households)}세대 · ${esc(t.typeLabel || '')}${cov.label ? ` · 자료 ${cov.label}` : ''}</div>
       <div class="s"><b class="num" style="color:${scoreColor(sc.score)}">${sc.score == null ? '–' : sc.score}</b><span>/ 100</span>
         <span class="pill ${g.cls}" style="margin-left:auto">${g.label}</span></div>
       <div class="bars">${bars}</div>
@@ -931,7 +933,7 @@
       <p class="lede">가로축은 최근 3개월 거래량이 직전 3개월보다 몇 % 늘었는지, 세로축은 최근 3개월 중위 실거래가가 직전 3개월보다 몇 % 움직였는지입니다. 점 크기는 세대수, 색은 권역이며 점 안의 숫자는 바로 아래 목록과 같습니다.${missed ? ` 3개월 거래가 한쪽 기간에만 있어 비교할 수 없는 ${missed}곳은 뺐습니다.` : ''}</p>
       ${svgQuadrant(pts, { height: 420 })}
       <div class="qlist">${list}</div>
-      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span><i style="background:#E11D48"></i>평촌</span></div>
+      <div class="legend"><span><i style="background:#3182F6"></i>신길·보라매</span><span><i style="background:#059669"></i>우장산</span><span><i style="background:#D97706"></i>철산</span><span><i style="background:#E11D48"></i>평촌</span><span><i style="background:#7C3AED"></i>DMC</span><span><i style="background:#0891B2"></i>이문·회기</span></div>
       <div class="guide"><b>이 그래프 보는 법</b> · 오른쪽 위(거래↑·가격↑)는 상승이 거래로 확인되는 구간, <b>왼쪽 위(거래↓·가격↑)는 호가만 높고 거래가 식은 '호가 고집' 구간</b>이라 추격 매수가 위험합니다. 오른쪽 아래(거래↑·가격↓)는 급매가 나오는 회복 구간, 왼쪽 아래는 조정 국면입니다.<br><b>지금 수치가 뜻하는 바</b> · ${pts.length}곳 중 <b>${cnt.tr}곳이 거래·가격 동반 상승</b>, ${cnt.tl}곳이 거래 위축·호가 고집, ${cnt.br}곳이 거래 회복·가격 조정입니다. 표본이 얇아 한두 건 거래로 방향이 바뀌는 단지는 점 크기(세대수)와 함께 보세요.</div>
     </section>`;
   }
@@ -1123,6 +1125,9 @@
       ['영등포구(신길)', '0호', '미분양 없음', 'green'],
       ['동작구(보라매)', '0호', '미분양 없음', 'green'],
       ['강서구(우장산)', num(mUnsold.districts['강서구'].total) + '호', '전월 107호 → ' + pct(-52.3) + ' · 전부 준공 후', 'green'],
+      ['은평구(DMC 수색·증산)', num(mUnsold.districts['은평구'].total) + '호', '미분양 없음', 'green'],
+      ['서대문구(DMC 북가좌·남가좌)', num(mUnsold.districts['서대문구'].total) + '호', '준공 후 0호 · 60~85㎡ 16호', 'green'],
+      ['동대문구(이문·휘경)', num(mUnsold.districts['동대문구'].total) + '호', '전부 준공 후 · 40~60㎡ 41호', 'amber'],
       ['광명시(철산 인접)', num(mUnsold.districts['광명시'].total) + '호', '국토부 9월 말 기준', 'green'],
       ['안양시 동안구(평촌)', '–', '구 단위 미공표 · 안양시 전체 61호(2026.10)', 'gray'],
       ['수도권 전체', num(mUnsold.metro.total) + '호', pct(mUnsold.metro.changeMoMPct) + ' · 3개월 연속 감소', 'green']
@@ -1134,7 +1139,7 @@
       ${kpi('시장 매수 매력도', (m.score == null ? '–' : m.score), `<span class="pill ${g.cls}">${g.label}</span> · 7대 영역 가중 합산`)}
       ${kpi(`${NC}개 단지 평균 점수`, (avg == null ? '–' : avg), `최고 ${esc(ANAL.complexes.slice().sort((a, b) => b.scores.improved.score - a.scores.improved.score)[0].name)}`)}
       ${kpi('최근 3개년 실거래', num(tot3y) + '건', `최근 3개월 월평균 ${last3.toFixed(1)}건 (${NC}개 단지 합)`)}
-      ${kpi('서울 미분양', num(mUnsold.seoul.total) + '호', `전월 대비 ${pct(mUnsold.seoul.changeMoMPct)} · 관심권역 영등포·동작·강서 51호`, '#059669')}
+      ${kpi('서울 미분양', num(mUnsold.seoul.total) + '호', `전월 대비 ${pct(mUnsold.seoul.changeMoMPct)} · 관심권역 6개 구 ${num(['영등포구','동작구','강서구','은평구','서대문구','동대문구'].reduce((s,k)=>s+((mUnsold.districts[k]&&typeof mUnsold.districts[k].total==='number')?mUnsold.districts[k].total:0),0))}호`, '#059669')}
     </div>
 
     ${state.h1Compare ? h1CompareCard() : ''}
@@ -1147,7 +1152,7 @@
       <div class="card-h"><h2>매물 호가 분포 — 단지별로 어느 가격에 매물이 몰려 있나</h2><span class="hint">실제 매물 ${num(totAsks)}건 · 0.1억 단위 버블</span></div>
       <p class="lede">버블 하나가 <b>0.1억(1,000만원) 단위 호가대</b>이고, <b>버블이 클수록 그 가격에 매물이 많다</b>는 뜻입니다. 0% 점선이 직전 실거래가이므로 <b>0% 왼쪽 버블은 최근 거래가보다 싼 매물</b>입니다.${state.h1Compare ? ' <b>◆ 갈색 마커는 2026년 상반기 평균 실거래가 위치</b>입니다 — 마커 오른쪽에 몰린 호가는 상반기 평균보다 비싼 매물입니다.' : ''} 버블을 누르면(모바일 터치 포함) 단지명·가격·직전 실거래 대비 괴리율·매물 수가 뜨고, 2건 이상은 버블 안에 건수가 적혀 있습니다.</p>
       ${svgAskBubbleRows(rows, { showH1: state.h1Compare })}
-      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span><i style="background:#E11D48;border-radius:999px"></i>평촌</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span>${state.h1Compare ? '<span><i style="background:#B45309;transform:rotate(45deg);border-radius:1px"></i>◆ 26년 상반기 평균 실거래(직전 실거래 대비 위치)</span>' : ''}</div>
+      <div class="legend"><span><i style="background:#3182F6;border-radius:999px"></i>신길·보라매</span><span><i style="background:#059669;border-radius:999px"></i>우장산</span><span><i style="background:#D97706;border-radius:999px"></i>철산</span><span><i style="background:#E11D48;border-radius:999px"></i>평촌</span><span><i style="background:#7C3AED;border-radius:999px"></i>DMC</span><span><i style="background:#0891B2;border-radius:999px"></i>이문·회기</span><span>행 오른쪽 숫자 = 그 단지 매물 합계</span>${state.h1Compare ? '<span><i style="background:#B45309;transform:rotate(45deg);border-radius:1px"></i>◆ 26년 상반기 평균 실거래(직전 실거래 대비 위치)</span>' : ''}</div>
       <div class="guide"><b>이 그래프 보는 법</b> · 한 행이 한 단지이고, 왼쪽에 붙은 버블은 그 단지의 직전 실거래보다 싼 매물, 오른쪽으로 갈수록 호가가 높습니다. 버블이 한 가격대에 크게 몰려 있으면 <b>그 가격이 지금 시장의 심리선</b>이고, 0% 근처가 비어 있으면 호가와 실거래가 벌어져 거래가 붙기 어렵다는 뜻입니다. 버블이 아래위 두 줄로 나뉘어 보이는 것은 가까운 가격대 버블이 겹치지 않게 배치한 것이며, 가격 위치는 점의 가로 위치로만 읽습니다. 매물이 0건인 단지(래미안에스티움 등)는 값을 만들지 않고 <b>매물 0건</b>으로 두었습니다.</div>
     </section>
 
@@ -1169,7 +1174,7 @@
     <section class="card">
       <div class="card-h"><h2>공급·미분양 (서울·관심권역 중심)</h2><span class="hint">2026-10-31 기준</span></div>
       ${unsoldRows}
-      <div class="guide"><b>지금 수치가 뜻하는 바</b> · 서울 미분양은 796호로 한 달 새 20% 줄었고, 관심권역(영등포·동작)은 0호, 강서구도 107→51호로 절반이 됐습니다. <b>미분양 때문에 가격이 눌리는 구간은 사실상 지나갔고</b>, 서울 입주 물량(11월 488가구)이 적어 공급 부족이 하방을 받칩니다. 광명시는 2호(9월 기준), 안양시는 61호(준공 후 61, 2026.10)지만 동안구 단위 수치는 공표되지 않습니다. 전국 6.7만 호는 참고용이며 이 지역 판단에는 쓰지 않습니다.</div>
+      <div class="guide"><b>지금 수치가 뜻하는 바</b> · 서울 미분양은 796호로 한 달 새 20% 줄었고, 영등포·동작은 0호, 강서구는 107→51호로 절반이 됐습니다. 새로 편입한 <b>은평 0호·서대문 17호(준공 후 0)</b>는 압력이 작지만, <b>동대문 53호는 전부 준공 후</b>(40~60㎡ 41호)라 이문·휘경 신축 매물 소화를 지켜봐야 합니다. 서울 입주 물량(11월 488가구)이 적어 공급 부족이 하방을 받칩니다. 광명시는 2호(9월 기준), 안양시는 61호(준공 후 61, 2026.10)지만 동안구 단위 수치는 공표되지 않습니다. 전국 6.7만 호는 참고용이며 이 지역 판단에는 쓰지 않습니다.</div>
     </section>`;
   }
 
@@ -1189,7 +1194,7 @@
   }
 
   function renderRegion() {
-    const META = { '신길·보라매': ['영등포구', '동작구'], '우장산': ['강서구'], '철산': ['광명시'], '평촌': ['안양시 동안구'] };
+    const META = { '신길·보라매': ['영등포구', '동작구'], '우장산': ['강서구'], '철산': ['광명시'], '평촌': ['안양시 동안구'], 'DMC': ['은평구', '서대문구'], '이문·회기': ['동대문구'] };
     const scoreOf = (r) => {
       const arr = ANAL.complexes.filter(a => a.region === r).map(a => a.scores.improved.score).filter(v => v != null);
       return arr.length ? arr.reduce((x, y) => x + y, 0) / arr.length : null;
@@ -1754,7 +1759,7 @@
 
     if (isRegion) {
       title = '권역별 3개년 추세';
-      sub = '강서/우장산 · 철산 · 신길·보라매 · 평촌';
+      sub = '강서/우장산 · 철산 · 신길·보라매 · 평촌 · DMC · 이문·회기';
       seriesSet = REGIONS.map(r => {
         const ser = regionSeries(r);
         return { name: r, color: COLORS[r], points: ser.map(p => ({ v: p.price })), counts: ser.map(p => p.count), tip: p => eok0(p.v) };
@@ -2156,7 +2161,7 @@
 
   async function init() {
     try {
-      const res = await fetch('data.json?v=3.9.0', { cache: 'no-store' });
+      const res = await fetch('data.json?v=3.10.0', { cache: 'no-store' });
       DATA = await res.json();
       ANAL = I.analyzeAll(DATA, state.mode);
       const meta = DATA.meta || {};

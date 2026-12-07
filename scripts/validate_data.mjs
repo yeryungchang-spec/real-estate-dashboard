@@ -189,6 +189,12 @@ const checkTradeBlock = (label, block) => {
   ['recentTrade', 'peakTrade'].forEach((k) => {
     const t = block[k];
     if (!t) { err(`${label}.${k} 누락`); return; }
+    // 거래 원장이 0건이면 값을 만들지 않고 null + 사유(reason)로 둔다(대시보드 '산출 보류' 규칙).
+    if (t.priceMan == null || t.date == null) {
+      if (!isStr(t.reason)) err(`${label}.${k} 결측 사유(reason) 누락 — null이면 사유 필수`);
+      else warn(`${label}.${k} 산출 보류: ${t.reason}`);
+      return;
+    }
     if (!isNum(t.priceMan) || t.priceMan <= 0) err(`${label}.${k}.priceMan 오류(${t.priceMan})`);
     if (!isDate(String(t.date || '').slice(0, 10)) && !isMonth(String(t.date || ''))) err(`${label}.${k}.date 오류(${t.date})`);
   });

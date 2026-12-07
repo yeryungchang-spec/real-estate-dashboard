@@ -1582,11 +1582,12 @@
     if (/우장산|강서/.test(r)) return 'gangseo';
     if (/철산|광명/.test(r)) return 'gwangmyeong';
     if (/평촌|안양/.test(r)) return 'anyang';
+    if (/이문|회기|동대문/.test(r)) return 'dongdaemun';
     return null;
   }
   function districtLabelOfRegion(region) {
     var k = districtKeyOfRegion(region);
-    return k === 'yeongdeungpo' ? '영등포구' : k === 'gangseo' ? '강서구' : k === 'gwangmyeong' ? '광명시' : k === 'anyang' ? '안양시 동안구' : null;
+    return k === 'yeongdeungpo' ? '영등포구' : k === 'gangseo' ? '강서구' : k === 'gwangmyeong' ? '광명시' : k === 'anyang' ? '안양시 동안구' : k === 'dongdaemun' ? '동대문구' : null;
   }
 
   function parseExactArea(text) {
@@ -1775,7 +1776,8 @@
       : '🏷️ 8년만기 후보·비규제 (18~19년 ' + parts.join('·') + ')';
     var regionName = String((complex && complex.region) || '');
     var place = h.isRegulated === true
-      ? (/평촌|안양/.test(regionName) ? '경기 안양시 동안구(투기과열·조정대상지역)' : '서울(조정대상지역)')
+      ? (/평촌|안양/.test(regionName) ? '경기 안양시 동안구(투기과열·조정대상지역)'
+        : (/DMC|이문|회기/.test(regionName) ? '서울 은평·서대문·동대문(투기과열·조정대상·토지거래허가구역)' : '서울(조정대상지역)'))
       : '비규제지역(광명) · 다주택 중과·임대 매물 압박이 서울보다 약함';
     var d2012 = toNum(h.deals2012);
     var j1819 = toNum(h.jeonse2018_19);
