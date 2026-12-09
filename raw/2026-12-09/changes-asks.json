@@ -1,0 +1,718 @@
+{
+ "collectedAt": "2026-12-09T18:10:00+09:00",
+ "changes": [
+  {
+   "no": "120522",
+   "name": "e편한세상 영등포 아델포레",
+   "tag": "small",
+   "before": {
+    "deal": 8,
+    "jeonse": 2,
+    "min": 149900,
+    "med": 152500,
+    "max": 170000,
+    "jmin": 74000,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 8,
+    "jeonse": 2,
+    "min": 149700,
+    "med": 152500,
+    "max": 170000,
+    "jmin": 74000,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "109434",
+   "name": "래미안에스티움",
+   "tag": "type59",
+   "before": {
+    "deal": 19,
+    "jeonse": 0,
+    "min": 165000,
+    "med": 182000,
+    "max": 187000,
+    "jmin": null,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 19,
+    "jeonse": 0,
+    "min": 165000,
+    "med": 182000,
+    "max": 187000,
+    "jmin": null,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "109434",
+   "name": "래미안에스티움",
+   "tag": "small",
+   "before": {
+    "deal": 0,
+    "jeonse": 0,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": null,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 0,
+    "jeonse": 0,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": null,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "27576",
+   "name": "보라매 e-편한세상",
+   "tag": "small",
+   "before": {
+    "deal": 1,
+    "jeonse": 1,
+    "min": 143000,
+    "med": 143000,
+    "max": 143000,
+    "jmin": 73000,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 1,
+    "jeonse": 1,
+    "min": 143000,
+    "med": 143000,
+    "max": 143000,
+    "jmin": 73000,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "12473",
+   "name": "보라매경남아너스빌",
+   "tag": "small",
+   "before": {
+    "deal": 5,
+    "jeonse": 0,
+    "min": 130000,
+    "med": 135000,
+    "max": 135000,
+    "jmin": null,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 5,
+    "jeonse": 0,
+    "min": 130000,
+    "med": 135000,
+    "max": 135000,
+    "jmin": null,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "121788",
+   "name": "신길파크자이",
+   "tag": "small",
+   "before": {
+    "deal": 4,
+    "jeonse": 0,
+    "min": 175000,
+    "med": 180000,
+    "max": 180000,
+    "jmin": null,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 4,
+    "jeonse": 1,
+    "min": 175000,
+    "med": 180000,
+    "max": 180000,
+    "jmin": 75000,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "103305",
+   "name": "강서힐스테이트",
+   "tag": "small",
+   "before": {
+    "deal": 19,
+    "jeonse": 5,
+    "min": 130000,
+    "med": 147000,
+    "max": 155000,
+    "jmin": 70000,
+    "wolse": 8
+   },
+   "after": {
+    "deal": 19,
+    "jeonse": 4,
+    "min": 130000,
+    "med": 147000,
+    "max": 155000,
+    "jmin": 70000,
+    "wolse": 8
+   }
+  },
+  {
+   "no": "22555",
+   "name": "우장산 아이파크 e-편한세상",
+   "tag": "small",
+   "before": {
+    "deal": 11,
+    "jeonse": 10,
+    "min": 139000,
+    "med": 146000,
+    "max": 150000,
+    "jmin": 75000,
+    "wolse": 3
+   },
+   "after": {
+    "deal": 11,
+    "jeonse": 10,
+    "min": 139000,
+    "med": 146000,
+    "max": 150000,
+    "jmin": 75000,
+    "wolse": 3
+   }
+  },
+  {
+   "no": "11337",
+   "name": "우장산 힐스테이트",
+   "tag": "small",
+   "before": {
+    "deal": 6,
+    "jeonse": 1,
+    "min": 139000,
+    "med": 157500,
+    "max": 160000,
+    "jmin": 70000,
+    "wolse": 2
+   },
+   "after": {
+    "deal": 6,
+    "jeonse": 1,
+    "min": 139000,
+    "med": 157500,
+    "max": 160000,
+    "jmin": 70000,
+    "wolse": 2
+   }
+  },
+  {
+   "no": "131485",
+   "name": "우장산숲아이파크",
+   "tag": "small",
+   "before": {
+    "deal": 47,
+    "jeonse": 17,
+    "min": 132000,
+    "med": 148000,
+    "max": 160000,
+    "jmin": 70000,
+    "wolse": 20
+   },
+   "after": {
+    "deal": 47,
+    "jeonse": 19,
+    "min": 132000,
+    "med": 148000,
+    "max": 160000,
+    "jmin": 70000,
+    "wolse": 20
+   }
+  },
+  {
+   "no": "122487",
+   "name": "철산센트럴푸르지오",
+   "tag": "small",
+   "before": {
+    "deal": 15,
+    "jeonse": 4,
+    "min": 141000,
+    "med": 145000,
+    "max": 150000,
+    "jmin": 72000,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 16,
+    "jeonse": 4,
+    "min": 138000,
+    "med": 144500,
+    "max": 150000,
+    "jmin": 72000,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "127424",
+   "name": "철산역 롯데캐슬&SK뷰 클래스티지",
+   "tag": "small",
+   "before": {
+    "deal": 20,
+    "jeonse": 2,
+    "min": 142000,
+    "med": 148500,
+    "max": 155000,
+    "jmin": 72000,
+    "wolse": 3
+   },
+   "after": {
+    "deal": 20,
+    "jeonse": 2,
+    "min": 142000,
+    "med": 148500,
+    "max": 155000,
+    "jmin": 72000,
+    "wolse": 3
+   }
+  },
+  {
+   "no": "25901",
+   "name": "철산푸르지오하늘채",
+   "tag": "small",
+   "before": {
+    "deal": 10,
+    "jeonse": 0,
+    "min": 125000,
+    "med": 130000,
+    "max": 135000,
+    "jmin": null,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 10,
+    "jeonse": 0,
+    "min": 125000,
+    "med": 130000,
+    "max": 135000,
+    "jmin": null,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "3457",
+   "name": "영등포푸르지오",
+   "tag": "small",
+   "before": {
+    "deal": 8,
+    "jeonse": 0,
+    "min": 152000,
+    "med": 157000,
+    "max": 160000,
+    "jmin": null,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 8,
+    "jeonse": 0,
+    "min": 152000,
+    "med": 157000,
+    "max": 160000,
+    "jmin": null,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "25937",
+   "name": "e편한세상센트레빌",
+   "tag": "small",
+   "before": {
+    "deal": 13,
+    "jeonse": 0,
+    "min": 110000,
+    "med": 118000,
+    "max": 125000,
+    "jmin": null,
+    "wolse": 3
+   },
+   "after": {
+    "deal": 12,
+    "jeonse": 0,
+    "min": 110000,
+    "med": 116500,
+    "max": 125000,
+    "jmin": null,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "25784",
+   "name": "광명두산위브트레지움",
+   "tag": "small",
+   "before": {
+    "deal": 7,
+    "jeonse": 0,
+    "min": 125000,
+    "med": 128000,
+    "max": 140000,
+    "jmin": null,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 7,
+    "jeonse": 0,
+    "min": 125000,
+    "med": 128000,
+    "max": 140000,
+    "jmin": null,
+    "wolse": 1
+   }
+  },
+  {
+   "no": "107579",
+   "name": "평촌더샵센트럴시티",
+   "tag": "small",
+   "before": {
+    "deal": 9,
+    "jeonse": 0,
+    "min": 127000,
+    "med": 130000,
+    "max": 137000,
+    "jmin": null,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 9,
+    "jeonse": 0,
+    "min": 127000,
+    "med": 130000,
+    "max": 137000,
+    "jmin": null,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "136043",
+   "name": "DMC파인시티자이",
+   "tag": "small",
+   "before": {
+    "deal": 11,
+    "jeonse": 4,
+    "min": 133000,
+    "med": 140000,
+    "max": 149000,
+    "jmin": 62000,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 11,
+    "jeonse": 4,
+    "min": 133000,
+    "med": 140000,
+    "max": 149000,
+    "jmin": 62000,
+    "wolse": 2
+   }
+  },
+  {
+   "no": "134528",
+   "name": "DMCSK뷰아이파크포레",
+   "tag": "small",
+   "before": {
+    "deal": 23,
+    "jeonse": 4,
+    "min": 120000,
+    "med": 127000,
+    "max": 140000,
+    "jmin": 60000,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 23,
+    "jeonse": 4,
+    "min": 120000,
+    "med": 127000,
+    "max": 140000,
+    "jmin": 60000,
+    "wolse": 3
+   }
+  },
+  {
+   "no": "118025",
+   "name": "DMC롯데캐슬더퍼스트",
+   "tag": "small",
+   "before": {
+    "deal": 7,
+    "jeonse": 4,
+    "min": 125000,
+    "med": 130000,
+    "max": 135000,
+    "jmin": 60000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 7,
+    "jeonse": 4,
+    "min": 125000,
+    "med": 130000,
+    "max": 135000,
+    "jmin": 60000,
+    "wolse": 12
+   }
+  },
+  {
+   "no": "101160",
+   "name": "DMC래미안e편한세상",
+   "tag": "small",
+   "before": {
+    "deal": 10,
+    "jeonse": 3,
+    "min": 139500,
+    "med": 145000,
+    "max": 155000,
+    "jmin": 60000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 12,
+    "jeonse": 3,
+    "min": 139500,
+    "med": 145500,
+    "max": 155000,
+    "jmin": 60000,
+    "wolse": 6
+   }
+  },
+  {
+   "no": "134321",
+   "name": "DMC센트럴자이",
+   "tag": "small",
+   "before": {
+    "deal": 9,
+    "jeonse": 7,
+    "min": 165000,
+    "med": 170000,
+    "max": 180000,
+    "jmin": 73000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 10,
+    "jeonse": 7,
+    "min": 165000,
+    "med": 170000,
+    "max": 180000,
+    "jmin": 73000,
+    "wolse": 2
+   }
+  },
+  {
+   "no": "108064",
+   "name": "DMC파크뷰자이",
+   "tag": "small",
+   "before": {
+    "deal": 14,
+    "jeonse": 1,
+    "min": 149000,
+    "med": 151000,
+    "max": 166000,
+    "jmin": 70000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 14,
+    "jeonse": 1,
+    "min": 149000,
+    "med": 151000,
+    "max": 166000,
+    "jmin": 70000,
+    "wolse": 7
+   }
+  },
+  {
+   "no": "174562",
+   "name": "이문아이파크자이(3-1BL)",
+   "tag": "small",
+   "before": {
+    "deal": 0,
+    "jeonse": 0,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": null,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 0,
+    "jeonse": 0,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": null,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "184737",
+   "name": "이문아이파크자이(3-2BL)",
+   "tag": "small",
+   "before": {
+    "deal": 0,
+    "jeonse": 0,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": null,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 0,
+    "jeonse": 0,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": null,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "157123",
+   "name": "휘경자이디센시아",
+   "tag": "small",
+   "before": {
+    "deal": 8,
+    "jeonse": 7,
+    "min": 150000,
+    "med": 160000,
+    "max": 170000,
+    "jmin": 68000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 9,
+    "jeonse": 8,
+    "min": 150000,
+    "med": 160000,
+    "max": 170000,
+    "jmin": 68000,
+    "wolse": 12
+   }
+  },
+  {
+   "no": "112482",
+   "name": "휘경SK뷰",
+   "tag": "small",
+   "before": {
+    "deal": 13,
+    "jeonse": 2,
+    "min": 135000,
+    "med": 148000,
+    "max": 165000,
+    "jmin": 70000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 13,
+    "jeonse": 2,
+    "min": 135000,
+    "med": 148000,
+    "max": 165000,
+    "jmin": 70000,
+    "wolse": 2
+   }
+  },
+  {
+   "no": "8199",
+   "name": "이문e-편한세상",
+   "tag": "small",
+   "before": {
+    "deal": 15,
+    "jeonse": 1,
+    "min": 119000,
+    "med": 123000,
+    "max": 127000,
+    "jmin": 53000,
+    "wolse": null
+   },
+   "after": {
+    "deal": 15,
+    "jeonse": 1,
+    "min": 119000,
+    "med": 123000,
+    "max": 127000,
+    "jmin": 53000,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "3275",
+   "name": "쌍용",
+   "tag": "small",
+   "before": {
+    "deal": 10,
+    "jeonse": 0,
+    "min": 105000,
+    "med": 110000,
+    "max": 120000,
+    "jmin": null,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 10,
+    "jeonse": 0,
+    "min": 105000,
+    "med": 110000,
+    "max": 120000,
+    "jmin": null,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "2985",
+   "name": "동부센트레빌",
+   "tag": "small",
+   "before": {
+    "deal": 0,
+    "jeonse": 1,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": 85000,
+    "wolse": 0
+   },
+   "after": {
+    "deal": 0,
+    "jeonse": 1,
+    "min": null,
+    "med": null,
+    "max": null,
+    "jmin": 85000,
+    "wolse": 0
+   }
+  },
+  {
+   "no": "3801",
+   "name": "양평현대6차",
+   "tag": "small",
+   "before": {
+    "deal": 11,
+    "jeonse": 0,
+    "min": 140000,
+    "med": 147000,
+    "max": 150000,
+    "jmin": null,
+    "wolse": 1
+   },
+   "after": {
+    "deal": 11,
+    "jeonse": 0,
+    "min": 140000,
+    "med": 147000,
+    "max": 150000,
+    "jmin": null,
+    "wolse": 1
+   }
+  }
+ ]
+}
