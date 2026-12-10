@@ -6,6 +6,7 @@
 <title>관심단지 매수 대시보드 · 삼성동 꾀꼬리</title>
 <style>
   :root{
+    color-scheme:light;
     --bg:#F5F7FA; --card:#FFFFFF; --line:#E5E8EB; --text:#191F28; --text2:#4E5968; --text3:#8B95A1;
     --blue:#3182F6; --blue-soft:#E8F1FE; --green:#059669; --green-soft:#E6F7F1;
     --amber:#D97706; --amber-soft:#FDF3E3; --red:#E11D48; --red-soft:#FDECF0;
@@ -13,9 +14,11 @@
     --shadow:0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.06);
   }
   *{box-sizing:border-box}
+  /* 재렌더·오버스크롤 순간에 흰색이 비치지 않도록 html에도 배경을 깐다(캔버스 색). */
+  html{background:var(--bg)}
   html,body{margin:0;padding:0}
   body{
-    background:var(--bg); color:var(--text);
+    background:var(--bg); color:var(--text); overscroll-behavior-y:contain;
     font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
     font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
   }
@@ -1918,6 +1921,7 @@
   // ---------------------------------------------------------------- 섹션 바로가기(퀵점프)
   // 활성 탭의 section.card 마다 id·scroll-margin-top을 주고, 상단 고정 칩 바에서 바로 이동한다.
   let JUMP_TARGETS = [];
+  let jumpHTML = null;
   function jumpOffset() {
     const head = document.querySelector('header.top');
     const bar = document.getElementById('jumpBar');
@@ -1931,27 +1935,38 @@
     const head = document.querySelector('header.top');
     document.documentElement.style.setProperty('--jumpTop', (head ? head.offsetHeight : 0) + 'px');
     const cards = Array.from(root.querySelectorAll('section.card'));
-    if (cards.length < 2) { bar.hidden = true; bar.innerHTML = ''; JUMP_TARGETS = []; return; }
+    if (cards.length < 2) { bar.hidden = true; bar.innerHTML = ''; JUMP_TARGETS = []; jumpHTML = null; return; }
     JUMP_TARGETS = cards.map((el, i) => {
-      if (!el.id) el.id = 'sec-' + state.tab + '-' + i;
+      // 섹션 id는 자리(순번) 기준으로 매번 맞춘다 — 섹션이 하나 늘거나 줄어도 중복 id가 생기지 않게.
+      const id = 'sec-' + state.tab + '-' + i;
+      if (el.id !== id) el.id = id;
       const h = el.querySelector('.card-h h2') || el.querySelector('h2');
       let label = h ? h.textContent.replace(/\s+/g, ' ').trim() : ('섹션 ' + (i + 1));
       label = label.split('—')[0].split('·')[0].trim() || ('섹션 ' + (i + 1));
       if (label.length > 18) label = label.slice(0, 17) + '…';
-      return { el, label, id: el.id };
+      return { el, label, id };
     });
     bar.hidden = false;
-    bar.innerHTML = '<div class="jumpbar-in">'
+    // 같은 칩 목록이면 다시 그리지 않는다 — 누를 때마다 칩 바를 새로 만들면
+    // 칩 바의 가로 스크롤이 처음으로 돌아가고 잠깐 빈 상태가 된다.
+    const html = '<div class="jumpbar-in">'
       + JUMP_TARGETS.map(t => `<button class="jumpchip" type="button" data-jump="${t.id}">${esc(t.label)}</button>`).join('')
       + '</div>';
     const off = jumpOffset();
-    JUMP_TARGETS.forEach(t => { t.el.style.scrollMarginTop = off + 'px'; });
-    bar.querySelectorAll('[data-jump]').forEach(b => {
-      b.onclick = () => {
-        const el = document.getElementById(b.getAttribute('data-jump'));
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
+    JUMP_TARGETS.forEach(t => {
+      const px = off + 'px';
+      if (t.el.style.scrollMarginTop !== px) t.el.style.scrollMarginTop = px;
     });
+    if (html !== jumpHTML) {
+      jumpHTML = html;
+      bar.innerHTML = html;
+      bar.querySelectorAll('[data-jump]').forEach(b => {
+        b.onclick = () => {
+          const el = document.getElementById(b.getAttribute('data-jump'));
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+    }
     syncJumpActive();
   }
   function syncJumpActive() {
@@ -1981,11 +1996,92 @@
   // 탭이 실제로 바뀔 때만 맨 위로 올린다. 같은 탭 안에서 비교 단지 칩·지역별/단지별 토글·
   // 시뮬레이터 입력처럼 필터 상태만 바꿔 다시 그릴 때는 스크롤이 튀지 않아야 하므로,
   // 누른 요소(opts.anchor 셀렉터)의 화면상 위치를 그대로 붙잡아 두고 다시 맞춘다.
+  // 2026-12-10: 예전에는 render()가 상호작용마다 #main.innerHTML을 통째로 갈아 끼웠다.
+  // 그러면 (1) 모바일 웹뷰에서 흰 화면이 한 번 깜빡이고 (2) 스크롤·포커스·열린 툴팁이
+  // 초기화되며 (3) 한 번 누를 때마다 탭 전체 노드(약 3,900개)가 파괴·재생성됐다.
+  // 이제는 직전 렌더에서 만든 섹션 HTML과 같은 섹션은 노드를 그대로 두고, 실제로
+  // 달라진 섹션만 그 자리에서 바꿔 끼운다(섹션 단위 패치). 값·문구·산식은 손대지 않았고
+  // 렌더 결과 HTML은 이전과 같다.
   let renderedTab = null;
+  let renderedSigs = [];   // 직전 렌더에서 만든 최상위 섹션의 HTML 문자열(런타임 변형과 무관한 비교용)
+
+  function tabHTML() {
+    if (state.tab === 'overview') return renderOverview();
+    if (state.tab === 'region') return renderRegion();
+    if (state.tab === 'complex') return renderComplexTab();
+    if (state.tab === 'sim') return renderSimulator();
+    return renderTrend();
+  }
+
+  // 생성한 HTML을 최상위 요소 단위로 쪼개 직전 렌더와 비교한다. 같은 섹션은 유지,
+  // 달라진 섹션만 교체하며, 모든 교체는 한 번의 동기 실행 안에서 끝나 화면이 비는
+  // 프레임이 생기지 않는다. 전체 교체(fullReplace)는 탭이 바뀔 때만 쓴다.
+  function patchMain(html, fullReplace) {
+    const root = document.getElementById('main');
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html;
+    const fresh = Array.from(tpl.content.children);
+    const freshSigs = fresh.map(el => el.outerHTML);
+    if (fullReplace || !renderedSigs.length) {
+      root.replaceChildren.apply(root, fresh);
+      renderedSigs = freshSigs;
+      return;
+    }
+    const oldNodes = Array.from(root.children);
+    let oi = 0;
+    for (let i = 0; i < fresh.length; i++) {
+      if (oi < oldNodes.length && renderedSigs[oi] === freshSigs[i]) { oi++; continue; }
+      let hit = -1;
+      for (let j = oi + 1; j < oldNodes.length; j++) {
+        if (renderedSigs[j] === freshSigs[i]) { hit = j; break; }
+      }
+      if (hit >= 0) {
+        for (let k = oi; k < hit; k++) oldNodes[k].remove();
+        oi = hit + 1;
+      } else if (oi < oldNodes.length) {
+        root.insertBefore(fresh[i], oldNodes[oi]);
+      } else {
+        root.appendChild(fresh[i]);
+      }
+    }
+    for (let k = oi; k < oldNodes.length; k++) oldNodes[k].remove();
+    renderedSigs = freshSigs;
+  }
+
+  // 교체된 섹션 안에 포커스가 있었으면 같은 컨트롤로 포커스를 되돌린다(입력칸 한정).
+  // select는 되돌리지 않는다 — 모바일에서 선택창이 다시 열릴 수 있다.
+  function activeKey() {
+    const el = document.activeElement;
+    const root = document.getElementById('main');
+    if (!el || el === document.body || !root || !root.contains(el)) return null;
+    if (el.id) return { el, sel: '#' + el.id };
+    const sim = el.getAttribute && el.getAttribute('data-sim');
+    if (sim) return { el, sel: `[data-sim="${sim}"]` };
+    const reg = el.getAttribute && el.getAttribute('data-region');
+    if (reg) return { el, sel: `[data-region="${reg}"]` };
+    const pk = el.getAttribute && el.getAttribute('data-pick');
+    if (pk) return { el, sel: `[data-pick="${pk}"]` };
+    return { el, sel: null };
+  }
+  function restoreFocus(prev) {
+    if (!prev || !prev.sel || prev.el.isConnected) return;
+    const tag = (prev.el.tagName || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'button') return;
+    const next = document.querySelector(prev.sel);
+    if (next && typeof next.focus === 'function') {
+      next.focus({ preventScroll: true });
+      if (tag === 'input' && typeof prev.el.selectionStart === 'number') {
+        const p = prev.el.selectionStart;
+        try { next.setSelectionRange(p, p); } catch (e) { /* number 입력은 선택 범위가 없다 */ }
+      }
+    }
+  }
+
   function render(opts) {
     const o = opts || {};
     const prevTab = renderedTab;
     const scrollY = window.scrollY;
+    const active = activeKey();
     const anchorSel = o.anchor || null;
     let anchorTop = null;
     if (anchorSel) {
@@ -1993,17 +2089,13 @@
       if (a) anchorTop = a.getBoundingClientRect().top;
     }
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
-    const root = document.getElementById('main');
-    if (state.tab === 'overview') root.innerHTML = renderOverview();
-    else if (state.tab === 'region') root.innerHTML = renderRegion();
-    else if (state.tab === 'complex') root.innerHTML = renderComplexTab();
-    else if (state.tab === 'sim') root.innerHTML = renderSimulator();
-    else root.innerHTML = renderTrend();
+    const tabChanged = prevTab != null && prevTab !== state.tab;
+    patchMain(tabHTML(), tabChanged || prevTab == null);
     bind();
+    restoreFocus(active);
     const sub = document.getElementById('complexCountSub');
     if (sub && ANAL) sub.textContent = ANAL.complexes.length + '개 단지';
     buildJumpBar();
-    const tabChanged = prevTab != null && prevTab !== state.tab;
     renderedTab = state.tab;
     if (tabChanged || o.top === true) { window.scrollTo({ top: 0, behavior: 'auto' }); return; }
     if (anchorTop != null && anchorSel) {
