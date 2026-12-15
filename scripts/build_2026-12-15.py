@@ -201,12 +201,15 @@ for c in data["complexes"]:
             j11["depositsMan"] = list(nov_j)
             j11["medianDepositMan"] = median(nov_j)
 
-        # Update 2026-11/12 in trades2021
+        # Update 2026-11 in trades2021 and sort descending by date
         for x in deals:
-            if x["d"].startswith("2026-11") or x["d"].startswith("2026-12"):
+            if x["d"].startswith("2026-11"):
                 st.setdefault("trades2021", [])
                 if not any(y.get("d") == x["d"] and y.get("p") == x["p"] for y in st["trades2021"]):
                     st["trades2021"].append({"d": x["d"], "f": x["f"], "p": x["p"], "g": None})
+        if st.get("trades2021"):
+            st["trades2021"] = [y for y in st["trades2021"] if not str(y.get("d", "")).startswith("2026-12")]
+            st["trades2021"].sort(key=lambda y: (y.get("d", ""), y.get("p", 0)), reverse=False)
         if st.get("trades2021") and st.get("trades2021Meta"):
             st["trades2021Meta"]["count"] = len(st["trades2021"])
             latest = max(x["d"] for x in st["trades2021"])
