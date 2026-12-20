@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T18:05:00+09:00",
+  "updatedAt": "2026-12-20T18:05:00+09:00",
   "source": "네이버페이 부동산 단지 페이지(new.land.naver.com/complexes/{complexNo}) 시세/실거래가·단지정보 탭. 시세는 한국부동산원(래미안에스티움 최소평형만 KB부동산), 실거래가는 국토교통부 2026.11 기준. 매물 수·호가는 단지정보 탭 면적별 정보(호가 기준). 금액 단위 만원.",
   "noteSmallest": "smallestType은 해당 단지의 가장 작은 공급면적 평형. 전용 55㎡ 미만 평형이 최소인 단지(신길센트럴자이 52.95㎡, 힐스테이트클래시안 42.68㎡, 래미안에스티움 39.85㎡)는 전용 59㎡대 값을 type59에 함께 저장.",
   "complexes": [
@@ -21803,15 +21803,14 @@
         "totalDeal": 102,
         "totalJeonse": 10,
         "totalWolse": 3,
-        "smallestDeal": 11,
+        "smallestDeal": 10,
         "smallestJeonse": 13,
         "minAskMan": 138000,
-        "medianAskMan": 142000,
+        "medianAskMan": 142500,
         "maxAskMan": 150000,
         "minJeonseAskMan": 70000,
         "asks": [
           138000,
-          139000,
           139000,
           140000,
           140000,
@@ -21825,7 +21824,6 @@
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "askPricesMan": [
           138000,
-          139000,
           139000,
           140000,
           140000,
@@ -64372,8 +64370,8 @@
         "jeonseNote": null,
         "jeonseAsks": [
           62000,
-          62000,
           66000,
+          68000,
           68000,
           68000
         ],
@@ -93218,7 +93216,7 @@
         "totalDeal": 36,
         "totalJeonse": 1,
         "totalWolse": 3,
-        "smallestDeal": 15,
+        "smallestDeal": 14,
         "smallestJeonse": 0,
         "minAskMan": 119000,
         "medianAskMan": 123000,
@@ -93238,7 +93236,6 @@
           125000,
           125000,
           125000,
-          125000,
           126000
         ],
         "askPricesMan": [
@@ -93250,7 +93247,6 @@
           123000,
           123000,
           123000,
-          125000,
           125000,
           125000,
           125000,
@@ -96105,14 +96101,13 @@
         "totalDeal": 28,
         "totalJeonse": 0,
         "totalWolse": null,
-        "smallestDeal": 11,
+        "smallestDeal": 10,
         "smallestJeonse": 1,
-        "minAskMan": 105000,
+        "minAskMan": 108000,
         "medianAskMan": 110000,
         "maxAskMan": 120000,
         "minJeonseAskMan": 52000,
         "asks": [
-          105000,
           108000,
           109000,
           110000,
@@ -96125,7 +96120,6 @@
           120000
         ],
         "askPricesMan": [
-          105000,
           108000,
           109000,
           110000,
@@ -103630,10 +103624,10 @@
         "totalDeal": 20,
         "totalJeonse": 5,
         "totalWolse": 0,
-        "smallestDeal": 10,
+        "smallestDeal": 9,
         "smallestJeonse": 4,
         "minAskMan": 130000,
-        "medianAskMan": 132500,
+        "medianAskMan": 132000,
         "maxAskMan": 146000,
         "minJeonseAskMan": 59000,
         "asks": [
@@ -103643,7 +103637,6 @@
           132000,
           132000,
           133000,
-          141000,
           142000,
           142000,
           146000
@@ -103655,7 +103648,6 @@
           132000,
           132000,
           133000,
-          141000,
           142000,
           142000,
           146000
@@ -110028,14 +110020,211 @@
           "minJeonseAskMan": 59000
         }
       }
+    },
+    {
+      "date": "2026-12-20",
+      "complexes": {
+        "120522": {
+          "smallestDeal": 8,
+          "totalDeal": 40,
+          "minAskMan": 148000,
+          "minJeonseAskMan": 74000
+        },
+        "109434": {
+          "smallestDeal": 20,
+          "totalDeal": 76,
+          "minAskMan": 165000,
+          "minJeonseAskMan": 83000
+        },
+        "27576": {
+          "smallestDeal": 0,
+          "totalDeal": 7,
+          "minAskMan": null,
+          "minJeonseAskMan": 70000
+        },
+        "12473": {
+          "smallestDeal": 5,
+          "totalDeal": 21,
+          "minAskMan": 130000,
+          "minJeonseAskMan": null
+        },
+        "121788": {
+          "smallestDeal": 4,
+          "totalDeal": 19,
+          "minAskMan": 175000,
+          "minJeonseAskMan": 75000
+        },
+        "103305": {
+          "smallestDeal": 19,
+          "totalDeal": 41,
+          "minAskMan": 122000,
+          "minJeonseAskMan": 69000
+        },
+        "22555": {
+          "smallestDeal": 10,
+          "totalDeal": 102,
+          "minAskMan": 138000,
+          "minJeonseAskMan": 70000
+        },
+        "11337": {
+          "smallestDeal": 5,
+          "totalDeal": 28,
+          "minAskMan": 139000,
+          "minJeonseAskMan": 67000
+        },
+        "131485": {
+          "smallestDeal": 47,
+          "totalDeal": 64,
+          "minAskMan": 128000,
+          "minJeonseAskMan": 70000
+        },
+        "122487": {
+          "smallestDeal": 15,
+          "totalDeal": 27,
+          "minAskMan": 138000,
+          "minJeonseAskMan": 70000
+        },
+        "127424": {
+          "smallestDeal": 22,
+          "totalDeal": 33,
+          "minAskMan": 142000,
+          "minJeonseAskMan": 70000
+        },
+        "25901": {
+          "smallestDeal": 9,
+          "totalDeal": 24,
+          "minAskMan": 125000,
+          "minJeonseAskMan": 65000
+        },
+        "3457": {
+          "smallestDeal": 8,
+          "totalDeal": 59,
+          "minAskMan": 152000,
+          "minJeonseAskMan": null
+        },
+        "25937": {
+          "smallestDeal": 12,
+          "totalDeal": 84,
+          "minAskMan": 110000,
+          "minJeonseAskMan": null
+        },
+        "25784": {
+          "smallestDeal": 7,
+          "totalDeal": 30,
+          "minAskMan": 123000,
+          "minJeonseAskMan": null
+        },
+        "107579": {
+          "smallestDeal": 9,
+          "totalDeal": 49,
+          "minAskMan": 128000,
+          "minJeonseAskMan": null
+        },
+        "136043": {
+          "smallestDeal": 13,
+          "totalDeal": 41,
+          "minAskMan": 133000,
+          "minJeonseAskMan": 62000
+        },
+        "134528": {
+          "smallestDeal": 26,
+          "totalDeal": 77,
+          "minAskMan": 120000,
+          "minJeonseAskMan": 60000
+        },
+        "118025": {
+          "smallestDeal": 9,
+          "totalDeal": 29,
+          "minAskMan": 125000,
+          "minJeonseAskMan": 60000
+        },
+        "101160": {
+          "smallestDeal": 11,
+          "totalDeal": 51,
+          "minAskMan": 138500,
+          "minJeonseAskMan": 60000
+        },
+        "134321": {
+          "smallestDeal": 10,
+          "totalDeal": 51,
+          "minAskMan": 165000,
+          "minJeonseAskMan": 70000
+        },
+        "108064": {
+          "smallestDeal": 10,
+          "totalDeal": 103,
+          "minAskMan": 145000,
+          "minJeonseAskMan": 70000
+        },
+        "174562": {
+          "smallestDeal": 0,
+          "totalDeal": 0,
+          "minAskMan": null,
+          "minJeonseAskMan": null
+        },
+        "184737": {
+          "smallestDeal": 0,
+          "totalDeal": 0,
+          "minAskMan": null,
+          "minJeonseAskMan": null
+        },
+        "157123": {
+          "smallestDeal": 8,
+          "totalDeal": 14,
+          "minAskMan": 150000,
+          "minJeonseAskMan": 68000
+        },
+        "163360": {
+          "smallestDeal": 0,
+          "totalDeal": 0,
+          "minAskMan": null,
+          "minJeonseAskMan": null
+        },
+        "112482": {
+          "smallestDeal": 15,
+          "totalDeal": 24,
+          "minAskMan": 133000,
+          "minJeonseAskMan": 60000
+        },
+        "8199": {
+          "smallestDeal": 14,
+          "totalDeal": 36,
+          "minAskMan": 119000,
+          "minJeonseAskMan": null
+        },
+        "3275": {
+          "smallestDeal": 10,
+          "totalDeal": 28,
+          "minAskMan": 108000,
+          "minJeonseAskMan": 52000
+        },
+        "2985": {
+          "smallestDeal": 0,
+          "totalDeal": 0,
+          "minAskMan": null,
+          "minJeonseAskMan": null
+        },
+        "3801": {
+          "smallestDeal": 14,
+          "totalDeal": 29,
+          "minAskMan": 140000,
+          "minJeonseAskMan": null
+        },
+        "11116": {
+          "smallestDeal": 9,
+          "totalDeal": 20,
+          "minAskMan": 130000,
+          "minJeonseAskMan": 59000
+        }
+      }
     }
   ],
   "meta": {
     "schemaVersion": "3.0",
     "calculationVersion": "2.1.0",
-    "dataVersion": "2026-12-19.1",
-    "fetchedAt": "2026-12-19T18:05:00+09:00",
-    "lastSuccessAt": "2026-12-19T18:05:00+09:00",
+    "dataVersion": "2026-12-20.1",
+    "fetchedAt": "2026-12-20T18:05:00+09:00",
+    "lastSuccessAt": "2026-12-20T18:05:00+09:00",
     "referenceMonth": "2026-11",
     "timezone": "Asia/Seoul",
     "currencyUnit": "만원",
@@ -110074,7 +110263,8 @@
       "2026-12-16 수집: 32개 단지번호 전 타입 조회 및 59㎡ 밴드 51개 평형 타입 × 매매·전세 실거래(2026-11-01~12-16) 재조회. 최저 매매 호가 변동: 122487 철산센트럴푸르지오 137,000→138,000(+1,000). 전세 매물 85→90건. 12월 매매 철산푸르지오하늘채(12-03 24층 123,000) 및 12월 전세 3건 추가 반영.",
       "2026-12-17 수집·정합성 복구(2026-12-17.2): 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 A1 실거래(2026-11-01~12-17) 조회. 최저 매매 호가 103305 강서힐스테이트 127,000→122,000, 112482 휘경SK뷰 135,000→133,000. 전세 최저 11337 우장산 힐스테이트 70,000→67,000, 107579 평촌더샵센트럴시티 65,000→0건. 타임스탬프·runLog·history·macro 12-17 공표치를 12-17 기준으로 보정.",
       "2026-12-18 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-18) 조회. 최저 매매 호가 하락 131485 우장산숲아이파크 132,000→128,000(102동 저/14층 남동향, 12-18 최초게재), 101160 DMC래미안e편한세상 139,000→138,500(407동 고/10층 남서향, 즉시입주, 12-18 최초게재), 상승 107579 평촌더샵센트럴시티 127,000→128,000(최저 매물 소진, 108동 고/29층 남동향 신규 128,000). 전세 최저 하락 11116 경남아너스빌 62,000→59,000(105동 21/21층 남동향 신규 2건).",
-      "2026-12-19 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-19) 조회. 최저 매매·전세 호가 변동 없음. 매매 매물 120522 7→8·27576 1→0(품귀)·103305 18→19·122487 14→15·108064 11→10·8199 16→15, 전세 127424 2→3·118025 4→3, 월세 134528 3→4. 12월 전세 신규 5건(120522 12-12 4층 6.4억, 163360 12-12 9층 4.725억·12-18 7층 6.4억·12-18 10층 5.775억·12-18 20층 5.25억), 11월 지연신고 1건(163360 전세 11-28 15층 5.1억 → 11월 15→16)."
+      "2026-12-19 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-19) 조회. 최저 매매·전세 호가 변동 없음. 매매 매물 120522 7→8·27576 1→0(품귀)·103305 18→19·122487 14→15·108064 11→10·8199 16→15, 전세 127424 2→3·118025 4→3, 월세 134528 3→4. 12월 전세 신규 5건(120522 12-12 4층 6.4억, 163360 12-12 9층 4.725억·12-18 7층 6.4억·12-18 10층 5.775억·12-18 20층 5.25억), 11월 지연신고 1건(163360 전세 11-28 15층 5.1억 → 11월 15→16).",
+      "2026-12-20 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-20) 조회. 최저 매매 호가 상승 1곳(3275 쌍용 105,000→108,000 · 최저 매물 2662745116 소진), 하락 0곳·전세 최저 변동 0곳·기존 매물 인하 0건. 매매 매물 수 변동 4개 단지번호 합계 -4건(353→349): 22555 우장산 아이파크 e-편한세상 11→10(139,000 매물 2662704068 소진), 8199 이문e-편한세상 15→14(125,000·123,000 소진 후 123,000 신규 1건), 3275 쌍용 11→10(최저 105,000 매물 2662745116 소진 → 최저 호가 105,000→108,000, 새 최저는 12-19 최초게재 110동 13/25층 남서향 2669169683 108,000), 11116 경남아너스빌 10→9(141,000 매물 2662805108 소진). 전세·월세 매물 수 변동 없음. 12월 신규 실거래 0건·11월 정정 0건."
     ],
     "sources": [
       {
@@ -110423,13 +110613,20 @@
         "status": "success",
         "records": 198,
         "note": "32개 단지번호 매매(A1)·전세(B1)·월세(B2) 매물·호가와 59㎡ 밴드 65개 평형 타입 × 매매·전세 실거래(2026-11-01~12-19 창) 조회. 최저 호가 변동 없음. 12월 매매 실거래 3건 유지, 12월 전세 신규 5건, 11월 전세 1건 추가(래미안라그란데 11-28 15층 5.1억)."
+      },
+      {
+        "runAt": "2026-12-20T18:05:00+09:00",
+        "source": "naver-land",
+        "status": "success",
+        "records": 198,
+        "note": "32개 단지번호 매매(A1)·전세(B1)·월세(B2) 매물·호가와 59㎡ 밴드 65개 평형 타입 × 매매·전세 실거래(2026-11-01~12-20 창) 조회. 12월 매매 실거래 3건·12월 전세 74건 유지(신규 0건), 11월 실거래 정정 없음. 매매 매물 수 4개 단지번호 -4건(353→349), 최저 매매 호가 상승 1곳(3275 쌍용 105,000→108,000)."
       }
     ],
     "validation": {
       "script": "scripts/validate_data.mjs",
       "unitTests": "tests/test_indicators.mjs",
       "status": "pass",
-      "checkedAt": "2026-12-19T18:05:00+09:00",
+      "checkedAt": "2026-12-20T18:05:00+09:00",
       "note": "데이터 검증(scripts/validate_data.mjs)과 단위 테스트(tests/test_indicators.mjs)를 통과해야 배포합니다."
     },
     "refreshPolicy": {
@@ -110457,9 +110654,9 @@
     },
     "jeonseRebuiltAt": "2026-12-07T19:05:00+09:00",
     "jeonseRebuildNote": "전세 월별집계를 2021-01~2026-12-07 원자료(핀.랜드 B1, 평형군별)에서 전면 재집계. 18:10 시황의 매매·매물·호가·거시지표는 그대로. 2026-12 계약분은 35개월 스키마(2024-01~2026-11) 밖이라 jeonseTrades에 넣지 않고 보고서에만 기록.",
-    "generatedAt": "2026-12-19T18:05:00+09:00",
-    "asOf": "2026-12-19",
-    "updatedAt": "2026-12-19T18:05:00+09:00"
+    "generatedAt": "2026-12-20T18:05:00+09:00",
+    "asOf": "2026-12-20",
+    "updatedAt": "2026-12-20T18:05:00+09:00"
   },
   "noteAggregation": "기준 평형대(가장 작은 전용면적대)에 속하는 유사 타입을 모두 합산했다. 예: 철산센트럴푸르지오 81A(59.98㎡)+81B(59.99㎡). monthlyTrades는 2024-01~2026-11 35개월 실거래(계약해제 제외) 합산이며, householdsOfType·매물 수·호가도 같은 타입 합산 기준이다.",
   "baseRatePath": [
