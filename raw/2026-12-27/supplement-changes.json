@@ -1,0 +1,204 @@
+{
+ "appliedAt": "2026-12-27T19:35:00+09:00",
+ "dataVersion": "2026-12-27.2",
+ "changes": [
+  {
+   "no": "127424",
+   "name": "철산역 롯데캐슬&SK뷰 클래스티지",
+   "before": {
+    "smallestDeal": 22,
+    "minAskMan": 142000,
+    "medianAskMan": 147000,
+    "maxAskMan": 155000,
+    "smallestJeonse": 2,
+    "minJeonseAskMan": 70000,
+    "wolseCount": 3,
+    "totalDeal": 33,
+    "totalJeonse": 3,
+    "totalWolse": 5
+   },
+   "after": {
+    "smallestDeal": 28,
+    "minAskMan": 130000,
+    "medianAskMan": 147500,
+    "maxAskMan": 155000,
+    "smallestJeonse": 2,
+    "minJeonseAskMan": 70000,
+    "wolseCount": 3,
+    "totalDeal": 43,
+    "totalJeonse": 3,
+    "totalWolse": 5
+   },
+   "added": {
+    "A1": 6,
+    "B1": 0,
+    "B2": 0
+   }
+  },
+  {
+   "no": "108064",
+   "name": "DMC파크뷰자이",
+   "before": {
+    "smallestDeal": 13,
+    "minAskMan": 145000,
+    "medianAskMan": 150000,
+    "maxAskMan": 166000,
+    "smallestJeonse": 5,
+    "minJeonseAskMan": 70000,
+    "wolseCount": 8,
+    "totalDeal": 103,
+    "totalJeonse": 31,
+    "totalWolse": 30
+   },
+   "after": {
+    "smallestDeal": 25,
+    "minAskMan": 142000,
+    "medianAskMan": 150000,
+    "maxAskMan": 166000,
+    "smallestJeonse": 7,
+    "minJeonseAskMan": 70000,
+    "wolseCount": 8,
+    "totalDeal": 154,
+    "totalJeonse": 34,
+    "totalWolse": 25
+   },
+   "added": {
+    "A1": 12,
+    "B1": 2,
+    "B2": 0
+   }
+  },
+  {
+   "no": "174562",
+   "name": "이문아이파크자이(3-1BL)",
+   "before": {
+    "smallestDeal": 0,
+    "minAskMan": null,
+    "medianAskMan": null,
+    "maxAskMan": null,
+    "smallestJeonse": 0,
+    "minJeonseAskMan": null,
+    "wolseCount": 0,
+    "totalDeal": 0,
+    "totalJeonse": 0,
+    "totalWolse": 0
+   },
+   "after": {
+    "smallestDeal": 0,
+    "minAskMan": null,
+    "medianAskMan": null,
+    "maxAskMan": null,
+    "smallestJeonse": 7,
+    "minJeonseAskMan": 73000,
+    "wolseCount": 4,
+    "totalDeal": 10,
+    "totalJeonse": 25,
+    "totalWolse": 15
+   },
+   "added": {
+    "A1": 0,
+    "B1": 7,
+    "B2": 4
+   }
+  },
+  {
+   "no": "184737",
+   "name": "이문아이파크자이(3-2BL)",
+   "before": {
+    "smallestDeal": 0,
+    "minAskMan": null,
+    "medianAskMan": null,
+    "maxAskMan": null,
+    "smallestJeonse": 0,
+    "minJeonseAskMan": null,
+    "wolseCount": 0,
+    "totalDeal": 0,
+    "totalJeonse": 0,
+    "totalWolse": 0
+   },
+   "after": {
+    "smallestDeal": 4,
+    "minAskMan": 130000,
+    "medianAskMan": 144000,
+    "maxAskMan": 150000,
+    "smallestJeonse": 3,
+    "minJeonseAskMan": 68000,
+    "wolseCount": 0,
+    "totalDeal": 11,
+    "totalJeonse": 8,
+    "totalWolse": 2
+   },
+   "added": {
+    "A1": 4,
+    "B1": 3,
+    "B2": 0
+   }
+  },
+  {
+   "no": "163360",
+   "name": "래미안라그란데",
+   "before": {
+    "smallestDeal": 0,
+    "minAskMan": null,
+    "medianAskMan": null,
+    "maxAskMan": null,
+    "smallestJeonse": 0,
+    "minJeonseAskMan": null,
+    "wolseCount": null,
+    "totalDeal": 0,
+    "totalJeonse": 0,
+    "totalWolse": 54
+   },
+   "after": {
+    "smallestDeal": 56,
+    "minAskMan": 144500,
+    "medianAskMan": 155000,
+    "maxAskMan": 174000,
+    "smallestJeonse": 10,
+    "minJeonseAskMan": 65000,
+    "wolseCount": 11,
+    "totalDeal": 149,
+    "totalJeonse": 40,
+    "totalWolse": 52
+   },
+   "added": {
+    "A1": 56,
+    "B1": 10,
+    "B2": 11
+   }
+  },
+  {
+   "no": "2985",
+   "name": "동부센트레빌",
+   "before": {
+    "smallestDeal": 0,
+    "minAskMan": null,
+    "medianAskMan": null,
+    "maxAskMan": null,
+    "smallestJeonse": 0,
+    "minJeonseAskMan": null,
+    "wolseCount": 0,
+    "totalDeal": 0,
+    "totalJeonse": 1,
+    "totalWolse": 2
+   },
+   "after": {
+    "smallestDeal": 0,
+    "minAskMan": null,
+    "medianAskMan": null,
+    "maxAskMan": null,
+    "smallestJeonse": 0,
+    "minJeonseAskMan": null,
+    "wolseCount": 0,
+    "totalDeal": 12,
+    "totalJeonse": 0,
+    "totalWolse": 2
+   },
+   "added": {
+    "A1": 0,
+    "B1": 0,
+    "B2": 0
+   }
+  }
+ ]
+}

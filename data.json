@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:05:00+09:00",
+  "updatedAt": "2026-12-27T19:35:00+09:00",
   "source": "네이버페이 부동산 단지 페이지(new.land.naver.com/complexes/{complexNo}) 시세/실거래가·단지정보 탭. 시세는 한국부동산원(래미안에스티움 최소평형만 KB부동산), 실거래가는 국토교통부 2026.11 기준. 매물 수·호가는 단지정보 탭 면적별 정보(호가 기준). 금액 단위 만원.",
   "noteSmallest": "smallestType은 해당 단지의 가장 작은 공급면적 평형. 전용 55㎡ 미만 평형이 최소인 단지(신길센트럴자이 52.95㎡, 힐스테이트클래시안 42.68㎡, 래미안에스티움 39.85㎡)는 전용 59㎡대 값을 type59에 함께 저장.",
   "complexes": [
@@ -40204,16 +40204,17 @@
         ]
       },
       "listings": {
-        "totalDeal": 33,
+        "totalDeal": 43,
         "totalJeonse": 3,
         "totalWolse": 5,
-        "smallestDeal": 22,
+        "smallestDeal": 28,
         "smallestJeonse": 2,
-        "minAskMan": 142000,
-        "medianAskMan": 147000,
+        "minAskMan": 130000,
+        "medianAskMan": 147500,
         "maxAskMan": 155000,
         "minJeonseAskMan": 70000,
         "asks": [
+          130000,
           142000,
           142000,
           142000,
@@ -40226,19 +40227,25 @@
           147000,
           147000,
           147000,
+          147000,
           148000,
           148000,
           148000,
+          148000,
+          148000,
           149000,
           149000,
           149000,
           149000,
+          149000,
+          150000,
           150000,
           151000,
           155000
         ],
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "askPricesMan": [
+          130000,
           142000,
           142000,
           142000,
@@ -40251,13 +40258,18 @@
           147000,
           147000,
           147000,
+          147000,
           148000,
           148000,
           148000,
+          148000,
+          148000,
           149000,
           149000,
           149000,
           149000,
+          149000,
+          150000,
           150000,
           151000,
           155000
@@ -40266,7 +40278,89 @@
         "jeonseAsks": [
           70000,
           73000
-        ]
+        ],
+        "supplement": {
+          "date": "2026-12-27",
+          "dataVersion": "2026-12-27.2",
+          "source": "fin.land.naver.com 단지 매물 탭(면적 필터) 실제 매물 페이지",
+          "unit": "네이버 부동산 UI 중복 묶음의 대표 매물 1건(articleNumber=content_id) — asking-price API와 같은 기사 단위",
+          "missingBand": "59.98B (83B㎡, pyeongTypeNumber=2)",
+          "articleCount": 6,
+          "articles": [
+            {
+              "articleNo": "2670388777",
+              "trade": "A1",
+              "type": "83B",
+              "exclusiveM2": 59.98,
+              "dong": "109",
+              "floor": "20/27",
+              "dir": "남서향",
+              "realtors": 17,
+              "priceMan": 149000,
+              "priceText": "매매 14억 9,000"
+            },
+            {
+              "articleNo": "2670404319",
+              "trade": "A1",
+              "type": "83B",
+              "exclusiveM2": 59.98,
+              "dong": "110",
+              "floor": "16/36",
+              "dir": "남서향",
+              "realtors": 23,
+              "priceMan": 130000,
+              "priceText": "매매 13억 (그룹 범위 13억~14억5,000, 중개사 23곳; 대표 기사 리더스 공인중개사사무소 13억, 최초게재 2026-12-26)"
+            },
+            {
+              "articleNo": "2670197699",
+              "trade": "A1",
+              "type": "83B",
+              "exclusiveM2": 59.98,
+              "dong": "101",
+              "floor": "고/30",
+              "dir": "남동향",
+              "realtors": 8,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2669563348",
+              "trade": "A1",
+              "type": "83B",
+              "exclusiveM2": 59.98,
+              "dong": "110",
+              "floor": "고/36",
+              "dir": "남동향",
+              "realtors": 2,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000"
+            },
+            {
+              "articleNo": "2664883184",
+              "trade": "A1",
+              "type": "83B",
+              "exclusiveM2": 59.98,
+              "dong": "112",
+              "floor": "27/30",
+              "dir": "남동향",
+              "realtors": 3,
+              "priceMan": 147000,
+              "priceText": "매매 14억 7,000"
+            },
+            {
+              "articleNo": "2664427882",
+              "trade": "A1",
+              "type": "83B",
+              "exclusiveM2": 59.98,
+              "dong": "109",
+              "floor": "고/27",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000"
+            }
+          ]
+        }
       },
       "valuation": {
         "rebLowMan": 130000,
@@ -41247,7 +41341,7 @@
       ],
       "locationAttributes": null,
       "canonicalId": "naver:127424",
-      "note": "82A 매물 매매59/전세4/월세3, 호가 매매 14억2,000~15억5,000, 전세 7억2,000~7억3,000(전세가율 46~51%). 2026.05 12억7,000(1층) 저가 1건 포함. 5년 최고 14억9,500(2026.09·11).",
+      "note": "82A 매물 매매59/전세4/월세3, 호가 매매 14억2,000~15억5,000, 전세 7억2,000~7억3,000(전세가율 46~51%). 2026.05 12억7,000(1층) 저가 1건 포함. 5년 최고 14억9,500(2026.09·11). 2026-12-27 실제 매물 페이지 보완: 59.98B(83B) 매매 6건 복구(최저 110동 16/36층 남서향 13억 2670404319·중개사 23곳 묶음, 109동 20/27층 14억9,000 2670388777 등) → 59.98A+B 합산 매매 28건·최저 13억·중위 14억7,500·최고 15억5,000, 전세 2건(최저 7억), 월세 3건. 단지 전체 매매 43·전세 3·월세 5건.",
       "jeonseSummary": {
         "monthly": [
           {
@@ -78571,17 +78665,23 @@
         "jeonseOutliers": []
       },
       "listings": {
-        "totalDeal": 103,
-        "totalJeonse": 31,
-        "totalWolse": 30,
-        "smallestDeal": 13,
-        "smallestJeonse": 5,
-        "minAskMan": 145000,
+        "totalDeal": 154,
+        "totalJeonse": 34,
+        "totalWolse": 25,
+        "smallestDeal": 25,
+        "smallestJeonse": 7,
+        "minAskMan": 142000,
         "medianAskMan": 150000,
         "maxAskMan": 166000,
         "minJeonseAskMan": 70000,
         "asks": [
+          142000,
+          142000,
           145000,
+          145000,
+          145000,
+          145000,
+          148000,
           148000,
           148000,
           148000,
@@ -78589,6 +78689,12 @@
           150000,
           150000,
           150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          155000,
+          155000,
           157000,
           159000,
           160000,
@@ -78596,7 +78702,13 @@
           166000
         ],
         "askPricesMan": [
+          142000,
+          142000,
           145000,
+          145000,
+          145000,
+          145000,
+          148000,
           148000,
           148000,
           148000,
@@ -78604,6 +78716,12 @@
           150000,
           150000,
           150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          155000,
+          155000,
           157000,
           159000,
           160000,
@@ -78618,9 +78736,189 @@
           70000,
           70000,
           70000,
-          70000
+          70000,
+          70000,
+          73000
         ],
-        "wolseNote": "2026-12-07 값 유지(12-08 월세 재조회 생략)"
+        "wolseNote": "2026-12-27 실제 매물 페이지 확인: 미수집 4타입 월세 0건(기존 3타입 8건 유지)",
+        "supplement": {
+          "date": "2026-12-27",
+          "dataVersion": "2026-12-27.2",
+          "source": "fin.land.naver.com 단지 매물 탭(면적 필터) 실제 매물 페이지",
+          "unit": "네이버 부동산 UI 중복 묶음의 대표 매물 1건(articleNumber=content_id) — asking-price API와 같은 기사 단위",
+          "missingBand": "59㎡대 4개 타입 중 미수집: 83A-2(pyn 15, 83.6/59.98), 83A-5(pyn 18, 83.76/59.98), 82A-6(pyn 26, 82.8/59.99), 84A-7(pyn 27, 84.27/59.98) → 실제 매물은 83A-2·83A-5에만 있었고 82A-6·84A-7은 0건",
+          "articleCount": 14,
+          "articles": [
+            {
+              "articleNo": "2670404456",
+              "trade": "A1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "206",
+              "floor": "고/17",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000"
+            },
+            {
+              "articleNo": "2670366531",
+              "trade": "A1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "208",
+              "floor": "중/17",
+              "dir": "남서향",
+              "realtors": 3,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000"
+            },
+            {
+              "articleNo": "2670194575",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "중/10",
+              "dir": "남동향",
+              "realtors": 6,
+              "priceMan": 145000,
+              "priceText": "매매 14억 5,000"
+            },
+            {
+              "articleNo": "2669813036",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "중/10",
+              "dir": "남동향",
+              "realtors": 7,
+              "priceMan": 142000,
+              "priceText": "매매 14억 2,000 (그룹 범위 14억2,000~14억4,000, 중개사 7곳; 대표 기사 14억 2,000)"
+            },
+            {
+              "articleNo": "2669706938",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "고/10",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 145000,
+              "priceText": "매매 14억 5,000"
+            },
+            {
+              "articleNo": "2669382317",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "고/10",
+              "dir": "남서향",
+              "realtors": 5,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2669375045",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "고/10",
+              "dir": "남서향",
+              "realtors": 8,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2668691221",
+              "trade": "A1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "208",
+              "floor": "중/17",
+              "dir": "남서향",
+              "realtors": 3,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000 (그룹 범위 15억~15억5,000, 중개사 3곳; 대표 기사 15억 5,000)"
+            },
+            {
+              "articleNo": "2668684348",
+              "trade": "A1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "207",
+              "floor": "중/17",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2667886227",
+              "trade": "A1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "206",
+              "floor": "고/17",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2669599788",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "중/10",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 145000,
+              "priceText": "매매 14억 5,000"
+            },
+            {
+              "articleNo": "2669472335",
+              "trade": "A1",
+              "type": "83A-5",
+              "exclusiveM2": 59.98,
+              "dong": "501",
+              "floor": "중/10",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 142000,
+              "priceText": "매매 14억 2,000"
+            },
+            {
+              "articleNo": "2668854455",
+              "trade": "B1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "208",
+              "floor": "저/17",
+              "dir": "남서향",
+              "realtors": 10,
+              "priceMan": 70000,
+              "priceText": "전세 7억 (그룹 범위 7억~7억3,000, 중개사 10곳; 대표 기사 7억, 하락내역 있음)"
+            },
+            {
+              "articleNo": "2665478207",
+              "trade": "B1",
+              "type": "83A-2",
+              "exclusiveM2": 59.98,
+              "dong": "208",
+              "floor": "저/17",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 73000,
+              "priceText": "전세 7억 3,000"
+            }
+          ]
+        }
       },
       "valuation": {
         "rebLowMan": null,
@@ -79364,7 +79662,7 @@
       ],
       "locationAttributes": null,
       "canonicalId": "naver:108064",
-      "note": "남가좌동 4300세대 2015년 준공(GS건설·SK건설·현대산업개발). 전용 59㎡ 밴드는 82A-3 + 82A-6 + 83A-2 + 83A-5 + 84A-1 + 84A-4 + 84A-7 481세대 합산. 2026-12-07 Npay 59㎡ 매매 7건(149,000~151,000만원)·전세 0건. KB시세 142,333만원(2026-11-30).",
+      "note": "남가좌동 4300세대 2015년 준공(GS건설·SK건설·현대산업개발). 전용 59㎡ 밴드는 82A-3 + 82A-6 + 83A-2 + 83A-5 + 84A-1 + 84A-4 + 84A-7 481세대 합산. 2026-12-07 Npay 59㎡ 매매 7건(149,000~151,000만원)·전세 0건. KB시세 142,333만원(2026-11-30). 2026-12-27 실제 매물 페이지 보완: 미수집 4타입 중 83A-2 매매 5건·전세 2건, 83A-5 매매 7건 확인(82A-6·84A-7은 0건) → 59㎡ 밴드 합산 매매 25건·최저 14억2,000·중위 15억·최고 16억6,000, 전세 7건(최저 7억), 월세 8건. 단지 전체 매매 154·전세 34·월세 25건.",
       "jeonseSummary": {
         "monthly": [
           {
@@ -81082,22 +81380,172 @@
         "jeonseOutliers": []
       },
       "listings": {
-        "totalDeal": 0,
-        "totalJeonse": 0,
-        "totalWolse": 0,
+        "totalDeal": 10,
+        "totalJeonse": 25,
+        "totalWolse": 15,
         "smallestDeal": 0,
-        "smallestJeonse": 0,
+        "smallestJeonse": 7,
         "minAskMan": null,
         "medianAskMan": null,
         "maxAskMan": null,
-        "minJeonseAskMan": null,
+        "minJeonseAskMan": 73000,
         "asks": [],
         "askPricesMan": [],
-        "wolseCount": 0,
+        "wolseCount": 4,
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "jeonseNote": "전세 보증금이 4억6,410만원(임대주택 물량·동일 보증금 반복)과 6억~7억8,000만원(일반 전세) 두 갈래로 갈린다. 월별 중위가는 두 분포가 섞인 값이므로 일반 전세 수준은 상위 구간(6억~7.8억)으로 읽어야 한다.",
-        "jeonseAsks": [],
-        "wolseNote": "2026-12-07 값 유지(12-08 월세 재조회 생략)"
+        "jeonseAsks": [
+          73000,
+          73000,
+          75000,
+          75000,
+          75000,
+          75000,
+          78000
+        ],
+        "wolseNote": "2026-12-27 실제 매물 페이지 보완: 59㎡대 월세 4건 확인",
+        "supplement": {
+          "date": "2026-12-27",
+          "dataVersion": "2026-12-27.2",
+          "source": "fin.land.naver.com 단지 매물 탭(면적 필터) 실제 매물 페이지",
+          "unit": "네이버 부동산 UI 중복 묶음의 대표 매물 1건(articleNumber=content_id) — asking-price API와 같은 기사 단위",
+          "missingBand": "59㎡대 3개 타입: 82C(pyn 6, 82.15/59.96), 82A(pyn 7, 82.16/59.91), 83B(pyn 8, 83.32/59.95) — asking-price API 전체 {} 빈 응답",
+          "articleCount": 11,
+          "articles": [
+            {
+              "articleNo": "2670136603",
+              "trade": "B1",
+              "type": "82A",
+              "exclusiveM2": 59.91,
+              "dong": "102",
+              "floor": "중/41",
+              "dir": "남서향",
+              "realtors": 16,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000"
+            },
+            {
+              "articleNo": "2669484145",
+              "trade": "B1",
+              "type": "83B",
+              "exclusiveM2": 59.95,
+              "dong": "103",
+              "floor": "중/40",
+              "dir": "남서향",
+              "realtors": 12,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000"
+            },
+            {
+              "articleNo": "2667168833",
+              "trade": "B1",
+              "type": "82C",
+              "exclusiveM2": 59.96,
+              "dong": "205",
+              "floor": "중/29",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": 78000,
+              "priceText": "전세 7억 8,000"
+            },
+            {
+              "articleNo": "2665508304",
+              "trade": "B1",
+              "type": "83B",
+              "exclusiveM2": 59.95,
+              "dong": "105",
+              "floor": "저/38",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 73000,
+              "priceText": "전세 7억 3,000"
+            },
+            {
+              "articleNo": "2670476320",
+              "trade": "B1",
+              "type": "83B",
+              "exclusiveM2": 59.95,
+              "dong": "103",
+              "floor": "중/40",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000 (등록 2026-12-27)"
+            },
+            {
+              "articleNo": "2668831621",
+              "trade": "B1",
+              "type": "83B",
+              "exclusiveM2": 59.95,
+              "dong": "102",
+              "floor": "중/41",
+              "dir": "남동향",
+              "realtors": 2,
+              "priceMan": 73000,
+              "priceText": "전세 7억 3,000"
+            },
+            {
+              "articleNo": "2668484729",
+              "trade": "B1",
+              "type": "82A",
+              "exclusiveM2": 59.91,
+              "dong": "102",
+              "floor": "저/41",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000"
+            },
+            {
+              "articleNo": "2669767649",
+              "trade": "B2",
+              "type": "82A",
+              "exclusiveM2": 59.91,
+              "dong": "107",
+              "floor": "중/38",
+              "dir": "남동향",
+              "realtors": 7,
+              "priceMan": null,
+              "priceText": "월세 1억/300"
+            },
+            {
+              "articleNo": "2668322987",
+              "trade": "B2",
+              "type": "83B",
+              "exclusiveM2": 59.95,
+              "dong": "203",
+              "floor": "고/35",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": null,
+              "priceText": "월세 5,000/280"
+            },
+            {
+              "articleNo": "2670298228",
+              "trade": "B2",
+              "type": "82A",
+              "exclusiveM2": 59.91,
+              "dong": "107",
+              "floor": "중/38",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": null,
+              "priceText": "월세 1억/300"
+            },
+            {
+              "articleNo": "2668795545",
+              "trade": "B2",
+              "type": "83B",
+              "exclusiveM2": 59.95,
+              "dong": "203",
+              "floor": "고/35",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": null,
+              "priceText": "월세 5,000/280"
+            }
+          ]
+        }
       },
       "valuation": {
         "rebLowMan": null,
@@ -81666,7 +82114,7 @@
       ],
       "locationAttributes": null,
       "canonicalId": "naver:174562",
-      "note": "이문동 4169세대 2025년 준공(HDC현대산업개발·GS건설). 전용 59㎡ 밴드는 82C + 82A + 83B 1416세대 합산. 2026-12-07 Npay 59㎡ 매매 0건·전세 0건. KB시세 157,500만원(2026-11-30).매매·전세 매물 0건(2025-11-27 준공 직후). 호가 API 빈 응답. 전세 보증금이 4억6,410만원(임대주택 물량·동일 보증금 반복)과 6억~7억8,000만원(일반 전세) 두 갈래로 갈린다. 월별 중위가는 두 분포가 섞인 값이므로 일반 전세 수준은 상위 구간(6억~7.8억)으로 읽어야 한다.",
+      "note": "이문동 4169세대 2025년 준공(HDC현대산업개발·GS건설). 전용 59㎡ 밴드는 82C + 82A + 83B 1416세대 합산. 2026-12-07 Npay 59㎡ 매매 0건·전세 0건. KB시세 157,500만원(2026-11-30).매매·전세 매물 0건(2025-11-27 준공 직후). 호가 API 빈 응답. 전세 보증금이 4억6,410만원(임대주택 물량·동일 보증금 반복)과 6억~7억8,000만원(일반 전세) 두 갈래로 갈린다. 월별 중위가는 두 분포가 섞인 값이므로 일반 전세 수준은 상위 구간(6억~7.8억)으로 읽어야 한다. 2026-12-27 실제 매물 페이지 보완: 59㎡ 밴드 매매 0건(품귀 유지)·전세 7건(7억3,000~7억8,000)·월세 4건 확인(매매 10건은 모두 84.95~102.93㎡). 단지 전체 매매 10·전세 25·월세 15건.",
       "jeonseSummary": {
         "monthly": [
           {
@@ -82883,22 +83331,130 @@
         "jeonseOutliers": []
       },
       "listings": {
-        "totalDeal": 0,
-        "totalJeonse": 0,
-        "totalWolse": 0,
-        "smallestDeal": 0,
-        "smallestJeonse": 0,
-        "minAskMan": null,
-        "medianAskMan": null,
-        "maxAskMan": null,
-        "minJeonseAskMan": null,
-        "asks": [],
-        "askPricesMan": [],
+        "totalDeal": 11,
+        "totalJeonse": 8,
+        "totalWolse": 2,
+        "smallestDeal": 4,
+        "smallestJeonse": 3,
+        "minAskMan": 130000,
+        "medianAskMan": 144000,
+        "maxAskMan": 150000,
+        "minJeonseAskMan": 68000,
+        "asks": [
+          130000,
+          143000,
+          145000,
+          150000
+        ],
+        "askPricesMan": [
+          130000,
+          143000,
+          145000,
+          150000
+        ],
         "wolseCount": 0,
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "jeonseNote": "매물 0건. 2026-06 준공 152세대 소규모 블록, 실거래 0건.",
-        "jeonseAsks": [],
-        "wolseNote": "2026-12-07 값 유지(12-08 월세 재조회 생략)"
+        "jeonseAsks": [
+          68000,
+          68000,
+          75000
+        ],
+        "wolseNote": "2026-12-27 실제 매물 페이지 보완: 59㎡대 월세 0건 확인",
+        "supplement": {
+          "date": "2026-12-27",
+          "dataVersion": "2026-12-27.2",
+          "source": "fin.land.naver.com 단지 매물 탭(면적 필터) 실제 매물 페이지",
+          "unit": "네이버 부동산 UI 중복 묶음의 대표 매물 1건(articleNumber=content_id) — asking-price API와 같은 기사 단위",
+          "missingBand": "59㎡대 3개 타입: 78E(pyn 1, 78.5/59.67), 78D(pyn 2, 78.82/59.96), 80F(pyn 3, 80.1/59.95) — asking-price API {} 빈 응답",
+          "articleCount": 7,
+          "articles": [
+            {
+              "articleNo": "2670428504",
+              "trade": "B1",
+              "type": "78E",
+              "exclusiveM2": 59.67,
+              "dong": "301",
+              "floor": "1/4",
+              "dir": "남서향",
+              "realtors": 26,
+              "priceMan": 68000,
+              "priceText": "전세 6억 8,000 (그룹 범위 6억8,000~7억, 중개사 26곳; 대표 기사 6억 8,000)"
+            },
+            {
+              "articleNo": "2669965257",
+              "trade": "A1",
+              "type": "78E",
+              "exclusiveM2": 59.67,
+              "dong": "301",
+              "floor": "1/4",
+              "dir": "남서향",
+              "realtors": 11,
+              "priceMan": 130000,
+              "priceText": "매매 13억"
+            },
+            {
+              "articleNo": "2669163608",
+              "trade": "A1",
+              "type": "78E",
+              "exclusiveM2": 59.67,
+              "dong": "302",
+              "floor": "1/4",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 150000,
+              "priceText": "매매 15억 (그룹 범위 15억~16억, 중개사 2곳; 대표 기사 매매가 15억)"
+            },
+            {
+              "articleNo": "2670115208",
+              "trade": "B1",
+              "type": "80F",
+              "exclusiveM2": 59.95,
+              "dong": "302",
+              "floor": "고/4",
+              "dir": "남동향",
+              "realtors": 8,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000"
+            },
+            {
+              "articleNo": "2670228435",
+              "trade": "A1",
+              "type": "78E",
+              "exclusiveM2": 59.67,
+              "dong": "303",
+              "floor": "저/4",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 143000,
+              "priceText": "매매 14억 3,000"
+            },
+            {
+              "articleNo": "2669527273",
+              "trade": "A1",
+              "type": "78E",
+              "exclusiveM2": 59.67,
+              "dong": "301",
+              "floor": "고/4",
+              "dir": "남서향",
+              "realtors": 3,
+              "priceMan": 145000,
+              "priceText": "매매 14억 5,000"
+            },
+            {
+              "articleNo": "2667723772",
+              "trade": "B1",
+              "type": "78E",
+              "exclusiveM2": 59.67,
+              "dong": "301",
+              "floor": "저/4",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 68000,
+              "priceText": "전세 6억 8,000"
+            }
+          ]
+        }
       },
       "valuation": {
         "rebLowMan": null,
@@ -83387,7 +83943,7 @@
       ],
       "locationAttributes": null,
       "canonicalId": "naver:184737",
-      "note": "이문동 152세대 2026년 준공(HDC현대산업개발·GS건설). 전용 59㎡ 밴드는 78E + 78D + 80F 51세대 합산. 2026-12-07 Npay 59㎡ 매매 0건·전세 0건. KB시세 미제공.매물 0건. 2026-06 준공 152세대 소규모 블록, 실거래 0건.",
+      "note": "이문동 152세대 2026년 준공(HDC현대산업개발·GS건설). 전용 59㎡ 밴드는 78E + 78D + 80F 51세대 합산. 2026-12-07 Npay 59㎡ 매매 0건·전세 0건. KB시세 미제공.매물 0건. 2026-06 준공 152세대 소규모 블록, 실거래 0건. 2026-12-27 실제 매물 페이지 보완: 59㎡ 밴드 매매 4건(13억~15억, 최저 301동 1/4층 13억 2669965257)·전세 3건(6억8,000~7억5,000) 확인 → 매매 매물이 생겨 3상태 배지 품귀→적체. 단지 전체 매매 11·전세 8·월세 2건.",
       "jeonseSummary": {
         "monthly": [
           {
@@ -87039,22 +87595,1081 @@
         "jeonseOutliers": []
       },
       "listings": {
-        "totalDeal": 0,
-        "totalJeonse": 0,
-        "totalWolse": 54,
-        "smallestDeal": 0,
-        "smallestJeonse": 0,
-        "minAskMan": null,
-        "medianAskMan": null,
-        "maxAskMan": null,
-        "minJeonseAskMan": null,
-        "asks": [],
-        "askPricesMan": [],
-        "wolseCount": null,
+        "totalDeal": 149,
+        "totalJeonse": 40,
+        "totalWolse": 52,
+        "smallestDeal": 56,
+        "smallestJeonse": 10,
+        "minAskMan": 144500,
+        "medianAskMan": 155000,
+        "maxAskMan": 174000,
+        "minJeonseAskMan": 65000,
+        "asks": [
+          144500,
+          145000,
+          147000,
+          148000,
+          148000,
+          148000,
+          148000,
+          149000,
+          149000,
+          149000,
+          149500,
+          149500,
+          150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          152000,
+          153000,
+          153000,
+          154000,
+          154000,
+          155000,
+          155000,
+          155000,
+          155000,
+          155000,
+          155500,
+          156000,
+          156000,
+          158000,
+          158000,
+          158000,
+          158000,
+          158000,
+          159000,
+          159000,
+          159000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          162000,
+          163000,
+          165000,
+          165000,
+          165000,
+          165000,
+          165000,
+          170000,
+          170000,
+          174000
+        ],
+        "askPricesMan": [
+          144500,
+          145000,
+          147000,
+          148000,
+          148000,
+          148000,
+          148000,
+          149000,
+          149000,
+          149000,
+          149500,
+          149500,
+          150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          150000,
+          152000,
+          153000,
+          153000,
+          154000,
+          154000,
+          155000,
+          155000,
+          155000,
+          155000,
+          155000,
+          155500,
+          156000,
+          156000,
+          158000,
+          158000,
+          158000,
+          158000,
+          158000,
+          159000,
+          159000,
+          159000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          162000,
+          163000,
+          165000,
+          165000,
+          165000,
+          165000,
+          165000,
+          170000,
+          170000,
+          174000
+        ],
+        "wolseCount": 11,
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "jeonseNote": "전세 보증금이 5억원대와 7억원대 두 구간으로 갈린다(2026-11: 4.93억~5.75억 8건, 7.2억 2건). 임대주택·반전세 혼재로 보이며 월별 중위가는 두 분포가 섞인 값이다.",
-        "jeonseAsks": [],
-        "wolseNote": "2026-12-07 값 유지(12-08 월세 재조회 생략)"
+        "jeonseAsks": [
+          65000,
+          68000,
+          69000,
+          70000,
+          70000,
+          72000,
+          72000,
+          73000,
+          75000,
+          75000
+        ],
+        "wolseNote": "2026-12-27 실제 매물 페이지 보완: 59㎡대 월세 11건 확인",
+        "supplement": {
+          "date": "2026-12-27",
+          "dataVersion": "2026-12-27.2",
+          "source": "fin.land.naver.com 단지 매물 탭(면적 필터) 실제 매물 페이지",
+          "unit": "네이버 부동산 UI 중복 묶음의 대표 매물 1건(articleNumber=content_id) — asking-price API와 같은 기사 단위",
+          "missingBand": "59㎡대 3개 타입: 81A(pyn 3, 81.83/59.95), 81C(pyn 6, 81.83/59.95), 82B(pyn 5, 82.56/59.98) — asking-price API {} 빈 응답",
+          "articleCount": 77,
+          "articles": [
+            {
+              "articleNo": "2669448325",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "120",
+              "floor": "15/15층",
+              "dir": "남서향",
+              "realtors": 7,
+              "priceMan": 153000,
+              "priceText": "매매 15억 3,000 ~ 15억 7,000"
+            },
+            {
+              "articleNo": "2666472956",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "12/13층",
+              "dir": "남향",
+              "realtors": 71,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000 ~ 15억 2,000"
+            },
+            {
+              "articleNo": "2666583676",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "101",
+              "floor": "고/17층",
+              "dir": "남향",
+              "realtors": 4,
+              "priceMan": 156000,
+              "priceText": "매매 15억 6,000"
+            },
+            {
+              "articleNo": "2670413745",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "128",
+              "floor": "8/12층",
+              "dir": "서향",
+              "realtors": 4,
+              "priceMan": 145000,
+              "priceText": "매매 14억 5,000"
+            },
+            {
+              "articleNo": "2670450336",
+              "trade": "B2",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "15/21층",
+              "dir": "남서향",
+              "realtors": 28,
+              "priceMan": null,
+              "priceText": "월세 3억/180 ~ 4억/140"
+            },
+            {
+              "articleNo": "2670447545",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "21/23층",
+              "dir": "남서향",
+              "realtors": 59,
+              "priceMan": 159000,
+              "priceText": "매매 15억 9,000"
+            },
+            {
+              "articleNo": "2670447628",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "111",
+              "floor": "13/13층",
+              "dir": "남향",
+              "realtors": 33,
+              "priceMan": 158000,
+              "priceText": "매매 15억 8,000"
+            },
+            {
+              "articleNo": "2670373096",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "127",
+              "floor": "7/12층",
+              "dir": "서향",
+              "realtors": 9,
+              "priceMan": 150000,
+              "priceText": "매매 15억 ~ 16억 2,000"
+            },
+            {
+              "articleNo": "2670339119",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "10/21층",
+              "dir": "남동향",
+              "realtors": 14,
+              "priceMan": 154000,
+              "priceText": "매매 15억 4,000"
+            },
+            {
+              "articleNo": "2670441783",
+              "trade": "A1",
+              "type": "81C",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "5/25층",
+              "dir": "남서향",
+              "realtors": 14,
+              "priceMan": 160000,
+              "priceText": "매매 16억"
+            },
+            {
+              "articleNo": "2670310597",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "19/21층",
+              "dir": "남서향",
+              "realtors": 18,
+              "priceMan": 165000,
+              "priceText": "매매 16억 5,000"
+            },
+            {
+              "articleNo": "2670328193",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "208",
+              "floor": "11/18층",
+              "dir": "남서향",
+              "realtors": 11,
+              "priceMan": 165000,
+              "priceText": "매매 16억 5,000"
+            },
+            {
+              "articleNo": "2669946630",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "107",
+              "floor": "19/19층",
+              "dir": "남서향",
+              "realtors": 15,
+              "priceMan": 156000,
+              "priceText": "매매 15억 6,000 ~ 15억 8,000"
+            },
+            {
+              "articleNo": "2669753599",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "118",
+              "floor": "6/15층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": null,
+              "priceText": "월세 2억/200"
+            },
+            {
+              "articleNo": "2670413099",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "고/23층",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": null,
+              "priceText": "월세 1억/260"
+            },
+            {
+              "articleNo": "2670310621",
+              "trade": "B1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "중/21층",
+              "dir": "남서향",
+              "realtors": 4,
+              "priceMan": 72000,
+              "priceText": "전세 7억 2,000"
+            },
+            {
+              "articleNo": "2670373087",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "고/23층",
+              "dir": "남서향",
+              "realtors": 5,
+              "priceMan": 155500,
+              "priceText": "매매 15억 5,500"
+            },
+            {
+              "articleNo": "2670441622",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "211",
+              "floor": "고/27층",
+              "dir": "남동향",
+              "realtors": 5,
+              "priceMan": 170000,
+              "priceText": "매매 17억"
+            },
+            {
+              "articleNo": "2670441526",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "108",
+              "floor": "고/18층",
+              "dir": "남서향",
+              "realtors": 13,
+              "priceMan": 158000,
+              "priceText": "매매 15억 8,000"
+            },
+            {
+              "articleNo": "2670435918",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "208",
+              "floor": "고/18층",
+              "dir": "남향",
+              "realtors": 7,
+              "priceMan": null,
+              "priceText": "월세 5억/100"
+            },
+            {
+              "articleNo": "2669979222",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "중/25층",
+              "dir": "남서향",
+              "realtors": 6,
+              "priceMan": 160000,
+              "priceText": "매매 16억"
+            },
+            {
+              "articleNo": "2670157550",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "111",
+              "floor": "중/13층",
+              "dir": "동향",
+              "realtors": 13,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000"
+            },
+            {
+              "articleNo": "2670211906",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "203",
+              "floor": "고/20층",
+              "dir": "동향",
+              "realtors": 3,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000"
+            },
+            {
+              "articleNo": "2670065545",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "중/21층",
+              "dir": "남향",
+              "realtors": 3,
+              "priceMan": 158000,
+              "priceText": "매매 15억 8,000"
+            },
+            {
+              "articleNo": "2668910038",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "12/23층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 159000,
+              "priceText": "매매 15억 9,000"
+            },
+            {
+              "articleNo": "2669763273",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "고/25층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 160000,
+              "priceText": "매매 16억"
+            },
+            {
+              "articleNo": "2669836054",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "112",
+              "floor": "고/5층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2669756561",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "118",
+              "floor": "고/15층",
+              "dir": "남서향",
+              "realtors": 3,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000"
+            },
+            {
+              "articleNo": "2669908765",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "중/21층",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": null,
+              "priceText": "월세 5억/90"
+            },
+            {
+              "articleNo": "2670437933",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "112",
+              "floor": "4/5층",
+              "dir": "남서향",
+              "realtors": 11,
+              "priceMan": 147000,
+              "priceText": "매매 14억 7,000 ~ 14억 9,000"
+            },
+            {
+              "articleNo": "2670412518",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "3/13층",
+              "dir": "남향",
+              "realtors": 5,
+              "priceMan": null,
+              "priceText": "월세 1억 5,000/240 ~ 3억/180"
+            },
+            {
+              "articleNo": "2669594120",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "128",
+              "floor": "고/12층",
+              "dir": "남향",
+              "realtors": 6,
+              "priceMan": 152000,
+              "priceText": "매매 15억 2,000"
+            },
+            {
+              "articleNo": "2668238893",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "9/25층",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": null,
+              "priceText": "월세 5억/100"
+            },
+            {
+              "articleNo": "2669359648",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "127",
+              "floor": "중/12층",
+              "dir": "서향",
+              "realtors": 2,
+              "priceMan": 70000,
+              "priceText": "전세 7억"
+            },
+            {
+              "articleNo": "2667936292",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "112",
+              "floor": "3/5층",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": 69000,
+              "priceText": "전세 6억 9,000"
+            },
+            {
+              "articleNo": "2669162136",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "111",
+              "floor": "고/13층",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": 158000,
+              "priceText": "매매 15억 8,000"
+            },
+            {
+              "articleNo": "2669154734",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "101",
+              "floor": "중/17층",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 73000,
+              "priceText": "전세 7억 3,000"
+            },
+            {
+              "articleNo": "2669076982",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "고/23층",
+              "dir": "남서향",
+              "realtors": 3,
+              "priceMan": 159000,
+              "priceText": "매매 15억 9,000"
+            },
+            {
+              "articleNo": "2669000433",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "고/13층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 160000,
+              "priceText": "매매 16억"
+            },
+            {
+              "articleNo": "2669021586",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "108",
+              "floor": "고/18층",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 162000,
+              "priceText": "매매 16억 2,000"
+            },
+            {
+              "articleNo": "2668986496",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "고/25층",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 174000,
+              "priceText": "매매 17억 4,000"
+            },
+            {
+              "articleNo": "2668797269",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "중/25층",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 170000,
+              "priceText": "매매 17억"
+            },
+            {
+              "articleNo": "2669737715",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "107",
+              "floor": "12/19층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000"
+            },
+            {
+              "articleNo": "2670186051",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "128",
+              "floor": "중/12층",
+              "dir": "서향",
+              "realtors": 1,
+              "priceMan": 144500,
+              "priceText": "매매 14억 4,500"
+            },
+            {
+              "articleNo": "2668869487",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "중/25층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 70000,
+              "priceText": "전세 7억"
+            },
+            {
+              "articleNo": "2669385195",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "211",
+              "floor": "고/27층",
+              "dir": "남서향",
+              "realtors": 4,
+              "priceMan": 163000,
+              "priceText": "매매 16억 3,000"
+            },
+            {
+              "articleNo": "2666840045",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "고/25층",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": 160000,
+              "priceText": "매매 16억"
+            },
+            {
+              "articleNo": "2665427609",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "13/13층",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": 158000,
+              "priceText": "매매 15억 8,000"
+            },
+            {
+              "articleNo": "2666711993",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "중/21층",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": 160000,
+              "priceText": "매매 16억"
+            },
+            {
+              "articleNo": "2668747792",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "고/21층",
+              "dir": "남향",
+              "realtors": 4,
+              "priceMan": 149500,
+              "priceText": "매매 14억 9,500"
+            },
+            {
+              "articleNo": "2667675246",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "109",
+              "floor": "1/17층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 65000,
+              "priceText": "전세 6억 5,000"
+            },
+            {
+              "articleNo": "2666244331",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "고/25층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": 165000,
+              "priceText": "매매 16억 5,000"
+            },
+            {
+              "articleNo": "2667618630",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "고/23층",
+              "dir": "남서향",
+              "realtors": 2,
+              "priceMan": null,
+              "priceText": "월세 1억/260 ~ 2억/220"
+            },
+            {
+              "articleNo": "2667437796",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "118",
+              "floor": "고/15층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000"
+            },
+            {
+              "articleNo": "2667104903",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "119",
+              "floor": "중/23층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 165000,
+              "priceText": "매매 16억 5,000"
+            },
+            {
+              "articleNo": "2666584556",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "103",
+              "floor": "저/25층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 72000,
+              "priceText": "전세 7억 2,000"
+            },
+            {
+              "articleNo": "2667263130",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "118",
+              "floor": "고/15층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": 149500,
+              "priceText": "매매 14억 9,500"
+            },
+            {
+              "articleNo": "2666838129",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "127",
+              "floor": "중/12층",
+              "dir": "서향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2665297977",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "고/13층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 165000,
+              "priceText": "매매 16억 5,000"
+            },
+            {
+              "articleNo": "2665294990",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "108",
+              "floor": "고/18층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000"
+            },
+            {
+              "articleNo": "2664668604",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "저/21층",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2669838807",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "12/13층",
+              "dir": "남서향",
+              "realtors": 8,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000 ~ 15억 2,000"
+            },
+            {
+              "articleNo": "2669449145",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "118",
+              "floor": "고/15층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 75000,
+              "priceText": "전세 7억 5,000"
+            },
+            {
+              "articleNo": "2668469288",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "127",
+              "floor": "중/12층",
+              "dir": "서향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2667649900",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "120",
+              "floor": "고/15층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 149000,
+              "priceText": "매매 14억 9,000"
+            },
+            {
+              "articleNo": "2667566587",
+              "trade": "B2",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "고/21층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": null,
+              "priceText": "월세 3억/180"
+            },
+            {
+              "articleNo": "2667540919",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "고/13층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 148000,
+              "priceText": "매매 14억 8,000"
+            },
+            {
+              "articleNo": "2667149008",
+              "trade": "B2",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "15/21층",
+              "dir": "남향",
+              "realtors": 2,
+              "priceMan": null,
+              "priceText": "월세 4억/140"
+            },
+            {
+              "articleNo": "2667176144",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "122",
+              "floor": "4/11층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": 149000,
+              "priceText": "매매 14억 9,000"
+            },
+            {
+              "articleNo": "2667146981",
+              "trade": "B2",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "2/21층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": null,
+              "priceText": "월세 3억/180"
+            },
+            {
+              "articleNo": "2666756819",
+              "trade": "B1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "203",
+              "floor": "고/20층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 68000,
+              "priceText": "전세 6억 8,000"
+            },
+            {
+              "articleNo": "2665457925",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "116",
+              "floor": "저/13층",
+              "dir": "남향",
+              "realtors": 1,
+              "priceMan": 149000,
+              "priceText": "매매 14억 9,000"
+            },
+            {
+              "articleNo": "2665252878",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "128",
+              "floor": "중/12층",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2665299515",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "111",
+              "floor": "중/13층",
+              "dir": "동향",
+              "realtors": 1,
+              "priceMan": 155000,
+              "priceText": "매매 15억 5,000"
+            },
+            {
+              "articleNo": "2665232888",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "고/21층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 153000,
+              "priceText": "매매 15억 3,000"
+            },
+            {
+              "articleNo": "2665262902",
+              "trade": "A1",
+              "type": "81A",
+              "exclusiveM2": null,
+              "dong": "211",
+              "floor": "저/27층",
+              "dir": "남동향",
+              "realtors": 1,
+              "priceMan": 150000,
+              "priceText": "매매 15억"
+            },
+            {
+              "articleNo": "2665007689",
+              "trade": "A1",
+              "type": "82B",
+              "exclusiveM2": null,
+              "dong": "106",
+              "floor": "10/21층",
+              "dir": "남서향",
+              "realtors": 1,
+              "priceMan": 154000,
+              "priceText": "매매 15억 4,000"
+            }
+          ]
+        }
       },
       "valuation": {
         "rebLowMan": null,
@@ -87793,7 +89408,7 @@
       ],
       "locationAttributes": null,
       "canonicalId": "naver:163360",
-      "note": "이문동 3069세대 2025년 준공(삼성물산(주)). 전용 59㎡ 밴드는 81A + 81C + 82B 980세대 합산. 2026-12-07 Npay 59㎡ 매매 호가 미확보·전세 미확보. KB시세 미제공.호가 API가 빈 응답(단지 전체 매매 152건·전세 38건·월세 54건 존재, article/stats 기준). 59㎡ 평형별 호가는 미확보. 전세 보증금이 5억원대와 7억원대 두 구간으로 갈린다(2026-11: 4.93억~5.75억 8건, 7.2억 2건). 임대주택·반전세 혼재로 보이며 월별 중위가는 두 분포가 섞인 값이다.",
+      "note": "이문동 3069세대 2025년 준공(삼성물산(주)). 전용 59㎡ 밴드는 81A + 81C + 82B 980세대 합산. 2026-12-07 Npay 59㎡ 매매 호가 미확보·전세 미확보. KB시세 미제공.호가 API가 빈 응답(단지 전체 매매 152건·전세 38건·월세 54건 존재, article/stats 기준). 59㎡ 평형별 호가는 미확보. 전세 보증금이 5억원대와 7억원대 두 구간으로 갈린다(2026-11: 4.93억~5.75억 8건, 7.2억 2건). 임대주택·반전세 혼재로 보이며 월별 중위가는 두 분포가 섞인 값이다. 2026-12-27 실제 매물 페이지 보완: 59㎡ 밴드 매매 56건(최저 128동 8/12층 14억4,500·중위 15억5,000·최고 17억4,000)·전세 10건(6억5,000~7억5,000)·월세 11건 확인 → 매매 매물이 생겨 3상태 배지 품귀→소화(2026-10월 거래 1건이 3개월 창에 잡혀 소화·소화 느림). 단지 전체 매매 149·전세 40·월세 52건(단기 1건 별도).",
       "jeonseSummary": {
         "monthly": [
           {
@@ -98298,8 +99913,8 @@
         "jeonseOutliers": []
       },
       "listings": {
-        "totalDeal": 0,
-        "totalJeonse": 1,
+        "totalDeal": 12,
+        "totalJeonse": 0,
         "totalWolse": 2,
         "smallestDeal": 0,
         "smallestJeonse": 0,
@@ -98313,7 +99928,15 @@
         "basis": "핀.랜드(네이버페이 부동산) Npay 매물 호가, 매물(기사) 단위",
         "jeonseNote": "기준 평형 매매 매물 0건 — 최저 호가 산출 보류(단지 전체 매매 매물 14건은 다른 평형)",
         "jeonseAsks": [],
-        "wolseNote": "2026-12-07 값 유지(12-08 월세 재조회 생략)"
+        "wolseNote": "2026-12-27 실제 매물 페이지 확인: 단지 전체 월세 2건 모두 117㎡(전용94.75), 82.19㎡ 월세 0건",
+        "supplement": {
+          "date": "2026-12-27",
+          "dataVersion": "2026-12-27.2",
+          "source": "fin.land.naver.com 단지 매물 탭 실제 매물 페이지",
+          "missingBand": "82.19㎡(105타입, pyn 1) 매매 0건 여부 확인",
+          "articleCount": 0,
+          "note": "실제 매물 페이지 14건(매매 12·월세 2) 전부 117㎡(전용94.75)·136㎡(전용114.96) — 105㎡(82.19㎡) 매물 0건으로 품귀가 실제임을 확인. 보완 수집할 82.19㎡ 매물 없음."
+        }
       },
       "valuation": {
         "rebLowMan": null,
@@ -98841,7 +100464,7 @@
       ],
       "locationAttributes": null,
       "canonicalId": "naver:2985",
-      "note": "동부센트레빌 — 영등포구 당산동3가 468세대 2003년 준공. 31평(전용 82.19㎡) — 전용 59㎡ 타입 없음 85세대. 2026-12-07 Npay 매매 0건(호가 미확보)·전세 1건. KB시세 153,500만원(2026-11-30). 전용 59~60㎡ 타입이 없어 최소 평형(전용 82.19㎡·31평 85세대)으로 대체 수집했다. 이 타입은 현재 매매 매물 0건(단지 전체 매매 매물 14건은 전용 94.75㎡·114.96㎡). 전세 매물 1건 8억5,000만원. 다른 단지(59㎡)와 같은 급으로 비교하면 안 된다.",
+      "note": "동부센트레빌 — 영등포구 당산동3가 468세대 2003년 준공. 31평(전용 82.19㎡) — 전용 59㎡ 타입 없음 85세대. 2026-12-07 Npay 매매 0건(호가 미확보)·전세 1건. KB시세 153,500만원(2026-11-30). 전용 59~60㎡ 타입이 없어 최소 평형(전용 82.19㎡·31평 85세대)으로 대체 수집했다. 이 타입은 현재 매매 매물 0건(단지 전체 매매 매물 14건은 전용 94.75㎡·114.96㎡). 전세 매물 1건 8억5,000만원. 다른 단지(59㎡)와 같은 급으로 비교하면 안 된다. 2026-12-27 실제 매물 페이지 확인: 단지 전체 매매 12건·월세 2건 모두 117㎡(전용94.75)·136㎡(전용114.96)로 82.19㎡(105타입) 매물 0건(품귀) 확인, 전세 0건.",
       "jeonseSummary": {
         "monthly": [
           {
@@ -106154,7 +107777,7 @@
     "overallVerdict": {
       "signal": "관망 · 선별 급매 협상",
       "tone": "neutral",
-      "summary": "오늘(12.27)은 일요일로 부동산원·KB 주간 지표와 국내외 채권·증시, 모기지투데이 금리 모두 신규 공표가 없습니다. 대신 KB부동산이 12월 월간 전국주택가격동향(조사 기준 12.14)을 새로 발표해, 서울 아파트 매매 +0.22%(전월 +0.68%에서 둔화, 8월 1.14% 이후 4개월 연속 축소·올해 최저)로 오름폭이 크게 줄었고 송파 -0.86%·강남 -0.85%·서초 -0.27%·용산 -0.15%·강동 -0.11% 등 강남3구·한강벨트가 내렸습니다. KB 서울 매매가격전망지수는 80.9로 전월보다 16.1p 떨어져 2개월 연속 100 아래(하락 전망 우세), KB선도아파트50지수는 96.4(-1.43%, 3년 11개월 만에 최대 낙폭)입니다. 서울 전세는 +0.53%로 25개 자치구가 모두 올랐고(강남 +1.01%·영등포 +0.75%), 전세가격전망지수는 115.0(-6.3p)으로 상승 전망이 우세합니다. 주간 최신치는 12.24 발표된 12월 3주(12.21 기준)로, 부동산원 서울 매매 -0.11%(4주 연속 하락, 2023.4 둘째주 이후 최대 낙폭)·전세 +0.03%(98주 연속 상승), 매매수급지수 100.8·전세수급지수 110.6, KB 서울 매매 -0.02%(2주 연속)·전세 +0.11%, KB 서울 매수우위 40.2(-2.1p, 5주 연속 하락·4주 연속 50선 아래)입니다. 12.27 아실 서울 매매 매물은 86,502건으로 12.26(86,402건)보다 100건 늘어 지난주 대비 +0.3%·1년 전 대비 +50.9%이고, 12.23 아실 전월세는 44,507건(전세 23,131·월세 21,376)으로 1년 전보다 8.3% 적습니다(강남3구 54.1% 집중). 12.24 국고채는 3년 3.456%·5년 3.543%·10년 3.642%, 은행채 5년 AAA 민평은 12.23 약 3.90%, 5대 은행 주담대는 12.24 공시 기준 고정 4.21~6.22%·변동 4.46~6.61%가 최신이며 12.25 휴장·12.26~27 주말로 신규 거래가 없습니다. 오늘 관심단지에서는 매매 매물이 356건 그대로, 전세 88→87건(-1, 우장산 아이파크 e-편한세상 12→11)·월세 87→86건(-1, 휘경자이디센시아 3→2)으로 바뀌었고, 최저·중위·최고 매매 호가와 전세 최저 호가는 어제와 같습니다(가격 동일 매물 번호 교체만 있음). 12월 실거래도 매매 9건·전세 92건 그대로입니다.",
+      "summary": "오늘(12.27)은 일요일로 부동산원·KB 주간 지표와 국내외 채권·증시, 모기지투데이 금리 모두 신규 공표가 없습니다. 대신 KB부동산이 12월 월간 전국주택가격동향(조사 기준 12.14)을 새로 발표해, 서울 아파트 매매 +0.22%(전월 +0.68%에서 둔화, 8월 1.14% 이후 4개월 연속 축소·올해 최저)로 오름폭이 크게 줄었고 송파 -0.86%·강남 -0.85%·서초 -0.27%·용산 -0.15%·강동 -0.11% 등 강남3구·한강벨트가 내렸습니다. KB 서울 매매가격전망지수는 80.9로 전월보다 16.1p 떨어져 2개월 연속 100 아래(하락 전망 우세), KB선도아파트50지수는 96.4(-1.43%, 3년 11개월 만에 최대 낙폭)입니다. 서울 전세는 +0.53%로 25개 자치구가 모두 올랐고(강남 +1.01%·영등포 +0.75%), 전세가격전망지수는 115.0(-6.3p)으로 상승 전망이 우세합니다. 주간 최신치는 12.24 발표된 12월 3주(12.21 기준)로, 부동산원 서울 매매 -0.11%(4주 연속 하락, 2023.4 둘째주 이후 최대 낙폭)·전세 +0.03%(98주 연속 상승), 매매수급지수 100.8·전세수급지수 110.6, KB 서울 매매 -0.02%(2주 연속)·전세 +0.11%, KB 서울 매수우위 40.2(-2.1p, 5주 연속 하락·4주 연속 50선 아래)입니다. 12.27 아실 서울 매매 매물은 86,502건으로 12.26(86,402건)보다 100건 늘어 지난주 대비 +0.3%·1년 전 대비 +50.9%이고, 12.23 아실 전월세는 44,507건(전세 23,131·월세 21,376)으로 1년 전보다 8.3% 적습니다(강남3구 54.1% 집중). 12.24 국고채는 3년 3.456%·5년 3.543%·10년 3.642%, 은행채 5년 AAA 민평은 12.23 약 3.90%, 5대 은행 주담대는 12.24 공시 기준 고정 4.21~6.22%·변동 4.46~6.61%가 최신이며 12.25 휴장·12.26~27 주말로 신규 거래가 없습니다. 오늘 관심단지에서는 18:05 API 수집 기준 매매 매물 356건 그대로, 전세 88→87건(-1, 우장산 아이파크 e-편한세상 12→11)·월세 87→86건(-1, 휘경자이디센시아 3→2)으로 바뀌었고 호가는 어제와 같이 가격 동일 매물 번호 교체만 있었는데, 이어 19:35 실제 매물 페이지 보완 수집으로 asking-price API가 누락한 평형대를 복구해 최종 기준은 매매 434건·전세 109건·월세 101건입니다(127424 클래스티지 59.98B 매매 6건 — 최저 110동 16/36층 남서향 13억 2670404319, 108064 DMC파크뷰자이 미수집 4타입 중 2타입 매매 12건·전세 2건, 174562 이문아이파크자이 3-1BL 전세 7건·월세 4건, 184737 3-2BL 매매 4건·전세 3건, 163360 래미안라그란데 매매 56건·전세 10건·월세 11건). 이에 따라 최저 매매 호가가 내려간 단지는 127424(14억2,000→13억)·108064(14억5,000→14억2,000)이고, 184737·163360은 매매·전세 호가가 처음 잡혔습니다. 3상태 배지는 품귀 6→4, 적체 7→8(184737 이문아이파크자이 3-2BL), 소화 19→20(163360 래미안라그란데 — 2026-10월 거래 1건이 3개월 창에 잡혀 소화)으로 바뀌었습니다. 12월 실거래는 매매 9건·전세 92건 그대로입니다.",
       "asOf": "2026-12-27"
     },
     "sectors": [
@@ -106248,8 +107871,8 @@
         "id": 3,
         "title": "③ 전세와 매매의 관계",
         "status": "neutral",
-        "badge": "부동산원 전세 +0.03%(98주 연속 상승) · KB 12월 전세 +0.53%(25개 구 모두 상승)·전세전망 115.0 · 오늘 전세 매물 88→87건(-1)·월세 87→86건(-1) · 전세 최저 호가 변동 0곳 · 12월 전세 계약 92건(변동 없음)",
-        "verdict": "한국부동산원 12월 3주(12.21 기준) 서울 전세가격은 +0.03%로 98주 연속 상승했지만 상승폭은 전주(+0.06%)의 절반으로 줄었고, 오늘(12.27) KB부동산 12월 월간(12.14 기준)에서는 서울 전세 +0.53%(전월 +0.77%)로 25개 자치구가 모두 올랐습니다(강남 +1.01%·노원 +0.92%·강동 +0.76%·영등포 +0.75%·중랑 +0.73%). KB 서울 전세가격전망지수는 115.0(전월 121.3 → -6.3p)으로 100을 웃돌아 상승 전망이 우세합니다. 관심단지 59㎡ 전세 매물은 88→87건으로 1건 줄었습니다(우장산 아이파크 e-편한세상 12→11, 76,000만 원 매물 2664218667 소진 → 중위 71,000→70,000). 최저·최고 매매 호가와 전세 최저 호가는 오늘 변동된 단지가 없고, 매매 매물 수도 356건 그대로입니다. 12월 새 전세 계약은 92건 그대로(신규 0건), 11월 정정도 없습니다. 12.23 아실 서울 전세 매물은 2만3,131건·월세 21,376건으로 전월세 44,507건이며, 1년 전보다 8.3% 적습니다. 2027.1.1부터 비거주 1주택자 전세대출 보증 신규·만기연장 제한이 시행되고(대상 약 9.3조 원·6만 건), 12.31까지 갱신계약·계약금 납부를 증빙하면 종전 기준이 적용됩니다(D-5).",
+        "badge": "부동산원 전세 +0.03%(98주 연속 상승) · KB 12월 전세 +0.53%(25개 구 모두 상승)·전세전망 115.0 · 오늘 전세 매물 88→87건(-1)·월세 87→86건(-1), 19:35 보완 수집 후 최종 전세 109건·월세 101건 · 전세 최저 호가 변동 0곳(보완 후 163360 6억5,000·184737 6억8,000·174562 7억3,000 신규) · 12월 전세 계약 92건(변동 없음)",
+        "verdict": "한국부동산원 12월 3주(12.21 기준) 서울 전세가격은 +0.03%로 98주 연속 상승했지만 상승폭은 전주(+0.06%)의 절반으로 줄었고, 오늘(12.27) KB부동산 12월 월간(12.14 기준)에서는 서울 전세 +0.53%(전월 +0.77%)로 25개 자치구가 모두 올랐습니다(강남 +1.01%·노원 +0.92%·강동 +0.76%·영등포 +0.75%·중랑 +0.73%). KB 서울 전세가격전망지수는 115.0(전월 121.3 → -6.3p)으로 100을 웃돌아 상승 전망이 우세합니다. 관심단지 59㎡ 전세 매물은 18:05 API 기준 88→87건으로 1건 줄었고(우장산 아이파크 e-편한세상 12→11, 76,000만 원 매물 2664218667 소진 → 중위 71,000→70,000), 19:35 실제 매물 페이지 보완 수집으로 호가 API가 비어 있던 174562 이문아이파크자이 3-1BL 7건(7억3,000~7억8,000)·163360 래미안라그란데 10건(6억5,000~7억5,000)·184737 이문아이파크자이 3-2BL 3건(6억8,000~7억5,000)·108064 DMC파크뷰자이 2건(7억·7억3,000)이 더해져 최종 전세 매물은 109건, 최저 전세 호가는 6억5,000만 원(163360 래미안라그란데)입니다. 매매 매물도 356건에서 434건으로 늘었습니다. 12월 새 전세 계약은 92건 그대로(신규 0건), 11월 정정도 없습니다. 12.23 아실 서울 전세 매물은 2만3,131건·월세 21,376건으로 전월세 44,507건이며, 1년 전보다 8.3% 적습니다. 2027.1.1부터 비거주 1주택자 전세대출 보증 신규·만기연장 제한이 시행되고(대상 약 9.3조 원·6만 건), 12.31까지 갱신계약·계약금 납부를 증빙하면 종전 기준이 적용됩니다(D-5).",
         "sourceTag": "한국부동산원 12월 3주 주간(12.24 발표, 12.21 기준) · KB부동산 12월 월간(12.27 발표, 12.14 기준) · KB부동산 주간(12.24 발표) · 핀.랜드 전세 호가·실거래(12.27) · 아실 전월세 매물(12.23) · 이투데이·센머니(12.26) · 금융위 8.13 대책",
         "metrics": [
           {
@@ -106264,8 +107887,8 @@
           },
           {
             "label": "관심단지 전세 매물(59㎡)",
-            "value": "0~20건 (합계 87건)",
-            "sub": "12.27 59㎡ 밴드 전세 매물 합계 87건(전일 88 → -1: 22555 우장산 아이파크 e-편한세상 12→11, 76,000 매물 2664218667 소진 → 중위 71,000→70,000) · 최다 우장산숲아이파크 19건 · 최저 3275 쌍용 5.2억·11116 경남아너스빌 5.9억, DMC롯데캐슬더퍼스트 6.0억(2670406377) · 174562·184737·163360 호가 API 빈 응답 유지"
+            "value": "0~19건 (합계 109건)",
+            "sub": "12.27 59㎡ 밴드 전세 매물 합계 109건(18:05 API 87건 + 19:35 실제 매물 페이지 보완 22건: 174562 7·163360 10·184737 3·108064 2) · 최다 우장산숲아이파크 19건 · 최저 3275 쌍용 5.2억·11116 경남아너스빌 5.9억, DMC롯데캐슬더퍼스트 6.0억(2670406377) · 최저 전세 호가는 보완 후 163360 래미안라그란데 6억5,000"
           },
           {
             "label": "12월 갱신 계약(59㎡)",
@@ -106278,8 +107901,8 @@
         "id": 4,
         "title": "④ 매수 적정 가격",
         "status": "caution",
-        "badge": "최저 호가 -11.4% ~ +6.7% · 중위 -2.4% ~ +12.0% · 최저·중위·최고 호가 변동 0곳 · 전세 최저 호가 변동 0곳 · 매매 356건(0)·전세 87건(-1)·월세 86건(-1) [12.27 일요일]",
-        "verdict": "오늘(12.27) 호가 기준 최저 매매 호가가 최근 실거래(59㎡ 밴드 중위)보다 -11.4% 낮은 강서힐스테이트부터 +6.7% 높은 DMCSK뷰아이파크포레까지 분포해 있고, 중위 호가는 -2.4% ~ +12.0% 구간으로 어제와 같습니다. 최저·중위·최고 매매 호가와 전세 최저 호가 모두 변동된 단지가 없습니다(0곳, 기존 매물 인하 0건). 매매 매물은 356건 그대로이고 전세 매물만 88→87건(-1, 우장산 아이파크 e-편한세상 12→11 — 76,000만 원 매물 2664218667 소진, 중위 71,000→70,000), 월세는 87→86건(-1, 휘경자이디센시아 3→2 — 2666953349 소진)입니다. 가격이 같아도 매물 번호가 바뀐 곳은 재게재로 봅니다: 이편한세상 영등포 아델포레 최저 149,900(2670361305→2670468845)·153,000(2670323353→2670477473), 전세 최저 74,000(2669724941→2670468879)·75,000(2670318750→2670468733), 신길파크자이 175,000(2670445496→2670465901), 휘경SK뷰 142,900(2670368093→2670465453). 12월 매매 실거래는 9건 그대로(신규 0건)이고, 59㎡ 밴드 밖 108064 DMC파크뷰자이 84.97㎡의 매매 12-17 25층 178,500·전세 12-24 1층 83,000도 종전과 같습니다. 아실 서울 매매 매물은 12.27 86,502건으로 지난주 +0.3% 늘었고(1년 전 +50.9%), 매물 적체가 이어지는 가운데 호가는 보합입니다. 급매만 선별해 5~8% 협상하는 접근을 유지합니다.",
+        "badge": "최저 호가 -11.9% ~ +6.7% · 중위 -5.5% ~ +12.0% · 18:05 API 최저·중위·최고 호가 변동 0곳 + 19:35 보완 수집으로 127424 최저 13억·108064 최저 14억2,000·184737·163360 호가 신규 · 매매 434건(+78)·전세 109건(+22)·월세 101건(+15) [12.27 일요일, 보완 후]",
+        "verdict": "오늘(12.27) 호가 기준(19:35 실제 매물 페이지 보완 수집 반영) 최저 매매 호가가 최근 실거래(59㎡ 밴드 중위)보다 -11.9% 낮은 클래스티지·래미안라그란데부터 +6.7% 높은 DMCSK뷰아이파크포레까지 분포해 있고, 중위 호가는 -5.5%(래미안라그란데) ~ +12.0% 구간입니다. 18:05 API 수집만 보면 최저·중위·최고 매매 호가와 전세 최저 호가 변동은 0곳(기존 매물 인하 0건)이었고, 보완 수집으로 127424 클래스티지 59.98B 매매 6건(최저 13억, 110동 16/36층 남서향 2670404319)·108064 DMC파크뷰자이 미수집 4타입 중 2타입 14건(매매 12·전세 2)·174562 이문아이파크자이 3-1BL 11건(전세 7·월세 4)·184737 이문아이파크자이 3-2BL 7건(매매 4·전세 3)·163360 래미안라그란데 77건(매매 56·전세 10·월세 11)이 더해져 매매 매물은 356→434건, 전세 87→109건, 월세 86→101건이 됐습니다. 18:05 기준으로는 매매 356건 그대로, 전세 88→87건(-1, 우장산 아이파크 e-편한세상 12→11 — 76,000만 원 매물 2664218667 소진, 중위 71,000→70,000), 월세 87→86건(-1, 휘경자이디센시아 3→2 — 2666953349 소진)이었습니다. 가격이 같아도 매물 번호가 바뀐 곳은 재게재로 봅니다: 이편한세상 영등포 아델포레 최저 149,900(2670361305→2670468845)·153,000(2670323353→2670477473), 전세 최저 74,000(2669724941→2670468879)·75,000(2670318750→2670468733), 신길파크자이 175,000(2670445496→2670465901), 휘경SK뷰 142,900(2670368093→2670465453). 12월 매매 실거래는 9건 그대로(신규 0건)이고, 59㎡ 밴드 밖 108064 DMC파크뷰자이 84.97㎡의 매매 12-17 25층 178,500·전세 12-24 1층 83,000도 종전과 같습니다. 아실 서울 매매 매물은 12.27 86,502건으로 지난주 +0.3% 늘었고(1년 전 +50.9%), 매물 적체가 이어지는 가운데 호가는 보합입니다. 급매만 선별해 5~8% 협상하는 접근을 유지합니다.",
         "sourceTag": "핀.랜드 매매·전세 호가(12.27) · 실거래 중위(최근 거래월, 59㎡ 밴드) · 핀.랜드 실거래(12.27) · 아실 서울 매매 매물 86,502건(12.27, houseprice-outlook) · realfifty 주간(12.26)",
         "metrics": [
           {
@@ -106289,13 +107912,13 @@
           },
           {
             "label": "최저 호가-실거래 괴리",
-            "value": "-11.4% ~ +6.7%",
-            "sub": "12.27 호가 기준, 59㎡ 밴드 최저 호가 ÷ 최근 거래월 중위가 - 1 · 최저 강서힐스테이트 -11.4% · 최고 DMCSK뷰아이파크포레 +6.7% · 최저 호가 변동 0곳"
+            "value": "-11.9% ~ +6.7%",
+            "sub": "12.27 호가 기준(보완 수집 반영), 59㎡ 밴드 최저 호가 ÷ 최근 거래월 중위가 - 1 · 최저 클래스티지·래미안라그란데 -11.9% · 그다음 강서힐스테이트 -11.4% · 최고 DMCSK뷰아이파크포레 +6.7% · 18:05 API 기준 최저 호가 변동 0곳"
           },
           {
             "label": "중위 호가 괴리",
-            "value": "-2.4% ~ +12.0%",
-            "sub": "12.27 호가 기준, 59㎡ 밴드 중위 호가 ÷ 최근 거래월 중위가 - 1 · 최저 DMC래미안e편한세상 -2.4% · 최고 DMCSK뷰아이파크포레 +12.0% · 중위 호가 변동 0곳"
+            "value": "-5.5% ~ +12.0%",
+            "sub": "12.27 호가 기준(보완 수집 반영), 59㎡ 밴드 중위 호가 ÷ 최근 거래월 중위가 - 1 · 최저 래미안라그란데 -5.5% · 그다음 DMC래미안e편한세상 -2.4% · 최고 DMCSK뷰아이파크포레 +12.0% · 18:05 API 기준 중위 호가 변동 0곳"
           },
           {
             "label": "이상 저가 거래",
@@ -106309,7 +107932,7 @@
         "title": "⑤ 입지와 단지 경쟁력",
         "status": "neutral",
         "badge": "우장산·클래스티지 환금성 최상",
-        "verdict": "2026년 59㎡대(유사 타입 합산) 거래는 기존 16개 단지에서 클래스티지 29건·우장산아이파크 29건·강서힐스 26건·우장산 힐스테이트 21건으로 두텁습니다. 반대로 보라매경남아너스빌 3건과 래미안에스티움 최소평형(39㎡, 8세대) 2건은 표본이 얇아 시세 판단이 어렵고, 철산센트럴푸르지오는 9건으로 회복 중이지만 매물 14건이 쌓여 회전이 느립니다. 12월 첫 주(11.29~12.05) 서울 신규 실거래 1,176건 중 신고가는 229건(19.5%)이었고, 강서구가 85건·신고가 21건(25%)으로 신고가 최다였습니다(우대빵 집계). 우장산 아이파크 e-편한세상은 41평(전용 약 101㎡)이 19억 원에 신고가를 기록했는데, 이는 59㎡ 밴드가 아닌 큰 평형이라 밴드 시세와 직접 비교하지 않습니다. 12.27 매매 매물 수는 모든 단지에서 변동이 없고, 3상태 배지(품귀 6·적체 7·소화 19)도 어제와 같습니다.",
+        "verdict": "2026년 59㎡대(유사 타입 합산) 거래는 기존 16개 단지에서 클래스티지 29건·우장산아이파크 29건·강서힐스 26건·우장산 힐스테이트 21건으로 두텁습니다. 반대로 보라매경남아너스빌 3건과 래미안에스티움 최소평형(39㎡, 8세대) 2건은 표본이 얇아 시세 판단이 어렵고, 철산센트럴푸르지오는 9건으로 회복 중이지만 매물 14건이 쌓여 회전이 느립니다. 12월 첫 주(11.29~12.05) 서울 신규 실거래 1,176건 중 신고가는 229건(19.5%)이었고, 강서구가 85건·신고가 21건(25%)으로 신고가 최다였습니다(우대빵 집계). 우장산 아이파크 e-편한세상은 41평(전용 약 101㎡)이 19억 원에 신고가를 기록했는데, 이는 59㎡ 밴드가 아닌 큰 평형이라 밴드 시세와 직접 비교하지 않습니다. 12.27 18:05 API 수집에서는 매매 매물 수가 모든 단지에서 변동이 없었고, 이어 19:35 실제 매물 페이지 보완 수집으로 184737 이문아이파크자이 3-2BL(매매 4건)가 품귀에서 적체로, 163360 래미안라그란데(매매 56건)가 품귀에서 소화로 바뀌어 3상태 배지는 품귀 4·적체 8·소화 20이 됐습니다(품귀: 109434 래미안에스티움 최소평형·27576 보라매 e-편한세상·174562 이문아이파크자이 3-1BL 매매 0건·2985 동부센트레빌 82.19㎡; 163360은 2026-10월 거래 1건이 3개월 창에 잡혀 소화·소화 느림).",
         "sourceTag": "네이버페이 부동산(12.06) · 2026년 1~11월 59㎡ 실거래 누적 · 우대빵 서울 주간 실거래(11.29~12.05, 12.06)",
         "metrics": [
           {
@@ -106330,7 +107953,7 @@
           {
             "label": "회전 느린 축",
             "value": "철산센트럴 2026년 9건 / 매물 14건",
-            "sub": "매물 대비 거래가 적어 협상 여지 · 12.27 매매 매물 수 변동 없음(356건 유지)·전세 22555 12→11·월세 157123 3→2, 3상태 배지(품귀 6·적체 7·소화 19) 변동 없음"
+            "sub": "매물 대비 거래가 적어 협상 여지 · 18:05 API 기준 매매 매물 수 변동 없음(356건)·전세 22555 12→11·월세 157123 3→2 → 19:35 보완 수집 후 매매 434건·전세 109건·월세 101건, 3상태 배지 품귀 4·적체 8·소화 20(184737 품귀→적체, 163360 품귀→소화)"
           }
         ]
       },
@@ -107036,7 +108659,7 @@
       "bankBond6mPct": 3.913,
       "bankBond6mDate": "2026-12-17"
     },
-    "collectionNote": "2026-12-27 18:05 수집(2026-12-27.1): 32개 단지번호 매매(A1)·전세(B1)·월세(B2) 매물·호가와 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-27) 조회. 매매 매물 356→356건(변동 0), 전세 88→87건(-1: 22555 우장산 아이파크 e-편한세상 12→11, 76,000 매물 2664218667 소진 → 중위 71,000→70,000), 월세 87→86건(-1: 157123 휘경자이디센시아 3→2, 2666953349 소진). 최저·중위·최고 매매 호가와 전세 최저 호가 변동 0곳. 매매 356건·전세 87건·월세 86건 합계는 109434 래미안에스티움 type59(20/2/1) 기준이며, smallestType(0/0/0) 기준 32개 합계(336/85/85)와의 차이 20/2/1은 이 단지 차이다. 12월 실거래 매매 9건·전세 92건 유지(신규 0), 11월 정정 없음. 12.27 일요일로 부동산원·KB 주간·국고채 신규 없음. KB 12월 월간(12.27 발표) 서울 매매 +0.22%·전세 +0.53%·매매전망 80.9·선도50 -1.43%, 아실 서울 매매 매물 86,502건(12.27, 주간 +0.3%) 반영. 127424 클래스티지 59.98B(83B, pyeongTypeNumber=2)는 지정 호출에도 asking-price API가 {} 반환(누락 지속). 108064 59㎡대 타입 15·18·26·27·174562·184737·163360 호가 빈 응답 유지, 2985 82.19㎡ 매매 0건(품귀) 유지, 11116 8억 직거래 outliers 등재 유지, 134528 10억 직거래(11-19)는 outliers 미등재·2026-11 거래에 포함 유지."
+    "collectionNote": "2026-12-27 18:05 수집(2026-12-27.1): 32개 단지번호 매매(A1)·전세(B1)·월세(B2) 매물·호가와 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-27) 조회. 매매 매물 356→356건(변동 0), 전세 88→87건(-1: 22555 우장산 아이파크 e-편한세상 12→11, 76,000 매물 2664218667 소진 → 중위 71,000→70,000), 월세 87→86건(-1: 157123 휘경자이디센시아 3→2, 2666953349 소진). 최저·중위·최고 매매 호가와 전세 최저 호가 변동 0곳. 매매 356건·전세 87건·월세 86건 합계는 109434 래미안에스티움 type59(20/2/1) 기준이며, smallestType(0/0/0) 기준 32개 합계(336/85/85)와의 차이 20/2/1은 이 단지 차이다. 12월 실거래 매매 9건·전세 92건 유지(신규 0), 11월 정정 없음. 12.27 일요일로 부동산원·KB 주간·국고채 신규 없음. KB 12월 월간(12.27 발표) 서울 매매 +0.22%·전세 +0.53%·매매전망 80.9·선도50 -1.43%, 아실 서울 매매 매물 86,502건(12.27, 주간 +0.3%) 반영. 127424 클래스티지 59.98B(83B, pyeongTypeNumber=2)는 지정 호출에도 asking-price API가 {} 반환(누락 지속). 108064 59㎡대 타입 15·18·26·27·174562·184737·163360 호가 빈 응답 유지, 2985 82.19㎡ 매매 0건(품귀) 유지, 11116 8억 직거래 outliers 등재 유지, 134528 10억 직거래(11-19)는 outliers 미등재·2026-11 거래에 포함 유지. 19:35 보완(2026-12-27.2): 실제 매물 페이지(fin.land 단지 매물 탭, 면적 필터)에서 누락 평형대 복구 — 127424 59.98B(83B) 매매 6건(최저 110동 16/36층 남서향 13억 2670404319, 중개사 23곳 묶음; 109동 20/27층 남서향 14억9,000 2670388777 등), 108064 83A-2·83A-5 매매 12건·전세 2건(82A-6·84A-7은 0건), 174562 59㎡대 전세 7건·월세 4건(매매 0건), 184737 매매 4건·전세 3건, 163360 매매 56건·전세 10건·월세 11건, 2985 82.19㎡ 매매 0건·전세 0건 확인. 최종 합계(매매 434·전세 109·월세 101건)는 109434 type59 기준이며, smallestType 기준 합계는 414/107/100이다(차이 20/2/1은 109434 차이). 3상태 배지 품귀 4·적체 8·소화 20."
   },
   "history": [
     {
@@ -111534,9 +113157,9 @@
           "minJeonseAskMan": 70000
         },
         "127424": {
-          "smallestDeal": 22,
-          "totalDeal": 33,
-          "minAskMan": 142000,
+          "smallestDeal": 28,
+          "totalDeal": 43,
+          "minAskMan": 130000,
           "minJeonseAskMan": 70000
         },
         "25901": {
@@ -111600,22 +113223,22 @@
           "minJeonseAskMan": 73000
         },
         "108064": {
-          "smallestDeal": 13,
-          "totalDeal": 103,
-          "minAskMan": 145000,
+          "smallestDeal": 25,
+          "totalDeal": 154,
+          "minAskMan": 142000,
           "minJeonseAskMan": 70000
         },
         "174562": {
           "smallestDeal": 0,
-          "totalDeal": 0,
+          "totalDeal": 10,
           "minAskMan": null,
-          "minJeonseAskMan": null
+          "minJeonseAskMan": 73000
         },
         "184737": {
-          "smallestDeal": 0,
-          "totalDeal": 0,
-          "minAskMan": null,
-          "minJeonseAskMan": null
+          "smallestDeal": 4,
+          "totalDeal": 11,
+          "minAskMan": 130000,
+          "minJeonseAskMan": 68000
         },
         "157123": {
           "smallestDeal": 9,
@@ -111624,10 +113247,10 @@
           "minJeonseAskMan": 68000
         },
         "163360": {
-          "smallestDeal": 0,
-          "totalDeal": 0,
-          "minAskMan": null,
-          "minJeonseAskMan": null
+          "smallestDeal": 56,
+          "totalDeal": 149,
+          "minAskMan": 144500,
+          "minJeonseAskMan": 65000
         },
         "112482": {
           "smallestDeal": 14,
@@ -111649,7 +113272,7 @@
         },
         "2985": {
           "smallestDeal": 0,
-          "totalDeal": 0,
+          "totalDeal": 12,
           "minAskMan": null,
           "minJeonseAskMan": null
         },
@@ -111671,7 +113294,7 @@
   "meta": {
     "schemaVersion": "3.0",
     "calculationVersion": "2.1.0",
-    "dataVersion": "2026-12-27.1",
+    "dataVersion": "2026-12-27.2",
     "fetchedAt": "2026-12-27T18:05:00+09:00",
     "lastSuccessAt": "2026-12-27T18:05:00+09:00",
     "referenceMonth": "2026-11",
@@ -111717,7 +113340,8 @@
       "2026-12-21 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-21) 조회. 최저 매매 호가 하락 1곳(3275 쌍용 108,000→105,000 · 12.21 최초게재 신규 매물 2669239104 114동 1/25층 남동향 즉시입주)·상승 0곳·전세 최저 변동 0곳·기존 매물 인하 0건. 매매 매물 수 변동 8개 단지번호 합계 +5건(349→354): 3275 쌍용 10→12(105,000·119,000·108,000 신규 3건, 109,000·108,000 소진), 22555 우장산 아이파크 e-편한세상 10→11(139,000 신규), 108064 DMC파크뷰자이 10→11(150,000 신규 2669393215, 중위 153,500→150,000), 11337 우장산 힐스테이트 5→6(151,000 신규), 118025 DMC롯데캐슬더퍼스트 9→10(130,000 신규), 11116 경남아너스빌 9→10(139,000 신규), 103305 강서힐스테이트 19→18(122,000 소진), 25937 e편한세상센트레빌 12→11(117,000 소진). 중위 변동: 12473 보라매경남아너스빌 135,000→133,000, 103305 145,000→145,500, 22555 142,500→142,000, 11337 154,000→154,500, 127424 147,500→147,000, 108064 153,500→150,000, 11116 132,000→132,500. 전세 22555 13→12·136043 5→4(-2), 월세 109434 1→2·11337 3→4·131485 19→18·127424 4→3·108064 9→7·112482 4→3(-3). 12월 신규 실거래 0건·11월 정정 0건.",
       "2026-12-22 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-22) 조회. 최저 매매 호가 하락 0곳·상승 0곳, 전세 최저 하락 1곳(109434 래미안에스티움 59㎡ 83,000→75,000 · 신규 매물 2669523950), 전세 최저 상승 1곳(103305 강서힐스테이트 69,000→70,000), 전세 소진 1곳(121788 신길파크자이 75,000→없음). 매매 매물 수 변동 5개 단지번호 합계 +4건(354→358): 103305 강서힐스테이트 18→19(144,000·145,000·146,000·144,000 신규 4건, 144,000·146,000·144,000 소진 → 중위 145,500→145,000), 131485 우장산숲아이파크 47→48, 127424 철산역 롯데캐슬&SK뷰 클래스티지 22→23, 107579 평촌더샵센트럴시티 9→10, 108064 DMC파크뷰자이 11→12, 112482 휘경SK뷰 15→14(중위 142,900→143,950). 전세 109434 1→2·121788 1→0·127424 3→2(-1), 월세 121788 2→1·122487 1→2·157123 6→5·112482 3→2(-2). 12월 신규 실거래 매매 2건(광명두산위브트레지움 12-03 1층 119,000 · 경남아너스빌 12-13 8층 130,000)·전세 11건, 11월 정정 0건.",
       "2026-12-26 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-26) 조회. 최저 매매 호가 변동 0곳(하락·상승), 최고 호가 변동 0곳, 전세 최저 2곳 변동(118025 DMC롯데캐슬더퍼스트 62,000→60,000 · 신규 게재 2670406377 112동 2/20층 남동향 즉시입주 협의 12.26 최초게재 / 134321 DMC센트럴자이 68,000→73,000 · 68,000 매물 2669908413 소진, 남은 최저 2666044456 204동 고/12층 남동향 즉시입주). 매매 매물 수 변동 5개 단지번호 합계 +1건(355→356): 103305 강서힐스테이트 17→18(+1, 146,000·144,000·142,000·152,000·145,000·144,000 신규 6, 5건 소진), 11337 우장산 힐스테이트 6→7(+1, 160,000 신규 2670396042 → 중위 154,500→158,000), 131485 우장산숲아이파크 46→47(+1), 127424 클래스티지 23→22(-1, 145,000 매물 2663954905 등 3건 소진·2건 신규), 134321 DMC센트럴자이 10→9(-1, 168,000 매물 2665123620 등 3건 소진·2건 신규). 전세 91→88(-3: 22555 우장산 아이파크 e-편한세상 13→12·중위 72,000→71,000, 131485 우장산숲아이파크 20→19·중위 74,000→73,000, 134321 DMC센트럴자이 7→6·최저 68,000→73,000), 월세 86→87(+1: 103305 5→7, 109434 59㎡ 2→1). 12월 신규 실거래 매매 0건(9건 유지)·전세 0건(92건 유지), 11월 정정 없음. 여러 단지에서 같은 호가 매물 번호가 새 번호로 교체(재게재).",
-      "2026-12-27 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-27) 조회. 최저 매매 호가·중위 매매 호가·최고 매매 호가·전세 최저 호가 변동 0곳. 매매 매물 수 변동 0개 단지번호(356건 유지). 전세 88→87건(-1: 22555 우장산 아이파크 e-편한세상 12→11, 76,000 매물 2664218667 소진 → 중위 71,000→70,000), 월세 87→86건(-1: 157123 휘경자이디센시아 3→2, 2666953349 소진). 가격 동일 매물 번호 교체: 120522 아델포레 149,900(2670361305→2670468845)·153,000(2670323353→2670477473)·전세 74,000(2669724941→2670468879), 121788 신길파크자이 175,000(2670445496→2670465901), 112482 휘경SK뷰 142,900(2670368093→2670465453). 12월 신규 실거래 매매 0건(9건 유지)·전세 0건(92건 유지), 11월 정정 없음. 12.27 일요일: 부동산원 주간·KB 주간·국고채·코스피·모기지투데이·금감원 공시 신규 없음(12.24 최신). KB부동산 12월 월간(12.27 발표, 12.14 기준) 서울 매매 +0.22%(전월 +0.68%, 올해 최저·4개월 연속 축소)·전세 +0.53%(25개 구 모두 상승)·매매가격전망 80.9(-16.1p)·전세전망 115.0(-6.3p)·KB선도아파트50 96.4(-1.43%, 3년 11개월 만에 최대) 신규 반영. 아실 서울 매매 매물 86,502건(12.27, 지난주 +0.3%·4주 전 +4.3%·1년 전 +50.9%), 전월세 44,507건(12.23, 전세 23,131·월세 21,376; 1년 전 대비 -8.3%) 반영. 127424 클래스티지 59.98B(83B, pyeongTypeNumber=2)는 지정 호출에도 asking-price API {} 반환(누락 지속·미수집). 108064 59㎡대 타입 15·18·26·27 빈 응답 지속. 174562·184737·163360 호가 API {} 빈 응답 유지. 2985 82.19㎡ 매매 0건(품귀). 11116 2026-03-25 8억 직거래 outliers 등재 유지. 134528 2026-11-19 9층 10억 직거래(직거래)는 outliers 미등재 상태로 2026-11 거래 2건([100,000·125,000])에 포함 유지."
+      "2026-12-27 수집: 32개 단지번호 A1/B1/B2 매물·호가 및 59㎡ 밴드 65개 평형 타입 매매·전세 실거래(2026-11-01~12-27) 조회. 최저 매매 호가·중위 매매 호가·최고 매매 호가·전세 최저 호가 변동 0곳. 매매 매물 수 변동 0개 단지번호(356건 유지). 전세 88→87건(-1: 22555 우장산 아이파크 e-편한세상 12→11, 76,000 매물 2664218667 소진 → 중위 71,000→70,000), 월세 87→86건(-1: 157123 휘경자이디센시아 3→2, 2666953349 소진). 가격 동일 매물 번호 교체: 120522 아델포레 149,900(2670361305→2670468845)·153,000(2670323353→2670477473)·전세 74,000(2669724941→2670468879), 121788 신길파크자이 175,000(2670445496→2670465901), 112482 휘경SK뷰 142,900(2670368093→2670465453). 12월 신규 실거래 매매 0건(9건 유지)·전세 0건(92건 유지), 11월 정정 없음. 12.27 일요일: 부동산원 주간·KB 주간·국고채·코스피·모기지투데이·금감원 공시 신규 없음(12.24 최신). KB부동산 12월 월간(12.27 발표, 12.14 기준) 서울 매매 +0.22%(전월 +0.68%, 올해 최저·4개월 연속 축소)·전세 +0.53%(25개 구 모두 상승)·매매가격전망 80.9(-16.1p)·전세전망 115.0(-6.3p)·KB선도아파트50 96.4(-1.43%, 3년 11개월 만에 최대) 신규 반영. 아실 서울 매매 매물 86,502건(12.27, 지난주 +0.3%·4주 전 +4.3%·1년 전 +50.9%), 전월세 44,507건(12.23, 전세 23,131·월세 21,376; 1년 전 대비 -8.3%) 반영. 127424 클래스티지 59.98B(83B, pyeongTypeNumber=2)는 지정 호출에도 asking-price API {} 반환(누락 지속·미수집). 108064 59㎡대 타입 15·18·26·27 빈 응답 지속. 174562·184737·163360 호가 API {} 빈 응답 유지. 2985 82.19㎡ 매매 0건(품귀). 11116 2026-03-25 8억 직거래 outliers 등재 유지. 134528 2026-11-19 9층 10억 직거래(직거래)는 outliers 미등재 상태로 2026-11 거래 2건([100,000·125,000])에 포함 유지.",
+      "2026-12-27 보완 수집(2026-12-27.2): asking-price API가 {} 빈 응답·누락을 낸 평형대를 fin.land.naver.com 실제 매물 페이지(면적 필터)에서 다시 조회해 복구. 127424 59.98B(83B) 매매 6건(최저 110동 16/36층 남서향 13억 2670404319, 그룹 13억~14억5,000·중개사 23곳), 108064 59㎡대 미수집 4타입 중 83A-2(매매 5·전세 2)·83A-5(매매 7) 확인(82A-6·84A-7 0건), 174562 59㎡대 전세 7건·월세 4건(매매 0건), 184737 59㎡대 매매 4건·전세 3건, 163360 59㎡대 매매 56건·전세 10건·월세 11건, 2985 82.19㎡ 매매 0건(품귀)·전세 0건 확인. 집계 단위는 네이버 부동산 UI의 중복 묶음 대표 매물 1건(articleNumber=content_id)으로 기존 asking-price 기사 단위와 같다. 최종 합계: 매매 434건(+78)·전세 109건(+22)·월세 101건(+15). 3상태 배지 품귀 4·적체 8·소화 20(184737 품귀→적체, 163360 품귀→소화)."
     ],
     "sources": [
       {
@@ -112122,13 +113746,20 @@
         "status": "success",
         "records": 198,
         "note": "32개 단지번호 매매(A1)·전세(B1)·월세(B2) 매물·호가와 59㎡ 밴드 65개 평형 타입 × 매매·전세 실거래(2026-11-01~12-27 창) 조회. 12월 매매 실거래 9건(신규 0건)·12월 전세 92건(신규 0건), 11월 실거래 정정 없음. 매매 매물 356→356(0) · 전세 88→87(-1: 22555 우장산 아이파크 e-편한세상 12→11, 76,000 소진·중위 71,000→70,000) · 월세 87→86(-1: 157123 휘경자이디센시아 3→2, 2666953349 소진). 최저·중위·최고 매매 호가·전세 최저 호가 변동 0곳(가격 동일 매물 번호 교체만: 120522·121788·112482·118025 등)."
+      },
+      {
+        "runAt": "2026-12-27T19:35:00+09:00",
+        "source": "naver-land-live-page",
+        "status": "success",
+        "records": 115,
+        "note": "실제 매물 페이지 보완 수집(누락 타입 복구, dataVersion 2026-12-27.2). fin.land.naver.com 단지 매물 탭에서 면적 필터로 누락 평형대만 조회: 127424 59.98B 매매 6건(최저 110동 16/36층 남서향 13억 2670404319), 108064 미수집 4타입 중 2타입 매매 12건·전세 2건, 174562 전세 7건·월세 4건, 184737 매매 4건·전세 3건, 163360 매매 56건·전세 10건·월세 11건, 2985 82.19㎡ 매매 0건(품귀) 확인. 매매 356→434건, 전세 87→109건, 월세 86→101건. 3상태 배지 품귀 6→4·적체 7→8·소화 19→20. 최저 매매 호가 변동: 127424 142,000→130,000, 108064 145,000→142,000(둘 다 누락 평형대 복구), 184737·163360 신규(최저 130,000·144,500). 최저 호가–실거래 괴리 -11.9%~+6.7%, 중위 호가 괴리 -5.5%~+12.0%."
       }
     ],
     "validation": {
       "script": "scripts/validate_data.mjs",
       "unitTests": "tests/test_indicators.mjs",
       "status": "pass",
-      "checkedAt": "2026-12-27T18:05:00+09:00",
+      "checkedAt": "2026-12-27T19:35:00+09:00",
       "note": "데이터 검증(scripts/validate_data.mjs)과 단위 테스트(tests/test_indicators.mjs)를 통과해야 배포합니다."
     },
     "refreshPolicy": {
@@ -112158,7 +113789,8 @@
     "jeonseRebuildNote": "전세 월별집계를 2021-01~2026-12-07 원자료(핀.랜드 B1, 평형군별)에서 전면 재집계. 18:10 시황의 매매·매물·호가·거시지표는 그대로. 2026-12 계약분은 35개월 스키마(2024-01~2026-11) 밖이라 jeonseTrades에 넣지 않고 보고서에만 기록.",
     "generatedAt": "2026-12-27T18:05:00+09:00",
     "asOf": "2026-12-27",
-    "updatedAt": "2026-12-27T18:05:00+09:00"
+    "updatedAt": "2026-12-27T19:35:00+09:00",
+    "supplementedAt": "2026-12-27T19:35:00+09:00"
   },
   "noteAggregation": "기준 평형대(가장 작은 전용면적대)에 속하는 유사 타입을 모두 합산했다. 예: 철산센트럴푸르지오 81A(59.98㎡)+81B(59.99㎡). monthlyTrades는 2024-01~2026-11 35개월 실거래(계약해제 제외) 합산이며, householdsOfType·매물 수·호가도 같은 타입 합산 기준이다.",
   "baseRatePath": [
